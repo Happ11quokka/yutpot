@@ -11,7 +11,7 @@ enum ShakeReplay {
             let start = ProcessInfo.processInfo.systemUptime
             while case let t = ProcessInfo.processInfo.systemUptime - start, t < 1.6 {
                 let shaking = t < 0.8
-                model.receive(MotionSample(time: start + t, totalG: shaking ? (Int(t * 12) % 2 == 0 ? 3 : 0.7) : 1, spin: shaking ? 7 : 0.1))
+                model.input.receive(MotionSample(time: start + t, totalG: shaking ? (Int(t * 12) % 2 == 0 ? 3 : 0.7) : 1, spin: shaking ? 7 : 0.1))
                 try? await Task.sleep(for: .milliseconds(10))
             }
             while model.phase == .rolling { try? await Task.sleep(for: .milliseconds(100)) }

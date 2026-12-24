@@ -2,12 +2,12 @@ import CoreMotion
 import ThrowDetection
 
 /// Turns the iPhone's own motion into samples for `ThrowDetector`. Needs no permission.
-final class PhoneMotion {
+final class PhoneMotion: PhoneSource {
     private let manager = CMMotionManager()
 
     var isAvailable: Bool { manager.isDeviceMotionAvailable }
 
-    func start(_ receive: @escaping (MotionSample) -> Void) {
+    func start(_ receive: @escaping @MainActor (MotionSample) -> Void) {
         guard isAvailable, !manager.isDeviceMotionActive else { return }
         manager.deviceMotionUpdateInterval = 1 / 100
         manager.startDeviceMotionUpdates(to: .main) { motion, _ in

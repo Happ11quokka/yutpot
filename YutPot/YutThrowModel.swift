@@ -5,42 +5,43 @@ import ThrowDetection
 import ThrowScene
 import YutnoriRules
 
-/// Shake or button -> one `Throw` -> two sticks on the table -> their faces -> after two rounds a result.
+/// Shake, AirPods or button -> one `Throw` -> two sticks on the table -> their faces -> after two rounds a result.
 @Observable
 final class YutThrowModel {
     enum Phase { case ready, shaking, rolling }
 
     private(set) var phase = Phase.ready
     private(set) var toss = YutToss()
-    /// The last shake could not be read; say so instead of leaving a silent screen.
-    private(set) var missedShake = false
-    let canShake: Bool
+    /// The last shake or toss could not be read; say so instead of leaving a silent screen.
+    private(set) var missedThrow = false
+    let input: ThrowInput
 
     @ObservationIgnored let table = ThrowTable()
-    @ObservationIgnored private let motion = PhoneMotion()
-    @ObservationIgnored private var detector = ThrowDetector(config: .iPhoneShake)
     /// Every stick still on the table.
     @ObservationIgnored private var sticks: [ThrownObject] = []
 
-    init() { canShake = motion.isAvailable }
+    init(input: ThrowInput = .shared) { self.input = input }
 
     func start() {
-        detector = ThrowDetector(config: .iPhoneShake)
-        motion.start { [weak self] in self?.receive($0) }
+        input.onEvent = { [weak self] in self?.handle($0) }
+        input.start()
     }
 
-    func stop() {
-        motion.stop()
+    /// Something covers the app, but it is still on the screen.
+    func pause() {
+        input.pause()
         if phase == .shaking { phase = .ready }
     }
 
-    func receive(_ sample: MotionSample) { handle(detector.add(sample)) }
+    func stop() {
+        pause()
+        input.stop()
+    }
 
     func pressThrowButton() { makeThrow(.button) }
 
     /// Call on every scene update.
     func update(deltaTime: Double) {
-        handle(detector.checkForSilence(now: ProcessInfo.processInfo.systemUptime))
         guard let faces = table.update(deltaTime: deltaTime) else { return }
         // The marked stick is the second of the first pair.
         let isFirstPair = sticks.count == 2
@@ -50,17 +51,17 @@ final class YutThrowModel {
         phase = .ready
     }
 
-    private func handle(_ event: ThrowDetector.Event?) {
+    private func handle(_ event: ThrowDetector.Event) {
         // A shake that started while sticks rolled must not throw the next pair.
         switch event {
         case .launched where phase == .ready:
             phase = .shaking
-            missedShake = false
+            missedThrow = false
         case .thrown(let input) where phase == .shaking:
             makeThrow(input)
         case .missed where phase == .shaking:
             phase = .ready
-            missedShake = true
+            missedThrow = true
         default: break
         }
     }
@@ -77,7 +78,7 @@ final class YutThrowModel {
         }
         let pair = [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: sticks.isEmpty)]
         sticks += pair
-        missedShake = false
+        missedThrow = false
         phase = .rolling
         table.throwObjects(pair, with: input)
     }

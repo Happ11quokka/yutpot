@@ -20,17 +20,24 @@ struct ThrowScreen: View {
         .accessibilityHidden(true)
         .overlay(alignment: .top) { ThrowStatus(model: model).padding() }
         .overlay(alignment: .bottom) {
-            Button(action: model.pressThrowButton) {
-                Text("던지기").frame(maxWidth: .infinity)
+            VStack(spacing: 12) {
+                ThrowInputBar(input: model.input)
+                Button(action: model.pressThrowButton) {
+                    Text("던지기").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.extraLarge)
+                .disabled(model.phase == .rolling)
+                .accessibilityIdentifier("throw")
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.extraLarge)
-            .disabled(model.phase == .rolling)
             .padding()
-            .accessibilityIdentifier("throw")
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
-            if phase == .active { model.start() } else { model.stop() }
+            switch phase {
+            case .active: model.start()
+            case .background: model.stop()
+            default: model.pause()
+            }
         }
         #if DEBUG
         .task { await ShakeReplay.runIfAsked(into: model) }
@@ -68,15 +75,24 @@ private struct ThrowStatus: View {
     private var flatFaces: String { flatCount == 0 ? "모두 둥근 면" : "평평한 면 \(flatCount)개" }
 
     private var detail: LocalizedStringKey {
-        if model.missedShake { return "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요." }
+        let usesAirPods = model.input.kind == .airPods
+        if model.missedThrow {
+            return usesAirPods ? "던지기를 읽지 못했어요. 다시 던지거나 버튼을 누르세요."
+                : "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요."
+        }
         switch model.phase {
-        case .shaking: return "멈추면 던져요"
+        case .shaking: return usesAirPods ? "떨어지는 중" : "멈추면 던져요"
         case .rolling: return "구르는 중"
         case .ready: break
         }
-        let how: LocalizedStringKey = model.canShake ? "iPhone을 흔들어 던지세요" : "버튼을 눌러 던지세요"
-        let again: LocalizedStringKey = model.canShake ? "한 번 더 흔들어 완성하세요" : "한 번 더 던져 완성하세요"
-        return model.toss.sticks.count == 2 ? again : how
+        let isSecond = model.toss.sticks.count == 2
+        if usesAirPods, model.input.airPods.isStreaming {
+            return isSecond ? "한 번 더 던져 완성하세요" : "AirPods을 베개 위로 살짝 던지세요"
+        }
+        if !usesAirPods, model.input.canShake {
+            return isSecond ? "한 번 더 흔들어 완성하세요" : "iPhone을 흔들어 던지세요"
+        }
+        return isSecond ? "한 번 더 던져 완성하세요" : "버튼을 눌러 던지세요"
     }
 }
 

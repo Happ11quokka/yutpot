@@ -13,11 +13,7 @@ struct HomeTabs: View {
         TabView(selection: $page) {
             Tab("윷놀이", systemImage: "circle.grid.cross", value: Page.match) { SetupScreen(records: records, opening: opening) }
             Tab(value: Page.toolbox) { ToolboxScreen() } label: { Label { Text(ToolboxText.title) } icon: { Image(systemName: "dice") } }
-            Tab("윷점", systemImage: "sparkles", value: Page.fortune) {
-                NavigationStack {
-                    ScrollView { FortuneEntry().padding() }.navigationTitle("윷점").settingsButton()
-                }
-            }
+            Tab("윷점", systemImage: "sparkles", value: Page.fortune) { FortuneScreen() }
         }
     }
 

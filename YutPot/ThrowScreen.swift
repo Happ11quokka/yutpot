@@ -94,6 +94,32 @@ struct ThrowScreen: View {
     }
 }
 
+/// A table above a panel and the tab bar.
+struct TableWithPanel<Table: View, Panel: View>: View {
+    /// Gets how far to lift the picture.
+    @ViewBuilder let table: (CGFloat) -> Table
+    @ViewBuilder let panel: Panel
+    @State private var panelHeight: CGFloat = 0
+
+    var body: some View {
+        GeometryReader { geometry in
+            table(lift(in: geometry))
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    panel.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
+                }
+        }
+    }
+
+    /// On a short iPhone the button would cover the near edge of the mat, while there is room above it.
+    private func lift(in geometry: GeometryProxy) -> CGFloat {
+        let size = geometry.size, safe = geometry.safeAreaInsets
+        let height = size.height + safe.top + safe.bottom
+        let matBottom = height / 2 + 0.8 * size.width / 2
+        let buttonTop = height - safe.bottom - panelHeight - 82
+        return max(0, matBottom - buttonTop)
+    }
+}
+
 /// Tells the table when something is presented over it: a sheet, an alert, whatever may be added later.
 private struct CoverWatch: UIViewRepresentable {
     let model: Thrower

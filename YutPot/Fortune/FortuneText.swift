@@ -20,7 +20,6 @@ enum FortuneText {
 
     static let share = Text("공유하기", table: "Fortune")
     static let again = Text("다시 던지기", table: "Fortune")
-    static let close = Text("닫기", table: "Fortune")
     static let done = Text("완료", table: "Fortune")
     static let cancel = Text("취소", table: "Fortune")
 

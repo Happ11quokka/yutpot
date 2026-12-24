@@ -101,10 +101,7 @@ final class EveryScreenTests: XCTestCase {
 
     @MainActor private func fortune(_ now: Conditions) throws {
         let app = launch(now, "-screen", "fortune")
-        XCTAssertTrue(app.buttons["fortune"].waitForExistence(timeout: 20))
-        try check(app, "fortune entry", now)
-        app.buttons["fortune"].tap()
-        XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 20))
         try check(app, "fortune throw", now)
         for i in 0..<3 {
             wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: app.buttons["throw"])], timeout: 30)

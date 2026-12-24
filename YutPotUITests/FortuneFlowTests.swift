@@ -70,11 +70,7 @@ final class FortuneFlowTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-screen", "fortune", "-throwInput", input] + arguments
         app.launch()
-        let entry = app.buttons["fortune"]
-        XCTAssertTrue(entry.waitForExistence(timeout: 20))
-        attach(app, "0 entry")
-        entry.tap()
-        XCTAssertTrue(app.buttons["past"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["past"].waitForExistence(timeout: 20))
         return app
     }
 

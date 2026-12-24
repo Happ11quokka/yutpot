@@ -2,49 +2,13 @@ import MatchRecords
 import SwiftUI
 import YutnoriRules
 
-/// The one way in: put it anywhere, it needs nothing.
-struct FortuneEntry: View {
-    @State private var isOpen = false
-
-    var body: some View {
-        Button { isOpen = true } label: {
-            HStack(spacing: 12) {
-                magpie
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(FortuneText.title).font(.headline)
-                    Text(FortuneText.forFun).font(.subheadline).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
-            }
-            .padding(12)
-            .background(.regularMaterial, in: .rect(cornerRadius: 20))
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("fortune")
-        .fullScreenCover(isPresented: $isOpen) { FortuneScreen() }
-    }
-
-    /// The bird out of the finished picture.
-    private var magpie: some View {
-        Image("fortune").resizable()
-            .frame(width: 126, height: 224)
-            .offset(x: -30, y: -12)
-            .frame(width: 60, height: 60, alignment: .topLeading)
-            .clipShape(.rect(cornerRadius: 12))
-            .accessibilityHidden(true)
-    }
-}
-
 /// Three tosses of all four sticks, then the fortune they make.
-private struct FortuneScreen: View {
+struct FortuneScreen: View {
     @State private var history = FortuneHistory(folder: RecordsFolder.url)
     @State private var throwing = YutThrowModel(throwsAllAtOnce: true)
     @State private var tosses: [YutResult] = []
     @State private var shown: YutFortune?
     @State private var showsHistory = false
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -52,25 +16,20 @@ private struct FortuneScreen: View {
                 if let shown {
                     FortuneResult(fortune: shown, again: startOver)
                 } else {
-                    ThrowScreen(model: throwing, caption: caption)
-                        .safeAreaInset(edge: .bottom, spacing: 0) { slots }
-                        .onDisappear { throwing.stop() }
+                    TableWithPanel { ThrowScreen(model: throwing, caption: caption, lift: $0) } panel: { slots }
                 }
             }
             .navigationTitle(Text(FortuneText.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }
-                        .accessibilityLabel(Text(FortuneText.close))
-                        .accessibilityIdentifier("close")
-                }
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItem(placement: .topBarLeading) {
                     Button { showsHistory = true } label: { Image(systemName: "clock.arrow.circlepath") }
+                        .tint(.primary)
                         .accessibilityLabel(Text(FortuneText.past))
                         .accessibilityIdentifier("past")
                 }
             }
+            .settingsButton()
         }
         .sheet(isPresented: $showsHistory) { PastFortunes(history: history) }
         .onChange(of: throwing.toss.result) { _, result in
@@ -132,6 +91,7 @@ private struct FortuneScreen: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 12)
+        .padding(.bottom, 8)
         .frame(maxWidth: .infinity)
         .onPaper(bleeding: [.horizontal, .bottom])
     }

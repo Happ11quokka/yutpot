@@ -17,17 +17,11 @@ struct ToolboxScreen: View {
     @State private var models = Models()
     @State private var recentYut = RecentResults<YutResult>()
     @State private var guide: JuryeongguGuide?
-    @State private var panelHeight: CGFloat = 0
     @State private var width: CGFloat = 0
 
     var body: some View {
         NavigationStack {
-            GeometryReader { geometry in
-                screen(lift: lift(in: geometry))
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
-                        panel.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
-                    }
-            }
+            TableWithPanel { screen(lift: $0) } panel: { panel }
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .navigationTitle(Text(ToolboxText.title))
             .navigationBarTitleDisplayMode(.inline)
@@ -73,15 +67,6 @@ struct ToolboxScreen: View {
     private var showsForfeit: Bool { models.juryeonggu.phase == .ready && !models.juryeonggu.missedThrow && models.juryeonggu.face != nil }
 
     private var showsDice: Bool { models.dice.phase == .ready && !models.dice.missedThrow && !models.dice.values.isEmpty }
-
-    /// On a short iPhone the button would cover the near edge of the mat, while there is room above it.
-    private func lift(in geometry: GeometryProxy) -> CGFloat {
-        let size = geometry.size, safe = geometry.safeAreaInsets
-        let height = size.height + safe.top + safe.bottom
-        let matBottom = height / 2 + 0.8 * size.width / 2
-        let buttonTop = height - safe.bottom - panelHeight - 82
-        return max(0, matBottom - buttonTop)
-    }
 
     // MARK: Below the table
 

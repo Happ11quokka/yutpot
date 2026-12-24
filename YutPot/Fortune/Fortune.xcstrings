@@ -2209,22 +2209,6 @@
         }
       }
     },
-    "닫기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "닫기"
-          }
-        }
-      }
-    },
     "두 번째" : {
       "localizations" : {
         "en" : {

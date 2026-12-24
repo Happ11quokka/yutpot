@@ -61,6 +61,19 @@ import YutnoriRules
         #expect(reopened().settings == quick)
     }
 
+    @Test func theComputersSidesAreRemembered() {
+        var settings = settings(sides: 3, pieces: 4, usesBackDo: true)
+        settings.setComputer(true, ofSide: 1)
+        let records = reopened()
+        records.save(records.begin(settings))
+        #expect(reopened().current?.settings.sides.map(\.isComputer) == [false, true, false])
+        #expect(reopened().settings == settings)
+        settings.setComputer(true, ofSide: 2)
+        settings.sideCount = 2
+        settings.sideCount = 3
+        #expect(settings.sides.map(\.isComputer) == [false, true, false], "a side that was removed comes back as a person")
+    }
+
     @Test func finishedMatchesAreKeptOnceNewestFirstAndCanBeRemoved() throws {
         var ids: [UUID] = []
         for _ in 0..<3 {
@@ -133,6 +146,7 @@ import YutnoriRules
         """#, to: "match")
         let current = try #require(reopened().current)
         #expect(current.settings.sides.map(\.animal) == [.rabbit, .turtle])
+        #expect(current.settings.sides.allSatisfy { !$0.isComputer }, "it does not say")
         #expect(current.match.stations(of: 0) == [3] && current.match.finishedCount(of: 1) == 1)
         #expect(current.match.side == 1 && current.match.unused == [.yut] && current.match.phase == .throwing)
         #expect(current.firstPair.map(\.isFlatUp) == [true, false])

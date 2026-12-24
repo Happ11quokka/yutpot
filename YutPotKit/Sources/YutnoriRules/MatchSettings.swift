@@ -7,6 +7,8 @@ public enum Animal: String, CaseIterable, Codable, Sendable {
 public struct MatchSettings: Equatable, Sendable {
     public struct Side: Equatable, Codable, Sendable {
         public fileprivate(set) var animal: Animal
+        /// Played by the computer rather than a person.
+        public fileprivate(set) var isComputer = false
     }
 
     public static let pieceCounts = [4, 2]
@@ -35,6 +37,17 @@ public struct MatchSettings: Equatable, Sendable {
     public mutating func setAnimal(_ animal: Animal, ofSide side: Int) {
         if let other = sides.firstIndex(where: { $0.animal == animal }) { sides[other].animal = sides[side].animal }
         sides[side].animal = animal
+    }
+
+    public mutating func setComputer(_ isComputer: Bool, ofSide side: Int) { sides[side].isComputer = isComputer }
+}
+
+extension MatchSettings.Side {
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        animal = try values.decode(Animal.self, forKey: .animal)
+        // Files from before there was a computer do not say.
+        isComputer = try values.decodeIfPresent(Bool.self, forKey: .isComputer) ?? false
     }
 }
 

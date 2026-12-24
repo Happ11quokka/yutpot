@@ -170,7 +170,7 @@ private struct GuidePage<Picture: View, Status: View>: View {
         ScrollView {
             VStack(spacing: 16) {
                 // Leaves room for the words and the button that goes on, also on a short iPhone.
-                picture.containerRelativeFrame(.vertical, alignment: .center) { height, _ in max(170, min(height * (textSize.isAccessibilitySize ? 0.3 : 0.46), 370)) }
+                picture.containerRelativeFrame(.vertical, alignment: .center) { height, _ in max(150, min(height * (textSize.isAccessibilitySize ? 0.3 : 0.46), height - 270, 370)) }
                 Text(title).font(.title.bold()).accessibilityAddTraits(.isHeader)
                 Text(line).font(.body).foregroundStyle(.secondary)
                 status.padding(.top, 8)

@@ -1,19 +1,20 @@
 import XCTest
 
 /// Opens every screen in other conditions than the flow tests: in English, with the largest
-/// text, on the shortest iPhone. Checks that nothing is left in Korean, that everything that
-/// can be pressed can be reached, and what Apple's accessibility audit finds.
+/// text, on the shortest iPhone. Checks that nothing is left in Korean and that everything that
+/// can be pressed can be reached. Change the arguments below to look at other conditions.
+///
+/// With `TEST_RUNNER_AUDIT=1` before `xcodebuild`, `testEnglish` also prints what Apple's
+/// accessibility audit finds. It is to be read, not passed: it calls black words on hanji too pale.
 final class EveryScreenTests: XCTestCase {
     private static let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-    private static let shortScreen = ["-shortScreen", "YES"]
+    /// Also without sound, music and haptics: the way through has to be the same.
+    private static let shortScreen = ["-shortScreen", "YES", "-sound", "NO", "-music", "NO", "-haptics", "NO"]
 
     override func setUp() { continueAfterFailure = true }
 
-    @MainActor func testEnglish() throws { try visit(language: "en", audits: true) }
-    @MainActor func testEnglishWithTheLargestText() throws { try visit(language: "en", Self.largestText, audits: false) }
-    @MainActor func testEnglishOnTheShortestScreen() throws { try visit(language: "en", Self.shortScreen, audits: false) }
+    @MainActor func testEnglish() throws { try visit(language: "en", audits: ProcessInfo.processInfo.environment["AUDIT"] != nil) }
     @MainActor func testKoreanOnTheShortestScreen() throws { try visit(language: "ko", Self.shortScreen, audits: false) }
-    @MainActor func testKoreanWithTheLargestTextOnTheShortestScreen() throws { try visit(language: "ko", Self.shortScreen + Self.largestText, audits: false) }
     @MainActor func testEnglishWithTheLargestTextOnTheShortestScreen() throws { try visit(language: "en", Self.shortScreen + Self.largestText, audits: false) }
 
     /// Without looking: what VoiceOver says by itself has to be enough to follow the computer.

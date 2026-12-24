@@ -26,7 +26,8 @@ public final class MatchRecords {
     @ObservationIgnored private var isFinishedUnsaved = false
     @ObservationIgnored private let files: RecordFiles
 
-    private enum File: String, CaseIterable { case match, finished, settings }
+    /// In the order they are read. A match that turns out to be over joins the finished ones, so those come first.
+    private enum File: String, CaseIterable { case finished, match, settings }
 
     public init(folder: URL) {
         let files = RecordFiles(folder: folder)
@@ -36,11 +37,18 @@ public final class MatchRecords {
     }
 
     /// Reads what could not be opened so far. Call when the app comes to the front.
-    public func readAgain() { locked.forEach(read) }
+    public func readAgain() {
+        File.allCases.filter(locked.contains).forEach(read)
+        guard isFinishedUnsaved else { return }
+        saveFinished()
+        removeSettledMatch()
+    }
 
     /// Keeps a match to go on with, or records it if it is over.
     public func save(_ saved: SavedMatch) {
         guard case .over(let winner) = saved.match.phase else {
+            // The file may still hold the match before, as its only trace.
+            if isFinishedUnsaved { saveFinished() }
             current = saved
             write(saved, to: .match)
             return
@@ -57,7 +65,7 @@ public final class MatchRecords {
     /// Gives up the match under way, for one with these settings. That one is saved with its first throw.
     public func begin(_ settings: MatchSettings) -> SavedMatch {
         if isFinishedUnsaved { saveFinished() }
-        removeMatchFile()
+        if !isFinishedUnsaved { removeMatchFile() }
         current = nil
         self.settings = settings
         write(settings, to: .settings)
@@ -65,13 +73,18 @@ public final class MatchRecords {
     }
 
     public func removeFinished(_ ids: Set<FinishedMatch.ID>) {
+        let wasUnsaved = isFinishedUnsaved
         finished.removeAll { ids.contains($0.id) }
         saveFinished()
+        if wasUnsaved { removeSettledMatch() }
     }
 
     public func removeAllFinished() {
+        let wasUnsaved = isFinishedUnsaved
         finished = []
-        write(finished, to: .finished)
+        putAsideIfLocked(.finished)
+        isFinishedUnsaved = !files.write(finished, to: File.finished.rawValue)
+        if wasUnsaved { removeSettledMatch() }
         // What was put aside is a record too.
         files.removePutAside(File.finished.rawValue)
     }
@@ -111,6 +124,11 @@ public final class MatchRecords {
         // Older matches may be in there.
         guard isFinishedUnsaved, !locked.contains(.finished) else { return }
         isFinishedUnsaved = !files.write(finished, to: File.finished.rawValue)
+    }
+
+    /// The match file still holds a match that is over. It has done its part once the history is written.
+    private func removeSettledMatch() {
+        if !isFinishedUnsaved, current == nil { removeMatchFile() }
     }
 
     private func write(_ content: some Codable, to file: File) {

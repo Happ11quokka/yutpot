@@ -129,7 +129,8 @@ public final class ThrowTable {
     public func update(deltaTime: Double) -> [Int]? {
         clock += deltaTime
         guard !rolling.isEmpty else { return nil }
-        rollingFor += deltaTime
+        // The first step after a pause can be as long as the pause.
+        rollingFor += min(deltaTime, 0.1)
         // Fallen through the floor, wedged or rocking without end: only another throw gives a fair result.
         if rollingFor > Self.patience.throwAgain, let current {
             throwObjects(rolling, with: current.input, from: current.grip)

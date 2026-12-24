@@ -152,6 +152,57 @@ import YutnoriRules
         #expect(reopened().finished.map(\.id) == [over.id])
     }
 
+    /// Stands for a full disk: a folder where the history belongs.
+    private func blockHistory() throws -> () throws -> Void {
+        let history = folder.appending(path: "finished.json"), kept = folder.appending(path: "kept")
+        let hasHistory = FileManager.default.fileExists(atPath: history.path)
+        if hasHistory { try FileManager.default.moveItem(at: history, to: kept) }
+        try FileManager.default.createDirectory(at: history.appending(path: "in the way"), withIntermediateDirectories: true)
+        return {
+            try FileManager.default.removeItem(at: history)
+            if hasHistory { try FileManager.default.moveItem(at: kept, to: history) }
+        }
+    }
+
+    @Test func aMatchLeftOverFromAKilledAppJoinsTheOlderOnes() throws {
+        let first = try wonMatch(), second = try wonMatch()
+        reopened().save(first)
+        let records = reopened()
+        let unblock = try blockHistory()
+        records.save(second)
+        try unblock()
+        #expect(reopened().finished.map(\.id) == [second.id, first.id])
+        #expect(reopened().finished.map(\.id) == [second.id, first.id])
+    }
+
+    @Test func aMatchThatCannotJoinTheHistoryOutlivesTheStartOfTheNext() throws {
+        let over = try wonMatch(), records = reopened()
+        let unblock = try blockHistory()
+        records.save(over)
+        _ = records.begin(MatchSettings())
+        try unblock()
+        #expect(reopened().finished.map(\.id) == [over.id])
+    }
+
+    @Test func theHistoryIsWrittenAgainWhenTheAppComesBack() throws {
+        let over = try wonMatch(), records = reopened()
+        let unblock = try blockHistory()
+        records.save(over)
+        try unblock()
+        records.readAgain()
+        #expect(!FileManager.default.fileExists(atPath: folder.appending(path: "match.json").path))
+        #expect(reopened().finished.map(\.id) == [over.id])
+    }
+
+    @Test(arguments: [true, false]) func aDeletedMatchDoesNotComeBack(all: Bool) throws {
+        let over = try wonMatch(), records = reopened()
+        let unblock = try blockHistory()
+        records.save(over)
+        try unblock()
+        if all { records.removeAllFinished() } else { records.removeFinished([over.id]) }
+        #expect(reopened().finished.isEmpty)
+    }
+
     /// Before the iPhone is unlocked for the first time files are there but cannot be read.
     @Test func filesThatCannotBeReadYetAreNotTakenForBrokenOnes() throws {
         let over = try wonMatch(), quick = settings(sides: 3, pieces: 2, usesBackDo: false)

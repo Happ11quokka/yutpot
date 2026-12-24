@@ -20,11 +20,13 @@ public final class FortuneHistory {
     /// The file is there but could not be opened yet.
     private var isLocked = false
     @ObservationIgnored private let files: RecordFiles
+    @ObservationIgnored private let oldPlace: UserDefaults
     private static let name = "fortunes"
 
     /// - Parameter oldPlace: where the first versions kept them. They move into the file.
     public init(folder: URL, oldPlace: UserDefaults = .standard) {
         files = RecordFiles(folder: folder)
+        self.oldPlace = oldPlace
         read()
         moveIn(from: oldPlace)
     }
@@ -51,6 +53,7 @@ public final class FortuneHistory {
         records = []
         isLocked = false
         files.write(records, to: Self.name)
+        oldPlace.removeObject(forKey: Self.name)
         // What was put aside is a record too.
         files.removePutAside(Self.name)
         hasPutAside = false

@@ -65,6 +65,15 @@ import YutnoriRules
         #expect(defaults.data(forKey: "fortunes") == nil)
     }
 
+    @Test func deletingAllForgetsTheOldPlaceToo() throws {
+        defaults.set(Data(old.utf8), forKey: "fortunes")
+        try Data().write(to: folder)
+        let history = reopened()
+        try FileManager.default.removeItem(at: folder)
+        history.removeAll()
+        #expect(reopened().records.isEmpty)
+    }
+
     /// A fortune needs exactly three tosses; showing one with fewer would crash.
     @Test(arguments: [
         "", "not json", "{}", #"{"version":99,"content":[]}"#,

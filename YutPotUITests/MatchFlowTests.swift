@@ -96,7 +96,9 @@ final class MatchFlowTests: XCTestCase {
         let status = app.staticTexts["status"], side = status.label
         for _ in 0..<20 where !confirm.exists {
             guard button.waitForExistence(timeout: 5) else { continue }
-            if button.isEnabled { button.tap() } else { usleep(300_000) }
+            // Asked in one go: the button goes away by itself when the sticks land and a move is due.
+            let ready = app.buttons.matching(NSPredicate(format: "identifier == 'throw' AND isEnabled == true")).firstMatch
+            if ready.exists { ready.tap() } else { usleep(300_000) }
             // A back-do with nothing on the board has passed the turn.
             if status.label == "빽도", !confirm.waitForExistence(timeout: 2) { return }
         }

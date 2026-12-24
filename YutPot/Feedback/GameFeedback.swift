@@ -19,7 +19,7 @@ final class GameFeedback {
     private var isActive = false
     /// The victory tune and the background music would clash.
     private var isMusicPaused = false
-    private var turn = 0
+    private var turns: [[Sound]: Int] = [:]
     private let thud = UIImpactFeedbackGenerator(style: .medium)
     private let clack = UIImpactFeedbackGenerator(style: .rigid)
     private let heavy = UIImpactFeedbackGenerator(style: .heavy)
@@ -93,8 +93,8 @@ final class GameFeedback {
 
     /// Takes turns, so the same recording is not heard twice in a row.
     private func next(of sounds: [Sound]) -> Sound {
-        turn += 1
-        return sounds[turn % sounds.count]
+        turns[sounds, default: -1] += 1
+        return sounds[turns[sounds]! % sounds.count]
     }
 }
 
@@ -102,5 +102,6 @@ final class GameFeedback {
 enum FeedbackSettings: String, CaseIterable {
     case sound, music, haptics
 
-    var isOn: Bool { UserDefaults.standard.object(forKey: rawValue) as? Bool ?? true }
+    /// On until somebody switches it off.
+    var isOn: Bool { UserDefaults.standard.object(forKey: rawValue) == nil || UserDefaults.standard.bool(forKey: rawValue) }
 }

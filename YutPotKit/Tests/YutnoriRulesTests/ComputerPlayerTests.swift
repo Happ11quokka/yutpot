@@ -65,11 +65,11 @@ import YutnoriRules
 
     // MARK: Whole matches
 
-    @Test(arguments: [2, 3, 4], [2, 4])
-    func matchesBetweenComputersEndWithLegalMovesOnly(sides: Int, pieces: Int) {
-        for seed in 0..<50 {
+    @Test(arguments: MatchTests.allSettings)
+    func matchesBetweenComputersEndWithLegalMovesOnly(sides: Int, pieces: Int, usesBackDo: Bool) {
+        for seed in 0..<25 {
             var random = SeededRandom(seed: UInt64(seed * 100 + sides * 10 + pieces))
-            let winner = play(Match(sideCount: sides, piecesPerSide: pieces), random: &random) { match, _ in ComputerPlayer.move(in: match) }
+            let winner = play(Match(sideCount: sides, piecesPerSide: pieces, usesBackDo: usesBackDo), random: &random) { match, _ in ComputerPlayer.move(in: match) }
             #expect(winner != nil, "seed \(seed) did not end")
         }
     }

@@ -1,0 +1,30 @@
+{
+  "fill-specializations" : [
+    { "value" : { "solid" : "srgb:0.68627,0.19608,0.17255,1.00000" } },
+    { "appearance" : "dark", "value" : { "solid" : "srgb:0.09804,0.08235,0.07843,1.00000" } }
+  ],
+  "groups" : [
+    {
+      "layers" : [ { "glass" : false, "image-name" : "layer-3-yut.png", "name" : "layer-3-yut" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "specular" : false,
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "layers" : [ { "glass" : false, "image-name" : "layer-2-tiger.png", "name" : "layer-2-tiger" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "specular" : false,
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "layers" : [ {
+        "glass" : false, "image-name" : "layer-1-background.png", "name" : "layer-1-background",
+        "opacity-specializations" : [ { "value" : 1 }, { "appearance" : "dark", "value" : 0 }, { "appearance" : "tinted", "value" : 0 } ]
+      } ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "specular" : false,
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "iOS" ] }
+}

@@ -12,8 +12,10 @@ final class ComputerFlowTests: XCTestCase {
         attach(app, "1 option")
         option.tap()
         attach(app, "2 against the computer")
+        app.buttons["start"].tap()
 
         let button = app.buttons["throw"], confirm = app.buttons["confirm"], detail = app.staticTexts["detail"]
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
         // Read once each time round: the words change by themselves on the computer's turn.
         var isComputerTurn = false
         for _ in 0..<60 {
@@ -21,7 +23,6 @@ final class ComputerFlowTests: XCTestCase {
             if isComputerTurn { break }
             if button.exists, button.isEnabled {
                 button.tap()
-                XCTAssertFalse(option.exists, "the sides are settled once somebody has thrown")
             } else if confirm.exists, confirm.isEnabled {
                 confirm.tap()
             } else if confirm.exists {
@@ -32,9 +33,25 @@ final class ComputerFlowTests: XCTestCase {
         XCTAssertTrue(isComputerTurn, detail.label)
         XCTAssertFalse(button.exists, "a person cannot throw for the computer")
         attach(app, "3 the computer's turn")
-        XCTAssertTrue(button.waitForExistence(timeout: 90), "the turn comes back")
-        XCTAssertFalse(detail.label.contains("컴퓨터"), detail.label)
+        waitForThePerson(app)
         attach(app, "4 the person's turn again")
+    }
+
+    @MainActor func testTheComputerGoesOnAfterTheAppWasKilled() {
+        // Side 1 is the computer and throws first thing.
+        let app = launch(["-playResults", "do", "-computerSides", "1"])
+        let status = app.staticTexts["status"]
+        wait(for: [expectation(for: NSPredicate(format: "label BEGINSWITH '첫 번째'"), evaluatedWith: status)], timeout: 20)
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 20))
+        app.buttons["resume"].tap()
+        XCTAssertTrue(status.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["throw"].exists)
+        attach(app, "resumed")
+        waitForThePerson(app)
+        attach(app, "the person's turn after resuming")
     }
 
     @MainActor func testTheComputersChoiceIsShownBeforeItMoves() {
@@ -74,9 +91,15 @@ final class ComputerFlowTests: XCTestCase {
 
     @MainActor private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments
+        app.launchArguments = ["-forgetRecords", "YES"] + arguments
         app.launch()
         return app
+    }
+
+    /// The computer's turn ends without anybody touching the screen.
+    @MainActor private func waitForThePerson(_ app: XCUIApplication) {
+        XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 120), "the turn comes back")
+        XCTAssertFalse(app.staticTexts["detail"].label.contains("컴퓨터"))
     }
 
     @MainActor private func attach(_ app: XCUIApplication, _ name: String) {

@@ -35,7 +35,7 @@ public struct Match: Equatable, Sendable {
         let route: Route?
     }
 
-    private enum Place: Equatable, Sendable {
+    fileprivate enum Place: Equatable, Sendable {
         case waiting, onBoard(Route), finished
 
         var station: Station? {
@@ -52,10 +52,15 @@ public struct Match: Equatable, Sendable {
     /// Throws this side still has to make before it moves on.
     public private(set) var throwsOwed = 1
     private var winner: Int?
+    /// When false, a back-do counts as a do.
+    public let usesBackDo: Bool
 
-    /// Two sides with four pieces each, unless asked otherwise.
-    public init(sideCount: Int = 2, piecesPerSide: Int = 4) {
+    public static let sideCounts = 2...4
+
+    public init(sideCount: Int = 2, piecesPerSide: Int = 4, usesBackDo: Bool = true) {
+        precondition(Self.sideCounts.contains(sideCount) && piecesPerSide > 0, "no such match")
         places = Array(repeating: Array(repeating: .waiting, count: piecesPerSide), count: sideCount)
+        self.usesBackDo = usesBackDo
     }
 
     // MARK: Reading
@@ -91,8 +96,9 @@ public struct Match: Equatable, Sendable {
     // MARK: Playing
 
     /// Adds the result of a throw. A result nobody can use passes the turn.
-    public mutating func record(_ result: YutResult) {
+    public mutating func record(_ thrown: YutResult) {
         precondition(phase == .throwing, "no throw is due")
+        let result = thrown == .backDo && !usesBackDo ? .do : thrown
         throwsOwed -= 1
         if result == .yut || result == .mo { throwsOwed += 1 }
         unused.append(result)
@@ -174,5 +180,70 @@ public struct Match: Equatable, Sendable {
         side = (side + 1) % places.count
         unused = []
         throwsOwed = 1
+    }
+}
+
+// MARK: - Saving
+
+/// Decoding fails rather than returning a match that could not be played on.
+extension Match: Codable {
+    private enum CodingKeys: String, CodingKey {
+        case pieces, side, unused, throwsOwed, winner, usesBackDo
+    }
+
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        places = try values.decode([[Place]].self, forKey: .pieces)
+        side = try values.decode(Int.self, forKey: .side)
+        unused = try values.decode([YutResult].self, forKey: .unused)
+        throwsOwed = try values.decode(Int.self, forKey: .throwsOwed)
+        winner = try values.decodeIfPresent(Int.self, forKey: .winner)
+        usesBackDo = try values.decode(Bool.self, forKey: .usesBackDo)
+
+        let isPlayable = Self.sideCounts.contains(places.count)
+            && piecesPerSide > 0 && places.allSatisfy { $0.count == piecesPerSide }
+            && sides.contains(side) && throwsOwed >= 0
+            && sides.filter { finishedCount(of: $0) == piecesPerSide } == (winner.map { [$0] } ?? [])
+            && (phase != .moving || !legalMoves.isEmpty)
+        guard isPlayable else {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "not a playable match"))
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(places, forKey: .pieces)
+        try values.encode(side, forKey: .side)
+        try values.encode(unused, forKey: .unused)
+        try values.encode(throwsOwed, forKey: .throwsOwed)
+        try values.encodeIfPresent(winner, forKey: .winner)
+        try values.encode(usesBackDo, forKey: .usesBackDo)
+    }
+}
+
+/// "waiting", "finished", or the stations walked so far.
+extension Match.Place: Codable {
+    private enum OffBoard: String, Codable { case waiting, finished }
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if let place = try? value.decode(OffBoard.self) {
+            self = place == .waiting ? .waiting : .finished
+            return
+        }
+        let stations = try value.decode([Station].self)
+        guard !stations.isEmpty else {
+            throw DecodingError.dataCorruptedError(in: value, debugDescription: "a piece on the board stands nowhere")
+        }
+        self = .onBoard(Route(stations: stations))
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var value = encoder.singleValueContainer()
+        switch self {
+        case .waiting: try value.encode(OffBoard.waiting)
+        case .finished: try value.encode(OffBoard.finished)
+        case .onBoard(let route): try value.encode(route.stations)
+        }
     }
 }

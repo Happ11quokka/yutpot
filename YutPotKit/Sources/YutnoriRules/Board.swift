@@ -17,6 +17,23 @@ public struct Station: Hashable, Sendable, ExpressibleByIntegerLiteral {
     public static let all = (0..<29).map { Station($0) }
 }
 
+/// Saved as its number alone.
+extension Station: Codable {
+    public init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        let number = try value.decode(Int.self)
+        guard Self.all.indices.contains(number) else {
+            throw DecodingError.dataCorruptedError(in: value, debugDescription: "no station \(number)")
+        }
+        self.init(number)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var value = encoder.singleValueContainer()
+        try value.encode(number)
+    }
+}
+
 /// The stations a piece has walked since it came onto the board; it stands on the last.
 /// Remembering them is what lets a back-do retreat the way the piece came.
 struct Route: Equatable, Sendable {

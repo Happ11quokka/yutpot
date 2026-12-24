@@ -1,0 +1,168 @@
+import Foundation
+import MatchRecords
+import Testing
+import YutnoriRules
+
+/// Opening the folder anew stands for an app that was killed and started again.
+@MainActor @Suite final class MatchRecordsTests {
+    private let folder = FileManager.default.temporaryDirectory.appending(path: "MatchRecordsTests-\(UUID().uuidString)")
+
+    deinit { try? FileManager.default.removeItem(at: folder) }
+
+    private func reopened() -> MatchRecords { MatchRecords(folder: folder) }
+
+    private func settings(sides: Int, pieces: Int, usesBackDo: Bool) -> MatchSettings {
+        var settings = MatchSettings()
+        settings.sideCount = sides
+        settings.piecesPerSide = pieces
+        settings.usesBackDo = usesBackDo
+        return settings
+    }
+
+    @Test(arguments: MatchTests.allSettings)
+    func aMatchGoesOnAfterBeingKilledBetweenAnyTwoActions(sides: Int, pieces: Int, usesBackDo: Bool) throws {
+        let settings = settings(sides: sides, pieces: pieces, usesBackDo: usesBackDo)
+        var saved = reopened().begin(settings)
+        let results: [YutResult] = [.gae, .geol, .do, .yut, .gae, .backDo, .geol, .mo, .gae, .do, .geol]
+        for turn in 0..<5000 {
+            switch saved.match.phase {
+            case .throwing:
+                saved.firstPair = [YutStick(isFlatUp: turn % 2 == 0, isMarked: false), YutStick(isFlatUp: turn % 3 == 0, isMarked: true)]
+                reopened().save(saved)
+                #expect(reopened().current == saved, "half a throw")
+                saved.firstPair = []
+                saved.match.record(results[turn % results.count])
+            case .moving:
+                saved.match.play(saved.match.legalMoves[turn % saved.match.legalMoves.count])
+            case .over(let winner):
+                let records = reopened()
+                #expect(records.current == nil)
+                #expect(records.finished.map(\.id) == [saved.id])
+                #expect(records.finished.first?.winner == winner && records.finished.first?.settings == settings)
+                return
+            }
+            reopened().save(saved)
+            if case .over = saved.match.phase { continue }
+            // Everything that follows is played from what was read back.
+            #expect(reopened().current == saved)
+            saved = try #require(reopened().current)
+        }
+        Issue.record("the match did not end")
+    }
+
+    @Test func aNewMatchReplacesTheOldOneAndRemembersItsSettings() {
+        let records = reopened()
+        records.save(SavedMatch(settings: MatchSettings()))
+        #expect(reopened().current != nil)
+        let quick = settings(sides: 3, pieces: 2, usesBackDo: false)
+        let new = records.begin(quick)
+        #expect(new.match == Match(quick))
+        #expect(reopened().current == nil, "nothing has been thrown yet")
+        #expect(reopened().settings == quick)
+    }
+
+    @Test func theComputersSidesAreRemembered() {
+        var settings = settings(sides: 3, pieces: 4, usesBackDo: true)
+        settings.setComputer(true, ofSide: 1)
+        let records = reopened()
+        records.save(records.begin(settings))
+        #expect(reopened().current?.settings.sides.map(\.isComputer) == [false, true, false])
+        #expect(reopened().settings == settings)
+        settings.setComputer(true, ofSide: 2)
+        settings.sideCount = 2
+        settings.sideCount = 3
+        #expect(settings.sides.map(\.isComputer) == [false, true, false], "a side that was removed comes back as a person")
+    }
+
+    @Test func finishedMatchesAreKeptOnceNewestFirstAndCanBeRemoved() throws {
+        var ids: [UUID] = []
+        for _ in 0..<3 {
+            let over = try wonMatch()
+            reopened().save(over)
+            reopened().save(over)
+            ids.insert(over.id, at: 0)
+        }
+        #expect(reopened().finished.map(\.id) == ids)
+        reopened().removeFinished([ids[1]])
+        #expect(reopened().finished.map(\.id) == [ids[0], ids[2]])
+        reopened().removeAllFinished()
+        #expect(reopened().finished.isEmpty)
+    }
+
+    nonisolated private static let bad: [String] = [
+        "", "not json", "{}", #"{"version":1}"#, #"{"version":1,"content":{}}"#,
+        #"{"version":999,"content":[]}"#, #"{"version":1,"content":[1,2]}"#,
+    ]
+
+    @Test(arguments: bad)
+    func unreadableFilesCountAsEmptyAndDoNotBlockANewMatch(text: String) throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for name in ["match", "finished", "settings"] { try write(text, to: name) }
+        let records = reopened()
+        #expect(records.current == nil && records.finished.isEmpty && records.settings == MatchSettings())
+        #expect(records.hasUnreadableFile)
+        #expect(try String(contentsOf: folder.appending(path: "finished-unreadable.json"), encoding: .utf8) == text, "kept aside")
+
+        let new = records.begin(MatchSettings())
+        records.save(new)
+        records.save(try wonMatch())
+        #expect(reopened().finished.count == 1 && !reopened().hasUnreadableFile)
+    }
+
+    /// Files that parse but describe a match that cannot be, which must not get as far as the rules.
+    @Test(arguments: [
+        (#""side":0"#, #""side":7"#), (#""side":0"#, #""side":-1"#), (#""throwsOwed":0"#, #""throwsOwed":-3"#),
+        (#""unused":["gae"]"#, #""unused":[]"#), (#""unused":["gae"]"#, #""unused":["pig"]"#),
+        ("[1,2,3]", "[1,2,99]"), ("[1,2,3]", "[]"), ("[1,2,3]", "7"),
+        (#""tiger""#, #""magpie""#), (#""piecesPerSide":4"#, #""piecesPerSide":3"#), (#""piecesPerSide":4"#, #""piecesPerSide":2"#),
+        (#","usesBackDo":true"#, ""), (#""firstPair":[]"#, #""firstPair":[{"isFlatUp":true,"isMarked":false}]"#),
+    ])
+    func anImpossibleMatchIsUnreadable(part: String, replacement: String) throws {
+        var match = Match()
+        match.record(.geol)
+        match.play(match.legalMoves[0])
+        match.record(.backDo)
+        match.record(.gae)
+        reopened().save(SavedMatch(settings: MatchSettings(), match: match))
+        #expect(reopened().current?.match == match)
+
+        let file = folder.appending(path: "match.json")
+        // Sorted, so that every part looks the same each time.
+        let text = String(decoding: try JSONSerialization.data(withJSONObject: JSONSerialization.jsonObject(with: Data(contentsOf: file)), options: .sortedKeys), as: UTF8.self)
+        #expect(text.contains(part), "\(text)")
+        try write(text.replacingOccurrences(of: part, with: replacement), to: "match")
+        let records = reopened()
+        #expect(records.current == nil && records.hasUnreadableFile)
+    }
+
+    /// A file as version 1 wrote it. It has to stay readable: change `MatchRecords.currentVersion`, not this.
+    @Test func aVersionOneFileStaysReadable() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try write(#"""
+        {"version":1,"content":{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF",
+         "settings":{"sides":[{"animal":"rabbit"},{"animal":"turtle"}],"piecesPerSide":2,"usesBackDo":true},
+         "match":{"pieces":[[[1,2,3],"waiting"],["finished","waiting"]],"side":1,"unused":["yut"],"throwsOwed":1,"usesBackDo":true},
+         "firstPair":[{"isFlatUp":true,"isMarked":false},{"isFlatUp":false,"isMarked":true}]}}
+        """#, to: "match")
+        let current = try #require(reopened().current)
+        #expect(current.settings.sides.map(\.animal) == [.rabbit, .turtle])
+        #expect(current.settings.sides.allSatisfy { !$0.isComputer }, "it does not say")
+        #expect(current.match.stations(of: 0) == [3] && current.match.finishedCount(of: 1) == 1)
+        #expect(current.match.side == 1 && current.match.unused == [.yut] && current.match.phase == .throwing)
+        #expect(current.firstPair.map(\.isFlatUp) == [true, false])
+    }
+
+    // MARK: Helpers
+
+    private func write(_ text: String, to name: String) throws {
+        try Data(text.utf8).write(to: folder.appending(path: name + ".json"))
+    }
+
+    private func wonMatch() throws -> SavedMatch {
+        var saved = SavedMatch(settings: settings(sides: 2, pieces: 2, usesBackDo: true))
+        while saved.match.phase == .throwing || saved.match.phase == .moving {
+            if let move = saved.match.legalMoves.first { saved.match.play(move) } else { saved.match.record(.geol) }
+        }
+        return saved
+    }
+}

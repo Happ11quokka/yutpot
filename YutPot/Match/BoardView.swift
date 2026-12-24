@@ -88,7 +88,7 @@ struct BoardView: View {
                             .offset(x: width * 0.015, y: -width * 0.015)
                     }
                 }
-                .overlay { if move != nil { ChoiceRing(isChosen: move == model.choice, cornerRadius: .infinity).padding(-4) } }
+                .overlay { if move != nil { ChoiceRing(isChosen: move == model.choice, cornerRadius: 100).padding(-4) } }
                 .touchArea()
         }
         .disabled(move == nil)
@@ -119,7 +119,7 @@ struct BoardView: View {
             PieceArt(animal: model.animal(of: model.match.side))
                 .opacity(isChosen ? 0.8 : 0.45)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
-                .overlay { ChoiceRing(isChosen: isChosen, cornerRadius: .infinity).padding(-4) }
+                .overlay { ChoiceRing(isChosen: isChosen, cornerRadius: 100).padding(-4) }
                 .touchArea()
         }
         .buttonStyle(PressableStyle())

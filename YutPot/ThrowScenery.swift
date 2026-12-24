@@ -25,25 +25,37 @@ enum ThrowScenery {
         load {
             let view = ThrowView.visibleFloor
             let depth = view.far - view.near
+            let floor = plane(try await floorPicture.value, brightness: 0.62, width: depth * 9 / 16, depth: depth)
             // Lower than the mat by the thickness of straw rope, for its shadow.
-            let floor = try await plane("floor.jpg", width: depth * 9 / 16, depth: depth)
             floor.position = [0, -0.02, (view.far + view.near) / 2]
             return floor
         }
         load {
-            let mat = try await plane("mat.png", width: 1.24, depth: 1.24)
+            let mat = plane(try await matPicture.value, brightness: 0.74, width: 1.24, depth: 1.24)
             mat.position = ThrowView.floorCentre
             return mat
         }
         return scenery
     }
 
-    private static func plane(_ picture: String, width: Float, depth: Float) async throws -> ModelEntity {
-        let texture = try await TextureResource(contentsOf: Bundle.main.url(forResource: picture, withExtension: nil)!)
+    /// Call early, so that everything is there when the first match opens.
+    static func preload() {
+        _ = (floorPicture, matPicture)
+        YutSticks.preload()
+    }
+
+    private static let floorPicture = picture("floor.jpg"), matPicture = picture("mat.png")
+
+    private static func picture(_ name: String) -> Task<TextureResource, any Error> {
+        Task { try await TextureResource(contentsOf: Bundle.main.url(forResource: name, withExtension: nil)!) }
+    }
+
+    /// - Parameter brightness: below 1, because the pictures are lit already and the sticks have to stand out.
+    private static func plane(_ picture: TextureResource, brightness: CGFloat, width: Float, depth: Float) -> ModelEntity {
         var material = PhysicallyBasedMaterial()
-        material.baseColor = .init(
-            // The pictures are lit already. Darker and a little cooler here, so that the sticks stand out.
-            tint: UIColor(red: 0.62, green: 0.64, blue: 0.68, alpha: 1), texture: .init(texture))
+        // A little cooler too: the light makes straw and pine more orange than they are.
+        let tint = UIColor(red: brightness, green: brightness * 1.03, blue: brightness * 1.09, alpha: 1)
+        material.baseColor = .init(tint: tint, texture: .init(picture))
         material.opacityThreshold = 0.5
         material.roughness = 1.0
         material.specular = 0.0
@@ -59,6 +71,8 @@ enum YutSticks {
     private static func load(_ name: String) -> Task<Entity, any Error> {
         Task { try await Entity(contentsOf: Bundle.main.url(forResource: name, withExtension: "usdz")!) }
     }
+
+    static func preload() { _ = (plain, marked) }
 
     static func make(isMarked: Bool) -> ThrownObject {
         let model = Entity()

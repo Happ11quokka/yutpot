@@ -7,6 +7,8 @@ enum Sound: String, CaseIterable {
     case mat1 = "mat-1", mat2 = "mat-2"
     case capture, win
 
+    var url: URL { Bundle.main.url(forResource: rawValue, withExtension: "wav")! }
+
     /// The mat recordings go on with small bounces of their own. The simulation has the real
     /// ones, so only the first knock is used.
     fileprivate var longest: Double? {
@@ -17,19 +19,19 @@ enum Sound: String, CaseIterable {
     }
 }
 
-/// Where the sound goes. The one place that touches the audio session.
+/// Where the sound goes.
 protocol SoundOutput: AnyObject {
-    /// Called again whenever a game comes back to the front or `ownsSession` changes.
-    /// - Parameter ownsSession: when false, the audio session must be left exactly as it is.
-    func start(sounds: [Sound], ownsSession: Bool)
-    func stop()
+    /// Called again whenever a game comes back to the front.
+    func start(sounds: [Sound])
+    /// - Parameter closingSession: whether other apps may have the audio session now.
+    func stop(closingSession: Bool)
     func play(_ sound: Sound, volume: Float)
     func setMusic(playing: Bool)
 }
 
 /// Plays through whatever the iPhone plays through now.
 ///
-/// Its own session is ambient: the game can be played without sound, so the silent switch
+/// When it owns the audio session, that is ambient: the game can be played without sound, so the silent switch
 /// silences it and music from another app goes on. In that case our own music stays off.
 final class EngineSoundOutput: SoundOutput {
     private let engine = AVAudioEngine()
@@ -40,28 +42,25 @@ final class EngineSoundOutput: SoundOutput {
     private var nextPlayer = 0
     private var wantsMusic = false
     private var isStarted = false
-    private var ownsSession = true
+    /// When false, the audio session belongs to somebody else and is left exactly as it is.
+    private let ownsSession: Bool
     private var observers: [any NSObjectProtocol] = []
 
     private static let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2)!
 
-    func start(sounds: [Sound], ownsSession: Bool) {
+    init(ownsSession: Bool) { self.ownsSession = ownsSession }
+
+    func start(sounds: [Sound]) {
         if buffers.isEmpty { prepare(sounds) }
-        if isStarted, ownsSession != self.ownsSession {
-            // Whoever had the session may have stopped the engine without its noticing.
-            musicPlayer.stop()
-            engine.stop()
-        }
-        self.ownsSession = ownsSession
         isStarted = true
         run()
     }
 
-    func stop() {
+    func stop(closingSession: Bool) {
         isStarted = false
         musicPlayer.stop()
         engine.stop()
-        if ownsSession { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        if ownsSession, closingSession { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
     }
 
     func play(_ sound: Sound, volume: Float) {
@@ -127,7 +126,7 @@ final class EngineSoundOutput: SoundOutput {
 
     private func scheduleMusic() {
         guard let music else { return }
-        musicPlayer.scheduleFile(music, at: nil) { [weak self] in
+        musicPlayer.scheduleFile(music, at: nil) { @Sendable [weak self] in
             Task { @MainActor in
                 // Stopping also ends a round.
                 if let self, self.musicPlayer.isPlaying { self.scheduleMusic() }
@@ -137,8 +136,7 @@ final class EngineSoundOutput: SoundOutput {
 
     /// The whole recording in memory, in stereo, so that it starts at once.
     private static func load(_ sound: Sound) -> AVAudioPCMBuffer? {
-        guard let url = Bundle.main.url(forResource: sound.rawValue, withExtension: "wav"),
-              let file = try? AVAudioFile(forReading: url),
+        guard let file = try? AVAudioFile(forReading: sound.url),
               let recording = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
               (try? file.read(into: recording)) != nil,
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: recording.frameLength),

@@ -59,6 +59,18 @@ public final class ThrowTable {
         }
     }
 
+    /// Puts objects back where they lay at rest, for going on after an earlier throw.
+    /// - Parameters:
+    ///   - faces: for each object the face that was up, as `update` returned it.
+    ///   - gap: from one object to the next, in picture coordinates.
+    public func lay(_ objects: [ThrownObject], showing faces: [Int], gap: Float = 0.4) {
+        for (i, (object, face)) in zip(objects, faces).enumerated() {
+            let spot = ThrowView.floorPoint([0, (Float(i) - Float(objects.count - 1) / 2) * gap])
+            object.lay(on: spot, showing: face)
+            root.addChild(object.entity)
+        }
+    }
+
     /// Returns the face index of each thrown object once, when all of them lie readable.
     public func update(deltaTime: Double) -> [Int]? {
         clock += deltaTime
@@ -86,23 +98,12 @@ public final class ThrowTable {
             entity.components.remove(PhysicsMotionComponent.self)
             entity.components.remove(CollisionComponent.self)
             var end = entity.transform
-            let spot = ThrowView.floorPoint([(Float(i) - Float(objects.count - 1) / 2) * 0.9, 0.9])
+            let spot = ThrowView.floorPoint([(Float(i) - Float(objects.count - 1) / 2) * 0.9, 0.8])
             end.translation = [spot.x, end.translation.y, spot.z]
             // Turn about the vertical only, so the same face stays up.
             let along = end.rotation.act([1, 0, 0])
             end.rotation = simd_quatf(angle: atan2(along.z, along.x), axis: [0, 1, 0]) * end.rotation
             entity.move(to: end, relativeTo: root, duration: 0.35)
-        }
-    }
-
-    /// Lays objects out side by side in the middle, waiting to be picked up. They do not move.
-    public func layOut(_ objects: [ThrownObject], faces: [Int]) {
-        for (i, (object, face)) in zip(objects, faces).enumerated() {
-            let entity = object.entity
-            entity.components.remove(PhysicsBodyComponent.self)
-            entity.orientation = simd_quatf(from: object.faces[face], to: [0, 1, 0])
-            entity.position = ThrowView.floorPoint([0, 0]) + [0, object.restHeights[face], (Float(i) - Float(objects.count - 1) / 2) * 0.13]
-            root.addChild(entity)
         }
     }
 

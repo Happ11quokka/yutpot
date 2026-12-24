@@ -9,8 +9,9 @@ final class ThrowFlowTests: XCTestCase {
 
     @MainActor func testTwoButtonThrowsMakeAResult() {
         let app = XCUIApplication()
-        app.launchArguments = ["-throwInput", "shake"]
+        app.launchArguments = ["-forgetRecords", "YES", "-throwInput", "shake"]
         app.launch()
+        app.buttons["start"].tap()
         let button = app.buttons["throw"], status = app.staticTexts["status"]
         XCTAssertTrue(button.waitForExistence(timeout: 20))
         attach(app, "1 open")
@@ -31,8 +32,9 @@ final class ThrowFlowTests: XCTestCase {
 
     @MainActor func testTwoShakesMakeAResult() {
         let app = XCUIApplication()
-        app.launchArguments = ["-replayShake", "2", "-throwInput", "shake"]
+        app.launchArguments = ["-forgetRecords", "YES", "-replayShake", "2", "-throwInput", "shake"]
         app.launch()
+        app.buttons["start"].tap()
         let status = app.staticTexts["status"]
         let done = expectation(for: NSPredicate(format: "label IN %@", results), evaluatedWith: status)
         wait(for: [done], timeout: 40)

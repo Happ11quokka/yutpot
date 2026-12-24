@@ -14,12 +14,12 @@ final class MatchFlowTests: XCTestCase {
         let restart = app.buttons["restart"]
         for _ in 0..<12 where !restart.exists { playTurn(app) }
         XCTAssertTrue(restart.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["status"].label, "1편 승리!")
+        XCTAssertEqual(app.staticTexts["status"].label, "호랑이 편 승리!")
         attach(app, "2 won")
 
         restart.tap()
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["status"].label, "1편 차례")
+        XCTAssertEqual(app.staticTexts["status"].label, "호랑이 편 차례")
         attach(app, "3 new match")
         playTurn(app)
         attach(app, "4 after the first turn of the new match")
@@ -57,12 +57,12 @@ final class MatchFlowTests: XCTestCase {
         app.buttons["waiting-0"].tap()
         app.buttons["confirm"].tap()
         let stack = app.buttons["piece-2"]
-        wait(for: [expectation(for: NSPredicate(format: "label == '1편 말 2개'"), evaluatedWith: stack)], timeout: 5)
+        wait(for: [expectation(for: NSPredicate(format: "label == '호랑이 편 말 2개'"), evaluatedWith: stack)], timeout: 5)
         stack.tap()
         attach(app, "stack")
         app.buttons["confirm"].tap()
         XCTAssertTrue(app.buttons["piece-6"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons["piece-6"].label, "1편 말 2개")
+        XCTAssertEqual(app.buttons["piece-6"].label, "호랑이 편 말 2개")
 
         app = launch(after: "do | yut do")
         app.segmentedControls["results"].buttons["도"].tap()
@@ -85,7 +85,7 @@ final class MatchFlowTests: XCTestCase {
 
     @MainActor private func launch(after results: String) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-playResults", results]
+        app.launchArguments = ["-forgetRecords", "YES", "-playResults", results]
         app.launch()
         return app
     }

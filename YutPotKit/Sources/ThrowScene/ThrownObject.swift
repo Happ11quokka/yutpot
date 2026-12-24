@@ -16,7 +16,7 @@ public final class ThrownObject {
     /// The hull's furthest points, enough to tell how far it reaches.
     private let outline: [SIMD3<Float>]
     /// Height of the origin above the floor when each face is straight up.
-    let restHeights: [Float]
+    private let restHeights: [Float]
     private let thickness: Float
     let mass: Float
 
@@ -62,6 +62,14 @@ public final class ThrownObject {
               alignment[best] > 0.93,
               abs(transform.columns.3.y - restHeights[best]) < thickness * 0.3 else { return nil }
         return best
+    }
+
+    /// Lies flat on the floor at `spot` with a face straight up.
+    func lay(on spot: SIMD3<Float>, showing face: Int) {
+        // About the length, so that sticks keep lying across the picture.
+        let up = faces[face]
+        entity.orientation = up.y < -0.99 ? simd_quatf(angle: .pi, axis: [1, 0, 0]) : simd_quatf(from: up, to: [0, 1, 0])
+        entity.position = spot + [0, restHeights[face], 0]
     }
 
     /// The furthest points in the table's space, to check what is on screen.

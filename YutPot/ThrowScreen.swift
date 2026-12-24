@@ -7,6 +7,8 @@ import YutnoriRules
 struct ThrowCaption {
     var title: LocalizedStringKey?
     var detail: LocalizedStringKey?
+    /// False when something else on the screen does the talking.
+    var isShown = true
 }
 
 struct ThrowScreen: View {
@@ -28,7 +30,9 @@ struct ThrowScreen: View {
         .background(ThrowScenery.floorColor)
         .ignoresSafeArea()
         .accessibilityHidden(true)
-        .overlay(alignment: .top) { ThrowStatus(model: model, caption: caption).padding(.horizontal).padding(.vertical, 12) }
+        .overlay(alignment: .top) {
+            if caption.isShown { ThrowStatus(model: model, caption: caption).padding(.horizontal).padding(.vertical, 8) }
+        }
         .overlay(alignment: .bottom) {
             if model.acceptsThrows {
                 VStack(spacing: 12) {
@@ -84,7 +88,7 @@ private struct ThrowStatus: View {
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(.vertical, 8)
         .onPaper()
     }
 

@@ -7,6 +7,7 @@ final class SettingsFlowTests: XCTestCase {
     @MainActor func testSwitchesAreKept() {
         continueAfterFailure = false
         let app = XCUIApplication()
+        app.launchArguments = ["-forgetRecords", "YES"]
         app.launch()
         openSettings(app)
         for name in names where value(app, name) == "0" { tap(app, name) }
@@ -27,6 +28,8 @@ final class SettingsFlowTests: XCTestCase {
     }
 
     @MainActor private func openSettings(_ app: XCUIApplication) {
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["settings"].waitForExistence(timeout: 20))
         app.buttons["settings"].tap()
         XCTAssertTrue(app.switches["sound"].waitForExistence(timeout: 5))

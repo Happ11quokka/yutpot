@@ -1,4 +1,5 @@
 import SwiftUI
+import YutnoriRules
 
 extension Image {
     /// A picture from `Assets/Images`, by its file name.
@@ -23,8 +24,6 @@ struct PaperArt: View {
 extension ShapeStyle where Self == Color {
     /// The colour of the brush.
     static var ink: Color { Color(red: 0.13, green: 0.10, blue: 0.08) }
-    /// The green of painted temple beams: the one colour that belongs to no side, so it marks what can be pressed.
-    static var beamGreen: Color { Color(red: 0.13, green: 0.40, blue: 0.29) }
 }
 
 extension View {
@@ -56,10 +55,9 @@ struct InkLineArt: View {
     var body: some View { Image(file: "ink-line.png").resizable() }
 }
 
-/// A side's piece. Sides differ in animal as well as colour.
+/// The piece of an animal: a wooden disc, each with its own animal and colour.
 struct PieceArt: View {
-    private static let animals = ["piece-tiger.png", "piece-magpie.png", "piece-rabbit.png", "piece-turtle.png"]
-    let side: Int
+    let animal: Animal
 
-    var body: some View { Image(file: Self.animals[side]).resizable().interpolation(.high).scaledToFit() }
+    var body: some View { Image(file: "piece-\(animal.rawValue).png").resizable().interpolation(.high).scaledToFit() }
 }

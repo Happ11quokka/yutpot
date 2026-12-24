@@ -7,8 +7,9 @@ final class AirPodsFlowTests: XCTestCase {
 
     @MainActor private func launch(_ scenario: String, chosen: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-fakeAirPods", scenario, "-throwInput", chosen ? "airPods" : "shake"]
+        app.launchArguments = ["-forgetRecords", "YES", "-fakeAirPods", scenario, "-throwInput", chosen ? "airPods" : "shake"]
         app.launch()
+        app.buttons["start"].tap()
         return app
     }
 
@@ -17,7 +18,7 @@ final class AirPodsFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["input"].waitForExistence(timeout: 20))
         XCTAssertFalse(app.staticTexts["trouble"].exists)
         app.buttons["input"].tap()
-        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["guide start"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["continue"].exists, "no permission before AirPods are chosen")
         attach(app, "guide shake")
 
@@ -90,8 +91,9 @@ final class AirPodsFlowTests: XCTestCase {
     /// Not scripted: the real code, on a machine without AirPods.
     @MainActor func testTheRealAirPodsCodeSurvivesHavingNone() {
         let app = XCUIApplication()
-        app.launchArguments = ["-throwInput", "airPods"]
+        app.launchArguments = ["-forgetRecords", "YES", "-throwInput", "airPods"]
         app.launch()
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["show guide"].waitForExistence(timeout: 20))
         app.buttons["show guide"].tap()
         if app.buttons["continue"].waitForExistence(timeout: 5) { app.buttons["continue"].tap() }

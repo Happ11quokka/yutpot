@@ -126,7 +126,7 @@ struct ThrowGuide: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.extraLarge)
                 .padding(.horizontal)
-                .accessibilityIdentifier("start")
+                .accessibilityIdentifier("guide start")
         }
     }
 }

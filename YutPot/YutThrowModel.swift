@@ -27,7 +27,16 @@ final class YutThrowModel {
         table.onImpact = { GameFeedback.shared.play(.impact($0)) }
         // Ready to be picked up. Seeing them also puts their models on the graphics chip before the first throw.
         sticks = (0..<4).map { YutSticks.make(isMarked: $0 == 1) }
-        table.layOut(sticks, faces: [1, 0, 1, 0])
+        table.lay(sticks, showing: [1, 0, 1, 0], gap: 0.2)
+    }
+
+    /// Lays out the first two sticks of a throw that was left half done, so the next pair completes it.
+    func resume(after pair: [YutStick]) {
+        toss = YutToss()
+        toss.add(pair)
+        sticks.forEach { $0.entity.removeFromParent() }
+        sticks = pair.map { YutSticks.make(isMarked: $0.isMarked) }
+        table.lay(sticks, showing: pair.map { $0.isFlatUp ? YutStickObject.flatFace : 1 - YutStickObject.flatFace })
     }
 
     func start() {
@@ -37,7 +46,7 @@ final class YutThrowModel {
     }
 
     /// Call again when what people throw with changes: while AirPods are held on to, the audio session is theirs.
-    func startFeedback() { GameFeedback.shared.start(ownsSession: input.kind != .airPods) }
+    func startFeedback() { GameFeedback.shared.start(throwingAirPods: input.kind == .airPods) }
 
     /// Something covers the app, but it is still on the screen.
     func pause() {

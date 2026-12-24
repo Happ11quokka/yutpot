@@ -1,9 +1,10 @@
+import MatchRecords
 import Observation
 import SwiftUI
 import YutnoriRules
 
 /// Runs a match on the screen: hands finished tosses to the rules, holds the choice being
-/// made until it is confirmed, and walks the pieces.
+/// made until it is confirmed, walks the pieces, and saves every step.
 @Observable
 final class MatchModel {
     /// Something to tell the players with the next throw.
@@ -20,23 +21,40 @@ final class MatchModel {
     private(set) var walk: (pieces: [PieceID], station: Station)?
     private(set) var isMoving = false
     private(set) var news: News?
+    let settings: MatchSettings
 
-    /// Starts anywhere in a match, also in the middle of a choice.
-    init(match: Match = Match()) {
-        self.match = match
-        isBoardOpen = match.phase == .moving
+    /// What is on disk. It is ahead of `match` while pieces walk.
+    @ObservationIgnored private var saved: SavedMatch
+    @ObservationIgnored private let records: MatchRecords
+
+    /// Starts anywhere in a match, also in the middle of a throw or a choice.
+    init(_ saved: SavedMatch, records: MatchRecords) {
+        self.saved = saved
+        self.records = records
+        settings = saved.settings
+        match = saved.match
+        isBoardOpen = match.phase != .throwing
+        if !saved.firstPair.isEmpty { throwing.resume(after: saved.firstPair) }
         prepareNextStep()
     }
+
+    func animal(of side: Int) -> Animal { settings.sides[side].animal }
 
     /// What can be done with the chosen result.
     var moves: [Match.Move] { isMoving ? [] : match.legalMoves.filter { $0.result == result } }
 
     // MARK: Players' actions
 
-    func finishToss(_ result: YutResult) {
+    /// Call when the sticks on the table changed.
+    func update(with toss: YutToss) {
         guard match.phase == .throwing else { return }
+        if let result = toss.result { finishToss(result) } else if !toss.sticks.isEmpty { save(match, firstPair: toss.sticks) }
+    }
+
+    private func finishToss(_ result: YutResult) {
         let side = match.side
         match.record(result)
+        save(match)
         news = match.side == side ? nil : .passed
         prepareNextStep()
         guard match.phase == .moving else { return }
@@ -62,6 +80,10 @@ final class MatchModel {
         guard let move = choice, !isMoving else { return }
         isMoving = true
         choice = nil
+        var next = match
+        next.play(move)
+        // Confirmed is confirmed, even if the app is killed while the pieces walk.
+        save(next)
         Task {
             for station in move.path {
                 withAnimation(.easeInOut(duration: 0.18)) { walk = (move.pieces, station) }
@@ -69,7 +91,7 @@ final class MatchModel {
             }
             let before = match
             withAnimation {
-                match.play(move)
+                match = next
                 walk = nil
             }
             let lostResults = before.unused.count > 1 && match.side != before.side
@@ -86,7 +108,8 @@ final class MatchModel {
     }
 
     func restart() {
-        match = Match()
+        saved = records.begin(settings)
+        match = saved.match
         GameFeedback.shared.newMatch()
         news = nil
         withAnimation { isBoardOpen = false }
@@ -95,28 +118,51 @@ final class MatchModel {
 
     // MARK: Private
 
+    private func save(_ match: Match, firstPair: [YutStick] = []) {
+        saved.match = match
+        saved.firstPair = firstPair
+        records.save(saved)
+    }
+
     private func prepareNextStep() {
         throwing.acceptsThrows = match.phase == .throwing
         if let next = match.legalMoves.first?.result { use(next) } else { (result, choice) = (nil, nil) }
     }
 }
 
+extension Animal {
+    var name: String {
+        switch self {
+        case .tiger: String(localized: "호랑이")
+        case .magpie: String(localized: "까치")
+        case .rabbit: String(localized: "토끼")
+        case .turtle: String(localized: "거북")
+        }
+    }
+}
+
 #if DEBUG
-extension Match {
+extension SavedMatch {
     /// The match after the results in `-playResults "geol backDo gae"`, always playing the first
     /// legal move, so that tests and screenshots can start late in a match. Results after a "|"
-    /// are left to be used on the screen.
-    static var staged: Match {
-        var match = Match()
-        let parts = (UserDefaults.standard.string(forKey: "playResults") ?? "").split(separator: "|", omittingEmptySubsequences: false)
-        for (i, part) in parts.enumerated() {
+    /// are left to be used on the screen. `-sides 3 -pieces 2 -noBackDo YES` change the settings.
+    /// Nil without `-playResults`.
+    static var staged: SavedMatch? {
+        let defaults = UserDefaults.standard
+        guard let script = defaults.string(forKey: "playResults") else { return nil }
+        var settings = MatchSettings()
+        if defaults.integer(forKey: "sides") > 0 { settings.sideCount = defaults.integer(forKey: "sides") }
+        if defaults.integer(forKey: "pieces") > 0 { settings.piecesPerSide = defaults.integer(forKey: "pieces") }
+        settings.usesBackDo = !defaults.bool(forKey: "noBackDo")
+        var match = Match(settings)
+        for (i, part) in script.split(separator: "|", omittingEmptySubsequences: false).enumerated() {
             for name in part.split(separator: " ") {
-                guard let result = YutResult.allCases.first(where: { "\($0)" == name }) else { fatalError("no result \(name)") }
+                guard let result = YutResult(rawValue: String(name)) else { fatalError("no result \(name)") }
                 match.record(result)
                 while i == 0, let move = match.legalMoves.first { match.play(move) }
             }
         }
-        return match
+        return SavedMatch(settings: settings, match: match)
     }
 }
 #endif

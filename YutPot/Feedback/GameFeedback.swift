@@ -2,7 +2,7 @@ import ThrowScene
 import UIKit
 
 /// What players hear and feel. The game says what happened; what that sounds like is decided here,
-/// and where the sound comes out by `output`.
+/// and where it comes out by a `SoundOutput`: one for playing with the iPhone, one while AirPods are thrown.
 final class GameFeedback {
     enum Cue {
         case toss
@@ -13,16 +13,10 @@ final class GameFeedback {
 
     static let shared = GameFeedback()
 
-    /// Swap it, also while playing, to send the sound another way.
-    var output: any SoundOutput = EngineSoundOutput() {
-        didSet {
-            oldValue.stop()
-            if isActive { start(ownsSession: ownsSession) }
-        }
-    }
-
+    private let iPhoneOutput = EngineSoundOutput(ownsSession: true)
+    private let airPodsOutput = EffectPlayer()
+    private lazy var output: any SoundOutput = iPhoneOutput
     private var isActive = false
-    private var ownsSession = true
     /// The victory tune and the background music would clash.
     private var isMusicPaused = false
     private var turn = 0
@@ -32,24 +26,24 @@ final class GameFeedback {
     private let outcome = UINotificationFeedbackGenerator()
 
     /// Call when a game comes to the front, and again when what people throw with changes.
-    /// - Parameter ownsSession: false while something else needs the audio session as it is, as
-    ///   AirPods do that are being thrown.
-    func start(ownsSession: Bool) {
+    func start(throwingAirPods: Bool) {
+        let next: any SoundOutput = throwingAirPods ? airPodsOutput : iPhoneOutput
+        // The audio session goes straight to whoever needs it next, so nobody closes it in between.
+        if next !== output { output.stop(closingSession: false) }
+        output = next
         isActive = true
-        self.ownsSession = ownsSession
-        output.start(sounds: Sound.allCases, ownsSession: ownsSession)
+        output.start(sounds: Sound.allCases)
         updateMusic()
     }
 
     func stop() {
         isActive = false
-        output.stop()
+        output.stop(closingSession: true)
     }
 
     /// Call after the music switch changed.
     func updateMusic() {
-        // From AirPods lying on a pillow nobody would hear it.
-        output.setMusic(playing: isActive && ownsSession && FeedbackSettings.music.isOn && !isMusicPaused)
+        output.setMusic(playing: isActive && FeedbackSettings.music.isOn && !isMusicPaused)
     }
 
     func newMatch() {

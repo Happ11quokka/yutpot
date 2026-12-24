@@ -39,7 +39,7 @@ public final class ThrowTable {
     public enum Grip: Sendable {
         /// Yut sticks, side by side.
         case sticks
-        /// Dice: up to three abreast, in two rows.
+        /// Dice and the juryeonggu: up to three abreast, in two rows.
         case dice
     }
 
@@ -147,6 +147,23 @@ public final class ThrowTable {
             end.rotation = simd_quatf(angle: atan2(along.z, along.x), axis: [0, 1, 0]) * end.rotation
             entity.move(to: end, relativeTo: root, duration: 0.35)
         }
+    }
+
+    /// Lifts one object at rest off the middle of the mat and turns it to the camera, for reading
+    /// what is written on the face that came up.
+    /// - Parameter top: where the top of the writing points, in the object's own space.
+    public func show(_ object: ThrownObject, face: Int, top: SIMD3<Float>, scale: Float) {
+        let entity = object.entity
+        entity.components.remove(PhysicsBodyComponent.self)
+        entity.components.remove(PhysicsMotionComponent.self)
+        entity.components.remove(CollisionComponent.self)
+        let spot = ThrowView.floorCentre + [0, 0.3, 0]
+        let toCamera = normalize(ThrowView.position - spot)
+        let up = normalize(simd_float3(0, 1, 0) - toCamera * toCamera.y)
+        let normal = object.faces[face]
+        let from = simd_float3x3(cross(top, normal), top, normal), to = simd_float3x3(cross(up, toCamera), up, toCamera)
+        entity.move(to: Transform(scale: .init(repeating: scale), rotation: simd_quatf(to * from.transpose), translation: spot),
+                    relativeTo: root, duration: 0.5, timingFunction: .easeInOut)
     }
 
     private func isStill(_ object: ThrownObject) -> Bool {

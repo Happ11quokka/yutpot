@@ -1,0 +1,501 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "1.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소리 내지 않고 10초 동안 춤추기"
+          }
+        }
+      }
+    },
+    "1.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소리 없이 춤추기"
+          }
+        }
+      }
+    },
+    "10.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘월경’이 어떤 노래인지는 전하지 않아요. ‘달 보고 한 곡 부르기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "10.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "달이 나오는 노래 한 소절 부르기"
+          }
+        }
+      }
+    },
+    "10.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘월경’ 한 곡 부르기"
+          }
+        }
+      }
+    },
+    "11.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시 한 구절 읊기, 지어내도 좋아요"
+          }
+        }
+      }
+    },
+    "11.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시 한 수 읊기"
+          }
+        }
+      }
+    },
+    "12.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘두 잔을 바로 비우기’나 ‘두 잔을 덜어 주기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "12.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 두 잔을 들고 흘리지 않게 열 걸음 걷기"
+          }
+        }
+      }
+    },
+    "12.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 잔이면 쏟아버리기"
+          }
+        }
+      }
+    },
+    "12.origin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래는 술이 두 잔이면 쏟아버린다는 벌칙이에요. 술을 물로 바꾸고 쏟지 않는 놀이로 만들었어요."
+          }
+        }
+      }
+    },
+    "13.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘징그러운 벌레를 떼어 내지 않기’나 ‘남은 술을 버리지 않기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "13.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈에 띄는 쓰레기 세 개 치우기"
+          }
+        }
+      }
+    },
+    "13.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더러운 것을 버리지 않기"
+          }
+        }
+      }
+    },
+    "14.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘괴래만’이 어떤 노래인지는 전하지 않아요. ‘도깨비 걸음을 흉내 내며 노래하기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "14.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘괴래만’이라는 노래를 지어 한 소절 부르기"
+          }
+        }
+      }
+    },
+    "14.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘괴래만’ 부르기"
+          }
+        }
+      }
+    },
+    "1975년 경주 월지(안압지)에서 나왔어요. 원본은 보존 처리를 하다가 불타 없어졌고, 지금은 복제품만 남아 있어요." : {
+
+    },
+    "2.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자를 다르게 읽어 ‘모두 한 잔씩 마시기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "2.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘코코코’ 놀이에서 술래 하기"
+          }
+        }
+      }
+    },
+    "2.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여러 사람이 코 때리기"
+          }
+        }
+      }
+    },
+    "2.origin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래는 여러 사람이 한 사람의 코를 때리는 벌칙이에요. 때리지 않고 코를 짚는 놀이로 바꿨어요."
+          }
+        }
+      }
+    },
+    "3.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 한 모금 마시고 큰 소리로 웃기"
+          }
+        }
+      }
+    },
+    "3.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔을 비우고 크게 웃기"
+          }
+        }
+      }
+    },
+    "3.origin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래는 술잔을 다 비우고 크게 웃는 벌칙이에요. 술을 물로 바꿨어요."
+          }
+        }
+      }
+    },
+    "4.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘석 잔 마시고 한 걸음 걷기’나 ‘석 잔에서 한 잔 덜기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "4.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 석 잔을 따라 나눠 주기"
+          }
+        }
+      }
+    },
+    "4.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번에 석 잔"
+          }
+        }
+      }
+    },
+    "4.origin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래는 술 석 잔을 한 번에 마시는 벌칙이에요. 마시는 대신 물을 따라 주는 일로 바꿨어요."
+          }
+        }
+      }
+    },
+    "5.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘잘못이 있어도 그냥 넘어가기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "5.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누가 말을 걸어도 30초 동안 가만히 있기"
+          }
+        }
+      }
+    },
+    "5.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "덤벼도 가만히 있기"
+          }
+        }
+      }
+    },
+    "6.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혼자 노래 한 소절 부르고 물 한 모금 마시기"
+          }
+        }
+      }
+    },
+    "6.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혼자 노래하고 마시기"
+          }
+        }
+      }
+    },
+    "6.origin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래는 혼자 노래하고 술을 마시는 벌칙이에요. 술을 물로 바꿨어요."
+          }
+        }
+      }
+    },
+    "7.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 팔을 구부려 큰 하트 만들기"
+          }
+        }
+      }
+    },
+    "7.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "팔을 구부려 다 마시기"
+          }
+        }
+      }
+    },
+    "7.origin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래는 팔을 구부려 술잔을 다 비우는 벌칙이에요. 마시는 부분을 빼고 팔 동작만 살렸어요."
+          }
+        }
+      }
+    },
+    "8.dispute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘스스로 우스운 짓을 해서 모두 웃기기’로 보기도 해요."
+          }
+        }
+      }
+    },
+    "8.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두가 웃긴 표정을 지어도 10초 동안 참기"
+          }
+        }
+      }
+    },
+    "8.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "얼굴을 간질여도 참기"
+          }
+        }
+      }
+    },
+    "9.forfeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 사람을 골라 노래 한 소절 청하기"
+          }
+        }
+      }
+    },
+    "9.meaning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누구에게나 노래 청하기"
+          }
+        }
+      }
+    },
+    "벌칙" : {
+
+    },
+    "신라 사람들이 술자리에서 굴리며 놀던 14면 나무 주사위예요. 사각형 여섯 면과 육각형 여덟 면에 벌칙이 새겨져 있어요." : {
+
+    },
+    "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리도 앱에서 정한 거예요." : {
+
+    },
+    "열네 면" : {
+
+    },
+    "옛 뜻" : {
+
+    },
+    "완료" : {
+
+    },
+    "주령구" : {
+
+    },
+    "주령구 굴리기" : {
+
+    },
+    "주령구와 14면 알아보기" : {
+
+    },
+    "해석이 갈려요" : {
+
+    }
+  },
+  "version" : "1.0"
+}

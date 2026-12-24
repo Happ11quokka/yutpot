@@ -88,6 +88,13 @@ public enum ThrowLab {
         }
     }
 
+    /// The juryeonggu nobody looks at, thrown as in the toolbox.
+    public static func juryeonggu(_ input: Throw, throws count: Int, seed: UInt64, tracksReach: Bool = false) throws -> Report {
+        try run(input, throws: count, seed: seed, tracksReach: tracksReach, from: .dice, within: .mat) {
+            [JuryeongguObject.make(shapes.juryeonggu, model: Entity())]
+        }
+    }
+
     /// How far counts are from all being equally likely. For a fair object it is about the number
     /// of faces less one, whatever the number of throws.
     public static func chiSquare(_ counts: [Int]) -> Double {

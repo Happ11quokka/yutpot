@@ -37,6 +37,37 @@ final class ToolboxFlowTests: XCTestCase {
         }
     }
 
+    @MainActor func testTheJuryeongguGivesAForfeitAndExplainsIt() {
+        let app = open("juryeonggu")
+        attach(app, "jury 1 open")
+        app.buttons["throw"].tap()
+        usleep(700_000)
+        attach(app, "jury 2 rolling")
+        let reading = app.staticTexts["reading"]
+        XCTAssertTrue(reading.waitForExistence(timeout: 20))
+        sleep(1)
+        let forfeit = app.staticTexts["status"].label
+        attach(app, "jury 3 forfeit")
+        XCTAssertFalse(app.staticTexts["meaning"].label.isEmpty)
+        XCTAssertTrue(app.scrollViews["recent"].buttons[reading.label].exists)
+
+        app.buttons["learn more"].tap()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'face-' AND label CONTAINS %@", forfeit)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "opens at the face that came up")
+        XCTAssertTrue(row.isHittable)
+        sleep(1)
+        attach(app, "jury 4 its face")
+        app.swipeDown(velocity: .fast)
+        app.swipeDown(velocity: .fast)
+        attach(app, "jury 5 about")
+        app.buttons["done"].tap()
+        // Eight of the fourteen are disputed.
+        for _ in 0..<15 where !app.staticTexts["disputed"].exists { throwOnce(app) }
+        XCTAssertTrue(app.staticTexts["disputed"].exists)
+        sleep(1)
+        attach(app, "jury 6 disputed")
+    }
+
     @MainActor func testShakesThrowTheDice() {
         let app = open("dice", "-diceCount", "3", "-replayShake", "1")
         XCTAssertTrue(app.descendants(matching: .any)["values"].firstMatch.waitForExistence(timeout: 30))

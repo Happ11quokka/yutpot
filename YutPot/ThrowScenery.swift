@@ -80,8 +80,13 @@ struct ThrownModel {
 
     private let loading: Task<Entity, any Error>
 
-    init(_ name: String) {
-        loading = Task { try await Entity(contentsOf: Bundle.main.url(forResource: name, withExtension: "usdz")!) }
+    /// - Parameter finish: adds what the model file leaves to the app.
+    init(_ name: String, finish: @escaping (Entity) async throws -> Void = { _ in }) {
+        loading = Task {
+            let model = try await Entity(contentsOf: Bundle.main.url(forResource: name, withExtension: "usdz")!)
+            try await finish(model)
+            return model
+        }
     }
 
     /// Empty until the model is loaded, which it usually is.

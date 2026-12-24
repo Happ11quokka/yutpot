@@ -5,7 +5,7 @@ enum Sound: String, CaseIterable {
     case throw1 = "throw-1", throw2 = "throw-2"
     case clack1 = "clack-1", clack2 = "clack-2", clack3 = "clack-3", clack4 = "clack-4", clack5 = "clack-5"
     case mat1 = "mat-1", mat2 = "mat-2"
-    case dice1 = "dice-1", dice2 = "dice-2"
+    case dice1 = "dice-1", dice2 = "dice-2", juryeonggu = "juryeonggu-1"
     case capture, win
 
     var url: URL { Bundle.main.url(forResource: rawValue, withExtension: "wav")! }
@@ -14,10 +14,13 @@ enum Sound: String, CaseIterable {
     /// ones, so only the first knock is used.
     fileprivate var longest: Double? {
         switch self {
-        case .mat1, .mat2, .dice1, .dice2: 0.12
+        case .mat1, .mat2, .dice1, .dice2, .juryeonggu: 0.12
         default: nil
         }
     }
+
+    /// Where the knock to use begins: that recording is of a whole roll, and its clearest one comes late.
+    fileprivate var start: Double { self == .juryeonggu ? 1.772 : 0 }
 }
 
 /// Where the sound goes.
@@ -142,11 +145,12 @@ final class EngineSoundOutput: SoundOutput {
               (try? file.read(into: recording)) != nil,
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: recording.frameLength),
               let from = recording.floatChannelData, let to = buffer.floatChannelData else { return nil }
-        let count = min(Int(recording.frameLength), sound.longest.map { Int($0 * format.sampleRate) } ?? .max)
+        let skipped = Int(sound.start * recording.format.sampleRate)
+        let count = min(Int(recording.frameLength) - skipped, sound.longest.map { Int($0 * format.sampleRate) } ?? .max)
         let fade = sound.longest == nil ? 0 : count / 3
         for channel in 0..<2 {
             let source = from[min(channel, Int(recording.format.channelCount) - 1)]
-            for i in 0..<count { to[channel][i] = source[i] * min(1, Float(count - i) / Float(max(fade, 1))) }
+            for i in 0..<count { to[channel][i] = source[i + skipped] * min(1, Float(count - i) / Float(max(fade, 1))) }
         }
         buffer.frameLength = AVAudioFrameCount(count)
         return buffer

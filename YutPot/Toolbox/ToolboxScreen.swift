@@ -3,12 +3,13 @@ import YutnoriRules
 
 /// Things to throw without a match, for playing on a real board.
 struct ToolboxScreen: View {
-    enum Tool: String, CaseIterable { case yut, dice }
+    enum Tool: String, CaseIterable { case yut, dice, juryeonggu }
 
     /// Made when first shown, and kept so that a tool still lies as it was left.
     private final class Models {
         lazy var yut = YutThrowModel()
         lazy var dice = DiceModel()
+        lazy var juryeonggu = JuryeongguModel()
     }
 
     /// The one used last comes back.
@@ -16,6 +17,7 @@ struct ToolboxScreen: View {
     @State private var models = Models()
     @State private var recentYut: [YutResult] = []
     @State private var showsSettings = false
+    @State private var guide: JuryeongguGuide?
     @State private var panelHeight: CGFloat = 0
 
     var body: some View {
@@ -38,7 +40,10 @@ struct ToolboxScreen: View {
                 }
             }
             .sheet(isPresented: $showsSettings) { SettingsScreen() }
+            .sheet(item: $guide) { $0 }
         }
+        // Nothing rolls behind the sheet, where it would change the face that is being read about.
+        .onChange(of: guide == nil) { _, isClosed in models.juryeonggu.acceptsThrows = isClosed }
         .onChange(of: tool) { UserDefaults.standard.set(tool.rawValue, forKey: "tool") }
         .onChange(of: models.yut.toss.result) { _, result in
             if let result { recentYut = Array(([result] + recentYut).prefix(DiceModel.recentCount)) }
@@ -65,8 +70,13 @@ struct ToolboxScreen: View {
         case .dice:
             ThrowScreen(model: models.dice, caption: ThrowCaption(isShown: !showsDice), lift: lift, hasCompactInput: true)
                 .overlay(alignment: .top) { if showsDice { DiceResult(values: models.dice.values, title: models.dice.title) } }
+        case .juryeonggu:
+            ThrowScreen(model: models.juryeonggu, caption: ThrowCaption(isShown: !showsForfeit), lift: lift, hasCompactInput: true)
+                .overlay(alignment: .top) { if showsForfeit, let face = models.juryeonggu.face { ForfeitCard(face: face) } }
         }
     }
+
+    private var showsForfeit: Bool { models.juryeonggu.phase == .ready && !models.juryeonggu.missedThrow && models.juryeonggu.face != nil }
 
     private var showsDice: Bool { models.dice.phase == .ready && !models.dice.missedThrow && !models.dice.values.isEmpty }
 
@@ -87,6 +97,13 @@ struct ToolboxScreen: View {
                 switch tool {
                 case .yut: Text(ToolboxText.steps).font(.subheadline)
                 case .dice: countPicker
+                case .juryeonggu:
+                    Button { guide = JuryeongguGuide(face: models.juryeonggu.face) } label: {
+                        Label { Text(JuryeongguText.learnMore) } icon: { Image(systemName: "info.circle") }.frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .accessibilityIdentifier("learn more")
                 }
             }
             // The same for every tool, so that the throw button stays where it is.
@@ -94,6 +111,11 @@ struct ToolboxScreen: View {
             switch tool {
             case .yut: RecentStrip(items: recentYut) { Text($0.name).font(.headline) }
             case .dice: RecentStrip(items: models.dice.recent) { DiceRow(values: $0) }
+            case .juryeonggu:
+                RecentStrip(items: models.juryeonggu.recent) { face in
+                    Button { guide = JuryeongguGuide(face: face) } label: { Text(verbatim: face.reading).font(.subheadline.bold()) }
+                        .buttonStyle(.plain)
+                }
             }
         }
         .padding(.horizontal, 16)

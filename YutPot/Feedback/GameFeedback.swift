@@ -12,7 +12,7 @@ final class GameFeedback {
     }
 
     /// What is thrown, for the sound of it.
-    enum Material { case yut, die }
+    enum Material { case yut, die, juryeonggu }
 
     static let shared = GameFeedback()
 
@@ -107,6 +107,7 @@ private extension GameFeedback.Material {
         switch self {
         case .yut: [.clack1, .clack5, .clack3, .clack4, .clack2]
         case .die: [.dice1, .dice2]
+        case .juryeonggu: [.juryeonggu]
         }
     }
 
@@ -115,6 +116,7 @@ private extension GameFeedback.Material {
         switch self {
         case .yut: [.clack1, .clack4, .clack2, .clack5]
         case .die: [.dice1, .dice2]
+        case .juryeonggu: [.juryeonggu]
         }
     }
 }

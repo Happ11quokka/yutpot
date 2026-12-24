@@ -1,0 +1,157 @@
+import RealityKit
+import ThrowDetection
+import simd
+
+/// The throwing floor. Takes one `Throw` and some objects, runs RealityKit's physics
+/// and returns the faces they came to rest on. Nothing here picks a result.
+///
+/// Add `root` to any RealityKit scene and call `update(deltaTime:)` on every scene update.
+@MainActor
+public final class ThrowTable {
+    public let root = Entity()
+    public private(set) var rolling: [ThrownObject] = []
+    /// How often objects had to be pushed because no face could be read. For measuring.
+    public private(set) var nudges = 0
+
+    private var random: any RandomNumberGenerator
+    private var stillFor = 0.0
+
+    static let ceiling: Float = 1.0
+
+    /// - Parameter random: only jitters the starting values. Pass a seeded one to repeat a run.
+    public init(random: any RandomNumberGenerator = SystemRandomNumberGenerator()) {
+        self.random = random
+        var simulation = PhysicsSimulationComponent()
+        simulation.gravity = [0, -9.81, 0]
+        root.components.set(simulation)
+        addBounds()
+    }
+
+    /// Throws the objects from the near edge. `update` returns their faces, in this order.
+    public func throwObjects(_ objects: [ThrownObject], with input: Throw) {
+        rolling = objects
+        stillFor = 0
+        let launch = Launch(input)
+        let middle = Float(objects.count - 1) / 2
+        for (i, object) in objects.enumerated() {
+            let entity = object.entity
+            entity.removeFromParent()
+            let tilt = simd_quatf(angle: jitter(0.2), axis: [1, 0, 0]) * simd_quatf(angle: jitter(0.2), axis: [0, 1, 0])
+            entity.orientation = tilt * object.heldOrientation
+            // They leave the hand side by side and drift apart, so they seldom land in a pile.
+            let side = Float(i) - middle
+            entity.position = ThrowView.floorPoint([0, -0.45])
+                + [side * 0.12 + jitter(0.03), 0.3 + jitter(0.02), side * 0.09]
+            entity.components.set(PhysicsMotionComponent(
+                linearVelocity: [side * 0.9 + jitter(0.2), launch.up * (1 + jitter(0.1)), -launch.away * (1 - side * 0.2 + jitter(0.15))],
+                // Rolling about its length is what turns a stick over; the rest is wobble.
+                angularVelocity: [-launch.spin * (1 + jitter(0.25)), jitter(6), jitter(6)]))
+            root.addChild(entity)
+        }
+    }
+
+    /// Returns the face index of each thrown object once, when all of them lie readable.
+    public func update(deltaTime: Double) -> [Int]? {
+        guard !rolling.isEmpty else { return nil }
+        guard rolling.allSatisfy(isStill) else { stillFor = 0; return nil }
+        stillFor += deltaTime
+        guard stillFor >= 0.2 else { return nil }
+        stillFor = 0
+
+        let faces = rolling.map { $0.faceUp(relativeTo: root) }
+        if faces.contains(nil) {
+            nudges += 1
+            for (object, face) in zip(rolling, faces) where face == nil { nudge(object) }
+            return nil
+        }
+        rolling = []
+        return faces.map { $0! }
+    }
+
+    /// Slides objects at rest out of the play area to the top of the picture, faces unchanged.
+    public func setAside(_ objects: [ThrownObject]) {
+        for (i, object) in objects.enumerated() {
+            let entity = object.entity
+            entity.components.remove(PhysicsBodyComponent.self)
+            entity.components.remove(PhysicsMotionComponent.self)
+            entity.components.remove(CollisionComponent.self)
+            var end = entity.transform
+            let spot = ThrowView.floorPoint([(Float(i) - Float(objects.count - 1) / 2) * 0.9, 0.98])
+            end.translation = [spot.x, end.translation.y, spot.z]
+            // Turn about the vertical only, so the same face stays up.
+            let along = end.rotation.act([1, 0, 0])
+            end.rotation = simd_quatf(angle: atan2(along.z, along.x), axis: [0, 1, 0]) * end.rotation
+            entity.move(to: end, relativeTo: root, duration: 0.35)
+        }
+    }
+
+    private func isStill(_ object: ThrownObject) -> Bool {
+        guard let motion = object.entity.components[PhysicsMotionComponent.self] else { return false }
+        return length(motion.linearVelocity) < 0.03 && length(motion.angularVelocity) < 0.15
+    }
+
+    /// A light hop away from what it lies on, or off the wall, so it falls again.
+    private func nudge(_ object: ThrownObject) {
+        let position = object.entity.position(relativeTo: root)
+        let others = rolling.filter { $0 !== object }.map { position - $0.entity.position(relativeTo: root) }
+        var push = others.min { length($0) < length($1) }.flatMap { length($0) < 0.35 ? $0 : nil } ?? -position
+        push.y = 0
+        push = length(push) > 0.01 ? normalize(push) * 0.5 : [0.5, 0, 0]
+        object.entity.components.set(PhysicsMotionComponent(
+            linearVelocity: [push.x + jitter(0.2), 1.6, push.z + jitter(0.2)],
+            angularVelocity: [14 + jitter(5), jitter(3), jitter(3)]))
+    }
+
+    private func jitter(_ range: Float) -> Float { Float.random(in: -range...range, using: &random) }
+
+    // MARK: Bounds
+
+    /// Invisible walls that follow the edges of the picture, so nothing inside can leave it.
+    private func addBounds() {
+        let area = ThrowView.playArea
+        let corners: [SIMD2<Float>] = [[-area.x, area.bottom], [area.x, area.bottom], [area.x, area.top], [-area.x, area.top]]
+        for (a, b) in zip(corners, corners.dropFirst() + corners.prefix(1)) {
+            let from = ThrowView.ray(a), to = ThrowView.ray(b)
+            var along = normalize(ThrowView.ray((a + b) / 2))
+            var normal = normalize(cross(from, to))
+            if dot(normal, ThrowView.ray(.zero)) < 0 { normal = -normal }
+            // The near wall would lean away from the camera and hold sticks up, so it stands straight.
+            if normal.y > 0 { normal = normalize([normal.x, 0, normal.z]); along = [0, -1, 0]; }
+            let wall = bound(size: [3, 1, 4])
+            wall.orientation = simd_quatf(simd_float3x3(cross(normal, along), normal, along))
+            wall.position = ThrowView.floorPoint((a + b) / 2) - normal * 0.5
+        }
+        bound(size: [4, 1, 4]).position.y = -0.5
+        bound(size: [4, 1, 4]).position.y = Self.ceiling + 0.5
+    }
+
+    @discardableResult
+    private func bound(size: SIMD3<Float>) -> Entity {
+        let shape = ShapeResource.generateBox(size: size)
+        let entity = Entity()
+        entity.components.set(CollisionComponent(shapes: [shape]))
+        entity.components.set(PhysicsBodyComponent(
+            shapes: [shape], mass: 0, material: .generate(friction: 0.6, restitution: 0.35), mode: .static))
+        root.addChild(entity)
+        return entity
+    }
+}
+
+/// Starting speeds for a throw.
+///
+/// Both ends matter for fairness. Below these minimums a stick does not turn enough to
+/// forget how it was held, and the slower it goes the more often it stops flat side down.
+/// The maximums keep it on screen. Check any change with `throw-measure`.
+struct Launch {
+    let up: Float, away: Float, spin: Float
+
+    init(_ input: Throw) {
+        func share(_ value: Double, _ low: Double, _ high: Double) -> Float {
+            Float(min(max((value - low) / (high - low), 0), 1))
+        }
+        let strength = share(input.peakG, 1.5, 6), rotation = share(input.peakSpin, 2, 18)
+        up = 3 + 0.4 * strength
+        away = 1.6 + 0.15 * strength
+        spin = 32 + 6 * (strength + rotation) / 2
+    }
+}

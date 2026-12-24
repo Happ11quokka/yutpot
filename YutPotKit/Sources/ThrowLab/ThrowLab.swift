@@ -1,3 +1,4 @@
+import Foundation
 import RealityKit
 import ThrowDetection
 import ThrowScene
@@ -58,11 +59,18 @@ public enum ThrowLab {
         return report
     }
 
+    /// The shapes the app ships, from the repository.
+    public static let shapes = try! ObjectShapes(contentsOf: models.appending(path: "faces.json"))
+    public static let models = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../Assets/Models").standardized
+
+    /// Two sticks nobody looks at.
+    public static func yutPair() -> [ThrownObject] {
+        (0..<2).map { _ in YutStickObject.make(shapes.yutStick, model: Entity()) }
+    }
+
     /// Full yut results, two sticks at a time as in the game.
     public static func yut(_ input: Throw, tosses: Int, seed: UInt64) throws -> (results: [YutResult], report: Report) {
-        let report = try run(input, throws: tosses * 2, seed: seed) {
-            [YutStickObject.make(isMarked: false, model: Entity()), YutStickObject.make(isMarked: true, model: Entity())]
-        }
+        let report = try run(input, throws: tosses * 2, seed: seed, make: yutPair)
         var toss = YutToss(), results: [YutResult] = []
         for (i, faces) in report.faces.enumerated() {
             // Only the first pair of the game holds the marked stick.
@@ -86,7 +94,7 @@ public enum ThrowLab {
 
 extension ThrowLab.Report {
     @MainActor fileprivate mutating func track(_ table: ThrowTable) {
-        for corner in table.rolling.flatMap({ $0.corners(relativeTo: table.root) }) {
+        for corner in table.rolling.flatMap({ $0.outline(relativeTo: table.root) }) {
             let p = ThrowView.project(corner)
             reach = [max(reach.x, abs(p.x)), min(reach.y, p.y), max(reach.z, p.y)]
         }

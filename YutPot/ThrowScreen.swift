@@ -20,12 +20,15 @@ struct ThrowScreen: View {
             content.camera = .virtual
             content.add(model.table.root)
             content.add(ThrowView.makeCamera())
-            content.add(PlaceholderFloor.make())
             updates = content.subscribe(to: SceneEvents.Update.self) { model.update(deltaTime: $0.deltaTime) }
+            content.add(ThrowScenery.make())
+        } placeholder: {
+            Color.clear
         }
+        .background(ThrowScenery.floorColor)
         .ignoresSafeArea()
         .accessibilityHidden(true)
-        .overlay(alignment: .top) { ThrowStatus(model: model, caption: caption).padding() }
+        .overlay(alignment: .top) { ThrowStatus(model: model, caption: caption).padding(.horizontal).padding(.vertical, 12) }
         .overlay(alignment: .bottom) {
             if model.acceptsThrows {
                 VStack(spacing: 12) {
@@ -41,6 +44,11 @@ struct ThrowScreen: View {
                 .padding()
             }
         }
+        .toolbar {
+            if model.acceptsThrows {
+                ToolbarItem(placement: .principal) { ThrowInputButton(input: model.input) }
+            }
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
             case .active: model.start()
@@ -48,6 +56,7 @@ struct ThrowScreen: View {
             default: model.pause()
             }
         }
+        .onChange(of: model.input.kind) { if scenePhase == .active { model.startFeedback() } }
         #if DEBUG
         .task { await ShakeReplay.runIfAsked(into: model) }
         #endif
@@ -67,7 +76,7 @@ private struct ThrowStatus: View {
     var body: some View {
         VStack(spacing: 4) {
             Text(isBetweenTosses ? caption.title ?? title : title)
-                .font(.largeTitle.bold())
+                .font(.title.bold())
                 .accessibilityIdentifier("status")
             Text(isBetweenTosses ? caption.detail ?? detail : detail)
                 .font(.body)
@@ -76,7 +85,7 @@ private struct ThrowStatus: View {
         .multilineTextAlignment(.center)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(.regularMaterial, in: .rect(cornerRadius: 20))
+        .onPaper()
     }
 
     private var flatCount: Int { model.toss.sticks.count(where: \.isFlatUp) }
@@ -121,20 +130,5 @@ extension YutResult {
         case .yut: "윷"
         case .mo: "모"
         }
-    }
-}
-
-/// PLACEHOLDER (ticket 06): a single-colour floor until the real mat exists.
-private enum PlaceholderFloor {
-    static func make() -> Entity {
-        let floor = ModelEntity(mesh: .generatePlane(width: 8, depth: 8),
-                                materials: [SimpleMaterial(color: UIColor(red: 0.80, green: 0.76, blue: 0.68, alpha: 1), roughness: 1, isMetallic: false)])
-        floor.name = "placeholder-floor"
-        let light = DirectionalLight()
-        light.light.intensity = 2500
-        light.shadow = DirectionalLightComponent.Shadow()
-        light.look(at: .zero, from: [0.6, 2, 0.8], relativeTo: nil)
-        floor.addChild(light)
-        return floor
     }
 }

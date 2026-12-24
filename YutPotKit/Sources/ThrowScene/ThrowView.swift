@@ -13,7 +13,7 @@ public enum ThrowView {
 
     /// Where thrown objects stay: clear of the result above and the button below,
     /// even on the shortest screen (iPhone SE, 16:9, reaching ±1.78).
-    public static let playArea = (x: Float(0.94), bottom: Float(-0.95), top: Float(0.72))
+    public static let playArea = (x: Float(0.94), bottom: Float(-0.8), top: Float(0.72))
 
     public static func makeCamera() -> Entity {
         let camera = PerspectiveCamera()
@@ -41,6 +41,12 @@ public enum ThrowView {
     static func ray(_ p: SIMD2<Float>) -> SIMD3<Float> {
         normalize(basis.forward + (basis.right * p.x + basis.up * p.y) * halfWidth)
     }
+
+    /// The middle of what the table shows, on the floor.
+    public static var floorCentre: SIMD3<Float> { floorPoint([0, (playArea.bottom + playArea.top) / 2]) }
+
+    /// How far the floor can be seen on the tallest iPhone, from the top of the picture to the bottom.
+    public static var visibleFloor: (near: Float, far: Float) { (floorPoint([0, 2.25]).z, floorPoint([0, -2.25]).z) }
 
     /// The floor point seen at a point of the picture.
     static func floorPoint(_ p: SIMD2<Float>) -> SIMD3<Float> {

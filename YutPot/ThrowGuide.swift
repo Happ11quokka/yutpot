@@ -273,17 +273,10 @@ private struct RoutePickerButton: View {
 
 // MARK: Pictures
 
-/// PLACEHOLDER (tickets 05 and 06): a plain area until an image with the slot's name is in the
-/// asset catalog; then it shows by itself.
 struct GuidePicture: View {
     enum Slot: String {
-        case connect = "guide-airpods-connect"
-        /// Has to show where the '자동으로 착용 감지' switch is.
-        case hold = "guide-airpods-hold"
-        case left = "guide-airpods-left"
-        case right = "guide-airpods-right"
-        case toss = "guide-airpods-toss"
-        case shake = "guide-iphone-shake"
+        case connect = "guide-1-connect.jpg", hold = "guide-2-setting.jpg", toss = "guide-4-toss.jpg", shake = "guide-shake-iphone.jpg"
+        case left = "bud-left.png", right = "bud-right.png"
 
         init(_ step: ThrowPractice.Step) {
             self = switch step {
@@ -295,20 +288,13 @@ struct GuidePicture: View {
         }
     }
     let slot: Slot
-    var ratio = 1.3
 
     var body: some View {
-        Group {
-            if let image = UIImage(named: slot.rawValue) {
-                Image(uiImage: image).resizable().scaledToFit()
-            } else {
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(Color(white: 0.75))
-                    .overlay { Text(verbatim: slot.rawValue).font(.footnote).foregroundStyle(.black) }
-            }
-        }
-        .aspectRatio(ratio, contentMode: .fit)
-        .accessibilityHidden(true)
+        Image(file: slot.rawValue)
+            .resizable()
+            .scaledToFit()
+            .clipShape(.rect(cornerRadius: 24))
+            .accessibilityHidden(true)
     }
 }
 
@@ -327,7 +313,7 @@ private struct SidePicture: View {
     private func half(_ side: AirPodsSide, _ slot: GuidePicture.Slot, _ name: LocalizedStringResource) -> some View {
         let sends = airPods.side == side, moves = sends && airPods.isMoving
         return VStack(spacing: 12) {
-            GuidePicture(slot: slot, ratio: 0.72)
+            GuidePicture(slot: slot).padding(12)
                 .opacity(sends ? 1 : 0.35)
                 .overlay { if sends { RoundedRectangle(cornerRadius: 24).strokeBorder(.tint, lineWidth: moves ? 8 : 3) } }
                 .phaseAnimator([-1.0, 1.0]) { picture, tilt in

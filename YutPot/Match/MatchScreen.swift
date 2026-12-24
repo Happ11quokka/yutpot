@@ -10,23 +10,43 @@ struct MatchScreen: View {
     @State private var model = MatchModel()
     #endif
 
+    @State private var showsSettings = false
+
     var body: some View {
         GeometryReader { geometry in
             ThrowScreen(model: model.throwing, caption: caption)
                 .safeAreaInset(edge: .bottom, spacing: 0) { panel(in: geometry.size) }
         }
+        .accessibilityHidden(isOver)
+        .overlay {
+            if case .over(let winner) = model.match.phase {
+                VictoryScreen(winner: winner, restart: model.restart)
+                    // Late enough to see the last piece go home.
+                    .transition(.opacity.animation(.easeIn(duration: 0.5).delay(0.4)))
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("설정", systemImage: "gearshape") { showsSettings = true }.tint(.primary).accessibilityIdentifier("settings")
+            }
+        }
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showsSettings) { SettingsScreen() }
         .onChange(of: model.throwing.toss.result) { _, result in
             if let result { model.finishToss(result) }
         }
     }
+
+    private var isOver: Bool { if case .over = model.match.phase { true } else { false } }
 
     // MARK: Words
 
     private var caption: ThrowCaption {
         let side = model.match.side + 1
         switch model.match.phase {
-        case .over(let winner):
-            return ThrowCaption(title: "\(winner + 1)편 승리!", detail: "말이 모두 났어요")
+        case .over:
+            return ThrowCaption()
         case .moving:
             let detail: LocalizedStringKey = model.isMoving ? "옮기는 중" : model.choice == nil ? "움직일 말을 고르세요" : "옮기기를 누르면 확정돼요"
             return ThrowCaption(title: model.result?.name, detail: detail)
@@ -61,7 +81,7 @@ struct MatchScreen: View {
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .frame(maxWidth: .infinity)
-        .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)
+        .onPaper(bleeding: [.horizontal, .bottom])
     }
 
     private var unusedResults: [YutResult] { YutResult.allCases.filter(model.match.unused.contains) }
@@ -79,19 +99,12 @@ struct MatchScreen: View {
         .accessibilityIdentifier("results")
     }
 
-    @ViewBuilder private var actionButton: some View {
-        if case .over = model.match.phase {
-            Button(action: model.restart) { Text("다시 하기").frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.extraLarge)
-                .accessibilityIdentifier("restart")
-        } else {
-            Button(action: model.confirm) { Text("옮기기").frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.extraLarge)
-                .disabled(model.choice == nil)
-                .accessibilityIdentifier("confirm")
-        }
+    private var actionButton: some View {
+        Button(action: model.confirm) { Text("옮기기").frame(maxWidth: .infinity) }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.extraLarge)
+            .disabled(model.choice == nil)
+            .accessibilityIdentifier("confirm")
     }
 }
 
@@ -130,7 +143,7 @@ private struct SideTray: View {
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .touchArea()
-                .overlay { if let move { ChoiceRing(isChosen: move == model.choice) } }
+                .overlay { if let move { ChoiceRing(isChosen: move == model.choice).padding(.horizontal, -3) } }
         }
         .disabled(move == nil)
         .buttonStyle(PressableStyle())

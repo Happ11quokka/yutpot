@@ -3,7 +3,7 @@ import simd
 
 /// A thing that can be thrown and read once it is at rest.
 ///
-/// `hull` is both the collision shape and what decides whether the object lies
+/// The hull is both the collision shape and what decides whether the object lies
 /// properly; a visible model has to match it.
 @MainActor
 public final class ThrownObject {
@@ -13,16 +13,26 @@ public final class ThrownObject {
     public let faces: [SIMD3<Float>]
     /// How it sits in the hand before a throw.
     let heldOrientation: simd_quatf
-    private let hull: [SIMD3<Float>]
+    /// The hull's furthest points, enough to tell how far it reaches.
+    private let outline: [SIMD3<Float>]
     /// Height of the origin above the floor when each face is straight up.
-    private let restHeights: [Float]
+    let restHeights: [Float]
     private let thickness: Float
+    let mass: Float
 
-    /// - Parameter restitution: how much it bounces, 0 to 1.
+    /// - Parameters:
+    ///   - massShift: moves the balance point away from that of the shape, in the object's own space.
+    ///   - restitution: how much it bounces, 0 to 1.
     public init(model: Entity, hull: [SIMD3<Float>], faces: [SIMD3<Float>], mass: Float,
+                massShift: SIMD3<Float> = .zero,
                 friction: Float, restitution: Float,
                 heldOrientation: simd_quatf = simd_quatf(ix: 0, iy: 0, iz: 0, r: 1)) {
-        self.hull = hull
+        let ways: [Float] = [-1, 0, 1]
+        outline = ways.flatMap { x in ways.flatMap { y in ways.map { z in
+            let way = SIMD3(x, y, z)
+            return hull.max { dot($0, way) < dot($1, way) }!
+        } } }
+        self.mass = mass
         self.faces = faces.map { normalize($0) }
         self.heldOrientation = heldOrientation
         restHeights = self.faces.map { up in -hull.map { dot($0, up) }.min()! }
@@ -32,8 +42,10 @@ public final class ThrownObject {
         entity = Entity()
         entity.addChild(model)
         entity.components.set(CollisionComponent(shapes: [shape]))
+        var properties = PhysicsMassProperties(shape: shape, mass: mass)
+        properties.centerOfMass.position += massShift
         var body = PhysicsBodyComponent(
-            shapes: [shape], mass: mass,
+            massProperties: properties,
             material: .generate(friction: friction, restitution: restitution), mode: .dynamic)
         // Stands in for rolling friction, which the engine lacks: without it a round side rocks for seconds.
         body.angularDamping = 1.2
@@ -52,10 +64,10 @@ public final class ThrownObject {
         return best
     }
 
-    /// Hull corners in the table's space, to check what is on screen.
-    public func corners(relativeTo root: Entity) -> [SIMD3<Float>] {
+    /// The furthest points in the table's space, to check what is on screen.
+    public func outline(relativeTo root: Entity) -> [SIMD3<Float>] {
         let transform = entity.transformMatrix(relativeTo: root)
-        return hull.map { (transform * SIMD4($0, 1)).xyz }
+        return outline.map { (transform * SIMD4($0, 1)).xyz }
     }
 }
 

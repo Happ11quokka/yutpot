@@ -22,12 +22,22 @@ final class YutThrowModel {
     /// Every stick still on the table.
     @ObservationIgnored private var sticks: [ThrownObject] = []
 
-    init(input: ThrowInput = .shared) { self.input = input }
+    init(input: ThrowInput = .shared) {
+        self.input = input
+        table.onImpact = { GameFeedback.shared.play(.impact($0)) }
+        // Ready to be picked up. Seeing them also puts their models on the graphics chip before the first throw.
+        sticks = (0..<4).map { YutSticks.make(isMarked: $0 == 1) }
+        table.layOut(sticks, faces: [1, 0, 1, 0])
+    }
 
     func start() {
         input.onEvent = { [weak self] in self?.handle($0) }
         input.start()
+        startFeedback()
     }
+
+    /// Call again when what people throw with changes: while AirPods are held on to, the audio session is theirs.
+    func startFeedback() { GameFeedback.shared.start(ownsSession: input.kind != .airPods) }
 
     /// Something covers the app, but it is still on the screen.
     func pause() {
@@ -38,6 +48,7 @@ final class YutThrowModel {
     func stop() {
         pause()
         input.stop()
+        GameFeedback.shared.stop()
     }
 
     func pressThrowButton() { makeThrow(.button) }
@@ -78,10 +89,11 @@ final class YutThrowModel {
             sticks = []
             toss = YutToss()
         }
-        let pair = [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: sticks.isEmpty)]
+        let pair = [YutSticks.make(isMarked: false), YutSticks.make(isMarked: sticks.isEmpty)]
         sticks += pair
         missedThrow = false
         phase = .rolling
         table.throwObjects(pair, with: input)
+        GameFeedback.shared.play(.toss)
     }
 }

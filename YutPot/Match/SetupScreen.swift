@@ -1,0 +1,156 @@
+import MatchRecords
+import SwiftUI
+import YutnoriRules
+
+/// The first screen: go on with the match under way, or start one. The settings are ready to
+/// play, so one tap leads to the first throw.
+struct SetupScreen: View {
+    let records: MatchRecords
+    @State private var settings: MatchSettings
+    /// Kept after leaving, so the screen does not empty while it slides away.
+    @State private var model: MatchModel?
+    @State private var isPlaying: Bool
+    @State private var isAskingToReplace = false
+
+    init(records: MatchRecords) {
+        self.records = records
+        _settings = State(initialValue: records.settings)
+        var model: MatchModel?
+        #if DEBUG
+        model = SavedMatch.staged.map { MatchModel($0, records: records) }
+        #endif
+        _model = State(initialValue: model)
+        _isPlaying = State(initialValue: model != nil)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let current = records.current {
+                    Section("하던 판") { MatchSummary(saved: current) }
+                }
+                sideSection
+                Section("말") {
+                    Picker("말", selection: $settings.piecesPerSide) {
+                        ForEach(MatchSettings.pieceCounts, id: \.self) { count in
+                            Text(count == 2 ? "2개 · 빠른 판" : "\(count)개").tag(count)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("piecesPerSide")
+                }
+                Section {
+                    Toggle("빽도", isOn: $settings.usesBackDo).accessibilityIdentifier("backDo")
+                } footer: {
+                    Text(settings.usesBackDo ? "빽도가 나오면 한 칸 뒤로 가요." : "빽도가 나와도 도로 세요.")
+                }
+                if records.hasUnreadableFile {
+                    Text("저장된 기록 일부를 읽지 못했어요. 새 판은 그대로 할 수 있어요.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("unreadable")
+                }
+            }
+            .safeAreaInset(edge: .bottom) { startButtons }
+            .navigationTitle("윷놀이")
+            .toolbar {
+                NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
+            }
+            .navigationDestination(isPresented: $isPlaying) {
+                if let model { MatchScreen(model: model) }
+            }
+        }
+    }
+
+    // MARK: Sides
+
+    private var sideSection: some View {
+        Section {
+            Picker("편 수", selection: $settings.sideCount.animation()) {
+                ForEach(Match.sideCounts, id: \.self) { Text("\($0)편").tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("sideCount")
+            ForEach(settings.sides.indices, id: \.self) { SideRow(settings: $settings, side: $0) }
+        } header: {
+            Text("편")
+        } footer: {
+            Text("위에서부터 차례로 던져요.")
+        }
+    }
+
+    // MARK: Starting
+
+    private var startButtons: some View {
+        VStack(spacing: 8) {
+            if let current = records.current {
+                Button { play(current) } label: { Text("이어하기").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("resume")
+                Button { isAskingToReplace = true } label: { Text("새로 시작").frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("start")
+                    .confirmationDialog("하던 판을 지우고 새로 시작할까요?", isPresented: $isAskingToReplace, titleVisibility: .visible) {
+                        Button("지우고 시작", role: .destructive, action: start)
+                    }
+            } else {
+                Button(action: start) { Text("시작").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("start")
+            }
+        }
+        .controlSize(.extraLarge)
+        .padding(.horizontal)
+        .padding(.vertical, 12)
+        .background(.bar)
+    }
+
+    private func start() { play(records.begin(settings)) }
+
+    private func play(_ saved: SavedMatch) {
+        model = MatchModel(saved, records: records)
+        isPlaying = true
+    }
+}
+
+/// One side of the next match. Other choices about a side go into this row.
+private struct SideRow: View {
+    @Binding var settings: MatchSettings
+    let side: Int
+
+    var body: some View {
+        // While a side is being removed its row is still asked for once.
+        if settings.sides.indices.contains(side) {
+            let animal = settings.sides[side].animal
+            HStack(spacing: 12) {
+                AnimalBadge(animal: animal).frame(width: 36, height: 36)
+                Picker("\(side + 1)번", selection: Binding(get: { animal }, set: { settings.setAnimal($0, ofSide: side) })) {
+                    ForEach(Animal.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+                .accessibilityIdentifier("animal-\(side)")
+            }
+        }
+    }
+}
+
+/// Whose turn it is and how far everybody got.
+private struct MatchSummary: View {
+    let saved: SavedMatch
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("\(saved.settings.sides[saved.match.side].animal.name) 편 차례").font(.headline)
+            HStack(spacing: 16) {
+                ForEach(saved.match.sides, id: \.self) { side in
+                    HStack(spacing: 6) {
+                        AnimalBadge(animal: saved.settings.sides[side].animal).frame(width: 28, height: 28)
+                        Text(verbatim: "\(saved.match.finishedCount(of: side))/\(saved.match.piecesPerSide)").monospacedDigit()
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(saved.settings.sides[side].animal.name) 편 나기 \(saved.match.finishedCount(of: side))")
+                }
+            }
+        }
+        .accessibilityIdentifier("summary")
+    }
+}

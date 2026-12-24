@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "ThrowDetection", targets: ["ThrowDetection"]),
         .library(name: "ThrowScene", targets: ["ThrowScene"]),
         .library(name: "YutnoriRules", targets: ["YutnoriRules"]),
+        .library(name: "MatchRecords", targets: ["MatchRecords"]),
     ],
     targets: [
         // Seam 1: motion samples or a button press in, one `Throw` out. No UI, no physics.
@@ -16,6 +17,8 @@ let package = Package(
         .target(name: "ThrowScene", dependencies: ["ThrowDetection"]),
         // Seam 3: pure yutnori rules. Knows no screen, sensor or random number.
         .target(name: "YutnoriRules"),
+        // The match under way, finished matches and the last settings, in files.
+        .target(name: "MatchRecords", dependencies: ["YutnoriRules"]),
 
         // Mac-only tooling: runs many throws headless, for the tests and for measuring.
         .target(name: "ThrowLab", dependencies: ["ThrowScene", "ThrowDetection", "YutnoriRules"]),
@@ -23,6 +26,6 @@ let package = Package(
 
         .testTarget(name: "ThrowDetectionTests", dependencies: ["ThrowDetection"]),
         .testTarget(name: "ThrowSceneTests", dependencies: ["ThrowLab"]),
-        .testTarget(name: "YutnoriRulesTests", dependencies: ["YutnoriRules"]),
+        .testTarget(name: "YutnoriRulesTests", dependencies: ["YutnoriRules", "MatchRecords"]),
     ]
 )

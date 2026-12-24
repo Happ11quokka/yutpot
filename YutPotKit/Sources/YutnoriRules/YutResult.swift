@@ -1,5 +1,5 @@
 /// One yut stick at rest.
-public struct YutStick: Equatable, Sendable {
+public struct YutStick: Equatable, Codable, Sendable {
     /// The flat side faces up.
     public var isFlatUp: Bool
     /// The one stick that turns a do into a back-do.
@@ -11,8 +11,8 @@ public struct YutStick: Equatable, Sendable {
     }
 }
 
-/// 도, 개, 걸, 윷, 모 and 빽도.
-public enum YutResult: Equatable, Hashable, CaseIterable, Sendable {
+/// 도, 개, 걸, 윷, 모 and 빽도. Saved by name, so the names must stay.
+public enum YutResult: String, Codable, Equatable, Hashable, CaseIterable, Sendable {
     case backDo, `do`, gae, geol, yut, mo
 
     /// Reads four sticks at rest.

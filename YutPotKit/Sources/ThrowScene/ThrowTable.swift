@@ -50,6 +50,16 @@ public final class ThrowTable {
         }
     }
 
+    /// Puts objects back where they lay at rest, for going on after an earlier throw.
+    /// - Parameter faces: for each object the face that was up, as `update` returned it.
+    public func lay(_ objects: [ThrownObject], showing faces: [Int]) {
+        for (i, (object, face)) in zip(objects, faces).enumerated() {
+            let spot = ThrowView.floorPoint([0, (Float(i) - Float(objects.count - 1) / 2) * 0.4])
+            object.lay(on: spot, showing: face)
+            root.addChild(object.entity)
+        }
+    }
+
     /// Returns the face index of each thrown object once, when all of them lie readable.
     public func update(deltaTime: Double) -> [Int]? {
         guard !rolling.isEmpty else { return nil }

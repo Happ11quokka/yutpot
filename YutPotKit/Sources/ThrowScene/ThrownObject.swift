@@ -52,6 +52,14 @@ public final class ThrownObject {
         return best
     }
 
+    /// Lies flat on the floor at `spot` with a face straight up.
+    func lay(on spot: SIMD3<Float>, showing face: Int) {
+        // About the length, so that sticks keep lying across the picture.
+        let up = faces[face]
+        entity.orientation = up.y < -0.99 ? simd_quatf(angle: .pi, axis: [1, 0, 0]) : simd_quatf(from: up, to: [0, 1, 0])
+        entity.position = spot + [0, restHeights[face], 0]
+    }
+
     /// Hull corners in the table's space, to check what is on screen.
     public func corners(relativeTo root: Entity) -> [SIMD3<Float>] {
         let transform = entity.transformMatrix(relativeTo: root)

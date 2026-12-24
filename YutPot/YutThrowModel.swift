@@ -6,6 +6,7 @@ import ThrowScene
 import YutnoriRules
 
 /// Shake, AirPods or button -> one `Throw` -> two sticks on the table -> their faces -> after two rounds a result.
+/// A fortune throws all four at once, so one round is enough.
 @Observable
 final class YutThrowModel {
     enum Phase { case ready, shaking, rolling }
@@ -15,6 +16,7 @@ final class YutThrowModel {
     /// The last shake or toss could not be read; say so instead of leaving a silent screen.
     private(set) var missedThrow = false
     let input: ThrowInput
+    let throwsAllAtOnce: Bool
     /// False while a person's throw would mean nothing, such as when a piece has to be moved
     /// first or the computer has the turn.
     var acceptsThrows = true
@@ -23,7 +25,10 @@ final class YutThrowModel {
     /// Every stick still on the table.
     @ObservationIgnored private var sticks: [ThrownObject] = []
 
-    init(input: ThrowInput = .shared) { self.input = input }
+    init(input: ThrowInput = .shared, throwsAllAtOnce: Bool = false) {
+        self.input = input
+        self.throwsAllAtOnce = throwsAllAtOnce
+    }
 
     /// Lays out the first two sticks of a throw that was left half done, so the next pair completes it.
     func resume(after pair: [YutStick]) {
@@ -57,10 +62,10 @@ final class YutThrowModel {
     /// Call on every scene update.
     func update(deltaTime: Double) {
         guard let faces = table.update(deltaTime: deltaTime) else { return }
-        // The marked stick is the second of the first pair.
-        let isFirstPair = sticks.count == 2
+        // The marked stick is the second of the first pair, or of the four.
+        let isFirst = sticks.count == 2 || throwsAllAtOnce
         toss.add(faces.enumerated().map { i, face in
-            YutStick(isFlatUp: face == YutStickObject.flatFace, isMarked: isFirstPair && i == 1)
+            YutStick(isFlatUp: face == YutStickObject.flatFace, isMarked: isFirst && i == 1)
         })
         phase = .ready
     }
@@ -90,10 +95,11 @@ final class YutThrowModel {
             sticks = []
             toss = YutToss()
         }
-        let pair = [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: sticks.isEmpty)]
-        sticks += pair
+        var thrown = [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: sticks.isEmpty)]
+        if throwsAllAtOnce { thrown += (0..<2).map { _ in YutStickObject.make(isMarked: false) } }
+        sticks += thrown
         missedThrow = false
         phase = .rolling
-        table.throwObjects(pair, with: input)
+        table.throwObjects(thrown, with: input)
     }
 }

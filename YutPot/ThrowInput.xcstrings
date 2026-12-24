@@ -614,7 +614,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "YutPot needs your permission to read motion."
+            "value" : "Reading motion needs your permission."
           }
         },
         "ko" : {

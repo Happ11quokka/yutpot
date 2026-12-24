@@ -2369,22 +2369,6 @@
         }
       }
     },
-    "윷팟" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YutPot"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "윷팟"
-          }
-        }
-      }
-    },
     "이 iPhone에만 저장돼요." : {
       "localizations" : {
         "en" : {

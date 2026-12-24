@@ -47,6 +47,55 @@ import simd
         }
     }
 
+    // MARK: Layout
+
+    private static func face(_ hanja: String) throws -> ObjectShapes.Juryeonggu.Face {
+        try #require(shape.faces.first { $0.hanja == hanja }, "\(hanja)")
+    }
+
+    /// Follows from the net in Kim Taehwan (2006), fig. 3. The pairs of hexagons in his text are pairs in
+    /// meaning, not opposite faces.
+    @Test(arguments: [("衆人打鼻", "飮盡大笑"), ("三盞一去", "自唱自飮"), ("有犯空過", "禁聲作舞"), ("空詠詩過", "兩盞則放"),
+                      ("曲臂則盡", "弄面孔過"), ("月鏡一曲", "醜物莫放"), ("自唱怪來晩", "任意請歌")])
+    func oppositeFacesAreThoseOfTheOriginal(one: String, other: String) throws {
+        #expect(try length(Self.face(one).normal + Self.face(other).normal) < 0.001)
+    }
+
+    /// The eight faces around each of the two the others stand on, clockwise from the top of the writing as
+    /// seen from outside. A mirror image has the same opposite faces but fails here.
+    @Test(arguments: [
+        ("衆人打鼻", ["禁聲作舞", "空詠詩過", "三盞一去", "自唱怪來晩", "有犯空過", "月鏡一曲", "自唱自飮", "曲臂則盡"]),
+        ("飮盡大笑", ["有犯空過", "弄面孔過", "三盞一去", "醜物莫放", "禁聲作舞", "任意請歌", "自唱自飮", "兩盞則放"]),
+    ])
+    func theNeighboursAreNotMirrored(middle: String, around: [String]) throws {
+        let middle = try Self.face(middle), right = cross(middle.up, middle.normal)
+        for (i, hanja) in around.enumerated() {
+            let angle = Float(i) * .pi / 4, normal = try Self.face(hanja).normal
+            let direction = normalize(SIMD2(dot(normal, right), dot(normal, middle.up)))
+            #expect(length(direction - SIMD2(sin(angle), cos(angle))) < 0.001, "\(hanja)")
+        }
+    }
+
+    /// As in the photograph of the original, with 曲臂則盡 upright in front.
+    @Test func itLooksLikeThePhotographOfTheOriginal() throws {
+        let front = try Self.face("曲臂則盡"), right = cross(front.up, front.normal)
+        #expect(try dot(Self.face("禁聲作舞").normal, right) > 0.5)
+        #expect(try dot(Self.face("自唱自飮").normal, right) < -0.5)
+        let above = try Self.face("任意請歌")
+        #expect(dot(above.normal, front.up) > 0.5 && dot(above.up, front.normal) > 0.5, "upside down above it")
+    }
+
+    @Test func theWritingStandsOnOneOfTwoFaces() throws {
+        for (base, standing) in [("衆人打鼻", ["三盞一去", "自唱自飮", "空詠詩過", "曲臂則盡", "月鏡一曲", "自唱怪來晩"]),
+                                 ("飮盡大笑", ["有犯空過", "禁聲作舞", "醜物莫放", "任意請歌", "弄面孔過", "兩盞則放"])] {
+            let down = try Self.face(base).normal
+            for face in try standing.map(Self.face) {
+                #expect(abs(dot(face.up, face.normal)) < 0.001)
+                #expect(length(normalize(down - face.normal * dot(down, face.normal)) + face.up) < 0.001, "\(face.hanja)")
+            }
+        }
+    }
+
     // MARK: Shape
 
     @Test func itHasSixSquaresAndEightHexagons() {

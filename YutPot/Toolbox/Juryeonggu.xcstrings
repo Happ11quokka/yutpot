@@ -848,18 +848,18 @@
         }
       }
     },
-    "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리도 앱에서 정한 거예요." : {
+    "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리는 실물의 전개도를 따랐어요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The forfeits in the app are new, so the whole family can join in. Which text is on which face is our choice too."
+            "value" : "The forfeits in the app are new, so the whole family can join in. The old texts sit where they do in a drawing of the original, unfolded."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리도 앱에서 정한 거예요."
+            "value" : "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리는 실물의 전개도를 따랐어요."
           }
         }
       }

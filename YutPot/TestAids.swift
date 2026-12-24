@@ -33,7 +33,6 @@ struct TestAids: ViewModifier {
             // Known only after a layout. The window keeps the insets of the simulator's own screen.
             try? await Task.sleep(for: .seconds(0.2))
             let insets = window.rootViewController?.view.safeAreaInsets ?? .zero
-            NSLog("short screen: window %@ root %@ scene %@", "\(window.safeAreaInsets)", "\(insets)", "\(String(describing: window.windowScene?.statusBarManager?.statusBarFrame))")
             window.rootViewController?.additionalSafeAreaInsets = UIEdgeInsets(top: 20 - insets.top, left: 0, bottom: -insets.bottom, right: 0)
         }
     }

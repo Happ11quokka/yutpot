@@ -4,7 +4,7 @@
 
 **Blocked by:** 10
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] 한 번 던지면 14면 중 하나가 나오고, 많이 던져도 나오지 않는 면이 없다
 - [x] 많이 던졌을 때 각 면이 7.1%에서 3%p 안에 든다

@@ -4,7 +4,7 @@
 
 **Blocked by:** 03, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] 첫 화면에서 도구함으로 가 윷 또는 주사위를 고른다
 - [x] 윷은 2개씩 두 번 던지며 윷놀이와 확률이 같다

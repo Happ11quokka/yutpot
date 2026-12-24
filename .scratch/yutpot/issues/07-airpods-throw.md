@@ -4,7 +4,7 @@
 
 **Blocked by:** 01, 03
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 01에서 AirPods 방식을 쓰지 않기로 하면 이 티켓은 시작하지 말고 범위를 다시 정한다.
 

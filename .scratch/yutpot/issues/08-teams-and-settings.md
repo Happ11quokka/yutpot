@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] 2, 3, 4편으로 한 판을 끝낼 수 있고 편마다 다른 동물을 고른다
 - [x] 말 2개짜리 빠른 판을 할 수 있다

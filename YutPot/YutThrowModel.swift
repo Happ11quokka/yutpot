@@ -26,6 +26,14 @@ final class YutThrowModel {
 
     init() { canShake = motion.isAvailable }
 
+    /// Lays out the first two sticks of a throw that was left half done, so the next pair completes it.
+    func resume(after pair: [YutStick]) {
+        toss = YutToss()
+        toss.add(pair)
+        sticks = pair.map { YutStickObject.make(isMarked: $0.isMarked) }
+        table.lay(sticks, showing: pair.map { $0.isFlatUp ? YutStickObject.flatFace : 1 - YutStickObject.flatFace })
+    }
+
     func start() {
         detector = ThrowDetector(config: .iPhoneShake)
         motion.start { [weak self] in self?.receive($0) }

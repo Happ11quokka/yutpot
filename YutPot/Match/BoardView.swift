@@ -73,14 +73,16 @@ struct BoardView: View {
 
     private func piece(_ stack: Stack, width: CGFloat) -> some View {
         let move = model.moves.first { $0.pieces.contains(stack.id) }
+        let animal = model.animal(of: stack.id.side)
         return Button {
             if let move { model.choose(move) }
         } label: {
-            PieceArt(side: stack.id.side)
+            PieceArt(animal: animal)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
                 .overlay {
                     if stack.count > 1 {
-                        Text(verbatim: "\(stack.count)").font(.system(size: width * 0.055, weight: .bold)).foregroundStyle(.white)
+                        Text(verbatim: "\(stack.count)").font(.system(size: width * 0.055, weight: .bold))
+                            .foregroundStyle(PieceArt.inkColor(on: animal))
                     }
                 }
                 .overlay { if move != nil { ChoiceRing(isChosen: move == model.choice).padding(-4) } }
@@ -88,10 +90,12 @@ struct BoardView: View {
         }
         .disabled(move == nil)
         .buttonStyle(PressableStyle())
-        .accessibilityLabel("\(stack.id.side + 1)편 말 \(stack.count)개")
+        .accessibilityLabel("\(animal.name) 편 말 \(stack.count)개")
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier("piece-\(stack.station.number)")
         .position(point(stack.station, width))
+        // A piece on its way is on top, and must not catch touches while it joins a stack and fades.
+        .allowsHitTesting(model.walk?.pieces.first != stack.id)
         .zIndex(model.walk?.pieces.first == stack.id ? 1 : 0)
     }
 
@@ -109,7 +113,7 @@ struct BoardView: View {
     private func goal(_ move: Match.Move, width: CGFloat) -> some View {
         let isChosen = move == model.choice
         return Button { model.choose(move) } label: {
-            PieceArt(side: model.match.side)
+            PieceArt(animal: model.animal(of: model.match.side))
                 .opacity(isChosen ? 0.65 : 0.25)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
                 .overlay { ChoiceRing(isChosen: isChosen).padding(-4) }

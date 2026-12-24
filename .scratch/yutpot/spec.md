@@ -27,7 +27,7 @@ AirPods를 베개 위로 살짝 던지면 화면 속 나무 윷이 함께 구르
 
 ### AirPods 설정
 10. As a AirPods 사용자, I want AirPods 던지기를 고를 때만 권한과 설정 안내를 보기, so that 쓰지 않는 사람은 방해받지 않는다.
-11. As a AirPods 사용자, I want '자동 귀 감지'를 끄는 이유와 방법을 그림으로 보기, so that 던지는 동안 연결이 끊기지 않는다.
+11. As a AirPods 사용자, I want '자동으로 착용 감지'를 끄는 이유와 방법을 그림으로 보기, so that 던지는 동안 연결이 끊기지 않는다.
 12. As a AirPods 사용자, I want 어느 쪽 이어폰을 던져야 하는지 실시간으로 확인하기, so that 반응 없는 쪽을 던지지 않는다.
 13. As a AirPods 사용자, I want 베개나 이불 위로 낮게 던지라는 안내를 보기, so that AirPods를 망가뜨리지 않는다.
 14. As a 지원되지 않는 AirPods 사용자, I want 그 사실과 흔들기 방식을 안내받기, so that 고장이라고 오해하지 않는다.

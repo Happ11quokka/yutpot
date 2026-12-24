@@ -21,7 +21,7 @@ struct LabView: View {
                         .font(.headline)
                     if let message = lab.message { Text(message).foregroundStyle(.red) }
                 } footer: {
-                    Text("설정 › Bluetooth › AirPods ⓘ 에서 '자동 귀 감지'를 끄고, 베개나 이불 위로 손바닥 높이에서 살살 던지세요.")
+                    Text("설정 › Bluetooth › AirPods ⓘ 에서 '자동으로 착용 감지'를 끄고, 베개나 이불 위로 손바닥 높이에서 살살 던지세요.")
                 }
 
                 Section("실시간") {

@@ -15,6 +15,8 @@ final class YutThrowModel {
     /// The last shake could not be read; say so instead of leaving a silent screen.
     private(set) var missedShake = false
     let canShake: Bool
+    /// False while a throw would mean nothing, such as when a piece has to be moved first.
+    var acceptsThrows = true
 
     @ObservationIgnored let table = ThrowTable()
     @ObservationIgnored private let motion = PhoneMotion()
@@ -53,7 +55,7 @@ final class YutThrowModel {
     private func handle(_ event: ThrowDetector.Event?) {
         // A shake that started while sticks rolled must not throw the next pair.
         switch event {
-        case .launched where phase == .ready:
+        case .launched where phase == .ready && acceptsThrows:
             phase = .shaking
             missedShake = false
         case .thrown(let input) where phase == .shaking:
@@ -67,7 +69,7 @@ final class YutThrowModel {
 
     /// The one way sticks get thrown, whatever asked for it.
     private func makeThrow(_ input: Throw) {
-        guard phase != .rolling else { return }
+        guard phase != .rolling, acceptsThrows else { return }
         if sticks.count == 2 {
             table.setAside(sticks)
         } else {

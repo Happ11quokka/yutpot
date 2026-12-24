@@ -388,7 +388,7 @@ import Testing
     }
 
     /// Ticket 01's recordings through the whole input, including the clock and the side column.
-    @Test(arguments: [("AirPods-20261225-010947", 1), ("AirPods-20261225-011005", 1), ("AirPods-20261225-011035", 4)])
+    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 4)])
     func recordingsGiveOnlyTheRealTosses(name: String, tosses: Int) throws {
         var thrown = 0, missed = 0, longestSilence = 0.0
         input.onEvent = { if case .thrown = $0 { thrown += 1 } else if $0 == .missed { missed += 1 } }

@@ -51,7 +51,7 @@ import ThrowDetection
 
     /// Each of these came down hard after falling or spinning. Nobody wrote down which movements were
     /// meant as tosses; grabbing them from the pillow, which knocks too, must not be among them.
-    @Test(arguments: [("AirPods-20261225-010947", 1), ("AirPods-20261225-011005", 1), ("AirPods-20261225-011035", 4)])
+    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 4)])
     func onlyLandingsInARecordingAreThrows(name: String, tosses: Int) throws {
         let samples = try recording(name)
         #expect(samples.count > 400)
@@ -99,18 +99,19 @@ import ThrowDetection
         case 0.7..<1: (1.2, 5)
         case 1..<1 + falling: (0.3, 8)
         case 1 + falling..<1.04 + falling: (landing, 10)
-        default: (1, 0.1)
+        default: (1, 0.02)
         }
     }
 
     @Test func aLowTossIsAThrow() {
         let r = run(samples(hz: 50) { drop($0, falling: 0.03) }, as: .airPodsToss)
         #expect(r.launched == 1 && r.thrown.count == 1 && r.missed == 0)
+        #expect(r.thrown.first?.peakG == 4 && r.thrown.first?.peakSpin == 10)
     }
 
     /// Turning keeps the sensor's reading up, so this never looks like falling.
     @Test func aSpinningTossIsAThrow() {
-        let r = run(samples(hz: 50) { t in (1..<1.3).contains(t) ? (0.9, 35) : (1.3..<1.34).contains(t) ? (4, 20) : (1, 0.1) }, as: .airPodsToss)
+        let r = run(samples(hz: 50) { t in (1..<1.3).contains(t) ? (0.9, 35) : (1.3..<1.34).contains(t) ? (4, 20) : (1, 0.02) }, as: .airPodsToss)
         #expect(r.launched == 1 && r.thrown.count == 1 && r.missed == 0)
     }
 
@@ -118,6 +119,18 @@ import ThrowDetection
         let r = run(samples(hz: 50) { t in (1..<1.6).contains(t) ? (Int(t * 10) % 2 == 0 ? 2.2 : 0.5, 20) : (1, 0.1) }, as: .airPodsToss)
         #expect(r.launched == 0)
         #expect(run(samples(hz: 50) { drop($0, falling: 0.05, landing: 1.8) }, as: .airPodsToss).launched == 0, "nothing landed")
+    }
+
+    /// They knock together while being picked up, and are then held as still as a hand can.
+    @Test func knockingTogetherInTheHandIsNotAThrow() {
+        let r = run(samples(hz: 50, seconds: 8) { t in
+            switch t {
+            case 1..<2: (Int(t * 25) % 5 == 0 ? 6 : 0.5, 20)
+            case 2..<8: (1.01, 0.2)
+            default: (1, 0.01)
+            }
+        }, as: .airPodsToss)
+        #expect(r.launched == 0)
     }
 
     @Test func grabbingThemFromThePillowIsNotAThrow() {

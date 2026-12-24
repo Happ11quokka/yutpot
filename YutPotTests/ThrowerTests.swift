@@ -89,7 +89,7 @@ import ThrowDetection
         podsRead(1.2, 5, times: 15)
         podsRead(0.3, 8, times: 2)
         podsRead(4, 8, times: 2)
-        podsRead(1, 0.1, times: 10)
+        podsRead(1, 0.02, times: 20)
         #expect(model.phase == .rolling)
         model.stop()
     }

@@ -18,7 +18,7 @@ public struct MotionSample: Equatable, Sendable {
 /// Idle -> moving -> cooldown -> idle, where moving ends as a throw or a miss.
 ///
 /// Something that leaves the hand is thrown when it clearly fell, or when it landed after signs of
-/// flight. The second way is for tosses that spin: the sensor sits off the middle, so spinning alone
+/// flight and then lay still. The second way is for tosses that spin: the sensor sits off the middle, so spinning alone
 /// keeps its reading above free fall. The first way is for landings between two samples.
 public struct ThrowDetector: Sendable {
     /// What counts as a throw for one kind of input.
@@ -41,6 +41,12 @@ public struct ThrowDetector: Sendable {
         public var landsWithin = 0.6
         /// The first knock after lying still is a hand that grabs them.
         public var minHandling = 0.2
+        /// Two of them knock together in the hand as well. What landed then lies stiller than any hand:
+        /// recorded hands kept turning at 0.15 and more, recorded pillows at 0.05 and less.
+        public var lyingSpin = 0.1
+        public var lyingGDelta = 0.05
+        public var lyingHold = 0.2
+        public var liesWithin = 1.0
         public var stillGDelta = 0.12
         public var stillSpin = 0.6
         public var stillHold = 0.35
@@ -77,6 +83,10 @@ public struct ThrowDetector: Sendable {
     private var lastFlightSign: TimeInterval?
     /// The first sign of flight since they lay still.
     private var handledSince: TimeInterval?
+    private var landedAt: TimeInterval?
+    /// The hardest readings since they were picked up, known before anyone can tell it was a toss.
+    private var handling = Throw(peakG: 0, peakSpin: 0)
+    private var lyingSince: TimeInterval?
     /// Has lain still since the last result.
     private var hasRested = true
     private var restingSince: TimeInterval?
@@ -100,7 +110,7 @@ public struct ThrowDetector: Sendable {
 
         let isLaunch = if config.requiresFreeFall {
             // The nanosecond absorbs rounding in the sensor's timestamps.
-            fallingSince.map { s.time - $0 >= config.minFreeFall - 1e-9 } ?? false || isLanding(s)
+            fallingSince.map { s.time - $0 >= config.minFreeFall - 1e-9 } ?? false || liesAfterLanding(s)
         } else {
             s.totalG > config.launchG || s.spin > config.launchSpin || isFalling
         }
@@ -115,7 +125,7 @@ public struct ThrowDetector: Sendable {
             phase = .moving
             startTime = s.time
             endingSince = nil
-            movement = Throw(peakG: s.totalG, peakSpin: s.spin)
+            movement = landedAt == nil ? Throw(peakG: s.totalG, peakSpin: s.spin) : handling
             return .launched
         case .moving:
             movement.peakG = max(movement.peakG, s.totalG)
@@ -135,14 +145,23 @@ public struct ThrowDetector: Sendable {
         }
     }
 
-    private mutating func isLanding(_ s: MotionSample) -> Bool {
+    private mutating func liesAfterLanding(_ s: MotionSample) -> Bool {
         if hasRested, s.totalG >= config.landingG, let sign = lastFlightSign, let start = handledSince,
-           s.time - sign <= config.landsWithin, s.time - start >= config.minHandling { return true }
+           s.time - sign <= config.landsWithin, s.time - start >= config.minHandling { landedAt = s.time }
         if s.totalG <= config.flightG || s.spin >= config.flightSpin {
             lastFlightSign = s.time
-            handledSince = handledSince ?? s.time
+            if handledSince == nil {
+                handledSince = s.time
+                handling = Throw(peakG: 0, peakSpin: 0)
+            }
         }
-        return false
+        handling.peakG = max(handling.peakG, s.totalG)
+        handling.peakSpin = max(handling.peakSpin, s.spin)
+        guard s.spin <= config.lyingSpin, abs(s.totalG - 1) <= config.lyingGDelta else { lyingSince = nil; return false }
+        let since = lyingSince ?? s.time
+        lyingSince = since
+        guard let landedAt, since - landedAt <= config.liesWithin else { return false }
+        return s.time - since >= config.lyingHold - 1e-9
     }
 
     private mutating func noteRest(_ s: MotionSample) {
@@ -163,7 +182,7 @@ public struct ThrowDetector: Sendable {
 
     private mutating func finish(_ event: Event, at time: TimeInterval) -> Event {
         phase = .cooldown
-        lastFlightSign = nil
+        (lastFlightSign, landedAt) = (nil, nil)
         (hasRested, restingSince) = (false, nil)
         cooldownEnd = time + config.cooldown
         return event

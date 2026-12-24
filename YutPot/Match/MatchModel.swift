@@ -22,6 +22,8 @@ final class MatchModel {
     private(set) var isMoving = false
     private(set) var news: News?
     let settings: MatchSettings
+    /// Goes up whenever somebody has to act, so that the screen can let the computer do so.
+    private(set) var step = 0
 
     /// What is on disk. It is ahead of `match` while pieces walk.
     @ObservationIgnored private var saved: SavedMatch
@@ -41,7 +43,17 @@ final class MatchModel {
     func animal(of side: Int) -> Animal { settings.sides[side].animal }
 
     /// What can be done with the chosen result.
-    var moves: [Match.Move] { isMoving ? [] : match.legalMoves.filter { $0.result == result } }
+    var moves: [Match.Move] {
+        if isMoving { return [] }
+        // Of the computer's moves only the one it picked is worth showing.
+        if isComputerTurn { return choice.map { [$0] } ?? [] }
+        return match.legalMoves.filter { $0.result == result }
+    }
+
+    var isComputerTurn: Bool {
+        if case .over = match.phase { return false }
+        return settings.sides[match.side].isComputer
+    }
 
     // MARK: Players' actions
 
@@ -66,18 +78,63 @@ final class MatchModel {
     }
 
     func use(_ result: YutResult) {
-        guard !isMoving else { return }
+        guard !isMoving, !isComputerTurn else { return }
         self.result = result
         choice = moves.count == 1 ? moves[0] : nil
     }
 
     func choose(_ move: Match.Move) {
-        guard !isMoving else { return }
+        guard !isMoving, !isComputerTurn else { return }
         choice = move
     }
 
     func confirm() {
-        guard let move = choice, !isMoving else { return }
+        guard let move = choice, !isMoving, !isComputerTurn else { return }
+        play(move)
+    }
+
+    func restart() {
+        saved = records.begin(settings)
+        match = saved.match
+        GameFeedback.shared.newMatch()
+        news = nil
+        withAnimation { isBoardOpen = false }
+        prepareNextStep()
+    }
+
+    // MARK: The computer's turn
+
+    /// Makes one throw or one move, slowly enough to follow. Does nothing on a person's turn.
+    /// Can be cancelled and called again at any point.
+    func takeComputerStep() async {
+        guard isComputerTurn else { return }
+        do {
+            if match.phase == .throwing {
+                repeat {
+                    try await pause(1)
+                    throwing.throwForComputer()
+                    while throwing.phase == .rolling { try await Task.sleep(for: .seconds(0.05)) }
+                } while throwing.toss.sticks.count == 2
+            } else if !isMoving {
+                let move = ComputerPlayer.move(in: match)
+                result = move.result
+                while !isBoardOpen { try await Task.sleep(for: .seconds(0.05)) }
+                try await pause(0.8)
+                withAnimation { choice = move }
+                try await pause(1.4)
+                play(move)
+            }
+        } catch {} // Cancelled.
+    }
+
+    /// Time to look. With Reduce Motion there is less to follow, so it is shorter.
+    private func pause(_ seconds: Double) async throws {
+        try await Task.sleep(for: .seconds(UIAccessibility.isReduceMotionEnabled ? seconds * 0.6 : seconds))
+    }
+
+    // MARK: Private
+
+    private func play(_ move: Match.Move) {
         isMoving = true
         choice = nil
         var next = match
@@ -107,17 +164,6 @@ final class MatchModel {
         }
     }
 
-    func restart() {
-        saved = records.begin(settings)
-        match = saved.match
-        GameFeedback.shared.newMatch()
-        news = nil
-        withAnimation { isBoardOpen = false }
-        prepareNextStep()
-    }
-
-    // MARK: Private
-
     private func save(_ match: Match, firstPair: [YutStick] = []) {
         saved.match = match
         saved.firstPair = firstPair
@@ -125,8 +171,10 @@ final class MatchModel {
     }
 
     private func prepareNextStep() {
-        throwing.acceptsThrows = match.phase == .throwing
-        if let next = match.legalMoves.first?.result { use(next) } else { (result, choice) = (nil, nil) }
+        throwing.acceptsThrows = match.phase == .throwing && !isComputerTurn
+        step += 1
+        // The computer picks both itself, in `takeComputerStep`.
+        if !isComputerTurn, let next = match.legalMoves.first?.result { use(next) } else { (result, choice) = (nil, nil) }
     }
 }
 
@@ -145,7 +193,7 @@ extension Animal {
 extension SavedMatch {
     /// The match after the results in `-playResults "geol backDo gae"`, always playing the first
     /// legal move, so that tests and screenshots can start late in a match. Results after a "|"
-    /// are left to be used on the screen. `-sides 3 -pieces 2 -noBackDo YES` change the settings.
+    /// are left to be used on the screen. `-sides 3 -pieces 2 -noBackDo YES -computerSides "0 1"` change the settings.
     /// Nil without `-playResults`.
     static var staged: SavedMatch? {
         let defaults = UserDefaults.standard
@@ -154,6 +202,7 @@ extension SavedMatch {
         if defaults.integer(forKey: "sides") > 0 { settings.sideCount = defaults.integer(forKey: "sides") }
         if defaults.integer(forKey: "pieces") > 0 { settings.piecesPerSide = defaults.integer(forKey: "pieces") }
         settings.usesBackDo = !defaults.bool(forKey: "noBackDo")
+        for side in (defaults.string(forKey: "computerSides") ?? "").split(separator: " ") { settings.setComputer(true, ofSide: Int(side)!) }
         var match = Match(settings)
         for (i, part) in script.split(separator: "|", omittingEmptySubsequences: false).enumerated() {
             for name in part.split(separator: " ") {

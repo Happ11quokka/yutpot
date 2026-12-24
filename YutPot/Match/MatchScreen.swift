@@ -32,6 +32,7 @@ struct MatchScreen: View {
         .navigationBarBackButtonHidden(isOver)
         .sheet(isPresented: $showsSettings) { SettingsScreen() }
         .onChange(of: model.throwing.toss) { _, toss in model.update(with: toss) }
+        .task(id: model.step) { await model.takeComputerStep() }
         .onDisappear(perform: model.throwing.stop)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -42,6 +43,7 @@ struct MatchScreen: View {
     // MARK: Words
 
     private var caption: ThrowCaption {
+        if model.isComputerTurn { return computerCaption }
         let side = model.animal(of: model.match.side).name
         switch model.match.phase {
         case .over:
@@ -58,6 +60,21 @@ struct MatchScreen: View {
             case nil: return ThrowCaption(title: model.match.unused.last?.name, detail: "\(side) 편이 한 번 더 던지세요")
             }
         }
+    }
+
+    private var computerCaption: ThrowCaption {
+        guard model.match.phase == .throwing else {
+            return ThrowCaption(title: model.result?.name, detail: model.isMoving ? "컴퓨터가 옮기는 중" : "컴퓨터가 고르는 중")
+        }
+        let again: LocalizedStringKey = "컴퓨터가 한 번 더 던져요"
+        var caption = switch model.news {
+        case .captured: ThrowCaption(title: "잡았어요!", detail: again)
+        case .passed: ThrowCaption(title: YutResult.backDo.name, detail: "움직일 말이 없어요. 컴퓨터가 던져요")
+        case nil where model.match.unused.isEmpty: ThrowCaption(title: "\(model.animal(of: model.match.side).name) 편 차례", detail: "컴퓨터가 던져요")
+        case nil: ThrowCaption(title: model.match.unused.last?.name, detail: again)
+        }
+        caption.secondPair = again
+        return caption
     }
 
     // MARK: Board and sides
@@ -79,6 +96,8 @@ struct MatchScreen: View {
             }
             if isOpen { actionButton }
         }
+        // People can watch the computer's turn but not take it.
+        .disabled(model.isComputerTurn)
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .frame(maxWidth: .infinity)
@@ -153,7 +172,11 @@ private struct SideTray: View {
         HStack(spacing: 0) {
             badge {
                 AnimalBadge(animal: model.animal(of: side)).frame(width: 24, height: 24)
-                Text(model.animal(of: side).name).font(isOpen ? .caption2 : .subheadline).bold().lineLimit(1).minimumScaleFactor(0.5)
+                HStack(spacing: 2) {
+                    Text(model.animal(of: side).name).bold().lineLimit(1).minimumScaleFactor(0.5)
+                    if model.settings.sides[side].isComputer { ComputerMark() }
+                }
+                .font(isOpen ? .caption2 : .subheadline)
             }
             Spacer(minLength: 0)
             counter("대기 \(model.match.waitingCount(of: side))", move: moves.first { $0.from == nil }, id: "waiting-\(side)")

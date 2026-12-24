@@ -62,7 +62,7 @@ final class ComputerFlowTests: XCTestCase {
     @MainActor func testTheComputersChoiceIsShownBeforeItMoves() {
         // Side 0 is on 1 and side 1 on 3, which the gae reaches.
         let app = launch(["-playResults", "do geol | yut gae", "-computerSides", "0 1"])
-        let sentBack = NSPredicate(format: "label == '대기 4'")
+        let sentBack = NSPredicate(format: "label == '까치 편 대기 4'")
         wait(for: [expectation(for: sentBack, evaluatedWith: app.buttons["waiting-1"])], timeout: 20)
         attach(app, "captured")
 
@@ -88,7 +88,7 @@ final class ComputerFlowTests: XCTestCase {
         XCTAssertTrue(restart.waitForExistence(timeout: 180))
         attach(app, "won")
         restart.tap()
-        wait(for: [expectation(for: NSPredicate(format: "label == '대기 3'"), evaluatedWith: app.buttons["waiting-0"])], timeout: 90)
+        wait(for: [expectation(for: NSPredicate(format: "label == '호랑이 편 대기 3'"), evaluatedWith: app.buttons["waiting-0"])], timeout: 90)
         attach(app, "next match")
     }
 

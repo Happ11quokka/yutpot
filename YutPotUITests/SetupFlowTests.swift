@@ -55,8 +55,8 @@ final class SetupFlowTests: XCTestCase {
         waitUntil(status, "label == '윷'")
         XCTAssertEqual(app.staticTexts["detail"].label, "까치 편이 한 번 더 던지세요")
         XCTAssertTrue(app.buttons["throw"].isEnabled)
-        XCTAssertEqual(app.buttons["waiting-0"].label, "대기 4")
-        XCTAssertEqual(app.buttons["waiting-1"].label, "대기 3")
+        XCTAssertEqual(app.buttons["waiting-0"].label, "호랑이 편 대기 4")
+        XCTAssertEqual(app.buttons["waiting-1"].label, "까치 편 대기 3")
         attach(app, "owed throw after")
     }
 
@@ -82,7 +82,7 @@ final class SetupFlowTests: XCTestCase {
 
         let status = app.staticTexts["status"], button = app.buttons["throw"]
         waitUntil(status, "label == '거북 편 차례'")
-        for side in 0..<4 { XCTAssertEqual(app.buttons["waiting-\(side)"].label, "대기 2") }
+        for side in 0..<4 { XCTAssertTrue(app.buttons["waiting-\(side)"].label.hasSuffix("대기 2")) }
         attach(app, "2 four sides playing")
         button.tap()
         waitUntil(button, "isEnabled == true")

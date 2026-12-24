@@ -5,7 +5,8 @@ import XCTest
 /// can be pressed can be reached, and what Apple's accessibility audit finds.
 final class EveryScreenTests: XCTestCase {
     private static let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-    private static let shortScreen = ["-shortScreen", "YES"]
+    /// Also without sound, music and haptics: the way through has to be the same.
+    private static let shortScreen = ["-shortScreen", "YES", "-sound", "NO", "-music", "NO", "-haptics", "NO"]
 
     override func setUp() { continueAfterFailure = true }
 

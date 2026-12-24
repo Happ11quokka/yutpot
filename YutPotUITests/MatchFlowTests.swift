@@ -70,7 +70,7 @@ final class MatchFlowTests: XCTestCase {
         app.buttons["confirm"].tap()
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5), "a capture earns a throw")
         XCTAssertEqual(app.staticTexts["status"].label, "잡았어요!")
-        XCTAssertEqual(app.buttons["waiting-0"].label, "대기 4")
+        XCTAssertEqual(app.buttons["waiting-0"].label, "호랑이 편 대기 4")
         attach(app, "captured")
 
         app = launch(after: toStart + "| geol")
@@ -78,7 +78,7 @@ final class MatchFlowTests: XCTestCase {
         attach(app, "finishing")
         app.buttons["confirm"].tap()
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons["finish-0"].label, "나기 1")
+        XCTAssertEqual(app.buttons["finish-0"].label, "호랑이 편 나기 1")
     }
 
     // MARK: Helpers

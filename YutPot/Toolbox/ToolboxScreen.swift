@@ -22,14 +22,14 @@ struct ToolboxScreen: View {
     var body: some View {
         NavigationStack {
             TableWithPanel { screen(lift: $0) } panel: { panel }
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-            .navigationTitle(Text(ToolboxText.title))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) { toolPicker }
-            }
-            .settingsButton()
-            .sheet(item: $guide) { $0 }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+                .navigationTitle(Text(ToolboxText.title))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) { toolPicker }
+                }
+                .settingsButton()
+                .sheet(item: $guide) { $0 }
         }
         .onChange(of: tool) { UserDefaults.standard.set(tool.rawValue, forKey: "tool") }
         .onChange(of: models.yut.toss.result) { _, result in
@@ -60,7 +60,10 @@ struct ToolboxScreen: View {
                 .overlay(alignment: .top) { if showsDice { DiceResult(values: models.dice.values, title: models.dice.title) } }
         case .juryeonggu:
             ThrowScreen(model: models.juryeonggu, caption: ThrowCaption(isShown: !showsForfeit), lift: lift, hasCompactInput: true)
-                .overlay(alignment: .top) { if showsForfeit, let face = models.juryeonggu.face { ForfeitCard(face: face) } }
+                .overlay(alignment: .top) {
+                    // Above the button.
+                    if showsForfeit, let face = models.juryeonggu.face { ForfeitCard(face: face).padding(.bottom, 100) }
+                }
         }
     }
 
@@ -100,6 +103,7 @@ struct ToolboxScreen: View {
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 8)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onPaper(bleeding: [.horizontal, .bottom])
     }
 
@@ -170,6 +174,7 @@ private struct DiceResult: View {
                 .accessibilityIdentifier("values")
             }
         }
+        .besideOthers()
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
         .onPaper()

@@ -93,6 +93,7 @@ struct FortuneScreen: View {
         .padding(.top, 12)
         .padding(.bottom, 8)
         .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onPaper(bleeding: [.horizontal, .bottom])
     }
 }
@@ -102,6 +103,7 @@ private struct PastFortunes: View {
     let history: FortuneHistory
     @State private var isAsking = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         NavigationStack {
@@ -112,9 +114,10 @@ private struct PastFortunes: View {
                             NavigationLink(value: record) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(FortuneText.line(record.fortune)).font(.headline)
-                                    HStack {
+                                    let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+                                    layout {
                                         FortuneText.tosses(record.fortune)
-                                        Spacer()
+                                        if !textSize.isAccessibilitySize { Spacer() }
                                         Text(record.date, format: .dateTime.month().day().hour().minute())
                                     }
                                     .font(.subheadline)

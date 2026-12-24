@@ -12,7 +12,7 @@ enum ToolboxText {
         switch tool {
         case .yut: Text("윷", table: "Toolbox")
         case .dice: Text("주사위", table: "Toolbox")
-        case .juryeonggu: JuryeongguText.name
+        case .juryeonggu: Text("tool.juryeonggu", defaultValue: "주령구", table: "Toolbox")
         }
     }
 

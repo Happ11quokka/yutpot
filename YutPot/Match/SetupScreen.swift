@@ -147,15 +147,17 @@ private struct SideRow: View {
 /// Whose turn it is and how far everybody got.
 private struct MatchSummary: View {
     let saved: SavedMatch
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("\(saved.settings.sides[saved.match.side].animal.name) 편 차례").font(.headline)
-            HStack(spacing: 16) {
+            let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 16))
+            layout {
                 ForEach(saved.match.sides, id: \.self) { side in
                     HStack(spacing: 6) {
                         AnimalBadge(animal: saved.settings.sides[side].animal).frame(width: 28, height: 28)
-                        Text(verbatim: "\(saved.match.finishedCount(of: side))/\(saved.match.piecesPerSide)").monospacedDigit()
+                        Text(verbatim: "\(saved.match.finishedCount(of: side))/\(saved.match.piecesPerSide)").monospacedDigit().lineLimit(1)
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(saved.settings.sides[side].animal.name) 편 나기 \(saved.match.finishedCount(of: side))")

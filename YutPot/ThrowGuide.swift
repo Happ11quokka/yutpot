@@ -98,6 +98,7 @@ struct ThrowGuide: View {
                 Button { withMotion { step = next ?? step } } label: { Text(ThrowInputText.next).frame(maxWidth: .infinity) }
                     .modifier(Prominent(isOn: isDone(step)))
                     .controlSize(.extraLarge)
+                    .besideOthers()
                     .padding(.horizontal)
                     .opacity(next == nil ? 0 : 1)
                     .disabled(next == nil)
@@ -125,6 +126,7 @@ struct ThrowGuide: View {
             Button { dismiss() } label: { Text(ThrowInputText.start).frame(maxWidth: .infinity) }
                 .prominentStyle()
                 .controlSize(.extraLarge)
+                .besideOthers()
                 .padding(.horizontal)
                 .accessibilityIdentifier("guide start")
         }
@@ -160,6 +162,7 @@ private struct GuidePage<Picture: View, Status: View>: View {
     let title: LocalizedStringResource, line: LocalizedStringResource
     /// Pages beside the one on the screen exist too, and must stay quiet.
     let isShown: Bool
+    @Environment(\.dynamicTypeSize) private var textSize
     @ViewBuilder let picture: Picture
     @ViewBuilder let status: Status
 
@@ -167,7 +170,7 @@ private struct GuidePage<Picture: View, Status: View>: View {
         ScrollView {
             VStack(spacing: 16) {
                 // Leaves room for the words and the button that goes on, also on a short iPhone.
-                picture.containerRelativeFrame(.vertical, alignment: .center) { height, _ in min(height * 0.46, 370) }
+                picture.containerRelativeFrame(.vertical, alignment: .center) { height, _ in max(170, min(height * (textSize.isAccessibilitySize ? 0.3 : 0.46), 370)) }
                 Text(title).font(.title.bold()).accessibilityAddTraits(.isHeader)
                 Text(line).font(.body).foregroundStyle(.secondary)
                 status.padding(.top, 8)
@@ -336,6 +339,9 @@ private struct SidePicture: View {
                 } animation: { _ in .easeInOut(duration: 0.12) }
             Label { Text(name) } icon: { Image(systemName: sends ? "checkmark.circle.fill" : "circle") }
                 .font(.headline)
+                .besideOthers()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .foregroundStyle(sends ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                 .accessibilityAddTraits(sends ? .isSelected : [])
         }

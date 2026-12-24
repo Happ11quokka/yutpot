@@ -19,7 +19,7 @@ struct FortuneResult: View {
         }
         .background { FortunePaper().ignoresSafeArea() }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            HStack(spacing: 12) {
+            ButtonRow {
                 if let again {
                     Button(action: again) { Text(FortuneText.again).frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered)
@@ -35,6 +35,7 @@ struct FortuneResult: View {
                 }
             }
             .controlSize(.extraLarge)
+            .besideOthers()
             .padding(.horizontal)
             .padding(.vertical, 12)
             .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)

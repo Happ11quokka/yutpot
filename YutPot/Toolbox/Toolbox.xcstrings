@@ -17,6 +17,22 @@
         }
       }
     },
+    "tool.juryeonggu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forfeits"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주령구"
+          }
+        }
+      }
+    },
     "던진 결과가 여기에 남아요" : {
       "localizations" : {
         "en" : {

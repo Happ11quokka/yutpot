@@ -60,7 +60,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, %2$lld waiting"
+            "value" : "%1$@, %2$lld ready"
           }
         },
         "ko" : {
@@ -178,7 +178,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@pieces@ from %1$@ home."
+            "value" : "%#@pieces@ home from %1$@."
           },
           "substitutions" : {
             "pieces" : {
@@ -545,7 +545,6 @@
       }
     },
     "side.number.spoken" : {
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -758,7 +757,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting %lld"
+            "value" : "Ready %lld"
           }
         },
         "ko" : {
@@ -1198,7 +1197,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Land on another team’s piece to capture it. It goes back to waiting, and you throw again."
+            "value" : "Land on another team’s piece to capture it. It leaves the board to start over, and you throw again."
           }
         },
         "ko" : {

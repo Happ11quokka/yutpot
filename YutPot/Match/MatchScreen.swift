@@ -6,10 +6,17 @@ import YutnoriRules
 struct MatchScreen: View {
     let model: MatchModel
 
+    @AccessibilityFocusState private var focus: GameFocus?
+    /// Of the words above the board.
+    @State private var statusHeight: CGFloat = 0
+
     var body: some View {
         GeometryReader { geometry in
-            ThrowScreen(model: model.throwing, caption: caption)
-                .safeAreaInset(edge: .bottom, spacing: 0) { panel(in: geometry.size) }
+            ThrowScreen(model: model.throwing, caption: caption, statusHeight: $statusHeight, focus: $focus)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    // What the words leave. The torn edge of the paper reaches a little further up.
+                    AtMost(height: geometry.size.height - statusHeight - 12) { panel }
+                }
         }
         .overlay {
             if case .over(let winner) = model.match.phase {
@@ -23,12 +30,30 @@ struct MatchScreen: View {
         .navigationBarBackButtonHidden(isOver)
         .onChange(of: model.throwing.toss) { _, toss in model.update(with: toss) }
         .task(id: model.step) { await model.takeComputerStep() }
+        .task(id: focusTrigger) {
+            // After the board has grown or shrunk.
+            guard (try? await Task.sleep(for: .seconds(0.5))) != nil, let target = focusTarget else { return }
+            focus = target
+        }
         .onDisappear(perform: model.throwing.stop)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
     }
 
     private var isOver: Bool { if case .over = model.match.phase { true } else { false } }
+
+    // MARK: VoiceOver
+
+    /// Whenever the turn goes on, but not while people look around or change their minds.
+    private var focusTrigger: [Int] { [model.step, model.isBoardOpen ? 1 : 0] }
+
+    /// What to do next, or while there is nothing to do, the words that tell what happens.
+    private var focusTarget: GameFocus? {
+        if isOver { return nil }
+        if model.isComputerTurn || model.isMoving { return .status }
+        if model.match.phase == .throwing { return model.isBoardOpen ? .status : .throwButton }
+        return !model.isBoardOpen ? .status : model.choice == nil ? .piece : .confirm
+    }
 
     // MARK: Words
 
@@ -57,7 +82,7 @@ struct MatchScreen: View {
         let side = model.animal(of: model.match.side).name
         guard model.match.phase == .throwing else {
             // Said once, when it is clear what it does.
-            let spoken = model.choice.map { "\(side). \(String(localized: $0.result.titleInMatch)). \(model.words(for: $0))" }
+            let spoken = model.choice.map { "\(String(localized: "\(side) 편")). \(String(localized: $0.result.titleInMatch)). \(model.words(for: $0))" }
             let detail: LocalizedStringResource = model.isMoving ? "컴퓨터가 옮기는 중" : "컴퓨터가 고르는 중"
             return ThrowCaption(title: model.result?.titleInMatch, detail: detail, spoken: spoken ?? "")
         }
@@ -75,17 +100,17 @@ struct MatchScreen: View {
 
     // MARK: Board and sides
 
-    private func panel(in size: CGSize) -> some View {
+    private var panel: some View {
         let isOpen = model.isBoardOpen
         let trays = TrayLayout(columns: isOpen ? 2 : 1, spacing: isOpen ? 6 : 2, minHeight: isOpen ? 0 : Self.smallBoard)
-        // Leaves room for the words above and the controls below, also on the smallest screen.
-        let reserved: CGFloat = model.match.sides.count > 2 ? 350 : 300
-        let boardWidth = isOpen ? min(size.width - 32, size.height - reserved) : Self.smallBoard
         let layout = isOpen ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
         return VStack(spacing: 12) {
             if isOpen, unusedResults.count > 1 { resultPicker }
             layout {
-                BoardView(model: model).frame(width: boardWidth, height: boardWidth)
+                // Takes whatever height the rest leaves.
+                BoardView(model: model, focus: $focus)
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(width: isOpen ? nil : Self.smallBoard, height: isOpen ? nil : Self.smallBoard)
                 trays {
                     ForEach(model.match.sides, id: \.self) { SideTray(model: model, side: $0) }
                 }
@@ -98,6 +123,7 @@ struct MatchScreen: View {
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .frame(maxWidth: .infinity)
+        .besideOthers()
         .onPaper(bleeding: [.horizontal, .bottom])
     }
 
@@ -124,6 +150,7 @@ struct MatchScreen: View {
             .controlSize(.extraLarge)
             .disabled(model.choice == nil)
             .accessibilityIdentifier("confirm")
+            .accessibilityFocused($focus, equals: .confirm)
     }
 }
 
@@ -198,8 +225,12 @@ private struct SideTray: View {
         .frame(maxWidth: .infinity, maxHeight: isOpen ? nil : .infinity)
         .background(isTurn ? AnyShapeStyle(.tint.opacity(0.18)) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 12))
         .overlay { if isTurn { RoundedRectangle(cornerRadius: 12).strokeBorder(.tint, lineWidth: 1.5) } }
-        // The board beside it needs its room.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        // The board needs its room. Holding a finger on a tray shows it large.
+        .dynamicTypeSize(...(isOpen ? DynamicTypeSize.xLarge : .xxxLarge))
+        .accessibilityShowsLargeContentViewer {
+            Text("\(name) 편")
+            Text(verbatim: "\(String(localized: "대기 \(model.match.waitingCount(of: side))")) · \(String(localized: "나기 \(model.match.finishedCount(of: side))"))")
+        }
         .geometryGroup()
     }
 

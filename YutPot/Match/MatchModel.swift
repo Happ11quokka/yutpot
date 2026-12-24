@@ -96,6 +96,7 @@ final class MatchModel {
     func restart() {
         saved = records.begin(settings)
         match = saved.match
+        GameFeedback.shared.newMatch()
         news = nil
         withAnimation { isBoardOpen = false }
         prepareNextStep()
@@ -151,6 +152,7 @@ final class MatchModel {
                 walk = nil
             }
             let lostResults = before.unused.count > 1 && match.side != before.side
+            GameFeedback.shared.play(match.phase == .over(winner: before.side) ? .win : move.captured.isEmpty ? .piecePlaced : .capture)
             news = !move.captured.isEmpty ? .captured : lostResults ? .passed : nil
             if match.phase == .throwing {
                 // Let the players see where everything ended up.

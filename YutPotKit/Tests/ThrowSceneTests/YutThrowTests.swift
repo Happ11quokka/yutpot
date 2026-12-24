@@ -25,11 +25,13 @@ import simd
             return nil
         }
         func pair() -> [ThrownObject] {
-            [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: true)]
+            ThrowLab.yutSticks(2)
         }
     }
 
-    private func flatPointsUp(_ stick: ThrownObject) -> Bool { stick.entity.orientation.act([0, 1, 0]).y > 0 }
+    private func flatPointsUp(_ stick: ThrownObject) -> Bool {
+        stick.entity.orientation.act(ThrowLab.shapes.yutStick.flatNormal).y > 0
+    }
 
     @Test func theResultIsHowTheSticksLie() throws {
         let stage = try Stage()
@@ -62,18 +64,63 @@ import simd
         }
         #expect(try stage.settle() != nil)
         #expect(stage.table.nudges > 0)
-        #expect(sticks.allSatisfy { $0.entity.position.y < 0.025 }, "both lie on the floor")
+        #expect(sticks.allSatisfy { $0.entity.position.y < 0.03 }, "both lie on the floor")
     }
 
-    @Test func aStickOnEndFallsAgain() throws {
-        let stage = try Stage(), stick = YutStickObject.make(isMarked: false)
+    @Test func aStickOnEndDoesNotStayThere() throws {
+        let stage = try Stage(), stick = ThrowLab.yutSticks(1)[0]
         stage.table.throwObjects([stick], with: .button)
-        stick.entity.position = [0, YutStickObject.length / 2 + 0.001, 0]
+        stick.entity.position = [0, ThrowLab.shapes.yutStick.size.x * YutStickObject.scale.x / 2 + 0.001, 0]
         stick.entity.orientation = simd_quatf(angle: .pi / 2, axis: [0, 0, 1])
         stick.entity.components.set(PhysicsMotionComponent())
         #expect(try stage.settle() != nil)
-        #expect(stage.table.nudges > 0)
-        #expect(stick.entity.position.y < 0.025)
+        #expect(stick.entity.position.y < 0.03)
+    }
+
+    /// What people see and what the physics reads must be the same thing.
+    @Test(arguments: ["yut-stick", "yut-stick-back"])
+    func theModelMatchesItsCollisionShape(name: String) async throws {
+        let shape = ThrowLab.shapes.yutStick
+        let model = try await Entity(contentsOf: ThrowLab.models.appending(path: name + ".usdz"))
+        let seen = model.visualBounds(relativeTo: nil)
+        let low = shape.collisionPoints.reduce(shape.collisionPoints[0], min), high = shape.collisionPoints.reduce(shape.collisionPoints[0], max)
+        #expect(length(seen.min - low) < 0.001 && length(seen.max - high) < 0.001)
+        // The flat side is where the shape says: far more of the surface lies on that plane than on the opposite one.
+        let points = vertices(of: model)
+        let onFlat = points.count { abs(dot($0, shape.flatNormal) - shape.size.y / 2) < 0.0003 }
+        let onRound = points.count { abs(dot($0, shape.roundNormal) - shape.size.y / 2) < 0.0003 }
+        #expect(onFlat > 5 * onRound, "\(onFlat) points on the flat side, \(onRound) on the round")
+    }
+
+    private func vertices(of entity: Entity) -> [SIMD3<Float>] {
+        let own = (entity.components[ModelComponent.self]?.mesh.contents.models).map { $0.flatMap(\.parts).flatMap { $0.positions.elements } } ?? []
+        let transform = entity.transformMatrix(relativeTo: nil)
+        return own.map { let p = transform * SIMD4($0, 1); return [p.x, p.y, p.z] } + entity.children.flatMap(vertices)
+    }
+
+    @Test func impactsComeFromTheSimulation() throws {
+        let stage = try Stage(), stick = ThrowLab.yutSticks(1)[0]
+        var heard: [(time: Double, impact: Impact)] = [], time = 0.0
+        stage.table.onImpact = { heard.append((time, $0)) }
+        func drop(from height: Float) throws -> Impact {
+            heard = []
+            time = 0
+            stage.table.throwObjects([stick], with: .button)
+            stick.entity.position = [0, height, 0]
+            stick.entity.components.set(PhysicsMotionComponent())
+            while time < 4, stage.table.update(deltaTime: 1.0 / 60) == nil {
+                try stage.renderer.update(1.0 / 60)
+                time += 1.0 / 60
+            }
+            #expect(!heard.isEmpty && heard.count < 12, "a few knocks, not one for every step")
+            // Falling from h takes sqrt(2h/g); the stick on edge reaches 3 cm below its centre.
+            let fall = Double(sqrt(2 * (height - 0.03) / 9.81))
+            #expect(abs(heard[0].time - fall) < 0.05, "heard at \(heard[0].time), landed at \(fall)")
+            #expect(heard.allSatisfy { $0.impact.kind == .floor })
+            return heard[0].impact
+        }
+        let low = try drop(from: 0.1), high = try drop(from: 0.6)
+        #expect(high.strength > low.strength * 1.5)
     }
 
     @Test func setAsideSticksKeepTheirFaces() throws {
@@ -84,20 +131,18 @@ import simd
         stage.table.setAside(sticks)
         for _ in 0..<60 { try stage.renderer.update(1.0 / 60) }
         #expect(sticks.map(flatPointsUp) == before)
-        for corner in sticks.flatMap({ $0.corners(relativeTo: stage.table.root) }) {
+        for corner in sticks.flatMap({ $0.outline(relativeTo: stage.table.root) }) {
             let p = ThrowView.project(corner)
             #expect(abs(p.x) < 1 && p.y > ThrowView.playArea.top && p.y < 1.3)
         }
     }
 
     @Test func nothingLeavesThePicture() throws {
-        let report = try ThrowLab.run(Self.hard, throws: 300, seed: 7, tracksReach: true) {
-            [YutStickObject.make(isMarked: false, model: Entity()), YutStickObject.make(isMarked: true, model: Entity())]
-        }
+        let report = try ThrowLab.run(Self.hard, throws: 300, seed: 7, tracksReach: true, make: { ThrowLab.yutSticks(2) })
         #expect(report.faces.count == 300, "every throw comes to rest")
-        #expect(report.reach.x <= 1)
+        #expect(report.reach.x <= 1, "\(report.reach)")
         // The shortest iPhone shows ±1.78; the rest is for the result and the button.
-        #expect(report.reach.y > -1.1 && report.reach.z < 0.85)
+        #expect(report.reach.y > -0.95 && report.reach.z < 0.95, "\(report.reach)")
     }
 
     /// 1500 tosses put the sampling error at about 1.2 points, well inside the 3 allowed.

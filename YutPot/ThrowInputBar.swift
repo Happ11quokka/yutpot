@@ -1,14 +1,41 @@
 import SwiftUI
 import ThrowDetection
 
-/// What people throw with, and what is wrong with it. Put it on any screen that throws;
-/// it opens the guide, where the input is chosen.
+/// What people throw with. Put it in the bar at the top of any screen that throws, where it
+/// covers no sticks. It opens the guide, where the input is chosen.
+struct ThrowInputButton: View {
+    let input: ThrowInput
+    @State private var showsGuide = false
+
+    var body: some View {
+        Button { showsGuide = true } label: {
+            HStack {
+                if input.kind == .airPods, input.airPods.status == .waiting {
+                    ProgressView()
+                } else {
+                    Image(systemName: input.kind == .shake ? "iphone.radiowaves.left.and.right" : "airpods")
+                }
+                Text(ThrowInputText.current(input))
+                Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 8)
+            .frame(minHeight: 32)
+        }
+        .floatingButtonStyle()
+        .accessibilityLabel(Text(ThrowInputText.how))
+        .accessibilityValue(Text(ThrowInputText.current(input)))
+        .accessibilityIdentifier("input")
+        .sheet(isPresented: $showsGuide) { ThrowGuide(input: input) }
+    }
+}
+
+/// What is wrong with the AirPods, and the ways out. Empty while they work.
 struct ThrowInputBar: View {
     let input: ThrowInput
     @State private var showsGuide = false
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack {
             if input.kind == .airPods, let trouble = ThrowInputText.trouble(input.airPods.status) {
                 VStack(spacing: 12) {
                     Text(trouble)
@@ -25,23 +52,6 @@ struct ThrowInputBar: View {
                 .frame(maxWidth: .infinity)
                 .background(.regularMaterial, in: .rect(cornerRadius: 20))
             }
-            Button { showsGuide = true } label: {
-                HStack {
-                    if input.kind == .airPods, input.airPods.status == .waiting {
-                        ProgressView()
-                    } else {
-                        Image(systemName: input.kind == .shake ? "iphone.radiowaves.left.and.right" : "airpods")
-                    }
-                    Text(ThrowInputText.current(input))
-                    Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 16)
-                .frame(minHeight: 44)
-                .background(.regularMaterial, in: .capsule)
-            }
-            .accessibilityLabel(Text(ThrowInputText.how))
-            .accessibilityValue(Text(ThrowInputText.current(input)))
-            .accessibilityIdentifier("input")
         }
         .sheet(isPresented: $showsGuide) { ThrowGuide(input: input) }
     }
@@ -53,5 +63,16 @@ struct ThrowInputBar: View {
         Button { input.select(.shake) } label: { Text(ThrowInputText.useShake) }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("use shake")
+    }
+}
+
+private extension View {
+    /// The system's own look for a button that floats over content.
+    @ViewBuilder func floatingButtonStyle() -> some View {
+        if #available(iOS 26, *) {
+            buttonStyle(.glass).tint(.primary)
+        } else {
+            buttonStyle(.bordered).background(.regularMaterial, in: .capsule).buttonBorderShape(.capsule).tint(.primary)
+        }
     }
 }

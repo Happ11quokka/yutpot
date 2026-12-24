@@ -10,7 +10,7 @@ enum BoardLayout {
         [5, 20, 21, 22, 23, 24, 15], [10, 25, 26, 22, 27, 28, 0],
     ]
     private static let corners: [Station: CGPoint] = {
-        let near = 0.09, far = 0.91
+        let near = 0.09, far = 0.90
         return [0: CGPoint(x: far, y: far), 5: CGPoint(x: far, y: near), 10: CGPoint(x: near, y: near), 15: CGPoint(x: near, y: far)]
     }()
 
@@ -26,12 +26,21 @@ enum BoardLayout {
         return positions
     }()
 
-    /// The lines between corners, by the stations at their ends.
-    static let lines = runs.map { (from: $0.first!, to: $0.last!) }
+    /// The strokes between neighbouring stations, each from the edge of one ring to the edge of the next.
+    static let lines: [(from: CGPoint, to: CGPoint)] = runs.flatMap { run in
+        zip(run, run.dropFirst()).map { a, b in
+            let from = positions[a]!, to = positions[b]!, length = hypot(to.x - from.x, to.y - from.y)
+            func point(_ distance: CGFloat) -> CGPoint {
+                CGPoint(x: from.x + (to.x - from.x) * distance / length, y: from.y + (to.y - from.y) * distance / length)
+            }
+            return (point(size(a) / 2), point(length - size(b) / 2))
+        }
+    }
 
     /// Corners and the centre use the larger ring.
     static func isLarge(_ station: Station) -> Bool { corners[station] != nil || station == 22 }
 
     /// Sizes as a share of the board's width.
-    static let largeStation = 0.13, smallStation = 0.085, piece = 0.105, lineWidth = 0.008
+    static func size(_ station: Station) -> CGFloat { isLarge(station) ? 0.15 : 0.095 }
+    static let piece = 0.135, lineWidth = 0.02
 }

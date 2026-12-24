@@ -28,20 +28,29 @@ final class YutThrowModel {
     init(input: ThrowInput = .shared, throwsAllAtOnce: Bool = false) {
         self.input = input
         self.throwsAllAtOnce = throwsAllAtOnce
+        table.onImpact = { GameFeedback.shared.play(.impact($0)) }
+        // Ready to be picked up. Seeing them also puts their models on the graphics chip before the first throw.
+        sticks = (0..<4).map { YutSticks.make(isMarked: $0 == 1) }
+        table.lay(sticks, showing: [1, 0, 1, 0], gap: 0.2)
     }
 
     /// Lays out the first two sticks of a throw that was left half done, so the next pair completes it.
     func resume(after pair: [YutStick]) {
         toss = YutToss()
         toss.add(pair)
-        sticks = pair.map { YutStickObject.make(isMarked: $0.isMarked) }
+        sticks.forEach { $0.entity.removeFromParent() }
+        sticks = pair.map { YutSticks.make(isMarked: $0.isMarked) }
         table.lay(sticks, showing: pair.map { $0.isFlatUp ? YutStickObject.flatFace : 1 - YutStickObject.flatFace })
     }
 
     func start() {
         input.onEvent = { [weak self] in self?.handle($0) }
         input.start()
+        startFeedback()
     }
+
+    /// Call again when what people throw with changes: while AirPods are held on to, the audio session is theirs.
+    func startFeedback() { GameFeedback.shared.start(throwingAirPods: input.kind == .airPods) }
 
     /// Something covers the app, but it is still on the screen.
     func pause() {
@@ -52,6 +61,7 @@ final class YutThrowModel {
     func stop() {
         pause()
         input.stop()
+        GameFeedback.shared.stop()
     }
 
     func pressThrowButton() { if acceptsThrows { makeThrow(.button) } }
@@ -95,11 +105,12 @@ final class YutThrowModel {
             sticks = []
             toss = YutToss()
         }
-        var thrown = [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: sticks.isEmpty)]
-        if throwsAllAtOnce { thrown += (0..<2).map { _ in YutStickObject.make(isMarked: false) } }
+        let count = throwsAllAtOnce ? 4 : 2, isFirst = sticks.isEmpty
+        let thrown = (0..<count).map { YutSticks.make(isMarked: isFirst && $0 == 1, thrownWith: count) }
         sticks += thrown
         missedThrow = false
         phase = .rolling
         table.throwObjects(thrown, with: input)
+        GameFeedback.shared.play(.toss)
     }
 }

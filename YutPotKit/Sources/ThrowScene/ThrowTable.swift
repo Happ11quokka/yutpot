@@ -1,3 +1,4 @@
+import Combine
 import RealityKit
 import ThrowDetection
 import simd
@@ -13,8 +14,15 @@ public final class ThrowTable {
     /// How often objects had to be pushed because no face could be read. For measuring.
     public private(set) var nudges = 0
 
+    /// Told of every knock loud enough to notice, at the moment the simulation makes it.
+    public var onImpact: ((Impact) -> Void)?
+
     private var random: any RandomNumberGenerator
     private var stillFor = 0.0
+    private let floor = Entity()
+    private var collisions: [any Cancellable] = []
+    private var clock = 0.0
+    private var lastImpact: [ObjectIdentifier: Double] = [:]
 
     static let ceiling: Float = 1.0
 
@@ -31,6 +39,7 @@ public final class ThrowTable {
     public func throwObjects(_ objects: [ThrownObject], with input: Throw) {
         rolling = objects
         stillFor = 0
+        listenForImpacts()
         let launch = Launch(input)
         let middle = Float(objects.count - 1) / 2
         for (i, object) in objects.enumerated() {
@@ -40,10 +49,13 @@ public final class ThrowTable {
             entity.orientation = tilt * object.heldOrientation
             // They leave the hand side by side and drift apart, so they seldom land in a pile.
             let side = Float(i) - middle
+            // More than two have to leave one above the other too, or they knock the spin out of
+            // each other, and drift less, or the outer ones hit the walls.
+            let isCrowd = objects.count > 2
             entity.position = ThrowView.floorPoint([0, -0.45])
-                + [side * 0.12 + jitter(0.03), 0.3 + jitter(0.02), side * 0.09]
+                + [side * 0.12 + jitter(0.03), 0.3 + jitter(0.02) + (isCrowd ? Float(i) * 0.05 : 0), isCrowd ? side * 0.06 - 0.1 : side * 0.09]
             entity.components.set(PhysicsMotionComponent(
-                linearVelocity: [side * 0.9 + jitter(0.2), launch.up * (1 + jitter(0.1)), -launch.away * (1 - side * 0.2 + jitter(0.15))],
+                linearVelocity: [side * (isCrowd ? 0.6 : 0.9) + jitter(0.2), launch.up * (1 + jitter(0.1)), -launch.away * (1 - side * 0.2 + jitter(0.15))],
                 // Rolling about its length is what turns a stick over; the rest is wobble.
                 angularVelocity: [-launch.spin * (1 + jitter(0.25)), jitter(6), jitter(6)]))
             root.addChild(entity)
@@ -51,10 +63,12 @@ public final class ThrowTable {
     }
 
     /// Puts objects back where they lay at rest, for going on after an earlier throw.
-    /// - Parameter faces: for each object the face that was up, as `update` returned it.
-    public func lay(_ objects: [ThrownObject], showing faces: [Int]) {
+    /// - Parameters:
+    ///   - faces: for each object the face that was up, as `update` returned it.
+    ///   - gap: from one object to the next, in picture coordinates.
+    public func lay(_ objects: [ThrownObject], showing faces: [Int], gap: Float = 0.4) {
         for (i, (object, face)) in zip(objects, faces).enumerated() {
-            let spot = ThrowView.floorPoint([0, (Float(i) - Float(objects.count - 1) / 2) * 0.4])
+            let spot = ThrowView.floorPoint([0, (Float(i) - Float(objects.count - 1) / 2) * gap])
             object.lay(on: spot, showing: face)
             root.addChild(object.entity)
         }
@@ -62,6 +76,7 @@ public final class ThrowTable {
 
     /// Returns the face index of each thrown object once, when all of them lie readable.
     public func update(deltaTime: Double) -> [Int]? {
+        clock += deltaTime
         guard !rolling.isEmpty else { return nil }
         guard rolling.allSatisfy(isStill) else { stillFor = 0; return nil }
         stillFor += deltaTime
@@ -86,7 +101,7 @@ public final class ThrowTable {
             entity.components.remove(PhysicsMotionComponent.self)
             entity.components.remove(CollisionComponent.self)
             var end = entity.transform
-            let spot = ThrowView.floorPoint([(Float(i) - Float(objects.count - 1) / 2) * 0.9, 0.98])
+            let spot = ThrowView.floorPoint([(Float(i) - Float(objects.count - 1) / 2) * 0.9, 0.8])
             end.translation = [spot.x, end.translation.y, spot.z]
             // Turn about the vertical only, so the same face stays up.
             let along = end.rotation.act([1, 0, 0])
@@ -114,6 +129,35 @@ public final class ThrowTable {
 
     private func jitter(_ range: Float) -> Float { Float.random(in: -range...range, using: &random) }
 
+    // MARK: Impacts
+
+    private func listenForImpacts() {
+        guard onImpact != nil, collisions.isEmpty, let scene = root.scene else { return }
+        // Began alone would miss a stick that lands on one end and then slaps down flat.
+        collisions = [
+            scene.subscribe(to: CollisionEvents.Began.self) { [weak self] in self?.collided($0.entityA, $0.entityB, $0.impulse) },
+            scene.subscribe(to: CollisionEvents.Updated.self) { [weak self] in self?.collided($0.entityA, $0.entityB, $0.impulse) },
+        ]
+    }
+
+    private func collided(_ a: Entity, _ b: Entity, _ impulse: Float) {
+        guard let object = rolling.first(where: { $0.entity === a }) else { return }
+        let kind: Impact.Kind
+        if b === floor {
+            kind = .floor
+        } else if rolling.contains(where: { $0.entity === b }) {
+            kind = .object
+        } else {
+            return // The walls cannot be seen, so they are not heard either.
+        }
+        // Each pair is reported from both ends and over several steps; one knock is enough.
+        let speed = impulse / object.mass
+        guard speed > 0.35, clock - (lastImpact[ObjectIdentifier(a)] ?? -1) > 0.05 else { return }
+        lastImpact[ObjectIdentifier(a)] = clock
+        if kind == .object { lastImpact[ObjectIdentifier(b)] = clock }
+        onImpact?(Impact(kind: kind, strength: min(speed / 4, 1)))
+    }
+
     // MARK: Bounds
 
     /// Invisible walls that follow the edges of the picture, so nothing inside can leave it.
@@ -131,20 +175,27 @@ public final class ThrowTable {
             wall.orientation = simd_quatf(simd_float3x3(cross(normal, along), normal, along))
             wall.position = ThrowView.floorPoint((a + b) / 2) - normal * 0.5
         }
-        bound(size: [4, 1, 4]).position.y = -0.5
+        bound(floor, size: [4, 1, 4]).position.y = -0.5
         bound(size: [4, 1, 4]).position.y = Self.ceiling + 0.5
     }
 
     @discardableResult
-    private func bound(size: SIMD3<Float>) -> Entity {
+    private func bound(_ entity: Entity = Entity(), size: SIMD3<Float>) -> Entity {
         let shape = ShapeResource.generateBox(size: size)
-        let entity = Entity()
         entity.components.set(CollisionComponent(shapes: [shape]))
         entity.components.set(PhysicsBodyComponent(
             shapes: [shape], mass: 0, material: .generate(friction: 0.6, restitution: 0.35), mode: .static))
         root.addChild(entity)
         return entity
     }
+}
+
+/// One knock of a rolling object.
+public struct Impact: Sendable {
+    public enum Kind: Sendable { case floor, object }
+    public let kind: Kind
+    /// 0 to 1, from the change of speed the simulation gave it.
+    public let strength: Float
 }
 
 /// Starting speeds for a throw.
@@ -160,8 +211,8 @@ struct Launch {
             Float(min(max((value - low) / (high - low), 0), 1))
         }
         let strength = share(input.peakG, 1.5, 6), rotation = share(input.peakSpin, 2, 18)
-        up = 3 + 0.4 * strength
-        away = 1.6 + 0.15 * strength
-        spin = 32 + 6 * (strength + rotation) / 2
+        up = 3.4 + 0.15 * strength
+        away = 1.6 + 0.1 * strength
+        spin = 40 + rotation
     }
 }

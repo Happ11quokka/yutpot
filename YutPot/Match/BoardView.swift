@@ -16,18 +16,16 @@ struct BoardView: View {
         GeometryReader { geometry in
             let width = geometry.size.width
             ZStack {
-                PaperArt()
                 ForEach(BoardLayout.lines.indices, id: \.self) { line(BoardLayout.lines[$0], width: width) }
                 ForEach(Station.all, id: \.self) { station in
-                    let isLarge = BoardLayout.isLarge(station)
-                    StationArt(isLarge: isLarge)
-                        .frame(width: width * (isLarge ? BoardLayout.largeStation : BoardLayout.smallStation))
+                    StationArt(isLarge: BoardLayout.isLarge(station))
+                        .frame(width: width * BoardLayout.size(station))
                         .position(point(station, width))
                 }
                 Text("출발")
                     .font(.system(size: width * 0.04, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .position(point(.start, width))
+                    .position(x: point(.start, width).x, y: width * 0.995)
+                    .opacity(model.isBoardOpen ? 1 : 0)
                 if model.isBoardOpen {
                     ForEach(passed, id: \.self) { station in
                         Circle().fill(.tint).frame(width: width * 0.03).position(point(station, width))
@@ -49,12 +47,12 @@ struct BoardView: View {
         return CGPoint(x: unit.x * width, y: unit.y * width)
     }
 
-    private func line(_ ends: (from: Station, to: Station), width: CGFloat) -> some View {
-        let a = point(ends.from, width), b = point(ends.to, width)
+    private func line(_ ends: (from: CGPoint, to: CGPoint), width: CGFloat) -> some View {
+        let (a, b) = ends
         return InkLineArt()
-            .frame(width: hypot(b.x - a.x, b.y - a.y), height: max(1, width * BoardLayout.lineWidth))
+            .frame(width: hypot(b.x - a.x, b.y - a.y) * width, height: width * BoardLayout.lineWidth)
             .rotationEffect(.radians(atan2(b.y - a.y, b.x - a.x)))
-            .position(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+            .position(x: (a.x + b.x) / 2 * width, y: (a.y + b.y) / 2 * width)
     }
 
     // MARK: Pieces
@@ -79,13 +77,18 @@ struct BoardView: View {
         } label: {
             PieceArt(animal: animal)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
-                .overlay {
+                .shadow(color: .black.opacity(0.4), radius: width * 0.006, y: width * 0.006)
+                .overlay(alignment: .topTrailing) {
                     if stack.count > 1 {
-                        Text(verbatim: "\(stack.count)").font(.system(size: width * 0.055, weight: .bold))
-                            .foregroundStyle(PieceArt.inkColor(on: animal))
+                        Text(verbatim: "\(stack.count)")
+                            .font(.system(size: width * 0.045, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: width * 0.065, height: width * 0.065)
+                            .background(.ink, in: .circle)
+                            .offset(x: width * 0.015, y: -width * 0.015)
                     }
                 }
-                .overlay { if move != nil { ChoiceRing(isChosen: move == model.choice).padding(-4) } }
+                .overlay { if move != nil { ChoiceRing(isChosen: move == model.choice, cornerRadius: 100).padding(-4) } }
                 .touchArea()
         }
         .disabled(move == nil)
@@ -112,11 +115,13 @@ struct BoardView: View {
 
     private func goal(_ move: Match.Move, width: CGFloat) -> some View {
         let isChosen = move == model.choice
+        // Whoever stands there stays clear to see; the ring is enough.
+        let isTaken = stacks.contains { $0.station == move.path.last }
         return Button { model.choose(move) } label: {
             PieceArt(animal: model.animal(of: model.match.side))
-                .opacity(isChosen ? 0.65 : 0.25)
+                .opacity(isTaken ? 0 : isChosen ? 0.8 : 0.45)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
-                .overlay { ChoiceRing(isChosen: isChosen).padding(-4) }
+                .overlay { ChoiceRing(isChosen: isChosen, cornerRadius: 100).padding(-4) }
                 .touchArea()
         }
         .buttonStyle(PressableStyle())
@@ -130,9 +135,10 @@ struct BoardView: View {
 /// Dashed around everything that can be chosen, solid around the choice.
 struct ChoiceRing: View {
     let isChosen: Bool
+    var cornerRadius: CGFloat = 12
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 12)
+        RoundedRectangle(cornerRadius: cornerRadius)
             .strokeBorder(.tint, style: StrokeStyle(lineWidth: isChosen ? 4 : 2, dash: isChosen ? [] : [4, 3]))
     }
 }

@@ -6,7 +6,10 @@ struct YutPotApp: App {
     @State private var records = MatchRecords(folder: recordsFolder)
 
     var body: some Scene {
-        WindowGroup { HomeTabs(records: records) }
+        WindowGroup {
+            HomeTabs(records: records)
+                .task { ThrowScenery.preload() }
+        }
     }
 
     private static var recordsFolder: URL {

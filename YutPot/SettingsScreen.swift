@@ -1,0 +1,34 @@
+import SwiftUI
+
+/// Switches for what the game plays. How a match is set up is chosen elsewhere.
+struct SettingsScreen: View {
+    @AppStorage(FeedbackSettings.sound.rawValue) private var sound = true
+    @AppStorage(FeedbackSettings.music.rawValue) private var music = true
+    @AppStorage(FeedbackSettings.haptics.rawValue) private var haptics = true
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle("효과음", isOn: $sound).accessibilityIdentifier("sound")
+                    Toggle("배경 음악", isOn: $music).accessibilityIdentifier("music")
+                } footer: {
+                    Text("무음 모드에서는 소리가 나지 않아요. 다른 앱에서 음악을 듣고 있으면 배경 음악은 쉬어요.")
+                }
+                Section {
+                    Toggle("진동", isOn: $haptics).accessibilityIdentifier("haptics")
+                }
+            }
+            .navigationTitle("설정")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("완료") { dismiss() }.accessibilityIdentifier("done")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .onChange(of: music) { GameFeedback.shared.updateMusic() }
+    }
+}

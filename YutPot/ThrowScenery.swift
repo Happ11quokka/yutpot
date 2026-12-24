@@ -1,0 +1,83 @@
+import RealityKit
+import SwiftUI
+import ThrowScene
+
+/// What the sticks fall on: a straw mat on the wooden floor of a hanok, and the light over it.
+/// The physics knows only a floor at height 0, which is the top of the mat.
+enum ThrowScenery {
+    /// Seen for the moment before the pictures are loaded.
+    static let floorColor = Color(red: 0.30, green: 0.19, blue: 0.12)
+
+    /// The light at once, and the pictures as soon as they are loaded.
+    static func make() -> Entity {
+        let scenery = Entity()
+        func load(_ part: @escaping () async throws -> Entity) {
+            Task { if let part = try? await part() { scenery.addChild(part) } }
+        }
+        let light = DirectionalLight()
+        light.light.intensity = 3400
+        // Fitted to the mat: a shadow map for the whole floor is too coarse for a stick lying down.
+        light.shadow = DirectionalLightComponent.Shadow(
+            shadowProjection: .fixed(zNear: 0.5, zFar: 6, orthographicScale: 1.0), depthBias: 0.3)
+        light.look(at: .zero, from: [-1.5, 2, -0.7], relativeTo: nil)
+        scenery.addChild(light)
+
+        load {
+            let view = ThrowView.visibleFloor
+            let depth = view.far - view.near
+            let floor = plane(try await floorPicture.value, brightness: 0.62, width: depth * 9 / 16, depth: depth)
+            // Lower than the mat by the thickness of straw rope, for its shadow.
+            floor.position = [0, -0.02, (view.far + view.near) / 2]
+            return floor
+        }
+        load {
+            let mat = plane(try await matPicture.value, brightness: 0.74, width: 1.24, depth: 1.24)
+            mat.position = ThrowView.floorCentre
+            return mat
+        }
+        return scenery
+    }
+
+    /// Call early, so that everything is there when the first match opens.
+    static func preload() {
+        _ = (floorPicture, matPicture)
+        YutSticks.preload()
+    }
+
+    private static let floorPicture = picture("floor.jpg"), matPicture = picture("mat.png")
+
+    private static func picture(_ name: String) -> Task<TextureResource, any Error> {
+        Task { try await TextureResource(contentsOf: Bundle.main.url(forResource: name, withExtension: nil)!) }
+    }
+
+    /// - Parameter brightness: below 1, because the pictures are lit already and the sticks have to stand out.
+    private static func plane(_ picture: TextureResource, brightness: CGFloat, width: Float, depth: Float) -> ModelEntity {
+        var material = PhysicallyBasedMaterial()
+        // A little cooler too: the light makes straw and pine more orange than they are.
+        let tint = UIColor(red: brightness, green: brightness * 1.03, blue: brightness * 1.09, alpha: 1)
+        material.baseColor = .init(tint: tint, texture: .init(picture))
+        material.opacityThreshold = 0.5
+        material.roughness = 1.0
+        material.specular = 0.0
+        return ModelEntity(mesh: .generatePlane(width: width, depth: depth), materials: [material])
+    }
+}
+
+/// Yut sticks as they are seen: the physics object at once, its model as soon as it is loaded.
+enum YutSticks {
+    private static let shape = try! ObjectShapes(contentsOf: Bundle.main.url(forResource: "faces", withExtension: "json")!).yutStick
+    private static let plain = load("yut-stick"), marked = load("yut-stick-back")
+
+    private static func load(_ name: String) -> Task<Entity, any Error> {
+        Task { try await Entity(contentsOf: Bundle.main.url(forResource: name, withExtension: "usdz")!) }
+    }
+
+    static func preload() { _ = (plain, marked) }
+
+    static func make(isMarked: Bool, thrownWith count: Int = 2) -> ThrownObject {
+        let model = Entity()
+        let loading = isMarked ? marked : plain
+        Task { if let loaded = try? await loading.value { model.addChild(loaded.clone(recursive: true)) } }
+        return YutStickObject.make(shape, model: model, thrownWith: count)
+    }
+}

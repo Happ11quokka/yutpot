@@ -6,11 +6,31 @@ import YutnoriRules
 struct MatchScreen: View {
     let model: MatchModel
 
+    @State private var showsSettings = false
+
     var body: some View {
         GeometryReader { geometry in
             ThrowScreen(model: model.throwing, caption: caption)
                 .safeAreaInset(edge: .bottom, spacing: 0) { panel(in: geometry.size) }
         }
+        .accessibilityHidden(isOver)
+        .overlay {
+            if case .over(let winner) = model.match.phase {
+                VictoryScreen(winner: model.animal(of: winner), restart: model.restart)
+                    // Late enough to see the last piece go home.
+                    .transition(.opacity.animation(.easeIn(duration: 0.5).delay(0.4)))
+            }
+        }
+        .toolbar {
+            if !isOver {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("설정", systemImage: "gearshape") { showsSettings = true }.tint(.primary).accessibilityIdentifier("settings")
+                }
+            }
+        }
+        // It would cover the magpie of the victory painting, which has its own way back.
+        .navigationBarBackButtonHidden(isOver)
+        .sheet(isPresented: $showsSettings) { SettingsScreen() }
         .onChange(of: model.throwing.toss) { _, toss in model.update(with: toss) }
         .task(id: model.step) { await model.takeComputerStep() }
         .onDisappear(perform: model.throwing.stop)
@@ -18,14 +38,16 @@ struct MatchScreen: View {
         .toolbarBackground(.hidden, for: .navigationBar)
     }
 
+    private var isOver: Bool { if case .over = model.match.phase { true } else { false } }
+
     // MARK: Words
 
     private var caption: ThrowCaption {
         if model.isComputerTurn { return computerCaption }
         let side = model.animal(of: model.match.side).name
         switch model.match.phase {
-        case .over(let winner):
-            return ThrowCaption(title: "\(model.animal(of: winner).name) 편 승리!", detail: "말이 모두 났어요")
+        case .over:
+            return ThrowCaption(isShown: false)
         case .moving:
             let detail: LocalizedStringKey = model.isMoving ? "옮기는 중" : model.choice == nil ? "움직일 말을 고르세요" : "옮기기를 누르면 확정돼요"
             return ThrowCaption(title: model.result?.name, detail: detail)
@@ -79,7 +101,7 @@ struct MatchScreen: View {
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .frame(maxWidth: .infinity)
-        .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)
+        .onPaper(bleeding: [.horizontal, .bottom])
     }
 
     private static let smallBoard: CGFloat = 104
@@ -99,19 +121,12 @@ struct MatchScreen: View {
         .accessibilityIdentifier("results")
     }
 
-    @ViewBuilder private var actionButton: some View {
-        if case .over = model.match.phase {
-            Button(action: model.restart) { Text("다시 하기").frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.extraLarge)
-                .accessibilityIdentifier("restart")
-        } else {
-            Button(action: model.confirm) { Text("옮기기").frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.extraLarge)
-                .disabled(model.choice == nil)
-                .accessibilityIdentifier("confirm")
-        }
+    private var actionButton: some View {
+        Button(action: model.confirm) { Text("옮기기").frame(maxWidth: .infinity) }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.extraLarge)
+            .disabled(model.choice == nil)
+            .accessibilityIdentifier("confirm")
     }
 }
 
@@ -203,15 +218,11 @@ private struct SideTray: View {
     }
 }
 
-/// A piece on a bit of the board's paper, so every colour stands out in light and dark.
+/// A small piece next to the name of its side.
 struct AnimalBadge: View {
     let animal: Animal
 
     var body: some View {
-        PieceArt(animal: animal)
-            .padding(3)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background { PaperArt().clipShape(.circle) }
-            .accessibilityHidden(true)
+        PieceArt(animal: animal).accessibilityHidden(true)
     }
 }

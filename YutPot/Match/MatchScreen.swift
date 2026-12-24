@@ -5,7 +5,7 @@ import YutnoriRules
 /// when a piece has to be moved.
 struct MatchScreen: View {
     #if DEBUG
-    @State private var model = MatchModel(match: .staged)
+    @State private var model = MatchModel.staged
     #else
     @State private var model = MatchModel()
     #endif
@@ -18,12 +18,14 @@ struct MatchScreen: View {
         .onChange(of: model.throwing.toss.result) { _, result in
             if let result { model.finishToss(result) }
         }
+        .task(id: model.step) { await model.takeComputerStep() }
     }
 
     // MARK: Words
 
     private var caption: ThrowCaption {
         let side = model.match.side + 1
+        if model.isComputerTurn { return computerCaption }
         switch model.match.phase {
         case .over(let winner):
             return ThrowCaption(title: "\(winner + 1)편 승리!", detail: "말이 모두 났어요")
@@ -40,6 +42,22 @@ struct MatchScreen: View {
         }
     }
 
+    private var computerCaption: ThrowCaption {
+        let side = model.match.side + 1
+        guard model.match.phase == .throwing else {
+            return ThrowCaption(title: model.result?.name, detail: model.isMoving ? "컴퓨터가 옮기는 중" : "컴퓨터가 고르는 중")
+        }
+        let again: LocalizedStringKey = "컴퓨터가 한 번 더 던져요"
+        var caption = switch model.news {
+        case .captured: ThrowCaption(title: "잡았어요!", detail: again)
+        case .passed: ThrowCaption(title: YutResult.backDo.name, detail: "움직일 말이 없어요. 컴퓨터가 던져요")
+        case nil where model.match.unused.isEmpty: ThrowCaption(title: "\(side)편 차례", detail: "컴퓨터가 던져요")
+        case nil: ThrowCaption(detail: again)
+        }
+        caption.secondPair = again
+        return caption
+    }
+
     // MARK: Board and sides
 
     private func panel(in size: CGSize) -> some View {
@@ -49,6 +67,8 @@ struct MatchScreen: View {
         let layout = isOpen ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
         let sides = isOpen ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(spacing: 8))
         return VStack(spacing: 12) {
+            // Ticket 08 moves this to the match setup.
+            if model.isUntouched { ComputerOption(side: 1, isOn: isPlayedByComputer(1)).toggleStyle(.button).controlSize(.large) }
             if isOpen, unusedResults.count > 1 { resultPicker }
             layout {
                 BoardView(model: model).frame(width: boardWidth, height: boardWidth)
@@ -58,10 +78,18 @@ struct MatchScreen: View {
             }
             if isOpen { actionButton }
         }
+        // People can watch the computer's turn but not take it.
+        .disabled(model.isComputerTurn)
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .frame(maxWidth: .infinity)
         .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)
+    }
+
+    private func isPlayedByComputer(_ side: Int) -> Binding<Bool> {
+        Binding { model.computerSides.contains(side) } set: { isOn in
+            if isOn { model.computerSides.insert(side) } else { model.computerSides.remove(side) }
+        }
     }
 
     private var unusedResults: [YutResult] { YutResult.allCases.filter(model.match.unused.contains) }
@@ -106,7 +134,10 @@ private struct SideTray: View {
     var body: some View {
         HStack(spacing: 4) {
             PieceArt(side: side).frame(width: 22, height: 22)
-            Text("\(side + 1)편").font(.headline).fixedSize()
+            VStack(spacing: 0) {
+                Text("\(side + 1)편").font(.headline).fixedSize()
+                if model.computerSides.contains(side) { ComputerMark() }
+            }
             Spacer(minLength: 0)
             counter("대기 \(model.match.waitingCount(of: side))", move: moves.first { $0.from == nil }, id: "waiting-\(side)")
             // Several pieces may be able to finish; keep the one already chosen.

@@ -7,6 +7,8 @@ import YutnoriRules
 struct ThrowCaption {
     var title: LocalizedStringKey?
     var detail: LocalizedStringKey?
+    /// Between the two pairs of one toss.
+    var secondPair: LocalizedStringKey?
 }
 
 struct ThrowScreen: View {
@@ -91,7 +93,7 @@ private struct ThrowStatus: View {
         }
         let how: LocalizedStringKey = model.canShake ? "iPhone을 흔들어 던지세요" : "버튼을 눌러 던지세요"
         let again: LocalizedStringKey = model.canShake ? "한 번 더 흔들어 완성하세요" : "한 번 더 던져 완성하세요"
-        return model.toss.sticks.count == 2 ? again : how
+        return model.toss.sticks.count == 2 ? caption.secondPair ?? again : how
     }
 }
 

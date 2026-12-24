@@ -15,7 +15,8 @@ final class YutThrowModel {
     /// The last shake could not be read; say so instead of leaving a silent screen.
     private(set) var missedShake = false
     let canShake: Bool
-    /// False while a throw would mean nothing, such as when a piece has to be moved first.
+    /// False while a person's throw would mean nothing, such as when a piece has to be moved
+    /// first or the computer has the turn.
     var acceptsThrows = true
 
     @ObservationIgnored let table = ThrowTable()
@@ -38,7 +39,10 @@ final class YutThrowModel {
 
     func receive(_ sample: MotionSample) { handle(detector.add(sample)) }
 
-    func pressThrowButton() { makeThrow(.button) }
+    func pressThrowButton() { if acceptsThrows { makeThrow(.button) } }
+
+    /// The computer's press of the same button, while people's throws are not accepted.
+    func throwForComputer() { makeThrow(.button) }
 
     /// Call on every scene update.
     func update(deltaTime: Double) {
@@ -58,7 +62,7 @@ final class YutThrowModel {
         case .launched where phase == .ready && acceptsThrows:
             phase = .shaking
             missedShake = false
-        case .thrown(let input) where phase == .shaking:
+        case .thrown(let input) where phase == .shaking && acceptsThrows:
             makeThrow(input)
         case .missed where phase == .shaking:
             phase = .ready
@@ -69,7 +73,7 @@ final class YutThrowModel {
 
     /// The one way sticks get thrown, whatever asked for it.
     private func makeThrow(_ input: Throw) {
-        guard phase != .rolling, acceptsThrows else { return }
+        guard phase != .rolling else { return }
         if sticks.count == 2 {
             table.setAside(sticks)
         } else {

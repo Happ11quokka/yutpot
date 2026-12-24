@@ -43,6 +43,15 @@ import simd
         }
     }
 
+    @Test(arguments: [[0, 0], [0, 1], [1, 0], [1, 1]])
+    func laidSticksShowTheirFacesAndStayThatWay(faces: [Int]) throws {
+        let stage = try Stage(), sticks = stage.pair()
+        stage.table.lay(sticks, showing: faces)
+        for _ in 0..<120 { try stage.renderer.update(1.0 / 60) }
+        #expect(sticks.map { $0.faceUp(relativeTo: stage.table.root) } == faces)
+        #expect(stage.table.update(deltaTime: 1) == nil, "this is not a throw")
+    }
+
     @Test func piledSticksFallAgain() throws {
         let stage = try Stage(), sticks = stage.pair()
         stage.table.throwObjects(sticks, with: .button)

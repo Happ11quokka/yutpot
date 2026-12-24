@@ -396,25 +396,99 @@ import YutnoriRules
         #expect(match.legalMoves.isEmpty)
     }
 
-    @Test func aWholeMatchCanBePlayedToTheEnd() {
-        var match = Match()
+    // MARK: Settings
+
+    static let allSettings: [(sides: Int, pieces: Int, usesBackDo: Bool)] = [2, 3, 4].flatMap { sides in
+        [4, 2].flatMap { pieces in [true, false].map { (sides, pieces, $0) } }
+    }
+
+    @Test(arguments: allSettings)
+    func aWholeMatchCanBePlayedToTheEnd(sides: Int, pieces: Int, usesBackDo: Bool) {
+        var match = Match(sideCount: sides, piecesPerSide: pieces, usesBackDo: usesBackDo)
+        #expect(match.sides == 0..<sides && match.piecesPerSide == pieces)
         let results: [YutResult] = [.gae, .geol, .do, .yut, .gae, .backDo, .geol, .mo, .gae, .do, .geol]
         var turn = 0
         while turn < 5000 {
+            let before = match
             switch match.phase {
             case .throwing: match.record(results[turn % results.count])
             case .moving: match.play(match.legalMoves[turn % match.legalMoves.count])
             case .over(let winner):
-                #expect(match.finishedCount(of: winner) == 4)
+                #expect(match.finishedCount(of: winner) == pieces)
+                #expect(match.sides.count { match.finishedCount(of: $0) == pieces } == 1)
                 return
             }
-            for side in 0..<2 {
-                #expect(match.stations(of: side).count + match.waitingCount(of: side) + match.finishedCount(of: side) == 4)
+            #expect(match.side == before.side || match.side == (before.side + 1) % sides, "sides take turns in order")
+            #expect(usesBackDo || !match.unused.contains(.backDo))
+            for side in match.sides {
+                #expect(match.stations(of: side).count + match.waitingCount(of: side) + match.finishedCount(of: side) == pieces)
+                for other in match.sides where other != side {
+                    #expect(Set(match.stations(of: side)).isDisjoint(with: match.stations(of: other)))
+                }
             }
-            #expect(Set(match.stations(of: 0)).isDisjoint(with: match.stations(of: 1)))
             turn += 1
         }
         Issue.record("the match did not end")
+    }
+
+    @Test(arguments: [2, 3, 4])
+    func everySideGetsItsTurnBeforeTheFirstComesBack(sides: Int) {
+        var match = Match(sideCount: sides)
+        for side in [Int](0..<sides) + [0] {
+            #expect(match.side == side)
+            match.passTurn()
+        }
+    }
+
+    @Test func aThirdSideCapturesAndIsCaptured() throws {
+        var match = Match(sideCount: 3)
+        try match.turn(.do, from: nil)
+        try match.turn(.gae, from: nil)
+        match.toss(.gae)
+        #expect(match.legalMoves.first?.captured == [PieceID(side: 1, number: 0)])
+        try match.move(.gae, from: nil)
+        #expect(match.side == 2 && match.phase == .throwing)
+        try match.turn(.geol, from: nil)
+        #expect(match.side == 0)
+        try match.turn(.do, from: 1)
+        #expect(match.stations(of: 0) == [2] && match.stations(of: 2) == [3])
+        #expect(match.side == 0 && match.throwsOwed == 1)
+    }
+
+    @Test func twoPiecesAreEnoughToWinAQuickMatch() throws {
+        var match = Match(piecesPerSide: 2)
+        for piece in 1...2 {
+            try match.walk(Way.toStart)
+            try match.turn(.do, from: 0)
+            #expect(match.finishedCount(of: 0) == piece)
+            if piece == 1 { match.passTurn() }
+        }
+        #expect(match.phase == .over(winner: 0))
+    }
+
+    @Test func withoutBackDoTheSameThrowCountsAsADo() throws {
+        var match = Match(usesBackDo: false)
+        match.record(.backDo)
+        #expect(match.unused == [.do] && match.phase == .moving && match.side == 0)
+        try match.move(.do, from: nil)
+        #expect(match.stations(of: 0) == [1])
+        try match.turn(.gae, from: nil)
+        match.record(.backDo)
+        try match.move(.do, from: 1)
+        #expect(match.stations(of: 0) == [2], "forwards, and onto the other side")
+        #expect(match.throwsOwed == 1 && match.side == 0)
+    }
+
+    @Test func sidesKeepDifferentAnimals() {
+        var settings = MatchSettings()
+        #expect(settings.sides.map(\.animal) == [.tiger, .magpie] && settings.piecesPerSide == 4 && settings.usesBackDo)
+        settings.setAnimal(.rabbit, ofSide: 0)
+        settings.sideCount = 4
+        #expect(settings.sides.map(\.animal) == [.rabbit, .magpie, .tiger, .turtle])
+        settings.setAnimal(.turtle, ofSide: 1)
+        #expect(settings.sides.map(\.animal) == [.rabbit, .turtle, .tiger, .magpie], "the two change places")
+        settings.sideCount = 2
+        #expect(settings.sides.map(\.animal) == [.rabbit, .turtle])
     }
 }
 

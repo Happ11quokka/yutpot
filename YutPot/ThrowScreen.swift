@@ -5,12 +5,14 @@ import YutnoriRules
 
 /// What to say between tosses in place of the usual words. Nil keeps the usual ones.
 struct ThrowCaption {
-    var title: LocalizedStringKey?
-    var detail: LocalizedStringKey?
+    var title: LocalizedStringResource?
+    var detail: LocalizedStringResource?
     /// False when something else on the screen does the talking.
     var isShown = true
     /// Between the two pairs of one throw.
-    var secondPair: LocalizedStringKey?
+    var secondPair: LocalizedStringResource?
+    /// What VoiceOver says by itself instead of the words. Empty says nothing.
+    var spoken: String?
 }
 
 struct ThrowScreen: View {
@@ -48,7 +50,7 @@ struct ThrowScreen: View {
                     Button(action: model.pressThrowButton) {
                         Text("던지기").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .controlSize(.extraLarge)
                     .disabled(model.phase == .rolling)
                     .accessibilityIdentifier("throw")
@@ -98,12 +100,15 @@ private struct ThrowStatus: View {
         model.phase == .ready && !model.isHalfDone && !model.missedThrow
     }
 
+    private var title: LocalizedStringResource { isBetweenTosses ? caption.title ?? model.title : model.title }
+    private var line: LocalizedStringResource { isBetweenTosses ? caption.detail ?? detail : detail }
+
     var body: some View {
         VStack(spacing: 4) {
-            Text(isBetweenTosses ? caption.title ?? model.title : model.title)
+            Text(title)
                 .font(.title.bold())
                 .accessibilityIdentifier("status")
-            Text(isBetweenTosses ? caption.detail ?? detail : detail)
+            Text(line)
                 .font(.body)
                 .accessibilityIdentifier("detail")
         }
@@ -111,9 +116,10 @@ private struct ThrowStatus: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
         .onPaper()
+        .announces(model.phase == .ready ? caption.spoken ?? "\(String(localized: title)). \(String(localized: line))" : nil)
     }
 
-    private var detail: LocalizedStringKey {
+    private var detail: LocalizedStringResource {
         let usesAirPods = model.input.kind == .airPods
         if model.missedThrow {
             return usesAirPods ? "던지기를 읽지 못했어요. 다시 던지거나 버튼을 누르세요."
@@ -137,7 +143,7 @@ private struct ThrowStatus: View {
 }
 
 extension YutResult {
-    var name: LocalizedStringKey {
+    var name: LocalizedStringResource {
         switch self {
         case .backDo: "빽도"
         case .do: "도"
@@ -145,6 +151,18 @@ extension YutResult {
         case .geol: "걸"
         case .yut: "윷"
         case .mo: "모"
+        }
+    }
+
+    /// The name as a result to move with. In Korean it says it all; other languages add how far.
+    var titleInMatch: LocalizedStringResource {
+        switch self {
+        case .backDo: LocalizedStringResource("move.backDo", defaultValue: "빽도")
+        case .do: LocalizedStringResource("move.do", defaultValue: "도")
+        case .gae: LocalizedStringResource("move.gae", defaultValue: "개")
+        case .geol: LocalizedStringResource("move.geol", defaultValue: "걸")
+        case .yut: LocalizedStringResource("move.yut", defaultValue: "윷")
+        case .mo: LocalizedStringResource("move.mo", defaultValue: "모")
         }
     }
 }

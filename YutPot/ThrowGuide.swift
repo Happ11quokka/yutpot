@@ -81,10 +81,10 @@ struct ThrowGuide: View {
     private var airPodsPages: some View {
         TabView(selection: $step) {
             ForEach(ThrowPractice.Step.allCases, id: \.self) { step in
-                GuidePage(title: ThrowInputText.title(step), line: ThrowInputText.line(step)) {
+                GuidePage(title: ThrowInputText.title(step), line: ThrowInputText.line(step), isShown: step == self.step) {
                     if step == .side { SidePicture(airPods: input.airPods) } else { GuidePicture(slot: .init(step)) }
                 } status: {
-                    AirPodsStepStatus(input: input, step: step, isDone: isDone(step))
+                    AirPodsStepStatus(input: input, step: step, isShown: step == self.step, isDone: isDone(step))
                 }
                 .tag(step)
             }
@@ -95,7 +95,7 @@ struct ThrowGuide: View {
                 PageDots(count: ThrowPractice.Step.allCases.count, current: step.rawValue)
                 // Hidden on the last page, not removed, so that nothing jumps.
                 let next = ThrowPractice.Step(rawValue: step.rawValue + 1)
-                Button { withAnimation { step = next ?? step } } label: { Text(ThrowInputText.next).frame(maxWidth: .infinity) }
+                Button { withMotion { step = next ?? step } } label: { Text(ThrowInputText.next).frame(maxWidth: .infinity) }
                     .modifier(Prominent(isOn: isDone(step)))
                     .controlSize(.extraLarge)
                     .padding(.horizontal)
@@ -108,7 +108,7 @@ struct ThrowGuide: View {
     }
 
     private var shakePage: some View {
-        GuidePage(title: ThrowInputText.name(.shake), line: ThrowInputText.shakeLine) {
+        GuidePage(title: ThrowInputText.name(.shake), line: ThrowInputText.shakeLine, isShown: true) {
             GuidePicture(slot: .shake)
         } status: {
             if !input.canShake {
@@ -123,7 +123,7 @@ struct ThrowGuide: View {
         }
         .safeAreaInset(edge: .bottom) {
             Button { dismiss() } label: { Text(ThrowInputText.start).frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent)
+                .prominentStyle()
                 .controlSize(.extraLarge)
                 .padding(.horizontal)
                 .accessibilityIdentifier("guide start")
@@ -151,20 +151,23 @@ private struct PageDots: UIViewRepresentable {
 private struct Prominent: ViewModifier {
     let isOn: Bool
     func body(content: Content) -> some View {
-        if isOn { content.buttonStyle(.borderedProminent) } else { content.buttonStyle(.bordered) }
+        if isOn { content.prominentStyle() } else { content.buttonStyle(.bordered) }
     }
 }
 
 /// One big picture, a short title, one line, and the live status.
 private struct GuidePage<Picture: View, Status: View>: View {
     let title: LocalizedStringResource, line: LocalizedStringResource
+    /// Pages beside the one on the screen exist too, and must stay quiet.
+    let isShown: Bool
     @ViewBuilder let picture: Picture
     @ViewBuilder let status: Status
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                picture
+                // Leaves room for the words and the button that goes on, also on a short iPhone.
+                picture.containerRelativeFrame(.vertical, alignment: .center) { height, _ in min(height * 0.46, 370) }
                 Text(title).font(.title.bold()).accessibilityAddTraits(.isHeader)
                 Text(line).font(.body).foregroundStyle(.secondary)
                 status.padding(.top, 8)
@@ -173,6 +176,7 @@ private struct GuidePage<Picture: View, Status: View>: View {
             .padding()
         }
         .scrollBounceBehavior(.basedOnSize)
+        .announces(isShown ? "\(String(localized: title)). \(String(localized: line))" : nil)
     }
 }
 
@@ -180,45 +184,54 @@ private struct GuidePage<Picture: View, Status: View>: View {
 
 private struct StatusLabel: View {
     enum Kind { case waiting, done, trouble }
-    let text: LocalizedStringResource, kind: Kind
-    init(_ text: LocalizedStringResource, _ kind: Kind) { (self.text, self.kind) = (text, kind) }
+    let text: LocalizedStringResource, kind: Kind, isShown: Bool
+    init(_ text: LocalizedStringResource, _ kind: Kind, isShown: Bool = true) { (self.text, self.kind, self.isShown) = (text, kind, isShown) }
 
     var body: some View {
         HStack(spacing: 10) {
-            switch kind {
-            case .waiting: ProgressView()
-            case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-            case .trouble: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.orange)
+            Group {
+                switch kind {
+                case .waiting: ProgressView()
+                case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                case .trouble: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.orange)
+                }
             }
+            // The words say it too.
+            .accessibilityHidden(true)
             Text(text).font(.headline).accessibilityIdentifier("guide status")
         }
         .imageScale(.large)
         .fixedSize(horizontal: false, vertical: true)
+        // After the title of a new page.
+        .announces(isShown ? String(localized: text) : nil, after: 0.6)
     }
 }
 
 /// What the AirPods are doing, and the control that fixes it.
 private struct AirPodsStepStatus: View {
-    let input: ThrowInput, step: ThrowPractice.Step, isDone: Bool
+    let input: ThrowInput, step: ThrowPractice.Step, isShown: Bool, isDone: Bool
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityVoiceOverEnabled) private var hasVoiceOver
 
     var body: some View {
         VStack(spacing: 14) {
             let status = input.airPods.status
             if isDone {
-                StatusLabel(ThrowInputText.finished(step), .done)
+                StatusLabel(ThrowInputText.finished(step), .done, isShown: isShown)
             } else if let trouble = ThrowInputText.trouble(status) {
-                StatusLabel(trouble, .trouble)
+                StatusLabel(trouble, .trouble, isShown: isShown)
             } else if step == .toss, input.practice?.hasMissed == true {
-                StatusLabel(ThrowInputText.missedToss, .trouble)
+                StatusLabel(ThrowInputText.missedToss, .trouble, isShown: isShown)
             } else {
-                StatusLabel(ThrowInputText.waiting(step), .waiting)
+                StatusLabel(ThrowInputText.waiting(step), .waiting, isShown: isShown)
             }
 
             if !isDone { action(for: status) }
 
             switch step {
-            case .connect: Text(ThrowInputText.models).font(.footnote).foregroundStyle(.secondary)
+            case .connect:
+                if hasVoiceOver { Text(ThrowInputText.voiceOver).font(.footnote) }
+                Text(ThrowInputText.models).font(.footnote).foregroundStyle(.secondary)
             case .hold: Text(ThrowInputText.earDetectionPath).font(.footnote.bold())
             default: EmptyView()
             }
@@ -229,7 +242,7 @@ private struct AirPodsStepStatus: View {
         switch status {
         case .permissionNotAsked:
             Button { input.askForAirPodsPermission() } label: { Text(ThrowInputText.proceed) }
-                .buttonStyle(.borderedProminent)
+                .prominentStyle()
                 .controlSize(.large)
                 .accessibilityIdentifier("continue")
         case .permissionDenied, .fitnessTrackingOff:

@@ -74,6 +74,7 @@ enum ThrowInputText {
     static let models = Text("AirPods 3 이후 모델과 AirPods Pro에서 쓸 수 있어요. AirPods Max는 던지지 마세요.", table: "ThrowInput")
     static let earDetectionPath = Text("설정 › AirPods 이름 › 자동으로 착용 감지", table: "ThrowInput")
     static let connectPath = Text("자꾸 넘어가면 설정 › AirPods 이름 › 이 iPhone에 연결에서 ‘마지막 연결 기기가 이 iPhone인 경우’를 고르세요.", table: "ThrowInput")
+    static let voiceOver = Text("VoiceOver 소리도 AirPods에서 나와요. 던지는 동안 잘 들리지 않으면 iPhone을 흔들거나 버튼을 누르세요.", table: "ThrowInput")
     static let missedToss = Text("던지기를 읽지 못했어요. 한 번 더 던져 보세요.", table: "ThrowInput")
 
     static let shakeLine = Text("꼭 쥐고 가볍게 흔들었다가 멈추세요.", table: "ThrowInput")

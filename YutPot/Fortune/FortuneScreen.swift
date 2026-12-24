@@ -81,7 +81,7 @@ private struct FortuneScreen: View {
         .task(id: tosses.count) {
             guard let fortune = YutFortune(tosses) else { return }
             try? await Task.sleep(for: .seconds(1.6))
-            guard !Task.isCancelled else { return }
+            guard (try? await Announcer.shared.finish()) != nil, !Task.isCancelled else { return }
             withAnimation { shown = fortune }
         }
     }
@@ -98,8 +98,8 @@ private struct FortuneScreen: View {
     }
 
     private var caption: ThrowCaption {
-        guard let last = tosses.last else { return ThrowCaption(title: "\(FortuneText.throwThreeTimes)") }
-        let detail: LocalizedStringKey? = tosses.count == 3 ? "\(FortuneText.opening)" : last == .backDo ? "\(FortuneText.backDoIsDo)" : nil
+        guard let last = tosses.last else { return ThrowCaption(title: FortuneText.throwThreeTimes) }
+        let detail = tosses.count == 3 ? FortuneText.opening : last == .backDo ? FortuneText.backDoIsDo : nil
         return ThrowCaption(title: last.fortuneName, detail: detail)
     }
 
@@ -113,7 +113,7 @@ private struct FortuneScreen: View {
                             if tosses.indices.contains(i) {
                                 Text(tosses[i].fortuneName)
                             } else {
-                                Text(verbatim: "–").foregroundStyle(.secondary).accessibilityLabel(Text(FortuneText.notYet))
+                                Text(verbatim: "–").foregroundStyle(.ink.opacity(0.75)).accessibilityLabel(Text(FortuneText.notYet))
                             }
                         }
                         .font(.title2.bold())

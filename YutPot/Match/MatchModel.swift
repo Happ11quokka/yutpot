@@ -73,7 +73,7 @@ final class MatchModel {
         Task {
             // Leave the sticks in view for a moment.
             try? await Task.sleep(for: .seconds(0.9))
-            withAnimation { isBoardOpen = true }
+            withMotion { isBoardOpen = true }
         }
     }
 
@@ -98,7 +98,7 @@ final class MatchModel {
         match = saved.match
         GameFeedback.shared.newMatch()
         news = nil
-        withAnimation { isBoardOpen = false }
+        withMotion { isBoardOpen = false }
         prepareNextStep()
     }
 
@@ -112,6 +112,7 @@ final class MatchModel {
             if match.phase == .throwing {
                 repeat {
                     try await pause(1)
+                    try await Announcer.shared.finish()
                     throwing.throwForComputer()
                     while throwing.phase == .rolling { try await Task.sleep(for: .seconds(0.05)) }
                 } while throwing.toss.sticks.count == 2
@@ -120,8 +121,9 @@ final class MatchModel {
                 result = move.result
                 while !isBoardOpen { try await Task.sleep(for: .seconds(0.05)) }
                 try await pause(0.8)
-                withAnimation { choice = move }
+                withMotion { choice = move }
                 try await pause(1.4)
+                try await Announcer.shared.finish()
                 play(move)
             }
         } catch {} // Cancelled.
@@ -142,12 +144,12 @@ final class MatchModel {
         // Confirmed is confirmed, even if the app is killed while the pieces walk.
         save(next)
         Task {
-            for station in move.path {
+            for station in move.path where !UIAccessibility.isReduceMotionEnabled {
                 withAnimation(.easeInOut(duration: 0.18)) { walk = (move.pieces, station) }
                 try? await Task.sleep(for: .seconds(0.22))
             }
             let before = match
-            withAnimation {
+            withMotion {
                 match = next
                 walk = nil
             }
@@ -157,7 +159,7 @@ final class MatchModel {
             if match.phase == .throwing {
                 // Let the players see where everything ended up.
                 try? await Task.sleep(for: .seconds(0.7))
-                withAnimation { isBoardOpen = false }
+                withMotion { isBoardOpen = false }
             }
             isMoving = false
             prepareNextStep()

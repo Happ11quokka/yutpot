@@ -8,12 +8,17 @@ struct FortuneCard: View {
 
     static let ink = Color(red: 0.17, green: 0.11, blue: 0.07)
 
+    /// The old text is Chinese characters read the Korean way, also by VoiceOver in other languages.
+    private static func spokenInKorean(_ hanja: String) -> AttributedString {
+        AttributedString(hanja, attributes: AttributeContainer().languageIdentifier("ko-KR"))
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             Color.clear.aspectRatio(FortuneArt.width / FortuneArt.top, contentMode: .fit)
             Spacer(minLength: 0)
             VStack(spacing: 8) {
-                Text("\(Text(FortuneText.appName)) \(Text(FortuneText.title)) · \(Text(FortuneText.forFun))" as LocalizedStringKey)
+                Text("\(FortuneText.appName) \(Text(FortuneText.title)) · \(Text(FortuneText.forFun))" as LocalizedStringKey)
                     .font(.footnote)
                     .accessibilityIdentifier("for fun")
                 FortuneText.tosses(fortune)
@@ -22,7 +27,7 @@ struct FortuneCard: View {
                     .accessibilityIdentifier("tosses")
                 VStack(spacing: 2) {
                     Text(FortuneText.line(fortune)).font(.title2.bold()).accessibilityIdentifier("line")
-                    Text(verbatim: fortune.hanja).font(.body).tracking(4).accessibilityIdentifier("hanja")
+                    Text(Self.spokenInKorean(fortune.hanja)).font(.body).tracking(4).accessibilityIdentifier("hanja")
                 }
                 Text(FortuneText.reading(fortune)).font(.callout).lineSpacing(3).accessibilityIdentifier("reading")
             }

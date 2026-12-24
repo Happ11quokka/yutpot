@@ -24,7 +24,7 @@ final class JuryeongguModel: Thrower {
         table.lay([replaceObject()], showing: [0])
     }
 
-    override var title: LocalizedStringKey { "\(JuryeongguText.roll)" }
+    override var title: LocalizedStringResource { JuryeongguText.roll }
 
     override func throwObjects(with input: Throw) {
         face = nil

@@ -6,6 +6,7 @@ struct VictoryScreen: View {
     let winner: Animal
     let restart: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @AccessibilityFocusState private var isTitleFocused: Bool
 
     var body: some View {
         VStack(spacing: 8) {
@@ -18,13 +19,14 @@ struct VictoryScreen: View {
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("status")
+                .accessibilityFocused($isTitleFocused)
             Text("말이 모두 났어요").font(.title3)
             HStack(spacing: 12) {
                 Button { dismiss() } label: { Text("처음으로").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
                     .accessibilityIdentifier("leave")
                 Button(action: restart) { Text("다시 하기").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("restart")
             }
             .controlSize(.extraLarge)
@@ -41,5 +43,11 @@ struct VictoryScreen: View {
                 .accessibilityHidden(true)
         }
         .environment(\.colorScheme, .light)
+        .accessibilityAddTraits(.isModal)
+        .task {
+            // Once it has faded in: the button that was pressed is gone, and this is the news.
+            try? await Task.sleep(for: .seconds(1))
+            isTitleFocused = true
+        }
     }
 }

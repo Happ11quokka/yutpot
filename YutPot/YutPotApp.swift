@@ -9,6 +9,9 @@ struct YutPotApp: App {
         WindowGroup {
             HomeTabs(records: records)
                 .task { ThrowScenery.preload() }
+                #if DEBUG
+                .modifier(TestAids())
+                #endif
         }
     }
 

@@ -9,7 +9,8 @@ enum FortuneText {
 
     static let title = Text("윷점", table: "Fortune")
     static let forFun = Text("재미로 보는 운세", table: "Fortune")
-    static let appName = Text("윷팟", table: "Fortune")
+    /// The name under the icon, so that it is written in one place only, `InfoPlist.xcstrings`.
+    static let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? ""
 
     static let throwThreeTimes = Text("세 번 던지세요", table: "Fortune")
     static let backDoIsDo = Text("빽도는 도로 세요", table: "Fortune")
@@ -47,5 +48,5 @@ enum FortuneText {
 
 extension YutResult {
     /// A back-do counts as a do here.
-    var fortuneName: LocalizedStringKey { self == .backDo ? YutResult.do.name : name }
+    var fortuneName: LocalizedStringResource { self == .backDo ? YutResult.do.name : name }
 }

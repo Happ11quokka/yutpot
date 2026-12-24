@@ -54,6 +54,7 @@ struct ThrowInputBar: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("trouble")
+                        .announces(String(localized: trouble))
                     ViewThatFits(in: .horizontal) {
                         HStack { troubleButtons }
                         VStack { troubleButtons }
@@ -73,7 +74,7 @@ struct ThrowInputBar: View {
             .buttonStyle(.bordered)
             .accessibilityIdentifier("show guide")
         Button { input.select(.shake) } label: { Text(ThrowInputText.useShake) }
-            .buttonStyle(.borderedProminent)
+            .prominentStyle()
             .accessibilityIdentifier("use shake")
     }
 }

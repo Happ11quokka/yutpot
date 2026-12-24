@@ -4,6 +4,12 @@
     "111.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A child sees its loving mother"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15,6 +21,12 @@
     "111.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone you can lean on is close by. Let yourself be looked after today."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26,6 +38,12 @@
     "112.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mouse gets into the granary"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +55,12 @@
     "112.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you need is within easy reach, and there’s plenty of it. No rush. Enjoy it bit by bit."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48,6 +72,12 @@
     "113.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A candle is found in the dark of night"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +89,12 @@
     "113.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small clue turns up in something that had you stuck. Follow that light, just one step."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -70,6 +106,12 @@
     "114.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fly meets the spring"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +123,12 @@
     "114.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The huddled-up days are over and it’s time to stretch. Make a light start on something you’ve been wanting to do."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -92,6 +140,12 @@
     "121.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Great waters flow backward"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +157,12 @@
     "121.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some days nothing goes your way. Don’t fight the current. Rest until it settles."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -114,6 +174,12 @@
     "122.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone in disgrace does a great deed"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +191,12 @@
     "122.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s a chance to make up for a mistake. Own up to it and try again."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -136,6 +208,12 @@
     "123.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A moth flies into the lamp"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -147,6 +225,12 @@
     "123.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shiny things can make us hasty. Take a step back and sleep on it."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +242,12 @@
     "124.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metal meets fire"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +259,12 @@
     "124.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hot, hard moment is shaping you anew. It’s tough because you’re taking form."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -180,6 +276,12 @@
     "131.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A crane loses its flight feathers"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -191,6 +293,12 @@
     "131.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A crane that can’t fly for a while is still a crane. Rest well until the feathers grow back."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -202,6 +310,12 @@
     "132.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hungry person finds food"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -213,6 +327,12 @@
     "132.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you’ve been waiting for comes just when you need it. Be thankful and eat your fill."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -224,6 +344,12 @@
     "133.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dragon enters the great sea"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -235,6 +361,12 @@
     "133.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bigger stage suits you now. Dream a little larger."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -246,6 +378,12 @@
     "134.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A turtle slips in among the bamboo shoots"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +395,12 @@
     "134.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s time to rest somewhere snug. Slow is fine when the pace is your own."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -268,6 +412,12 @@
     "141.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tree has no roots"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -279,6 +429,12 @@
     "141.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look after what’s underneath before what shows. Start with the basics: sleep, meals, a walk."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -290,6 +446,12 @@
     "142.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dead come back to life"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -301,6 +463,12 @@
     "142.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s a new path even in something you thought was over. Take another look at what you put away."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -312,6 +480,12 @@
     "143.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone who is cold is given clothes"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -323,6 +497,12 @@
     "143.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just the warmth you need is on its way. Take the hand that’s held out to you."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -334,6 +514,12 @@
     "144.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A poor person finds a treasure"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +531,12 @@
     "144.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An unexpected joy is hiding somewhere. Look at the treasures already beside you, too."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -356,6 +548,12 @@
     "211.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sun goes behind the clouds"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -367,6 +565,12 @@
     "211.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even when it’s gray for a while, the sun is still there. Do a little less today and take it easy."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -378,6 +582,12 @@
     "212.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sun comes out after days of rain"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -389,6 +599,12 @@
     "212.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A heaviness you’ve carried for a while is lifting. Open a window and enjoy the sunlight."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -400,6 +616,12 @@
     "213.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bow loses its arrows"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +633,12 @@
     "213.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your heart may be running ahead of your preparations. See to what’s missing first."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -422,6 +650,12 @@
     "214.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bird has no feathers on its wings"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +667,12 @@
     "214.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now is better for walking than for flying. Small steps still take you far."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -444,6 +684,12 @@
     "221.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A weak horse carries a heavy load"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -455,6 +701,12 @@
     "221.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you carrying too much on your own? Put one thing down, and share another."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -466,6 +718,12 @@
     "222.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A crane rises into the sky"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -477,6 +735,12 @@
     "222.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything you’ve built up is ready to take flight. Spread your wings with confidence."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -488,6 +752,12 @@
     "223.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hungry hawk gets its meat"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -499,6 +769,12 @@
     "223.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you’ve worked so hard to find comes into view. Don’t hesitate. Focus."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -510,6 +786,12 @@
     "224.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cart is missing both its wheels"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -521,6 +803,12 @@
     "224.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re not quite ready to set off. Don’t push. Gather what you need, one thing at a time."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -532,6 +820,12 @@
     "231.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A baby gets its milk"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -543,6 +837,12 @@
     "231.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re getting just the care you need. Eating well and sleeping soundly is plenty."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -554,6 +854,12 @@
     "232.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medicine is found for a grave illness"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,6 +871,12 @@
     "232.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The right help is in sight for a worry that wouldn’t go away. Don’t bear it alone. Ask."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -576,6 +888,12 @@
     "233.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A butterfly finds a flower"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -587,6 +905,12 @@
     "233.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re about to bump into something you love. Go toward whatever makes your heart flutter."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -598,6 +922,12 @@
     "234.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bow gets its arrows"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -609,6 +939,12 @@
     "234.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have everything you need. If you’ve picked your target, draw with all your might."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -620,6 +956,12 @@
     "241.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An unfamiliar guest is greeted with a bow"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -631,6 +973,12 @@
     "241.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The less you know someone, the more a first hello shines. Be the first to smile at someone today."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -642,6 +990,12 @@
     "242.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A river fish is left without water"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -653,6 +1007,12 @@
     "242.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You may be missing the place where you belong. Go back for a while to where you can breathe."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -664,6 +1024,12 @@
     "243.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripples spread over the water"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +1041,12 @@
     "243.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small ripple stirs a calm mind. Watch the change go by, at your ease."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -686,6 +1058,12 @@
     "244.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dragon gets its wishing pearl"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -697,6 +1075,12 @@
     "244.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s new strength behind what you’ve been hoping for. Go after it with all you have."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -708,6 +1092,12 @@
     "311.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A big fish slips into the water"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -719,6 +1109,12 @@
     "311.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re finding your place and settling in. Be as much yourself as you can."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -730,6 +1126,12 @@
     "312.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fan is given on a scorching day"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -741,6 +1143,12 @@
     "312.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small kindness at the right moment is a great joy. Say hello to whoever comes to mind."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -752,6 +1160,12 @@
     "313.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fierce hawk has no talons"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -763,6 +1177,12 @@
     "313.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Going gently works better than pushing hard. Pause and catch your breath."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -774,6 +1194,12 @@
     "314.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pearl is thrown into the river"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -785,6 +1211,12 @@
     "314.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you pouring your care into the wrong place? Give what’s precious where it’s valued."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -796,6 +1228,12 @@
     "321.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horns grow on a dragon’s head"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -807,6 +1245,12 @@
     "321.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hidden talent is coming to light. Don’t be shy. Let people see it."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -818,6 +1262,12 @@
     "322.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poor, and of low rank as well"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -829,6 +1279,12 @@
     "322.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some days you feel small next to others. Your worth hasn’t changed, so be kind to yourself."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -840,6 +1296,12 @@
     "323.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A poor scholar earns a post"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -851,6 +1313,12 @@
     "323.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone notices the work you’ve quietly kept up. Tell yourself “well done,” too."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -862,6 +1330,12 @@
     "324.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cat meets a mouse"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -873,6 +1347,12 @@
     "324.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The moment you were waiting for is right in front of you. Move lightly and quickly."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -884,6 +1364,12 @@
     "331.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fish turns into a dragon"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -895,6 +1381,12 @@
     "331.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re growing in one great leap. Look back at who you used to be and you may be surprised."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -906,6 +1398,12 @@
     "332.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ox gets hay and beans"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -917,6 +1415,12 @@
     "332.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A meal tastes sweeter after honest work. Treat yourself to something good today."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -928,6 +1432,12 @@
     "333.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The blossoms on the tree turn to fruit"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -939,6 +1449,12 @@
     "333.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you’ve worked on is ripening, step by step. Give it just a little longer."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -950,6 +1466,12 @@
     "334.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A monk returns to everyday life"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -961,6 +1483,12 @@
     "334.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s all right to change your mind. The road you choose next is yours too."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -972,6 +1500,12 @@
     "341.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A traveler longs for home"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -983,6 +1517,12 @@
     "341.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re missing something warm and familiar. Get in touch with someone you’d like to see."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -994,6 +1534,12 @@
     "342.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no whip for the horse"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1005,6 +1551,12 @@
     "342.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It may be hard to pick up speed. Don’t push. Find your own pace again."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1016,6 +1568,12 @@
     "343.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A traveler finds the way"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1027,6 +1585,12 @@
     "343.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can see a direction in something that had you wandering. Now just keep walking."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1038,6 +1602,12 @@
     "344.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sun shines on dew in the grass"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1049,6 +1619,12 @@
     "344.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparkling moments are lovelier for being short. Don’t miss the joy in front of you."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1060,6 +1636,12 @@
     "411.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A father and mother are given a child"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1071,6 +1653,12 @@
     "411.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s a time for news that makes the whole family smile. Joy grows when it’s shared."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1082,6 +1670,12 @@
     "412.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is merit, but no reward"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1093,6 +1687,12 @@
     "412.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It can sting when nobody notices your hard work. Give yourself a prize today."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1104,6 +1704,12 @@
     "413.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dragon enters the deep pool"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1115,6 +1721,12 @@
     "413.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a time to gather strength quietly. You’re growing deeper, even if no one sees it."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1126,6 +1738,12 @@
     "414.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A blind person goes straight to the door"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1137,6 +1755,12 @@
     "414.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re on the right track even if you can’t see it clearly. Trust your instincts."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1148,6 +1772,12 @@
     "421.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fire is seen in the dark"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1159,6 +1789,12 @@
     "421.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s a bright corner in what you’ve been worrying about. Look at the good side first."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1170,6 +1806,12 @@
     "422.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person has no hands or arms"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1823,12 @@
     "422.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some things are too much for one person. Asking for help takes courage, too."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1192,6 +1840,12 @@
     "423.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is good to meet a great person"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1203,6 +1857,12 @@
     "423.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s a good time to talk with someone you can learn from. Ask what you’ve been wondering."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1214,6 +1874,12 @@
     "424.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A horn bow has no string"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1225,6 +1891,12 @@
     "424.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have all the skill, but one thing is missing. Find that last piece and tie it on."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1236,6 +1908,12 @@
     "431.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A wind rises beside the ear"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1247,6 +1925,12 @@
     "431.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All sorts of talk may brush past you. Let the idle words go with the wind."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1258,6 +1942,12 @@
     "432.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small child finds a treasure"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1269,6 +1959,12 @@
     "432.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A day like a present comes to an open heart. Be delighted by the little things."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1280,6 +1976,12 @@
     "433.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone is gained, then lost again"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1291,6 +1993,12 @@
     "433.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People draw close, and people drift apart. Say thank you to someone who is beside you now."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1302,6 +2010,12 @@
     "434.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disorder, and no luck in it"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1313,6 +2027,12 @@
     "434.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When everything looks tangled, it’s fine to stop for a moment. Start slowly, by tidying your desk."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1324,6 +2044,12 @@
     "441.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All one’s affairs are lost in haze"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1335,6 +2061,12 @@
     "441.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When it’s hazy ahead, you don’t need to look far. Pick just one thing to do today."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1346,6 +2078,12 @@
     "442.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fish swallows the hook"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1357,6 +2095,12 @@
     "442.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The more tempting the story, the more it deserves a second look. Take your time and you won’t get caught."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1368,6 +2112,12 @@
     "443.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bird in flight meets a person"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1379,6 +2129,12 @@
     "443.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You may have a cautious meeting. Come closer slowly and get to know each other."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1390,6 +2146,12 @@
     "444.line" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An older brother gains a younger one"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1401,6 +2163,12 @@
     "444.reading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re gaining someone who is on your side. It’s more fun together."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1409,28 +2177,358 @@
         }
       }
     },
-    "공유하기" : {},
-    "다시 던지기" : {},
-    "닫기" : {},
-    "두 번째" : {},
-    "모두 지우기" : {},
-    "빽도는 도로 세요" : {},
-    "세 번 던지세요" : {},
-    "세 번째" : {},
-    "아직" : {},
-    "완료" : {},
-    "윷을 세 번 던지면 여기에 남아요. 이 iPhone에만 저장돼요." : {},
-    "윷점" : {},
-    "윷팟" : {},
-    "이 iPhone에만 저장돼요." : {},
-    "재미로 보는 운세" : {},
-    "점괘를 펼치고 있어요" : {},
-    "지난 윷점" : {},
-    "지난 윷점을 모두 지울까요?" : {},
-    "지난 윷점이 없어요" : {},
-    "지우면 되돌릴 수 없어요." : {},
-    "첫 번째" : {},
-    "취소" : {}
+    "공유하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유하기"
+          }
+        }
+      }
+    },
+    "다시 던지기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Throw Again"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 던지기"
+          }
+        }
+      }
+    },
+    "닫기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        }
+      }
+    },
+    "두 번째" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 번째"
+          }
+        }
+      }
+    },
+    "모두 지우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete All"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 지우기"
+          }
+        }
+      }
+    },
+    "빽도는 도로 세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A back-do counts as a do"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빽도는 도로 세요"
+          }
+        }
+      }
+    },
+    "세 번 던지세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Throw three times"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세 번 던지세요"
+          }
+        }
+      }
+    },
+    "세 번째" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Third"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세 번째"
+          }
+        }
+      }
+    },
+    "아직" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not yet"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직"
+          }
+        }
+      }
+    },
+    "완료" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
+    },
+    "윷을 세 번 던지면 여기에 남아요. 이 iPhone에만 저장돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Throw the sticks three times to see one. They are kept only on this iPhone."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷을 세 번 던지면 여기에 남아요. 이 iPhone에만 저장돼요."
+          }
+        }
+      }
+    },
+    "윷점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yut Fortune"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷점"
+          }
+        }
+      }
+    },
+    "윷팟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutPot"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷팟"
+          }
+        }
+      }
+    },
+    "이 iPhone에만 저장돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kept only on this iPhone."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 iPhone에만 저장돼요."
+          }
+        }
+      }
+    },
+    "재미로 보는 운세" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fortune just for fun"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재미로 보는 운세"
+          }
+        }
+      }
+    },
+    "점괘를 펼치고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening your fortune"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점괘를 펼치고 있어요"
+          }
+        }
+      }
+    },
+    "지난 윷점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past Fortunes"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 윷점"
+          }
+        }
+      }
+    },
+    "지난 윷점을 모두 지울까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all past fortunes?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 윷점을 모두 지울까요?"
+          }
+        }
+      }
+    },
+    "지난 윷점이 없어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Past Fortunes"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 윷점이 없어요"
+          }
+        }
+      }
+    },
+    "지우면 되돌릴 수 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can’t be undone."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지우면 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "첫 번째" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 번째"
+          }
+        }
+      }
+    },
+    "취소" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

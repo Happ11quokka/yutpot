@@ -28,6 +28,7 @@ struct ForfeitCard: View {
         .onPaper()
         .padding(.horizontal, 24)
         .padding(.vertical, 8)
+        .announces("\(JuryeongguText.forfeit(face)). \(String(localized: JuryeongguText.oldMeaning)): \(JuryeongguText.meaning(face))")
     }
 }
 
@@ -38,7 +39,7 @@ private struct OldText: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(verbatim: face.hanja).tracking(2).accessibilityHidden(true)
-            Text(verbatim: face.reading).accessibilityIdentifier("reading")
+            Text(JuryeongguText.reading(face)).accessibilityIdentifier("reading")
         }
         .font(.headline)
     }
@@ -111,7 +112,7 @@ private struct FaceRow: View {
     private func line(_ label: LocalizedStringResource, _ text: String) -> some View {
         GridRow {
             Text(label).foregroundStyle(.secondary)
-            Text(text)
+            Text(text).fixedSize(horizontal: false, vertical: true)
         }
     }
 }

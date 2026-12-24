@@ -16,21 +16,25 @@ struct BoardView: View {
         GeometryReader { geometry in
             let width = geometry.size.width
             ZStack {
-                ForEach(BoardLayout.lines.indices, id: \.self) { line(BoardLayout.lines[$0], width: width) }
-                ForEach(Station.all, id: \.self) { station in
-                    StationArt(isLarge: BoardLayout.isLarge(station))
-                        .frame(width: width * BoardLayout.size(station))
-                        .position(point(station, width))
-                }
-                Text("출발")
-                    .font(.system(size: width * 0.04, weight: .semibold))
-                    .position(x: point(.start, width).x, y: width * 0.995)
-                    .opacity(model.isBoardOpen ? 1 : 0)
-                if model.isBoardOpen {
-                    ForEach(passed, id: \.self) { station in
-                        Circle().fill(.tint).frame(width: width * 0.03).position(point(station, width))
+                // Pieces and goals say where they are, so the empty stations say nothing.
+                Group {
+                    ForEach(BoardLayout.lines.indices, id: \.self) { line(BoardLayout.lines[$0], width: width) }
+                    ForEach(Station.all, id: \.self) { station in
+                        StationArt(isLarge: BoardLayout.isLarge(station))
+                            .frame(width: width * BoardLayout.size(station))
+                            .position(point(station, width))
+                    }
+                    Text("출발")
+                        .font(.system(size: width * 0.04, weight: .semibold))
+                        .position(x: point(.start, width).x, y: width * 0.995)
+                        .opacity(model.isBoardOpen ? 1 : 0)
+                    if model.isBoardOpen {
+                        ForEach(passed, id: \.self) { station in
+                            Circle().fill(.tint).frame(width: width * 0.03).position(point(station, width))
+                        }
                     }
                 }
+                .accessibilityHidden(true)
                 ForEach(stacks) { piece($0, width: width) }
                 if model.isBoardOpen {
                     ForEach(goals, id: \.path) { goal($0, width: width) }
@@ -40,6 +44,8 @@ struct BoardView: View {
         // Pieces and goals move with the board while it grows, not each on its own.
         .geometryGroup()
         .allowsHitTesting(model.isBoardOpen)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("말판")
     }
 
     private func point(_ station: Station, _ width: CGFloat) -> CGPoint {
@@ -94,6 +100,8 @@ struct BoardView: View {
         .disabled(move == nil)
         .buttonStyle(PressableStyle())
         .accessibilityLabel("\(animal.name) 편 말 \(stack.count)개")
+        .accessibilityValue(stack.station.name)
+        .accessibilityHint(move.map(model.words) ?? "")
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier("piece-\(stack.station.number)")
         .position(point(stack.station, width))
@@ -126,6 +134,8 @@ struct BoardView: View {
         }
         .buttonStyle(PressableStyle())
         .accessibilityLabel(move.captured.isEmpty ? "갈 수 있는 자리" : "상대 말을 잡는 자리")
+        .accessibilityValue(move.path.last!.name)
+        .accessibilityHint(model.words(for: move))
         .accessibilityAddTraits(isChosen ? .isSelected : [])
         .accessibilityIdentifier("goal-\(move.path.last!.number)")
         .position(point(move.path.last!, width))

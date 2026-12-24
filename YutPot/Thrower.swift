@@ -32,7 +32,7 @@ class Thrower {
     // MARK: For the subclass
 
     /// What the screen says above the table: the result, or what to throw.
-    var title: LocalizedStringKey { "" }
+    var title: LocalizedStringResource { "" }
     /// One throw is done and another one completes it.
     var isHalfDone: Bool { false }
     /// Puts the objects of one throw on the table and throws them.
@@ -99,6 +99,7 @@ class Thrower {
         guard phase != .rolling else { return }
         missedThrow = false
         phase = .rolling
+        table.glides = !UIAccessibility.isReduceMotionEnabled
         throwObjects(with: input)
         GameFeedback.shared.play(.toss)
     }

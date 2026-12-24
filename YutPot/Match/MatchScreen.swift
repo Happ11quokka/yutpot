@@ -13,7 +13,6 @@ struct MatchScreen: View {
             ThrowScreen(model: model.throwing, caption: caption)
                 .safeAreaInset(edge: .bottom, spacing: 0) { panel(in: geometry.size) }
         }
-        .accessibilityHidden(isOver)
         .overlay {
             if case .over(let winner) = model.match.phase {
                 VictoryScreen(winner: model.animal(of: winner), restart: model.restart)
@@ -49,31 +48,37 @@ struct MatchScreen: View {
         case .over:
             return ThrowCaption(isShown: false)
         case .moving:
-            let detail: LocalizedStringKey = model.isMoving ? "옮기는 중" : model.choice == nil ? "움직일 말을 고르세요" : "옮기기를 누르면 확정돼요"
-            return ThrowCaption(title: model.result?.name, detail: detail)
+            let detail: LocalizedStringResource = model.isMoving ? "옮기는 중" : model.choice == nil ? "움직일 말을 고르세요" : "옮기기를 누르면 확정돼요"
+            let spoken = [model.result.map { String(localized: $0.titleInMatch) + "." }, model.choice.map(model.words), String(localized: detail)]
+            return ThrowCaption(title: model.result?.titleInMatch, detail: detail, spoken: model.isMoving ? "" : spoken.compactMap(\.self).joined(separator: " "))
         case .throwing:
             switch model.news {
             case .captured: return ThrowCaption(title: "잡았어요!", detail: "\(side) 편이 한 번 더 던지세요")
-            case .passed: return ThrowCaption(title: YutResult.backDo.name, detail: "움직일 말이 없어요. \(side) 편이 던지세요")
+            case .passed: return ThrowCaption(title: YutResult.backDo.titleInMatch, detail: "움직일 말이 없어요. \(side) 편이 던지세요")
             case nil where model.match.unused.isEmpty: return ThrowCaption(title: "\(side) 편 차례")
             // The rules' own result: with back-do off it can differ from what the sticks say.
-            case nil: return ThrowCaption(title: model.match.unused.last?.name, detail: "\(side) 편이 한 번 더 던지세요")
+            case nil: return ThrowCaption(title: model.match.unused.last?.titleInMatch, detail: "\(side) 편이 한 번 더 던지세요")
             }
         }
     }
 
     private var computerCaption: ThrowCaption {
+        let side = model.animal(of: model.match.side).name
         guard model.match.phase == .throwing else {
-            return ThrowCaption(title: model.result?.name, detail: model.isMoving ? "컴퓨터가 옮기는 중" : "컴퓨터가 고르는 중")
+            // Said once, when it is clear what it does.
+            let spoken = model.choice.map { "\(side). \(String(localized: $0.result.titleInMatch)). \(model.words(for: $0))" }
+            let detail: LocalizedStringResource = model.isMoving ? "컴퓨터가 옮기는 중" : "컴퓨터가 고르는 중"
+            return ThrowCaption(title: model.result?.titleInMatch, detail: detail, spoken: spoken ?? "")
         }
-        let again: LocalizedStringKey = "컴퓨터가 한 번 더 던져요"
+        let again: LocalizedStringResource = "컴퓨터가 한 번 더 던져요"
         var caption = switch model.news {
         case .captured: ThrowCaption(title: "잡았어요!", detail: again)
-        case .passed: ThrowCaption(title: YutResult.backDo.name, detail: "움직일 말이 없어요. 컴퓨터가 던져요")
-        case nil where model.match.unused.isEmpty: ThrowCaption(title: "\(model.animal(of: model.match.side).name) 편 차례", detail: "컴퓨터가 던져요")
-        case nil: ThrowCaption(title: model.match.unused.last?.name, detail: again)
+        case .passed: ThrowCaption(title: YutResult.backDo.titleInMatch, detail: "움직일 말이 없어요. 컴퓨터가 던져요")
+        case nil where model.match.unused.isEmpty: ThrowCaption(title: "\(side) 편 차례", detail: "컴퓨터가 던져요")
+        case nil: ThrowCaption(title: model.match.unused.last?.titleInMatch, detail: again)
         }
         caption.secondPair = again
+        if model.throwing.isHalfDone { caption.spoken = "" }
         return caption
     }
 
@@ -96,6 +101,7 @@ struct MatchScreen: View {
             }
             if isOpen { actionButton }
         }
+        .accessibilityHidden(isOver)
         // People can watch the computer's turn but not take it.
         .disabled(model.isComputerTurn)
         .padding(.horizontal, 16)
@@ -123,7 +129,7 @@ struct MatchScreen: View {
 
     private var actionButton: some View {
         Button(action: model.confirm) { Text("옮기기").frame(maxWidth: .infinity) }
-            .buttonStyle(.borderedProminent)
+            .prominentStyle()
             .controlSize(.extraLarge)
             .disabled(model.choice == nil)
             .accessibilityIdentifier("confirm")
@@ -164,6 +170,14 @@ private struct SideTray: View {
     let side: Int
 
     private var isTurn: Bool { model.match.side == side }
+    private var name: String { model.animal(of: side).name }
+    /// What the computer's mark and the frame around the side whose turn it is show.
+    private var state: String {
+        var parts: [String] = []
+        if model.settings.sides[side].isComputer { parts.append(String(localized: "컴퓨터")) }
+        if isTurn { parts.append(String(localized: "지금 차례")) }
+        return parts.joined(separator: ", ")
+    }
     private var moves: [Match.Move] { isTurn && model.isBoardOpen ? model.moves : [] }
 
     var body: some View {
@@ -173,15 +187,18 @@ private struct SideTray: View {
             badge {
                 AnimalBadge(animal: model.animal(of: side)).frame(width: 24, height: 24)
                 HStack(spacing: 2) {
-                    Text(model.animal(of: side).name).bold().lineLimit(1).minimumScaleFactor(0.5)
+                    Text(name).bold().lineLimit(1).minimumScaleFactor(0.5)
                     if model.settings.sides[side].isComputer { ComputerMark() }
                 }
                 .font(isOpen ? .caption2 : .subheadline)
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(name) 편")
+            .accessibilityValue(state)
             Spacer(minLength: 0)
-            counter("대기 \(model.match.waitingCount(of: side))", move: moves.first { $0.from == nil }, id: "waiting-\(side)")
+            counter("대기 \(model.match.waitingCount(of: side))", spoken: "\(name) 편 대기 \(model.match.waitingCount(of: side))", move: moves.first { $0.from == nil }, id: "waiting-\(side)")
             // Several pieces may be able to finish; keep the one already chosen.
-            counter("나기 \(model.match.finishedCount(of: side))",
+            counter("나기 \(model.match.finishedCount(of: side))", spoken: "\(name) 편 나기 \(model.match.finishedCount(of: side))",
                     move: moves.first { $0.finishes && $0 == model.choice } ?? moves.first { $0.finishes }, id: "finish-\(side)")
         }
         .padding(.leading, 8)
@@ -194,7 +211,7 @@ private struct SideTray: View {
         .geometryGroup()
     }
 
-    private func counter(_ text: LocalizedStringKey, move: Match.Move?, id: String) -> some View {
+    private func counter(_ text: LocalizedStringResource, spoken: LocalizedStringResource, move: Match.Move?, id: String) -> some View {
         Button {
             if let move { model.choose(move) }
         } label: {
@@ -213,6 +230,8 @@ private struct SideTray: View {
         }
         .disabled(move == nil)
         .buttonStyle(PressableStyle())
+        .accessibilityLabel(Text(spoken))
+        .accessibilityHint(move.map(model.words) ?? "")
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier(id)
     }

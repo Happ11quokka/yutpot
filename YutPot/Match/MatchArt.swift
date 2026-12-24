@@ -18,6 +18,7 @@ struct PaperArt: View {
 
     var body: some View {
         Image(uiImage: Self.sheet).resizable(capInsets: EdgeInsets(top: 26, leading: 26, bottom: 26, trailing: 26), resizingMode: .stretch)
+            .accessibilityHidden(true)
     }
 }
 
@@ -27,6 +28,9 @@ extension ShapeStyle where Self == Color {
 }
 
 extension View {
+    /// The button to press next. Its green carries white words in dark mode too, where the accent colour is too light for that.
+    func prominentStyle() -> some View { buttonStyle(.borderedProminent).tint(Color("ProminentFill")) }
+
     /// Puts a view on a loose sheet of hanji. The paper is the same by day and by night, so
     /// everything on it uses light mode's colours.
     func onPaper(bleeding edges: Edge.Set = []) -> some View {
@@ -37,7 +41,6 @@ extension View {
                 .padding(edges, -16)
                 .shadow(color: .black.opacity(0.45), radius: 6, y: 3)
                 .ignoresSafeArea(edges: edges.contains(.bottom) ? .bottom : [])
-                .accessibilityHidden(true)
         }
         .environment(\.colorScheme, .light)
     }

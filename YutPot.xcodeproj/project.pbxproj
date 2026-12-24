@@ -31,7 +31,7 @@
 		B20000000000000000000011 /* YutPotUITests */ = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000062; buildPhases = (B20000000000000000000040, B20000000000000000000041, B20000000000000000000042); buildRules = (); dependencies = (B20000000000000000000050); fileSystemSynchronizedGroups = (B20000000000000000000004); name = YutPotUITests; productName = YutPotUITests; productReference = B20000000000000000000002; productType = "com.apple.product-type.bundle.ui-testing"; };
 		B20000000000000000000050 /* dep */ = {isa = PBXTargetDependency; target = B20000000000000000000010; targetProxy = B20000000000000000000051; };
 		B20000000000000000000051 /* proxy */ = {isa = PBXContainerItemProxy; containerPortal = B20000000000000000000009; proxyType = 1; remoteGlobalIDString = B20000000000000000000010; remoteInfo = YutPot; };
-		B20000000000000000000009 /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2720; TargetAttributes = {B20000000000000000000011 = {TestTargetID = B20000000000000000000010; }; }; }; buildConfigurationList = B20000000000000000000060; developmentRegion = ko; hasScannedForEncodings = 0; knownRegions = (ko, Base); mainGroup = B20000000000000000000005; packageReferences = (B20000000000000000000020); productRefGroup = B20000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (B20000000000000000000010, B20000000000000000000011); };
+		B20000000000000000000009 /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2720; TargetAttributes = {B20000000000000000000011 = {TestTargetID = B20000000000000000000010; }; }; }; buildConfigurationList = B20000000000000000000060; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, ko, Base); mainGroup = B20000000000000000000005; packageReferences = (B20000000000000000000020); productRefGroup = B20000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (B20000000000000000000010, B20000000000000000000011); };
 		B20000000000000000000601 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -95,9 +95,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "윷팟";
-				INFOPLIST_KEY_NSMotionUsageDescription = "AirPods을 던지면 그 움직임으로 화면의 윷을 굴립니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "공유 화면에서 ‘이미지 저장’을 누르면 윷점 그림을 사진 앱에 저장합니다.";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
+				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion rolls the yut sticks on the screen. Motion data never leaves your iPhone.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -113,9 +113,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "윷팟";
-				INFOPLIST_KEY_NSMotionUsageDescription = "AirPods을 던지면 그 움직임으로 화면의 윷을 굴립니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "공유 화면에서 ‘이미지 저장’을 누르면 윷점 그림을 사진 앱에 저장합니다.";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
+				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion rolls the yut sticks on the screen. Motion data never leaves your iPhone.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

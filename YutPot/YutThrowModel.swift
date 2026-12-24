@@ -35,7 +35,7 @@ final class YutThrowModel: Thrower {
 
     override var isHalfDone: Bool { toss.sticks.count == 2 }
 
-    override var title: LocalizedStringKey {
+    override var title: LocalizedStringResource {
         if let result = toss.result { return result.name }
         guard isHalfDone else { return "윷 던지기" }
         let flatCount = toss.sticks.count(where: \.isFlatUp)

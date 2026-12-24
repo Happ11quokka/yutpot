@@ -2,151 +2,804 @@
   "sourceLanguage" : "ko",
   "strings" : {
     "AirPods" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods"
+          }
+        }
+      }
     },
     "AirPods 3 이후 모델과 AirPods Pro에서 쓸 수 있어요. AirPods Max는 던지지 마세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works with AirPods 3 and later, and AirPods Pro. Please don’t throw AirPods Max."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods 3 이후 모델과 AirPods Pro에서 쓸 수 있어요. AirPods Max는 던지지 마세요."
+          }
+        }
+      }
     },
     "AirPods 다시 선택하기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose AirPods Again"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods 다시 선택하기"
+          }
+        }
+      }
     },
     "AirPods 오른쪽" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right AirPod"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods 오른쪽"
+          }
+        }
+      }
     },
     "AirPods 왼쪽" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left AirPod"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods 왼쪽"
+          }
+        }
+      }
+    },
+    "VoiceOver 소리도 AirPods에서 나와요. 던지는 동안 잘 들리지 않으면 iPhone을 흔들거나 버튼을 누르세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VoiceOver speaks through the AirPods too. If you can’t hear it while throwing them, shake your iPhone or use the button instead."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VoiceOver 소리도 AirPods에서 나와요. 던지는 동안 잘 들리지 않으면 iPhone을 흔들거나 버튼을 누르세요."
+          }
+        }
+      }
     },
     "iPhone 흔들기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shake iPhone"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 흔들기"
+          }
+        }
+      }
     },
     "iPhone에 붙잡아 두기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep them connected"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에 붙잡아 두기"
+          }
+        }
+      }
     },
     "‘자동으로 착용 감지’를 끄고, 빼서 내려놓으세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off Automatic Ear Detection, then take them out and put them down."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘자동으로 착용 감지’를 끄고, 빼서 내려놓으세요."
+          }
+        }
+      }
     },
     "계속" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계속"
+          }
+        }
+      }
     },
     "꺼내서 연결하기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take them out and connect"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꺼내서 연결하기"
+          }
+        }
+      }
     },
     "꼭 쥐고 가볍게 흔들었다가 멈추세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold on tight, shake gently, then stop."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꼭 쥐고 가볍게 흔들었다가 멈추세요."
+          }
+        }
+      }
     },
     "내려놓고 5초만 기다려 주세요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put them down and wait 5 seconds"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내려놓고 5초만 기다려 주세요"
+          }
+        }
+      }
     },
     "내려놓아도 끊기지 않아요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They stay connected when you put them down"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내려놓아도 끊기지 않아요"
+          }
+        }
+      }
     },
     "다음" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음"
+          }
+        }
+      }
     },
     "닫기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        }
+      }
     },
     "던지기를 기다리고 있어요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for a toss"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "던지기를 기다리고 있어요"
+          }
+        }
+      }
     },
     "던지기를 읽지 못했어요. 한 번 더 던져 보세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read that toss. Try once more."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "던지기를 읽지 못했어요. 한 번 더 던져 보세요."
+          }
+        }
+      }
     },
     "던지는 방법" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to Throw"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "던지는 방법"
+          }
+        }
+      }
     },
     "동작 권한이 꺼져 있어요. 설정에서 ‘동작 및 피트니스’를 켜 주세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motion access is off. Turn on Motion & Fitness in Settings."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작 권한이 꺼져 있어요. 설정에서 ‘동작 및 피트니스’를 켜 주세요."
+          }
+        }
+      }
     },
     "베개나 이불 위, 한 뼘 높이에서 가볍게 던지세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toss it lightly from a hand’s length above a pillow or a blanket."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "베개나 이불 위, 한 뼘 높이에서 가볍게 던지세요."
+          }
+        }
+      }
     },
     "살짝 던져보기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try a gentle toss"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "살짝 던져보기"
+          }
+        }
+      }
     },
     "설정 › AirPods 이름 › 자동으로 착용 감지" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings › your AirPods’ name › Automatic Ear Detection"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 › AirPods 이름 › 자동으로 착용 감지"
+          }
+        }
+      }
     },
     "설정 › 개인정보 보호 및 보안 › 동작 및 피트니스에서 ‘피트니스 추적’을 켜 주세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Fitness Tracking in Settings › Privacy & Security › Motion & Fitness."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 › 개인정보 보호 및 보안 › 동작 및 피트니스에서 ‘피트니스 추적’을 켜 주세요."
+          }
+        }
+      }
     },
     "설정 열기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        }
+      }
     },
     "성공! 이제 윷을 던져요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It worked! Now throw the sticks"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "성공! 이제 윷을 던져요"
+          }
+        }
+      }
     },
     "소리가 AirPods에서 나오지 않아요. Mac 같은 다른 기기로 넘어갔을 수 있어요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound isn’t coming from the AirPods. They may have switched to another device, such as a Mac."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소리가 AirPods에서 나오지 않아요. Mac 같은 다른 기기로 넘어갔을 수 있어요."
+          }
+        }
+      }
     },
     "시작하기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작하기"
+          }
+        }
+      }
     },
     "안내 보기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Guide"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안내 보기"
+          }
+        }
+      }
     },
     "어느 쪽인지 찾기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find out which one to throw"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 쪽인지 찾기"
+          }
+        }
+      }
     },
     "연결됐어요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결됐어요"
+          }
+        }
+      }
     },
     "연결됐지만 움직임이 오지 않아요. 귀에 꽂았다 빼거나 다시 선택해 보세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected, but no motion is coming in. Put them in your ears and take them out, or choose them again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결됐지만 움직임이 오지 않아요. 귀에 꽂았다 빼거나 다시 선택해 보세요."
+          }
+        }
+      }
     },
     "연결된 AirPods이 없어요. 케이스에서 꺼내 주세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No AirPods are connected. Take them out of the case."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결된 AirPods이 없어요. 케이스에서 꺼내 주세요."
+          }
+        }
+      }
     },
     "연결을 확인하고 있어요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking the connection"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결을 확인하고 있어요"
+          }
+        }
+      }
     },
     "연결이 끊겼어요. 케이스에 넣었거나 다른 기기로 넘어갔을 수 있어요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnected. They may be in the case or have switched to another device."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결이 끊겼어요. 케이스에 넣었거나 다른 기기로 넘어갔을 수 있어요."
+          }
+        }
+      }
     },
     "오른쪽" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오른쪽"
+          }
+        }
+      }
     },
     "완료" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
     },
     "왼쪽" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왼쪽"
+          }
+        }
+      }
     },
     "움직임을 읽으려면 권한이 필요해요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutPot needs your permission to read motion."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "움직임을 읽으려면 권한이 필요해요."
+          }
+        }
+      }
     },
     "이 기기에서는 흔들기를 읽을 수 없어요. 버튼으로 던지세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device can’t detect shaking. Use the button to throw."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서는 흔들기를 읽을 수 없어요. 버튼으로 던지세요."
+          }
+        }
+      }
     },
     "이 이어폰은 움직임을 보내지 않아요. iPhone을 흔들어 던지세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These headphones don’t send motion. Shake your iPhone to throw."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 이어폰은 움직임을 보내지 않아요. iPhone을 흔들어 던지세요."
+          }
+        }
+      }
     },
     "자꾸 넘어가면 설정 › AirPods 이름 › 이 iPhone에 연결에서 ‘마지막 연결 기기가 이 iPhone인 경우’를 고르세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If they keep switching, go to Settings › your AirPods’ name › Connect to This iPhone and choose When Last Connected to This iPhone."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자꾸 넘어가면 설정 › AirPods 이름 › 이 iPhone에 연결에서 ‘마지막 연결 기기가 이 iPhone인 경우’를 고르세요."
+          }
+        }
+      }
     },
     "잘 읽혔어요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got it"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잘 읽혔어요"
+          }
+        }
+      }
     },
     "찾았어요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found it"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찾았어요"
+          }
+        }
+      }
     },
     "한쪽만 꺼내도 돼요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One is enough."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한쪽만 꺼내도 돼요."
+          }
+        }
+      }
     },
     "흔들기로 바꾸기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shake Instead"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "흔들기로 바꾸기"
+          }
+        }
+      }
     },
     "흔들기를 기다리고 있어요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for a shake"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "흔들기를 기다리고 있어요"
+          }
+        }
+      }
     },
     "흔들기를 읽지 못했어요. 한 번 더 흔들어 보세요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read that shake. Try once more."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "흔들기를 읽지 못했어요. 한 번 더 흔들어 보세요."
+          }
+        }
+      }
     },
     "흔들어 보세요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give it a shake"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "흔들어 보세요"
+          }
+        }
+      }
     },
     "흔들어 보세요. 반응하는 쪽을 던지면 돼요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shake them, and throw the one that responds."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "흔들어 보세요. 반응하는 쪽을 던지면 돼요."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

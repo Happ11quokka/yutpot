@@ -17,6 +17,9 @@ public final class ThrowTable {
     /// Told of every knock loud enough to notice, at the moment the simulation makes it.
     public var onImpact: ((Impact) -> Void)?
 
+    /// False puts objects where they belong at once instead of gliding there. Throws roll either way.
+    public var glides = true
+
     private var random: any RandomNumberGenerator
     private var stillFor = 0.0
     private let floor = Entity()
@@ -145,7 +148,7 @@ public final class ThrowTable {
             // Turn about the vertical only, so the same face stays up.
             let along = end.rotation.act([1, 0, 0])
             end.rotation = simd_quatf(angle: atan2(along.z, along.x), axis: [0, 1, 0]) * end.rotation
-            entity.move(to: end, relativeTo: root, duration: 0.35)
+            move(entity, to: end, duration: 0.35)
         }
     }
 
@@ -162,8 +165,15 @@ public final class ThrowTable {
         let up = normalize(simd_float3(0, 1, 0) - toCamera * toCamera.y)
         let normal = object.faces[face]
         let from = simd_float3x3(cross(top, normal), top, normal), to = simd_float3x3(cross(up, toCamera), up, toCamera)
-        entity.move(to: Transform(scale: .init(repeating: scale), rotation: simd_quatf(to * from.transpose), translation: spot),
-                    relativeTo: root, duration: 0.5, timingFunction: .easeInOut)
+        move(entity, to: Transform(scale: .init(repeating: scale), rotation: simd_quatf(to * from.transpose), translation: spot), duration: 0.5)
+    }
+
+    private func move(_ entity: Entity, to end: Transform, duration: Double) {
+        if glides {
+            entity.move(to: end, relativeTo: root, duration: duration, timingFunction: .easeInOut)
+        } else {
+            entity.setTransformMatrix(end.matrix, relativeTo: root)
+        }
     }
 
     private func isStill(_ object: ThrownObject) -> Bool {

@@ -54,7 +54,12 @@ struct SetupScreen: View {
             .safeAreaInset(edge: .bottom) { startButtons }
             .navigationTitle("윷놀이")
             .toolbar {
-                NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink { HowToPlay() } label: { Label("노는 법", systemImage: "questionmark.circle") }.accessibilityIdentifier("how to play")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
+                }
             }
             .navigationDestination(isPresented: $isPlaying) {
                 if let model { MatchScreen(model: model).toolbarVisibility(.hidden, for: .tabBar) }
@@ -85,7 +90,7 @@ struct SetupScreen: View {
         VStack(spacing: 8) {
             if let current = records.current {
                 Button { play(current) } label: { Text("이어하기").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("resume")
                 Button { isAskingToReplace = true } label: { Text("새로 시작").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
@@ -95,7 +100,7 @@ struct SetupScreen: View {
                     }
             } else {
                 Button(action: start) { Text("시작").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("start")
             }
         }
@@ -127,9 +132,12 @@ private struct SideRow: View {
             let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 12))
             layout {
                 AnimalBadge(animal: animal).frame(width: 36, height: 36)
-                Picker("\(side + 1)번", selection: Binding(get: { animal }, set: { settings.setAnimal($0, ofSide: side) })) {
+                Picker(selection: Binding(get: { animal }, set: { settings.setAnimal($0, ofSide: side) })) {
                     ForEach(Animal.allCases, id: \.self) { Text($0.name).tag($0) }
+                } label: {
+                    Text(LocalizedStringResource("side.number", defaultValue: "\(side + 1)번"))
                 }
+                .accessibilityLabel(LocalizedStringResource("side.number.spoken", defaultValue: "\(side + 1)번"))
                 .accessibilityIdentifier("animal-\(side)")
                 ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
             }

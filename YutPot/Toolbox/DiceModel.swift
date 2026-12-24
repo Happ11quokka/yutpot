@@ -31,11 +31,11 @@ final class DiceModel: Thrower {
         layOut()
     }
 
-    override var title: LocalizedStringKey {
+    override var title: LocalizedStringResource {
         switch values.count {
-        case 0: "\(ToolboxText.throwDice)"
+        case 0: ToolboxText.throwDice
         case 1: "\(values[0])"
-        default: "\(ToolboxText.sum(values.reduce(0, +)))"
+        default: ToolboxText.sum(values.reduce(0, +))
         }
     }
 

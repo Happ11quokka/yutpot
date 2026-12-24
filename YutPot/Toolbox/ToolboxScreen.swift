@@ -18,6 +18,7 @@ struct ToolboxScreen: View {
     @State private var recentYut: [YutResult] = []
     @State private var guide: JuryeongguGuide?
     @State private var panelHeight: CGFloat = 0
+    @State private var width: CGFloat = 0
 
     var body: some View {
         NavigationStack {
@@ -27,6 +28,7 @@ struct ToolboxScreen: View {
                         panel.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
                     }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .navigationTitle(Text(ToolboxText.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -50,7 +52,8 @@ struct ToolboxScreen: View {
             Text(ToolboxText.title)
         }
         .pickerStyle(.segmented)
-        .fixedSize()
+        // What the buttons on both sides leave.
+        .frame(width: max(0, width - 148))
         .accessibilityIdentifier("tool")
     }
 
@@ -106,7 +109,7 @@ struct ToolboxScreen: View {
             case .dice: RecentStrip(items: models.dice.recent) { DiceRow(values: $0) }
             case .juryeonggu:
                 RecentStrip(items: models.juryeonggu.recent) { face in
-                    Button { guide = JuryeongguGuide(face: face) } label: { Text(verbatim: face.reading).font(.subheadline.bold()) }
+                    Button { guide = JuryeongguGuide(face: face) } label: { Text(JuryeongguText.reading(face)).font(.subheadline.bold()) }
                         .buttonStyle(.plain)
                 }
             }
@@ -163,7 +166,7 @@ private struct RecentStrip<Item, Label: View>: View {
 /// The sum and the dice that make it.
 private struct DiceResult: View {
     let values: [Int]
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
 
     var body: some View {
         VStack(spacing: 4) {
@@ -182,6 +185,12 @@ private struct DiceResult: View {
         .onPaper()
         .padding(.horizontal)
         .padding(.vertical, 8)
+        .announces(spoken)
+    }
+
+    private var spoken: String {
+        let title = String(localized: title)
+        return values.count > 1 ? "\(title). \(values.map { $0.formatted() }.joined(separator: ", "))" : title
     }
 }
 

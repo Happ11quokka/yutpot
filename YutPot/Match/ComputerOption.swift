@@ -22,7 +22,7 @@ struct ComputerMark: View {
 
     var body: some View {
         Image(systemName: Self.symbol)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.ink.opacity(0.7))
             .accessibilityLabel("컴퓨터")
     }
 }

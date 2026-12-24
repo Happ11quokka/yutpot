@@ -225,8 +225,6 @@ private struct AirPodsStepStatus: View {
                 StatusLabel(trouble, .trouble, isShown: isShown)
             } else if step == .toss, input.practice?.hasMissed == true {
                 StatusLabel(ThrowInputText.missedToss, .trouble, isShown: isShown)
-            } else if step == .toss, input.practice?.wasTooShort == true {
-                StatusLabel(ThrowInputText.shortToss, .waiting, isShown: isShown)
             } else {
                 StatusLabel(ThrowInputText.waiting(step), .waiting, isShown: isShown)
             }

@@ -82,17 +82,13 @@ import ThrowDetection
         model.stop()
     }
 
-    @Test func aTossThatWasTooShortIsSaidUntilTheNextOne() {
+    @Test func aLowTossIsAThrow() {
         input.select(.airPods)
         pods.send(.connected)
-        podsRead(1, 0.1, times: 10)
-        podsRead(0.3, 8, times: 3)
+        podsRead(1, 0.1, times: 30)
+        podsRead(1.2, 5, times: 15)
+        podsRead(0.3, 8, times: 2)
         podsRead(4, 8, times: 2)
-        #expect(model.phase == .ready && model.tossWasTooShort && !model.missedThrow)
-        podsRead(1, 0.1, times: 20)
-        #expect(model.tossWasTooShort)
-        podsRead(0.1, 12, times: 10)
-        #expect(model.phase == .shaking && !model.tossWasTooShort)
         podsRead(1, 0.1, times: 10)
         #expect(model.phase == .rolling)
         model.stop()

@@ -14,8 +14,6 @@ class Thrower {
     private(set) var phase = Phase.ready
     /// The last shake or toss could not be read; say so instead of leaving a silent screen.
     private(set) var missedThrow = false
-    /// The last toss was one, but fell too short a way to count.
-    private(set) var tossWasTooShort = false
     let input: ThrowInput
     /// False while a person's throw would mean nothing, such as when a piece has to be moved
     /// first or the computer has the turn.
@@ -89,15 +87,13 @@ class Thrower {
         switch event {
         case .launched where phase == .ready && isListening:
             phase = .shaking
-            (missedThrow, tossWasTooShort) = (false, false)
+            missedThrow = false
         case .thrown(let input) where phase == .shaking:
             // Something may have opened meanwhile.
             if isListening { makeThrow(input) } else { phase = .ready }
         case .missed where phase == .shaking:
             phase = .ready
             missedThrow = isListening
-        case .tooShort where phase == .ready && isListening:
-            (missedThrow, tossWasTooShort) = (false, true)
         default: break
         }
     }
@@ -105,7 +101,7 @@ class Thrower {
     /// The one way anything gets thrown, whatever asked for it.
     private func makeThrow(_ input: Throw) {
         guard phase != .rolling else { return }
-        (missedThrow, tossWasTooShort) = (false, false)
+        missedThrow = false
         phase = .rolling
         table.glides = !UIAccessibility.isReduceMotionEnabled
         throwObjects(with: input)

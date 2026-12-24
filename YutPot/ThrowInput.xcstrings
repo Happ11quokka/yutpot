@@ -321,18 +321,18 @@
         }
       }
     },
-    "베개나 이불 위, 한 뼘 높이에서 가볍게 던지세요." : {
+    "두 쪽을 함께, 베개나 이불 위 한 뼘 높이에서 가볍게 던지세요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toss it lightly from a hand’s length above a pillow or a blanket."
+            "value" : "Toss both together, gently, from a hand’s length above a pillow or blanket."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "베개나 이불 위, 한 뼘 높이에서 가볍게 던지세요."
+            "value" : "두 쪽을 함께, 베개나 이불 위 한 뼘 높이에서 가볍게 던지세요."
           }
         }
       }
@@ -689,22 +689,6 @@
         }
       }
     },
-    "조금 짧았어요. 한 뼘쯤 들고 가볍게 놓아 보세요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "That was a little short. Raise it about a hand’s length and let go gently."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "조금 짧았어요. 한 뼘쯤 들고 가볍게 놓아 보세요."
-          }
-        }
-      }
-    },
     "찾았어요" : {
       "localizations" : {
         "en" : {
@@ -721,18 +705,18 @@
         }
       }
     },
-    "한쪽만 꺼내도 돼요." : {
+    "두 쪽을 모두 꺼내세요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One is enough."
+            "value" : "Take both of them out."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한쪽만 꺼내도 돼요."
+            "value" : "두 쪽을 모두 꺼내세요."
           }
         }
       }
@@ -801,18 +785,18 @@
         }
       }
     },
-    "흔들어 보세요. 반응하는 쪽을 던지면 돼요." : {
+    "한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shake them, and throw the one that responds."
+            "value" : "Shake them one at a time. The one that reacts notices your throw."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "흔들어 보세요. 반응하는 쪽을 던지면 돼요."
+            "value" : "한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요."
           }
         }
       }

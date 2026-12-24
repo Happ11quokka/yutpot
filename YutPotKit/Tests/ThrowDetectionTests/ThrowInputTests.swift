@@ -357,17 +357,6 @@ import Testing
         #expect(events.count == 4)
     }
 
-    @Test func aTossInTheGuideThatWasTooShortIsSaidUntilTheNextOne() throws {
-        input.beginPractice()
-        useAirPods()
-        let practice = try #require(input.practice)
-        practice.step = .toss
-        pass(1, .right) { t in t > 0.29 && t < 0.35 ? (g: 0.3, spin: 8) : t > 0.35 && t < 0.4 ? (g: 4, spin: 8) : (g: 1, spin: 0.1) }
-        #expect(practice.wasTooShort && !practice.hasThrown && !practice.hasMissed)
-        pass(1.5, .right, tossed)
-        #expect(!practice.wasTooShort && practice.hasThrown)
-    }
-
     @Test func wornAirPodsDoNotFinishTheHoldStep() throws {
         input.beginPractice()
         useAirPods()
@@ -399,7 +388,7 @@ import Testing
     }
 
     /// Ticket 01's recordings through the whole input, including the clock and the side column.
-    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 3)])
+    @Test(arguments: [("AirPods-20261225-010947", 1), ("AirPods-20261225-011005", 1), ("AirPods-20261225-011035", 4)])
     func recordingsGiveOnlyTheRealTosses(name: String, tosses: Int) throws {
         var thrown = 0, missed = 0, longestSilence = 0.0
         input.onEvent = { if case .thrown = $0 { thrown += 1 } else if $0 == .missed { missed += 1 } }

@@ -158,10 +158,8 @@ private struct ThrowStatus: View {
         model.phase == .ready && !model.isHalfDone && !model.missedThrow
     }
 
-    private var hasShortToss: Bool { model.tossWasTooShort && model.input.kind == .airPods }
-
     private var title: LocalizedStringResource { isBetweenTosses ? caption.title ?? model.title : model.title }
-    private var line: LocalizedStringResource { isBetweenTosses && !hasShortToss ? caption.detail ?? detail : detail }
+    private var line: LocalizedStringResource { isBetweenTosses ? caption.detail ?? detail : detail }
 
     var body: some View {
         VStack(spacing: 4) {
@@ -193,7 +191,6 @@ private struct ThrowStatus: View {
             return usesAirPods ? "던지기를 읽지 못했어요. 다시 던지거나 버튼을 누르세요."
                 : "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요."
         }
-        if hasShortToss { return ThrowInputText.shortToss }
         switch model.phase {
         case .shaking: return usesAirPods ? "떨어지는 중" : "멈추면 던져요"
         case .rolling: return "구르는 중"

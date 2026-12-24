@@ -74,18 +74,16 @@ final class AirPodsFlowTests: XCTestCase {
         }
     }
 
-    @MainActor func testATossThatIsTooShortIsToldGentlyInTheGameAndTheGuide() {
-        let app = launch("shortTosses"), hint = "조금 짧았어요"
-        let detail = app.staticTexts["detail"]
-        wait(for: [expectation(for: NSPredicate(format: "label BEGINSWITH %@", hint), evaluatedWith: detail)], timeout: 20)
-        XCTAssertEqual(app.staticTexts["status"].label, "호랑이 편 차례", "nothing was thrown")
-        attach(app, "short toss")
+    @MainActor func testALowTossCountsInTheGameAndTheGuide() {
+        let app = launch("shortTosses"), before = "호랑이 편 차례"
+        wait(for: [expectation(for: NSPredicate(format: "label != %@", before), evaluatedWith: app.staticTexts["status"])], timeout: 20)
+        attach(app, "low toss")
         app.buttons["input"].tap()
         for _ in 0..<3 { app.buttons["next"].tap(); sleep(1) }
         XCTAssertTrue(app.staticTexts["살짝 던져보기"].waitForExistence(timeout: 5))
-        let status = app.staticTexts.matching(NSPredicate(format: "identifier == 'guide status' AND label BEGINSWITH %@", hint)).firstMatch
-        XCTAssertTrue(status.waitForExistence(timeout: 10))
-        attach(app, "short toss in the guide")
+        // Closes by itself after one toss.
+        XCTAssertTrue(app.buttons["throw"].wait(for: \.isHittable, toEqual: true, timeout: 15))
+        attach(app, "after the low toss in the guide")
     }
 
     /// They land every five seconds, also while the settings are open.

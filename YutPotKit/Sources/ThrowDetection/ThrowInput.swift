@@ -172,8 +172,6 @@ public final class ThrowPractice {
     public var hasThrown: Bool { throwCount > 0 }
     /// The last try could not be read.
     public private(set) var hasMissed = false
-    /// The last try fell too short a way to count.
-    public private(set) var wasTooShort = false
 
     @ObservationIgnored private var lyingSince: TimeInterval?
     @ObservationIgnored private var shakingSince: TimeInterval?
@@ -195,10 +193,9 @@ public final class ThrowPractice {
 
     func receive(_ event: ThrowDetector.Event) {
         switch event {
-        case .launched: (hasMissed, wasTooShort) = (false, false)
+        case .launched: hasMissed = false
         case .thrown: throwCount += 1
         case .missed: (hasMissed, missCount) = (true, missCount + 1)
-        case .tooShort: (hasMissed, wasTooShort) = (false, true)
         }
     }
 }

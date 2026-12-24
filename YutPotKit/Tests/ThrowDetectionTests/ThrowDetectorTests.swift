@@ -1,12 +1,14 @@
+import Foundation
 import Testing
 import ThrowDetection
 
-/// Synthetic recordings. Ticket 01 will add real ones from an iPhone and AirPods.
+/// Recordings made on real AirPods (ticket 01), and synthetic ones for what those do not show.
+/// There is no real recording of an iPhone shake yet.
 @Suite struct ThrowDetectorTests {
     struct Outcome { var launched = 0, thrown: [Throw] = [], missed = 0 }
 
-    private func run(_ samples: [MotionSample], until end: Double? = nil) -> Outcome {
-        var detector = ThrowDetector(), outcome = Outcome()
+    private func run(_ samples: [MotionSample], as config: ThrowDetector.Config = .iPhoneShake, until end: Double? = nil) -> Outcome {
+        var detector = ThrowDetector(config: config), outcome = Outcome()
         func take(_ event: ThrowDetector.Event?) {
             switch event {
             case .launched: outcome.launched += 1
@@ -43,6 +45,62 @@ import ThrowDetection
         return (Int((t - start) * 12) % 2 == 0 ? strength : 0.7, 5)
     }
 
+    // MARK: AirPods, recorded
+
+    /// `sensorTime,arrival,totalG,spin,...` rows of a sensor prototype log.
+    private func recording(_ name: String) throws -> [MotionSample] {
+        let root = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../..")
+        let text = try String(contentsOf: root.appending(path: ".scratch/yutpot/sensor-logs/\(name).csv"), encoding: .utf8)
+        return text.split(separator: "\n").filter { $0.hasPrefix("sample,") }.compactMap { line in
+            let v = line.split(separator: ",").dropFirst().prefix(4).compactMap { Double($0) }
+            return v.count == 4 ? MotionSample(time: v[0], totalG: v[2], spin: v[3]) : nil
+        }
+    }
+
+    /// The last log holds three clear tosses among a lot of picking up and handling.
+    /// The other two hold handling only: nothing falls for as long as 60 ms.
+    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 3)])
+    func onlyRealTossesInARecordingAreThrows(name: String, tosses: Int) throws {
+        let samples = try recording(name)
+        #expect(samples.count > 400)
+        let r = run(samples, as: .airPodsToss)
+        #expect(r.launched == tosses && r.thrown.count == tosses && r.missed == 0)
+        #expect(r.thrown.allSatisfy { $0.peakG > 5 && $0.peakSpin > 30 })
+    }
+
+    @Test func aRecordedTossIsKnownSoonAfterLandingWithoutWaitingForRest() throws {
+        // Fell from 23.12 s to 23.36 s, came to full rest almost three seconds later.
+        let samples = try recording("AirPods-20261225-011035"), start = samples[0].time
+        var detector = ThrowDetector(config: .airPodsToss), thrownAt: Double?
+        for s in samples where thrownAt == nil {
+            if case .thrown = detector.add(s) { thrownAt = s.time - start }
+        }
+        #expect(try (23.36..<23.6).contains(#require(thrownAt)))
+    }
+
+    @Test func aRecordedTossCutOffInTheAirIsAMiss() throws {
+        let samples = try recording("AirPods-20261225-011035"), start = samples[0].time
+        let r = run(samples.filter { $0.time - start < 23.3 }, as: .airPodsToss, until: start + 26)
+        #expect(r.launched == 1 && r.thrown.isEmpty && r.missed == 1)
+    }
+
+    @Test(arguments: [25.0, 50, 100])
+    func aTossOfAirPodsIsOneThrowAtAnyRate(hz: Double) {
+        let r = run(samples(hz: hz, toss), as: .airPodsToss)
+        #expect(r.launched == 1 && r.thrown.count == 1 && r.missed == 0)
+    }
+
+    @Test func shakingAirPodsWithoutLettingGoIsNotAThrow() {
+        #expect(run(samples(hz: 50) { shake($0) }, as: .airPodsToss).launched == 0)
+    }
+
+    @Test func bouncesAfterLandingAreNotASecondThrow() {
+        let r = run(samples(hz: 50) { t in (1.7..<1.85).contains(t) ? (0.1, 9) : toss(t) }, as: .airPodsToss)
+        #expect(r.launched == 1 && r.thrown.count == 1)
+    }
+
+    // MARK: Any input
+
     @Test(arguments: [25.0, 50, 100])
     func aTossIsOneThrow(hz: Double) {
         let r = run(samples(hz: hz, toss))
@@ -62,18 +120,21 @@ import ThrowDetection
         #expect(hard.peakSpin == 5)
     }
 
-    @Test func missingTheImpactStillGivesOneThrow() {
-        let r = run(samples(hz: 25) { t in (1.38..<1.5).contains(t) ? nil : toss(t) })
+    @Test(arguments: [ThrowDetector.Config.iPhoneShake, .airPodsToss])
+    func missingTheImpactStillGivesOneThrow(config: ThrowDetector.Config) {
+        let r = run(samples(hz: 25) { t in (1.38..<1.5).contains(t) ? nil : toss(t) }, as: config)
         #expect(r.thrown.count == 1 && r.missed == 0)
     }
 
-    @Test func aStreamThatDiesWhileMovingIsAMiss() {
-        let r = run(samples(hz: 25) { t in t > 1.3 ? nil : toss(t) }, until: 4)
+    @Test(arguments: [ThrowDetector.Config.iPhoneShake, .airPodsToss])
+    func aStreamThatDiesWhileMovingIsAMiss(config: ThrowDetector.Config) {
+        let r = run(samples(hz: 25) { t in t > 1.3 ? nil : toss(t) }, as: config, until: 4)
         #expect(r.thrown.isEmpty && r.missed == 1)
     }
 
-    @Test func aStreamThatComesBackTooLateIsAMissAndNotAThrow() {
-        let r = run(samples(hz: 50, seconds: 5) { t in (1.3..<3.5).contains(t) ? nil : toss(t) })
+    @Test(arguments: [ThrowDetector.Config.iPhoneShake, .airPodsToss])
+    func aStreamThatComesBackTooLateIsAMissAndNotAThrow(config: ThrowDetector.Config) {
+        let r = run(samples(hz: 50, seconds: 5) { t in (1.3..<3.5).contains(t) ? nil : toss(t) }, as: config)
         #expect(r.thrown.isEmpty && r.missed == 1)
     }
 

@@ -138,6 +138,7 @@ private struct SideRow: View {
                     Text(LocalizedStringResource("side.number", defaultValue: "\(side + 1)번"))
                 }
                 .accessibilityLabel(LocalizedStringResource("side.number.spoken", defaultValue: "\(side + 1)번"))
+                .accessibilityValue(animal.name)
                 .accessibilityIdentifier("animal-\(side)")
                 ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
             }

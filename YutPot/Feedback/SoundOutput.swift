@@ -1,7 +1,7 @@
 import AVFoundation
 
 /// The sound effects, by file name.
-enum Sound: String, CaseIterable {
+nonisolated enum Sound: String, CaseIterable {
     case throw1 = "throw-1", throw2 = "throw-2"
     case clack1 = "clack-1", clack2 = "clack-2", clack3 = "clack-3", clack4 = "clack-4", clack5 = "clack-5"
     case mat1 = "mat-1", mat2 = "mat-2"
@@ -38,6 +38,23 @@ protocol SoundOutput: AnyObject {
 /// When it owns the audio session, that is ambient: the game can be played without sound, so the silent switch
 /// silences it and music from another app goes on. In that case our own music stays off.
 final class EngineSoundOutput: SoundOutput {
+    private let engine: SoundEngine
+    /// Opening the audio session waits for the system, sometimes for seconds. The screen must not wait with it.
+    private let queue: DispatchQueue
+
+    init(ownsSession: Bool) {
+        queue = DispatchQueue(label: "sound", qos: .userInteractive)
+        engine = SoundEngine(ownsSession: ownsSession, queue: queue)
+    }
+
+    func start(sounds: [Sound]) { queue.async { [engine] in engine.start(sounds: sounds) } }
+    func stop(closingSession: Bool) { queue.async { [engine] in engine.stop(closingSession: closingSession) } }
+    func play(_ sound: Sound, volume: Float) { queue.async { [engine] in engine.play(sound, volume: volume) } }
+    func setMusic(playing: Bool) { queue.async { [engine] in engine.setMusic(playing: playing) } }
+}
+
+/// The work of `EngineSoundOutput`. Everything in it runs on `queue`, which is what makes it safe to send there.
+private nonisolated final class SoundEngine: @unchecked Sendable {
     private let engine = AVAudioEngine()
     private let players = (0..<8).map { _ in AVAudioPlayerNode() }
     private let musicPlayer = AVAudioPlayerNode()
@@ -48,11 +65,15 @@ final class EngineSoundOutput: SoundOutput {
     private var isStarted = false
     /// When false, the audio session belongs to somebody else and is left exactly as it is.
     private let ownsSession: Bool
+    private let queue: DispatchQueue
     private var observers: [any NSObjectProtocol] = []
 
     private static let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2)!
 
-    init(ownsSession: Bool) { self.ownsSession = ownsSession }
+    init(ownsSession: Bool, queue: DispatchQueue) {
+        self.ownsSession = ownsSession
+        self.queue = queue
+    }
 
     func start(sounds: [Sound]) {
         if buffers.isEmpty { prepare(sounds) }
@@ -100,9 +121,10 @@ final class EngineSoundOutput: SoundOutput {
         listen(AVAudioSession.silenceSecondaryAudioHintNotification) { $0.updateMusic() }
     }
 
-    private func listen(_ name: Notification.Name, from object: AnyObject? = nil, _ act: @escaping @MainActor (EngineSoundOutput) -> Void) {
-        observers.append(NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { if let self { act(self) } }
+    private func listen(_ name: Notification.Name, from object: AnyObject? = nil, _ act: @escaping @Sendable (SoundEngine) -> Void) {
+        observers.append(NotificationCenter.default.addObserver(forName: name, object: object, queue: nil) { [weak self] _ in
+            guard let self else { return }
+            queue.async { act(self) }
         })
     }
 
@@ -130,11 +152,10 @@ final class EngineSoundOutput: SoundOutput {
 
     private func scheduleMusic() {
         guard let music else { return }
-        musicPlayer.scheduleFile(music, at: nil) { @Sendable [weak self] in
-            Task { @MainActor in
-                // Stopping also ends a round.
-                if let self, self.musicPlayer.isPlaying { self.scheduleMusic() }
-            }
+        musicPlayer.scheduleFile(music, at: nil) { [weak self] in
+            guard let self else { return }
+            // Stopping also ends a round.
+            queue.async { if self.musicPlayer.isPlaying { self.scheduleMusic() } }
         }
     }
 

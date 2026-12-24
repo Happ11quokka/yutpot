@@ -15,7 +15,8 @@ class Thrower {
     /// The last shake or toss could not be read; say so instead of leaving a silent screen.
     private(set) var missedThrow = false
     let input: ThrowInput
-    /// False while a throw would mean nothing, such as when a piece has to be moved first.
+    /// False while a person's throw would mean nothing, such as when a piece has to be moved
+    /// first or the computer has the turn.
     var acceptsThrows = true
 
     @ObservationIgnored let table: ThrowTable
@@ -65,7 +66,10 @@ class Thrower {
         GameFeedback.shared.stop()
     }
 
-    func pressThrowButton() { makeThrow(.button) }
+    func pressThrowButton() { if acceptsThrows { makeThrow(.button) } }
+
+    /// The computer's press of the same button, while people's throws are not accepted.
+    func throwForComputer() { makeThrow(.button) }
 
     /// Call on every scene update.
     func update(deltaTime: Double) {
@@ -81,7 +85,8 @@ class Thrower {
             phase = .shaking
             missedThrow = false
         case .thrown(let input) where phase == .shaking:
-            makeThrow(input)
+            // Something that takes no throws may have opened meanwhile.
+            if acceptsThrows { makeThrow(input) } else { phase = .ready }
         case .missed where phase == .shaking:
             phase = .ready
             missedThrow = true
@@ -91,7 +96,7 @@ class Thrower {
 
     /// The one way anything gets thrown, whatever asked for it.
     private func makeThrow(_ input: Throw) {
-        guard phase != .rolling, acceptsThrows else { return }
+        guard phase != .rolling else { return }
         missedThrow = false
         phase = .rolling
         throwObjects(with: input)

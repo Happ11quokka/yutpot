@@ -9,6 +9,8 @@ struct ThrowCaption {
     var detail: LocalizedStringKey?
     /// False when something else on the screen does the talking.
     var isShown = true
+    /// Between the two pairs of one throw.
+    var secondPair: LocalizedStringKey?
 }
 
 struct ThrowScreen: View {
@@ -123,6 +125,7 @@ private struct ThrowStatus: View {
         case .ready: break
         }
         let isSecond = model.isHalfDone
+        if isSecond, let secondPair = caption.secondPair { return secondPair }
         if usesAirPods, model.input.airPods.isStreaming {
             return isSecond ? "한 번 더 던져 완성하세요" : "AirPods을 베개 위로 살짝 던지세요"
         }

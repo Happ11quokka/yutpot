@@ -108,7 +108,7 @@ private struct FortuneScreen: View {
             HStack(spacing: 8) {
                 ForEach(0..<3, id: \.self) { i in
                     VStack(spacing: 2) {
-                        Text(FortuneText.order[i]).font(.caption).foregroundStyle(.secondary)
+                        Text(FortuneText.order[i]).font(.caption).foregroundStyle(.ink.opacity(0.75))
                         Group {
                             if tosses.indices.contains(i) {
                                 Text(tosses[i].fortuneName)
@@ -125,7 +125,7 @@ private struct FortuneScreen: View {
                     .accessibilityIdentifier("toss-\(i + 1)")
                 }
             }
-            Text(FortuneText.forFun).font(.footnote).foregroundStyle(.secondary)
+            Text(FortuneText.forFun).font(.footnote).foregroundStyle(.ink.opacity(0.75))
         }
         .padding(.horizontal, 16)
         .padding(.top, 12)

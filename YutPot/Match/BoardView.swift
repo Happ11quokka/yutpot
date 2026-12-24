@@ -115,9 +115,11 @@ struct BoardView: View {
 
     private func goal(_ move: Match.Move, width: CGFloat) -> some View {
         let isChosen = move == model.choice
+        // Whoever stands there stays clear to see; the ring is enough.
+        let isTaken = stacks.contains { $0.station == move.path.last }
         return Button { model.choose(move) } label: {
             PieceArt(animal: model.animal(of: model.match.side))
-                .opacity(isChosen ? 0.8 : 0.45)
+                .opacity(isTaken ? 0 : isChosen ? 0.8 : 0.45)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
                 .overlay { ChoiceRing(isChosen: isChosen, cornerRadius: 100).padding(-4) }
                 .touchArea()

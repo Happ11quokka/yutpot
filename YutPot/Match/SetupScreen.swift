@@ -134,9 +134,10 @@ private struct SideRow: View {
                 Picker(selection: Binding(get: { animal }, set: { settings.setAnimal($0, ofSide: side) })) {
                     ForEach(Animal.allCases, id: \.self) { Text($0.name).tag($0) }
                 } label: {
+                    // On the words, not on the picker, where it would take the place of the animal too.
                     Text(LocalizedStringResource("side.number", defaultValue: "\(side + 1)번"))
+                        .accessibilityLabel(Text(LocalizedStringResource("side.number.spoken", defaultValue: "\(side + 1)번")))
                 }
-                .accessibilityLabel(LocalizedStringResource("side.number.spoken", defaultValue: "\(side + 1)번"))
                 .accessibilityIdentifier("animal-\(side)")
                 ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
             }

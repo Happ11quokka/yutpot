@@ -53,9 +53,9 @@ public struct Match: Equatable, Sendable {
     public private(set) var throwsOwed = 1
     private var winner: Int?
 
-    /// Two sides with four pieces each.
-    public init() {
-        places = Array(repeating: Array(repeating: .waiting, count: 4), count: 2)
+    /// Two sides with four pieces each, unless asked otherwise.
+    public init(sideCount: Int = 2, piecesPerSide: Int = 4) {
+        places = Array(repeating: Array(repeating: .waiting, count: piecesPerSide), count: sideCount)
     }
 
     // MARK: Reading

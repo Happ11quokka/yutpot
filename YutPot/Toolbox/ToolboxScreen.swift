@@ -16,7 +16,6 @@ struct ToolboxScreen: View {
     @State private var tool = UserDefaults.standard.string(forKey: "tool").flatMap(Tool.init) ?? .yut
     @State private var models = Models()
     @State private var recentYut: [YutResult] = []
-    @State private var showsSettings = false
     @State private var guide: JuryeongguGuide?
     @State private var panelHeight: CGFloat = 0
 
@@ -32,14 +31,8 @@ struct ToolboxScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) { toolPicker }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showsSettings = true } label: { Image(systemName: "gearshape") }
-                        .tint(.primary)
-                        .accessibilityLabel(Text(ToolboxText.settings))
-                        .accessibilityIdentifier("settings")
-                }
+                ToolbarItem(placement: .topBarTrailing) { SettingsButton() }
             }
-            .sheet(isPresented: $showsSettings) { SettingsScreen() }
             .sheet(item: $guide) { $0 }
         }
         // Nothing rolls behind the sheet, where it would change the face that is being read about.

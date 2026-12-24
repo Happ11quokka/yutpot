@@ -57,8 +57,10 @@ final class ToolboxFlowTests: XCTestCase {
         XCTAssertTrue(row.isHittable)
         sleep(1)
         attach(app, "jury 4 its face")
-        app.swipeDown(velocity: .fast)
-        app.swipeDown(velocity: .fast)
+        // One swipe too many would close the sheet.
+        let about = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1975년'")).firstMatch
+        for _ in 0..<8 where !(about.exists && about.isHittable) { app.swipeDown() }
+        XCTAssertTrue(about.isHittable, "what a juryeonggu is")
         attach(app, "jury 5 about")
         app.buttons["done"].tap()
         // Eight of the fourteen are disputed.
@@ -90,7 +92,9 @@ final class ToolboxFlowTests: XCTestCase {
         tools.buttons["주사위"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["values"].firstMatch.waitForExistence(timeout: 20))
         app.tabBars.buttons["윷점"].tap()
+        checkSettings(app)
         app.tabBars.buttons["도구함"].tap()
+        checkSettings(app)
         throwOnce(app)
         XCTAssertTrue(app.descendants(matching: .any)["values"].firstMatch.exists)
     }
@@ -104,6 +108,13 @@ final class ToolboxFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 20))
         sleep(2)
         return app
+    }
+
+    @MainActor private func checkSettings(_ app: XCUIApplication) {
+        app.buttons["settings"].firstMatch.tap()
+        XCTAssertTrue(app.switches["sound"].waitForExistence(timeout: 5))
+        app.buttons["done"].tap()
+        XCTAssertTrue(app.switches["sound"].waitForNonExistence(timeout: 5))
     }
 
     @MainActor private func throwOnce(_ app: XCUIApplication) {

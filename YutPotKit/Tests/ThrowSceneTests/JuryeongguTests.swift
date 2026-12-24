@@ -15,12 +15,24 @@ import simd
 
     private static let project = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../..").standardized
 
-    /// The table of the research notes: hanja, reading, usual meaning, remark.
-    private static let table: [[String]] = {
-        let notes = try! String(contentsOf: project.appending(path: ".scratch/yutpot/research.md"), encoding: .utf8)
-        return notes.split(separator: "\n").filter { $0.hasPrefix("| 사각 |") || $0.hasPrefix("| 육각 |") }
-            .map { $0.split(separator: "|").dropFirst().map { $0.trimmingCharacters(in: .whitespaces) } }
-    }()
+    /// What the research found: usual reading and meaning, whether scholars read it in different ways, and
+    /// whether the app asks for something else, because the original is about drinking or hitting.
+    private static let table: [(hanja: String, reading: String, meaning: String, isDisputed: Bool, isChanged: Bool)] = [
+        ("禁聲作舞", "금성작무", "소리 없이 춤추기", isDisputed: false, isChanged: false),
+        ("衆人打鼻", "중인타비", "여러 사람이 코 때리기", isDisputed: true, isChanged: true),
+        ("飮盡大笑", "음진대소", "잔을 비우고 크게 웃기", isDisputed: false, isChanged: true),
+        ("三盞一去", "삼잔일거", "한 번에 석 잔", isDisputed: true, isChanged: true),
+        ("有犯空過", "유범공과", "덤벼도 가만히 있기", isDisputed: true, isChanged: false),
+        ("自唱自飮", "자창자음", "혼자 노래하고 마시기", isDisputed: false, isChanged: true),
+        ("曲臂則盡", "곡비즉진", "팔을 구부려 다 마시기", isDisputed: false, isChanged: true),
+        ("弄面孔過", "농면공과", "얼굴을 간질여도 참기", isDisputed: true, isChanged: false),
+        ("任意請歌", "임의청가", "누구에게나 노래 청하기", isDisputed: false, isChanged: false),
+        ("月鏡一曲", "월경일곡", "‘월경’ 한 곡 부르기", isDisputed: true, isChanged: false),
+        ("空詠詩過", "공영시과", "시 한 수 읊기", isDisputed: false, isChanged: false),
+        ("兩盞則放", "양잔즉방", "두 잔이면 쏟아버리기", isDisputed: true, isChanged: true),
+        ("醜物莫放", "추물막방", "더러운 것을 버리지 않기", isDisputed: true, isChanged: false),
+        ("自唱怪來晩", "자창괴래만", "‘괴래만’ 부르기", isDisputed: true, isChanged: false),
+    ]
 
     private struct Catalog: Decodable {
         struct Entry: Decodable { let localizations: [String: Localization]? }
@@ -34,14 +46,14 @@ import simd
     @Test func everyFaceSaysWhatTheResearchFound() throws {
         let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: Self.project.appending(path: "YutPot/Toolbox/Juryeonggu.xcstrings")))
         #expect(Self.table.count == 14)
-        #expect(Set(Self.shape.faces.map(\.hanja)) == Set(Self.table.map { $0[0] }))
+        #expect(Set(Self.shape.faces.map(\.hanja)) == Set(Self.table.map(\.hanja)))
         for face in Self.shape.faces {
-            let row = try #require(Self.table.first { $0[0] == face.hanja })
-            #expect(face.reading == row[1])
-            #expect(catalog[face.face, "meaning"] == row[2].replacing("'월경'", with: "‘월경’").replacing("'괴래만'", with: "‘괴래만’"))
-            #expect((catalog[face.face, "dispute"] != nil) == row[3].contains("해석 갈림"), "\(face.hanja)")
+            let row = try #require(Self.table.first { $0.hanja == face.hanja })
+            #expect(face.reading == row.reading)
+            #expect(catalog[face.face, "meaning"] == row.meaning)
+            #expect((catalog[face.face, "dispute"] != nil) == row.isDisputed, "\(face.hanja)")
             // Drinking and hitting have been changed, and that is said.
-            #expect((catalog[face.face, "origin"] != nil) == (row[3].contains("술") || row[3].contains("순화")), "\(face.hanja)")
+            #expect((catalog[face.face, "origin"] != nil) == row.isChanged, "\(face.hanja)")
             let forfeit = try #require(catalog[face.face, "forfeit"])
             for word in ["술 ", "술을", "때리", "맞기"] { #expect(!forfeit.contains(word), "\(forfeit)") }
         }

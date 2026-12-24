@@ -21,7 +21,8 @@ final class JuryeongguModel: Thrower {
 
     init(input: ThrowInput = .shared) {
         super.init(input: input, table: ThrowTable(bounds: .mat), material: .juryeonggu)
-        table.lay([replaceObject()], showing: [0])
+        // 三盞一去, one of the faces whose writing is upright when it is laid down.
+        table.lay([replaceObject()], showing: [3])
     }
 
     override var title: LocalizedStringKey { "\(JuryeongguText.roll)" }
@@ -72,8 +73,9 @@ enum Juryeonggu {
 
 /// The characters of one face, set as on the original: from top to bottom, the right column first.
 private enum Inscription {
-    /// Width and height in the model's metres. Fits the square faces, which are the narrower ones.
-    static let size: Float = 0.021
+    /// Width and height in the model's metres. As on the original the writing points to a corner of the squares
+    /// and to the narrow side of the hexagons, and this is the most that fits there.
+    static let size: Float = 0.017
 
     static func picture(of text: String) -> UIImage {
         let side: CGFloat = 512, rows = (text.count + 1) / 2

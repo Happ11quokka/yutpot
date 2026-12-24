@@ -27,7 +27,7 @@ public struct ObjectShapes: Decodable, Sendable {
 
     public struct Juryeonggu: Decodable, Sendable {
         public struct Face: Decodable, Sendable, Identifiable {
-            /// 1 to 14. Which inscription is on which face is our choice; no source tells.
+            /// 1 to 14, the number of the inscription. It lies where it did on the original; see `research.md`.
             public let face: Int
             public let normal: SIMD3<Float>
             public let center: SIMD3<Float>

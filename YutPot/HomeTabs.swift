@@ -15,7 +15,7 @@ struct HomeTabs: View {
             Tab(value: Page.toolbox) { ToolboxScreen() } label: { Label { Text(ToolboxText.title) } icon: { Image(systemName: "dice") } }
             Tab("윷점", systemImage: "sparkles", value: Page.fortune) {
                 NavigationStack {
-                    ScrollView { FortuneEntry().padding() }.navigationTitle("윷점").toolbar { SettingsButton() }
+                    ScrollView { FortuneEntry().padding() }.navigationTitle("윷점").settingsButton()
                 }
             }
         }

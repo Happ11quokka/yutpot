@@ -1,14 +1,25 @@
 import SwiftUI
 import ThrowDetection
 
-/// Opens the settings from the bar of any screen.
-struct SettingsButton: View {
+extension View {
+    /// Opens the settings from the bar of any screen.
+    func settingsButton(isShown: Bool = true) -> some View { modifier(SettingsButton(isShown: isShown)) }
+}
+
+private struct SettingsButton: ViewModifier {
+    let isShown: Bool
     @State private var isOpen = false
 
-    var body: some View {
-        Button("설정", systemImage: "gearshape") { isOpen = true }
-            .tint(.primary)
-            .accessibilityIdentifier("settings")
+    func body(content: Content) -> some View {
+        content
+            .toolbar {
+                if isShown {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("설정", systemImage: "gearshape") { isOpen = true }.tint(.primary).accessibilityIdentifier("settings")
+                    }
+                }
+            }
+            // Not on the button, which would take the settings along when it goes.
             .sheet(isPresented: $isOpen) { SettingsScreen() }
     }
 }

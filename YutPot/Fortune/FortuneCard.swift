@@ -6,8 +6,6 @@ import YutnoriRules
 struct FortuneCard: View {
     let fortune: YutFortune
 
-    static let ink = Color(red: 0.17, green: 0.11, blue: 0.07)
-
     /// The old text is Chinese characters read the Korean way, also by VoiceOver in other languages.
     private static func spokenInKorean(_ hanja: String) -> AttributedString {
         AttributedString(hanja, attributes: AttributeContainer().languageIdentifier("ko-KR"))
@@ -33,7 +31,7 @@ struct FortuneCard: View {
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
-            .foregroundStyle(Self.ink)
+            .foregroundStyle(.ink)
             .padding(.horizontal, 28)
             Spacer(minLength: 0)
             Color.clear.aspectRatio(FortuneArt.width / FortuneArt.bottom, contentMode: .fit)

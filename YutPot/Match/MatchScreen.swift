@@ -6,8 +6,6 @@ import YutnoriRules
 struct MatchScreen: View {
     let model: MatchModel
 
-    @State private var showsSettings = false
-
     var body: some View {
         GeometryReader { geometry in
             ThrowScreen(model: model.throwing, caption: caption)
@@ -20,16 +18,9 @@ struct MatchScreen: View {
                     .transition(.opacity.animation(.easeIn(duration: 0.5).delay(0.4)))
             }
         }
-        .toolbar {
-            if !isOver {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("설정", systemImage: "gearshape") { showsSettings = true }.tint(.primary).accessibilityIdentifier("settings")
-                }
-            }
-        }
+        .settingsButton(isShown: !isOver)
         // It would cover the magpie of the victory painting, which has its own way back.
         .navigationBarBackButtonHidden(isOver)
-        .sheet(isPresented: $showsSettings) { SettingsScreen() }
         .onChange(of: model.throwing.toss) { _, toss in model.update(with: toss) }
         .task(id: model.step) { await model.takeComputerStep() }
         .onDisappear(perform: model.throwing.stop)

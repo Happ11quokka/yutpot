@@ -67,6 +67,8 @@ public struct Match: Equatable, Sendable {
 
     public var sides: Range<Int> { places.indices }
 
+    public var piecesPerSide: Int { places[0].count }
+
     /// Nil for a piece that waits or has finished.
     public func station(of piece: PieceID) -> Station? { places[piece.side][piece.number].station }
 

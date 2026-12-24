@@ -24,13 +24,8 @@ final class ThrowFlowTests: XCTestCase {
         XCTAssertFalse(button.isEnabled)
         XCTAssertEqual(status.label, first, "the first pair stays up while the second rolls")
         attach(app, "3 second pair rolling")
-        wait(for: button, toBeEnabledWithin: 20)
-        XCTAssertTrue(results.contains(status.label), status.label)
+        wait(for: [expectation(for: NSPredicate(format: "label IN %@", results), evaluatedWith: status)], timeout: 20)
         attach(app, "4 result")
-
-        button.tap()
-        wait(for: button, toBeEnabledWithin: 20)
-        XCTAssertTrue(status.label.hasPrefix("첫 번째"), "a new toss starts over")
     }
 
     @MainActor func testTwoShakesMakeAResult() {

@@ -3,8 +3,15 @@ import SwiftUI
 import ThrowScene
 import YutnoriRules
 
+/// What to say between tosses in place of the usual words. Nil keeps the usual ones.
+struct ThrowCaption {
+    var title: LocalizedStringKey?
+    var detail: LocalizedStringKey?
+}
+
 struct ThrowScreen: View {
-    @State private var model = YutThrowModel()
+    let model: YutThrowModel
+    var caption = ThrowCaption()
     @State private var updates: EventSubscription?
     @Environment(\.scenePhase) private var scenePhase
 
@@ -18,16 +25,18 @@ struct ThrowScreen: View {
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
-        .overlay(alignment: .top) { ThrowStatus(model: model).padding() }
+        .overlay(alignment: .top) { ThrowStatus(model: model, caption: caption).padding() }
         .overlay(alignment: .bottom) {
-            Button(action: model.pressThrowButton) {
-                Text("던지기").frame(maxWidth: .infinity)
+            if model.acceptsThrows {
+                Button(action: model.pressThrowButton) {
+                    Text("던지기").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.extraLarge)
+                .disabled(model.phase == .rolling)
+                .padding()
+                .accessibilityIdentifier("throw")
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.extraLarge)
-            .disabled(model.phase == .rolling)
-            .padding()
-            .accessibilityIdentifier("throw")
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active { model.start() } else { model.stop() }
@@ -41,13 +50,19 @@ struct ThrowScreen: View {
 /// The result, or what to do next.
 private struct ThrowStatus: View {
     let model: YutThrowModel
+    let caption: ThrowCaption
+
+    /// Nothing is under way: no shake, no roll, and not one pair waiting for the other.
+    private var isBetweenTosses: Bool {
+        model.phase == .ready && model.toss.sticks.count != 2 && !model.missedShake
+    }
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(title)
+            Text(isBetweenTosses ? caption.title ?? title : title)
                 .font(.largeTitle.bold())
                 .accessibilityIdentifier("status")
-            Text(detail)
+            Text(isBetweenTosses ? caption.detail ?? detail : detail)
                 .font(.body)
                 .accessibilityIdentifier("detail")
         }
@@ -65,7 +80,7 @@ private struct ThrowStatus: View {
         return "윷 던지기"
     }
 
-    private var flatFaces: String { flatCount == 0 ? "모두 둥근 면" : "평평한 면 \(flatCount)개" }
+    private var flatFaces: String { flatCount == 0 ? String(localized: "모두 둥근 면") : String(localized: "평평한 면 \(flatCount)개") }
 
     private var detail: LocalizedStringKey {
         if model.missedShake { return "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요." }

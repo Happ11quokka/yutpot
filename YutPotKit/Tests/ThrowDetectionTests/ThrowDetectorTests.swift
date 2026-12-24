@@ -5,7 +5,7 @@ import ThrowDetection
 /// Recordings made on real AirPods (ticket 01), and synthetic ones for what those do not show.
 /// There is no real recording of an iPhone shake yet.
 @Suite struct ThrowDetectorTests {
-    struct Outcome { var launched = 0, thrown: [Throw] = [], missed = 0 }
+    struct Outcome { var launched = 0, thrown: [Throw] = [], missed = 0, tooShort = 0 }
 
     private func run(_ samples: [MotionSample], as config: ThrowDetector.Config = .iPhoneShake, until end: Double? = nil) -> Outcome {
         var detector = ThrowDetector(config: config), outcome = Outcome()
@@ -14,6 +14,7 @@ import ThrowDetection
             case .launched: outcome.launched += 1
             case .thrown(let t): outcome.thrown.append(t)
             case .missed: outcome.missed += 1
+            case .tooShort: outcome.tooShort += 1
             case nil: break
             }
         }
@@ -89,6 +90,44 @@ import ThrowDetection
     @Test func bouncesAfterLandingAreNotASecondThrow() {
         let r = run(samples(hz: 50) { t in (1.7..<1.85).contains(t) ? (0.1, 9) : toss(t) }, as: .airPodsToss)
         #expect(r.launched == 1 && r.thrown.count == 1)
+    }
+
+    /// Lets go at 1 s, a finger's width above the pillow.
+    private func drop(_ t: Double, falling: Double, landing: Double = 4) -> (g: Double, spin: Double) {
+        switch t {
+        case 1..<1 + falling: (0.3, 8)
+        case 1 + falling..<1.04 + falling: (landing, 10)
+        default: (1, 0.1)
+        }
+    }
+
+    @Test func aFallTooShortForAThrowIsSaid() {
+        let r = run(samples(hz: 50) { drop($0, falling: 0.05) }, as: .airPodsToss)
+        #expect(r.tooShort == 1 && r.launched == 0 && r.thrown.isEmpty && r.missed == 0)
+    }
+
+    @Test func puttingThemDownIsNotATossThatWasTooShort() {
+        #expect(run(samples(hz: 50) { drop($0, falling: 0.05, landing: 1.8) }, as: .airPodsToss).tooShort == 0, "nothing landed")
+        #expect(run(samples(hz: 50) { drop($0, falling: 0.01) }, as: .airPodsToss).tooShort == 0, "one low reading is not a fall")
+        #expect(run(samples(hz: 50) { shake($0) }, as: .airPodsToss).tooShort == 0)
+        #expect(run(samples(hz: 50) { drop($0, falling: 0.05) }, as: .iPhoneShake).tooShort == 0, "a shake does not fall")
+    }
+
+    @Test func aRealTossRightAfterAShortOneCounts() {
+        let r = run(samples(hz: 50) { t in t < 1.12 ? drop(t, falling: 0.05) : toss(t - 0.1) }, as: .airPodsToss)
+        #expect(r.tooShort == 1 && r.thrown.count == 1)
+    }
+
+    @Test func aRealTossAndItsBouncesAreNeverTooShort() {
+        #expect(run(samples(hz: 50, toss), as: .airPodsToss).tooShort == 0)
+        let bouncing = samples(hz: 50) { t in (1.6..<1.65).contains(t) ? (0.2, 9) : (1.65..<1.7).contains(t) ? (5, 9) : toss(t) }
+        #expect(run(bouncing, as: .airPodsToss).tooShort == 0)
+    }
+
+    /// Two of the three recordings hold handling only, and handling must stay quiet.
+    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 3)])
+    func handlingInARecordingIsNotATooShortToss(name: String, short: Int) throws {
+        #expect(run(try recording(name), as: .airPodsToss).tooShort == short)
     }
 
     // MARK: Any input

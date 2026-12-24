@@ -37,7 +37,9 @@ struct BoardView: View {
                 .accessibilityHidden(true)
                 ForEach(stacks) { piece($0, width: width) }
                 if model.isBoardOpen {
-                    ForEach(goals, id: \.path) { goal($0, width: width) }
+                    ForEach(model.goals) { goal in
+                        if let station = goal.station { self.goal(goal, at: station, width: width) }
+                    }
                 }
             }
         }
@@ -118,14 +120,14 @@ struct BoardView: View {
         return choice.finishes ? choice.path : choice.path.dropLast()
     }
 
-    /// Moves that end on the board. Finishing ones are shown beside it.
-    private var goals: [Match.Move] { model.moves.filter { !$0.finishes } }
-
-    private func goal(_ move: Match.Move, width: CGFloat) -> some View {
-        let isChosen = move == model.choice
+    /// One that ends on the board. Going home is shown beside it.
+    private func goal(_ goal: MatchModel.Goal, at station: Station, width: CGFloat) -> some View {
+        let isChosen = goal.move != nil && goal.move == model.choice
         // Whoever stands there stays clear to see; the ring is enough.
-        let isTaken = stacks.contains { $0.station == move.path.last }
-        return Button { model.choose(move) } label: {
+        let isTaken = stacks.contains { $0.station == station }
+        // A touch there is for the piece, which may want to be chosen itself.
+        let isOwn = stacks.contains { $0.station == station && $0.id.side == model.match.side }
+        return Button { model.choose(goal) } label: {
             PieceArt(animal: model.animal(of: model.match.side))
                 .opacity(isTaken ? 0 : isChosen ? 0.8 : 0.45)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
@@ -133,12 +135,15 @@ struct BoardView: View {
                 .touchArea()
         }
         .buttonStyle(PressableStyle())
-        .accessibilityLabel(move.captured.isEmpty ? "갈 수 있는 자리" : "상대 말을 잡는 자리")
-        .accessibilityValue(move.path.last!.name)
-        .accessibilityHint(model.words(for: move))
+        .disabled(goal.move == nil)
+        .accessibilityLabel(goal.moves[0].captured.isEmpty ? "갈 수 있는 자리" : "상대 말을 잡는 자리")
+        .accessibilityValue(station.name)
+        .accessibilityHint(goal.move.map(model.words) ?? String(localized: "움직일 말을 고르세요"))
         .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .accessibilityIdentifier("goal-\(move.path.last!.number)")
-        .position(point(move.path.last!, width))
+        .accessibilityIdentifier("goal-\(station.number)")
+        .accessibilityHidden(isOwn)
+        .position(point(station, width))
+        .allowsHitTesting(!isOwn)
     }
 }
 

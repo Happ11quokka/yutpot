@@ -15,23 +15,30 @@
 		B20000000000000000000020 /* YutPotKit */ = {isa = XCLocalSwiftPackageReference; relativePath = YutPotKit; };
 		B20000000000000000000001 /* YutPot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YutPot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20000000000000000000002 /* YutPotUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YutPotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2000000000000000000000A /* YutPotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YutPotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20000000000000000000003 /* YutPot */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YutPot; sourceTree = "<group>"; };
 		B20000000000000000000004 /* YutPotUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YutPotUITests; sourceTree = "<group>"; };
+		B2000000000000000000000B /* YutPotTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YutPotTests; sourceTree = "<group>"; };
 		B20000000000000000000007 /* Assets */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B20000000000000000000008); path = Assets; sourceTree = "<group>"; };
 		B20000000000000000000008 /* Not in the app */ = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("AppIcon/icon-flat-1024.png", "Images/Screens/fortune.jpg", "Preview/app-icon.jpg", "Preview/images.jpg", "Preview/models.jpg", README.md); target = B20000000000000000000010; };
-		B20000000000000000000005 /* root */ = {isa = PBXGroup; children = (B20000000000000000000003, B20000000000000000000007, B20000000000000000000004, B20000000000000000000006); sourceTree = "<group>"; };
-		B20000000000000000000006 /* Products */ = {isa = PBXGroup; children = (B20000000000000000000001, B20000000000000000000002); name = Products; sourceTree = "<group>"; };
+		B20000000000000000000005 /* root */ = {isa = PBXGroup; children = (B20000000000000000000003, B20000000000000000000007, B2000000000000000000000B, B20000000000000000000004, B20000000000000000000006); sourceTree = "<group>"; };
+		B20000000000000000000006 /* Products */ = {isa = PBXGroup; children = (B20000000000000000000001, B2000000000000000000000A, B20000000000000000000002); name = Products; sourceTree = "<group>"; };
 		B20000000000000000000030 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B20000000000000000000031 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000100, B20000000000000000000101, B20000000000000000000102, B20000000000000000000103); runOnlyForDeploymentPostprocessing = 0; };
 		B20000000000000000000032 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B20000000000000000000040 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B20000000000000000000041 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B20000000000000000000042 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000043 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B20000000000000000000044 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B20000000000000000000010 /* YutPot */ = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000061; buildPhases = (B20000000000000000000030, B20000000000000000000031, B20000000000000000000032); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B20000000000000000000003, B20000000000000000000007); name = YutPot; packageProductDependencies = (B20000000000000000000110, B20000000000000000000111, B20000000000000000000112, B20000000000000000000113); productName = YutPot; productReference = B20000000000000000000001; productType = "com.apple.product-type.application"; };
 		B20000000000000000000011 /* YutPotUITests */ = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000062; buildPhases = (B20000000000000000000040, B20000000000000000000041, B20000000000000000000042); buildRules = (); dependencies = (B20000000000000000000050); fileSystemSynchronizedGroups = (B20000000000000000000004); name = YutPotUITests; productName = YutPotUITests; productReference = B20000000000000000000002; productType = "com.apple.product-type.bundle.ui-testing"; };
+		B20000000000000000000012 /* YutPotTests */ = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000063; buildPhases = (B20000000000000000000043, B20000000000000000000044); buildRules = (); dependencies = (B20000000000000000000052); fileSystemSynchronizedGroups = (B2000000000000000000000B); name = YutPotTests; productName = YutPotTests; productReference = B2000000000000000000000A; productType = "com.apple.product-type.bundle.unit-test"; };
+		B20000000000000000000052 /* dep */ = {isa = PBXTargetDependency; target = B20000000000000000000010; targetProxy = B20000000000000000000053; };
+		B20000000000000000000053 /* proxy */ = {isa = PBXContainerItemProxy; containerPortal = B20000000000000000000009; proxyType = 1; remoteGlobalIDString = B20000000000000000000010; remoteInfo = YutPot; };
 		B20000000000000000000050 /* dep */ = {isa = PBXTargetDependency; target = B20000000000000000000010; targetProxy = B20000000000000000000051; };
 		B20000000000000000000051 /* proxy */ = {isa = PBXContainerItemProxy; containerPortal = B20000000000000000000009; proxyType = 1; remoteGlobalIDString = B20000000000000000000010; remoteInfo = YutPot; };
-		B20000000000000000000009 /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2720; TargetAttributes = {B20000000000000000000011 = {TestTargetID = B20000000000000000000010; }; }; }; buildConfigurationList = B20000000000000000000060; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, ko, Base); mainGroup = B20000000000000000000005; packageReferences = (B20000000000000000000020); productRefGroup = B20000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (B20000000000000000000010, B20000000000000000000011); };
+		B20000000000000000000009 /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2720; TargetAttributes = {B20000000000000000000011 = {TestTargetID = B20000000000000000000010; }; B20000000000000000000012 = {TestTargetID = B20000000000000000000010; }; }; }; buildConfigurationList = B20000000000000000000060; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, ko, Base); mainGroup = B20000000000000000000005; packageReferences = (B20000000000000000000020); productRefGroup = B20000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (B20000000000000000000010, B20000000000000000000012, B20000000000000000000011); };
 		B20000000000000000000601 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -140,6 +147,27 @@
 			};
 			name = Release;
 		};
+		B20000000000000000000631 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot.tests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YutPot.app/YutPot";
+			};
+			name = Debug;
+		};
+		B20000000000000000000632 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot.tests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YutPot.app/YutPot";
+			};
+			name = Release;
+		};
+		B20000000000000000000063 /* Configs */ = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000631, B20000000000000000000632); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		B20000000000000000000062 /* Configs */ = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000621, B20000000000000000000622); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 	};
 	rootObject = B20000000000000000000009;

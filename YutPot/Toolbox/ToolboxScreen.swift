@@ -37,8 +37,6 @@ struct ToolboxScreen: View {
             }
             .sheet(item: $guide) { $0 }
         }
-        // Nothing rolls behind the sheet, where it would change the face that is being read about.
-        .onChange(of: guide == nil) { _, isClosed in models.juryeonggu.acceptsThrows = isClosed }
         .onChange(of: tool) { UserDefaults.standard.set(tool.rawValue, forKey: "tool") }
         .onChange(of: models.yut.toss.result) { _, result in
             if let result { recentYut = Array(([result] + recentYut).prefix(DiceModel.recentCount)) }

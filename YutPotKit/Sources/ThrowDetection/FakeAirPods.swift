@@ -4,6 +4,7 @@
     public var permission: AirPodsPermission
     public var hasSoundRoute: Bool
     public private(set) var isStarted = false
+    public private(set) var isHeld = false
     public private(set) var restarts = 0
     /// Runs when the readings are started, where iOS would ask for permission.
     public var onStart: (() -> Void)?
@@ -19,6 +20,8 @@
         isStarted = true
         onStart?()
     }
+    public func hold() { isHeld = true }
+    public func letGo() { isHeld = false }
     public func restart() { restarts += 1 }
     public func stop() { (receive, isStarted) = (nil, false) }
 

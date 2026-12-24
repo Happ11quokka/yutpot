@@ -10,6 +10,8 @@ enum AirPodsReplay {
         case new
         /// Already set up: throws every few seconds.
         case tosses
+        /// The same, but they hardly leave the hand.
+        case shortTosses
         case denied, fitnessOff, notConnected, noData, unsupported
         /// Streams, then a Mac takes them.
         case taken
@@ -58,6 +60,12 @@ enum AirPodsReplay {
             }
             let step = ThrowInput.shared.practice?.step
             let (g, spin): (Double, Double) = switch step {
+            case .toss where scenario == .shortTosses, nil where scenario == .shortTosses:
+                switch inCycle {
+                case 3..<3.05: (0.3, 8)
+                case 3.05..<3.12: (4, 10)
+                default: (1, 0.1)
+                }
             case .connect, .hold: (1, 0.002)
             case .side: inCycle > 1.5 ? (1.6, 9) : (1, 0.1)
             case .toss, nil:

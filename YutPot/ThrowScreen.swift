@@ -23,6 +23,8 @@ struct ThrowScreen: View {
     /// Only the symbol of what is thrown with, for a screen with something else in the middle of the bar.
     var hasCompactInput = false
     @State private var isOnScreen = false
+    /// Opened here and not by the buttons, which go away when a result lands and would take it along.
+    @State private var showsGuide = false
     @State private var updates: EventSubscription?
     @Environment(\.scenePhase) private var scenePhase
 
@@ -40,13 +42,14 @@ struct ThrowScreen: View {
         .background(ThrowScenery.floorColor)
         .ignoresSafeArea()
         .accessibilityHidden(true)
+        .background { CoverWatch(model: model) }
         .overlay(alignment: .top) {
             if caption.isShown { ThrowStatus(model: model, caption: caption).padding(.horizontal).padding(.vertical, 8) }
         }
         .overlay(alignment: .bottom) {
             if model.acceptsThrows {
                 VStack(spacing: 12) {
-                    ThrowInputBar(input: model.input)
+                    ThrowInputBar(input: model.input) { showsGuide = true }
                     Button(action: model.pressThrowButton) {
                         Text("던지기").frame(maxWidth: .infinity)
                     }
@@ -61,11 +64,12 @@ struct ThrowScreen: View {
         .toolbar {
             if model.acceptsThrows {
                 ToolbarItem(placement: hasCompactInput ? .topBarLeading : .principal) {
-                    ThrowInputButton(input: model.input, isCompact: hasCompactInput)
+                    ThrowInputButton(input: model.input, openGuide: { showsGuide = true }, isCompact: hasCompactInput)
                 }
             }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
+        .sheet(isPresented: $showsGuide) { ThrowGuide(input: model.input) }
         .onAppear {
             isOnScreen = true
             if scenePhase == .active { model.start() }
@@ -83,10 +87,29 @@ struct ThrowScreen: View {
             default: model.pause()
             }
         }
-        .onChange(of: model.input.kind) { if scenePhase == .active, isOnScreen { model.startFeedback() } }
+        .onChange(of: model.input.airPods.isHeld) { if scenePhase == .active, isOnScreen { model.startFeedback() } }
         #if DEBUG
         .task { await ShakeReplay.runIfAsked(into: model) }
         #endif
+    }
+}
+
+/// Tells the table when something is presented over it: a sheet, an alert, whatever may be added later.
+private struct CoverWatch: UIViewRepresentable {
+    let model: Thrower
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        model.isCovered = { [weak view] in
+            let controller = sequence(first: view as UIResponder?, next: { $0?.next }).lazy.compactMap { $0 as? UIViewController }.first
+            // Also says what the controllers around this one present.
+            return controller?.presentedViewController != nil
+        }
     }
 }
 
@@ -100,8 +123,10 @@ private struct ThrowStatus: View {
         model.phase == .ready && !model.isHalfDone && !model.missedThrow
     }
 
+    private var hasShortToss: Bool { model.tossWasTooShort && model.input.kind == .airPods }
+
     private var title: LocalizedStringResource { isBetweenTosses ? caption.title ?? model.title : model.title }
-    private var line: LocalizedStringResource { isBetweenTosses ? caption.detail ?? detail : detail }
+    private var line: LocalizedStringResource { isBetweenTosses && !hasShortToss ? caption.detail ?? detail : detail }
 
     var body: some View {
         VStack(spacing: 4) {
@@ -125,6 +150,7 @@ private struct ThrowStatus: View {
             return usesAirPods ? "던지기를 읽지 못했어요. 다시 던지거나 버튼을 누르세요."
                 : "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요."
         }
+        if hasShortToss { return ThrowInputText.shortToss }
         switch model.phase {
         case .shaking: return usesAirPods ? "떨어지는 중" : "멈추면 던져요"
         case .rolling: return "구르는 중"

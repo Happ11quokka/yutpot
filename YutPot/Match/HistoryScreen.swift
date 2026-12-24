@@ -11,16 +11,17 @@ struct HistoryScreen: View {
         List {
             if !records.finished.isEmpty {
                 Section("이긴 횟수") {
-                    ForEach(wins, id: \.animal) { animal, count in
+                    ForEach(wins, id: \.side) { side, count in
                         LabeledContent {
                             Text("\(count)번").monospacedDigit()
                         } label: {
                             HStack(spacing: 12) {
-                                AnimalBadge(animal: animal).frame(width: 28, height: 28)
-                                Text("\(animal.name) 편")
+                                AnimalBadge(animal: side.animal).frame(width: 28, height: 28)
+                                Text("\(side.animal.name) 편")
+                                if side.isComputer { ComputerMark() }
                             }
                         }
-                        .accessibilityIdentifier("wins-\(animal.rawValue)")
+                        .accessibilityIdentifier("wins-\(side.animal.rawValue)" + (side.isComputer ? "-computer" : ""))
                     }
                 }
                 Section("끝난 판") {
@@ -47,12 +48,14 @@ struct HistoryScreen: View {
         }
     }
 
-    /// Most wins first. Animals that never won are left out.
-    private var wins: [(animal: Animal, count: Int)] {
-        Animal.allCases
-            .map { animal in (animal, records.finished.count { $0.winningAnimal == animal }) }
-            .filter { $0.1 > 0 }
-            .sorted { $0.1 > $1.1 }
+    /// Most wins first, and people before the computer. An animal the computer played has a count of its own.
+    private var wins: [(side: MatchSettings.Side, count: Int)] {
+        let winners = Dictionary(grouping: records.finished.map(\.winningSide)) { $0 }
+        return [false, true].flatMap { isComputer in
+            Animal.allCases.compactMap { animal in winners.first { $0.key.animal == animal && $0.key.isComputer == isComputer } }
+        }
+        .map { ($0.key, $0.value.count) }
+        .sorted { $0.1 > $1.1 }
     }
 }
 
@@ -61,9 +64,13 @@ private struct FinishedMatchRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            AnimalBadge(animal: finished.winningAnimal).frame(width: 36, height: 36)
+            AnimalBadge(animal: finished.winningSide.animal).frame(width: 36, height: 36)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(finished.winningAnimal.name) 편 승리").font(.headline)
+                HStack(spacing: 6) {
+                    Text("\(finished.winningSide.animal.name) 편 승리")
+                    if finished.winningSide.isComputer { ComputerMark() }
+                }
+                .font(.headline)
                 Text(details).font(.subheadline).foregroundStyle(.secondary)
                 Text(finished.date, format: .dateTime.year().month().day().hour().minute()).font(.footnote).foregroundStyle(.secondary)
             }
@@ -73,7 +80,8 @@ private struct FinishedMatchRow: View {
     }
 
     private var details: String {
-        var parts = [finished.settings.sides.map(\.animal.name).joined(separator: ", "), String(localized: "말 \(finished.settings.piecesPerSide)개")]
+        let sides = finished.settings.sides.map { $0.isComputer ? String(localized: "\($0.animal.name) (컴퓨터)") : $0.animal.name }
+        var parts = [sides.joined(separator: ", "), String(localized: "말 \(finished.settings.piecesPerSide)개")]
         if !finished.settings.usesBackDo { parts.append(String(localized: "빽도 없음")) }
         return parts.joined(separator: " · ")
     }

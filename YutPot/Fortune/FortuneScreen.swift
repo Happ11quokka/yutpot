@@ -1,3 +1,4 @@
+import MatchRecords
 import SwiftUI
 import YutnoriRules
 
@@ -38,7 +39,7 @@ struct FortuneEntry: View {
 
 /// Three tosses of all four sticks, then the fortune they make.
 private struct FortuneScreen: View {
-    @State private var history = FortuneHistory()
+    @State private var history = FortuneHistory(folder: RecordsFolder.url)
     @State private var throwing = YutThrowModel(throwsAllAtOnce: true)
     @State private var tosses: [YutResult] = []
     @State private var shown: YutFortune?
@@ -75,12 +76,14 @@ private struct FortuneScreen: View {
         .onChange(of: throwing.toss.result) { _, result in
             if let result { finishToss(result) }
         }
-        // Nothing is thrown behind the list, nor after the third toss.
-        .onChange(of: showsHistory || tosses.count == 3) { _, isBusy in throwing.acceptsThrows = !isBusy }
+        // Nothing is thrown after the third toss.
+        .onChange(of: tosses.count == 3) { _, isDone in throwing.acceptsThrows = !isDone }
         // Long enough to see how the last sticks lie.
         .task(id: tosses.count) {
             guard let fortune = YutFortune(tosses) else { return }
             try? await Task.sleep(for: .seconds(1.6))
+            // The table goes away and would take the guide along.
+            while throwing.isCovered(), !Task.isCancelled { try? await Task.sleep(for: .seconds(0.2)) }
             guard (try? await Announcer.shared.finish()) != nil, !Task.isCancelled else { return }
             withAnimation { shown = fortune }
         }
@@ -165,7 +168,11 @@ private struct PastFortunes: View {
                         Text(FortuneText.onlyHere)
                     }
                 }
+                if history.hasUnreadableFile {
+                    Text(FortuneText.unreadable).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("unreadable")
+                }
             }
+            .onAppear(perform: history.readAgain)
             .overlay {
                 if history.records.isEmpty {
                     ContentUnavailableView {

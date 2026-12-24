@@ -7,6 +7,7 @@
    </BuildAction>
    <TestAction buildConfiguration="Debug" language="ko" region="KR" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
       <Testables>
+         <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000012" BuildableName="YutPotTests.xctest" BlueprintName="YutPotTests" ReferencedContainer="container:YutPot.xcodeproj"/></TestableReference>
          <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000011" BuildableName="YutPotUITests.xctest" BlueprintName="YutPotUITests" ReferencedContainer="container:YutPot.xcodeproj"/></TestableReference>
       </Testables>
    </TestAction>

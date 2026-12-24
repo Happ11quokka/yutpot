@@ -77,6 +77,9 @@ enum ThrowInputText {
     static let voiceOver = Text("VoiceOver 소리도 AirPods에서 나와요. 던지는 동안 잘 들리지 않으면 iPhone을 흔들거나 버튼을 누르세요.", table: "ThrowInput")
     static let missedToss = Text("던지기를 읽지 못했어요. 한 번 더 던져 보세요.", table: "ThrowInput")
 
+    /// Never asks for a harder or a high throw.
+    static let shortToss = Text("조금 짧았어요. 한 뼘쯤 들고 가볍게 놓아 보세요.", table: "ThrowInput")
+
     static let shakeLine = Text("꼭 쥐고 가볍게 흔들었다가 멈추세요.", table: "ThrowInput")
     static let shakeWaiting = Text("흔들어 보세요", table: "ThrowInput")
     static let shakeFinished = Text("잘 읽혔어요", table: "ThrowInput")

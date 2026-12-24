@@ -1,4 +1,5 @@
 import SwiftUI
+import ThrowDetection
 
 /// Opens the settings from the bar of any screen.
 struct SettingsButton: View {
@@ -26,7 +27,11 @@ struct SettingsScreen: View {
                     Toggle("효과음", isOn: $sound).accessibilityIdentifier("sound")
                     Toggle("배경 음악", isOn: $music).accessibilityIdentifier("music")
                 } footer: {
-                    Text("무음 모드에서는 소리가 나지 않아요. 다른 앱에서 음악을 듣고 있으면 배경 음악은 쉬어요.")
+                    if ThrowInput.shared.airPods.isHeld {
+                        Text("AirPods을 던지는 동안에는 소리가 무음 모드에서도 AirPods에서 나요. 배경 음악은 쉬고, 다른 앱의 소리는 멈춰요.")
+                    } else {
+                        Text("무음 모드에서는 소리가 나지 않아요. 다른 앱에서 음악을 듣고 있으면 배경 음악은 쉬어요.")
+                    }
                 }
                 Section {
                     Toggle("진동", isOn: $haptics).accessibilityIdentifier("haptics")

@@ -16,8 +16,8 @@ final class GameFeedback {
 
     static let shared = GameFeedback()
 
-    private let iPhoneOutput = EngineSoundOutput(ownsSession: true)
-    private let airPodsOutput = EffectPlayer()
+    private let iPhoneOutput: any SoundOutput
+    private let airPodsOutput: any SoundOutput
     private lazy var output: any SoundOutput = iPhoneOutput
     private var isActive = false
     /// The victory tune and the background music would clash.
@@ -28,9 +28,13 @@ final class GameFeedback {
     private let heavy = UIImpactFeedbackGenerator(style: .heavy)
     private let outcome = UINotificationFeedbackGenerator()
 
-    /// Call when a game comes to the front, and again when what people throw with changes.
-    func start(throwingAirPods: Bool) {
-        let next: any SoundOutput = throwingAirPods ? airPodsOutput : iPhoneOutput
+    init(iPhone: any SoundOutput = EngineSoundOutput(ownsSession: true), airPods: any SoundOutput = EffectPlayer()) {
+        (iPhoneOutput, airPodsOutput) = (iPhone, airPods)
+    }
+
+    /// Call when a game comes to the front, and again when the AirPods are taken hold of or let go.
+    func start(holdingAirPods: Bool) {
+        let next: any SoundOutput = holdingAirPods ? airPodsOutput : iPhoneOutput
         // The audio session goes straight to whoever needs it next, so nobody closes it in between.
         if next !== output { output.stop(closingSession: false) }
         output = next
@@ -41,6 +45,8 @@ final class GameFeedback {
 
     func stop() {
         isActive = false
+        // It rests for the end of one match, not for the games after it.
+        isMusicPaused = false
         output.stop(closingSession: true)
     }
 

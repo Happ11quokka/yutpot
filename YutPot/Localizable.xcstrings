@@ -7,6 +7,22 @@
     "%@ %@ · %@" : {
       "shouldTranslate" : false
     },
+    "%@ (컴퓨터)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (computer)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (컴퓨터)"
+          }
+        }
+      }
+    },
     "%@ 편" : {
       "localizations" : {
         "en" : {
@@ -364,6 +380,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2개 · 빠른 판"
+          }
+        }
+      }
+    },
+    "AirPods을 던지는 동안에는 소리가 무음 모드에서도 AirPods에서 나요. 배경 음악은 쉬고, 다른 앱의 소리는 멈춰요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While you throw AirPods, sound comes from them, even in Silent Mode. Background music pauses, and sound from other apps stops."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods을 던지는 동안에는 소리가 무음 모드에서도 AirPods에서 나요. 배경 음악은 쉬고, 다른 앱의 소리는 멈춰요."
           }
         }
       }

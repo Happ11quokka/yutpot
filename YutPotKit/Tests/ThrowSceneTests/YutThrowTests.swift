@@ -77,6 +77,47 @@ import simd
         #expect(stick.entity.position.y < 0.03)
     }
 
+    /// Something shakes a stick for as long as `disturb` lasts, so it never lies still by itself.
+    private func settle(_ stage: Stage, _ sticks: [ThrownObject], disturb seconds: Double, _ disturb: (ThrownObject) -> Void) throws -> (faces: [Int], time: Double)? {
+        stage.table.throwObjects(sticks, with: .button)
+        for i in 0..<60 * 60 {
+            let time = Double(i) / 60
+            try stage.renderer.update(1.0 / 60)
+            if time < seconds { disturb(sticks[0]) }
+            if let faces = stage.table.update(deltaTime: 1.0 / 60) { return (faces, time) }
+        }
+        return nil
+    }
+
+    @Test func aStickThatNeverSettlesIsPushedAndSettles() throws {
+        let stage = try Stage(), sticks = stage.pair()
+        // Slides along for ever, until it is pushed.
+        var pushes = 0
+        let end = try #require(try settle(stage, sticks, disturb: 60) { stick in
+            if stage.table.nudges > 0 { pushes += 1 } else { stick.entity.components.set(PhysicsMotionComponent(linearVelocity: [0.1, 0, 0])) }
+        })
+        #expect(pushes > 0 && end.time > 4 && end.time < 14)
+        #expect(end.faces.map { $0 == YutStickObject.flatFace } == sticks.map(flatPointsUp))
+    }
+
+    @Test func aStickThatFellOutOfTheWorldIsThrownAgain() throws {
+        let stage = try Stage(), sticks = stage.pair()
+        var isOut = false
+        let end = try #require(try settle(stage, sticks, disturb: 1) { stick in
+            if !isOut { stick.entity.position = [0, -50, 0] }
+            isOut = true
+        })
+        #expect(end.time < 25)
+        #expect(end.faces.map { $0 == YutStickObject.flatFace } == sticks.map(flatPointsUp), "read from how it lies, not chosen")
+        #expect(sticks.allSatisfy { abs($0.entity.position.y) < 0.03 && abs($0.entity.position.x) < 1 })
+    }
+
+    @Test func pushingAndThrowingGoOnForAsLongAsItTakes() throws {
+        let stage = try Stage(), sticks = stage.pair()
+        let end = try #require(try settle(stage, sticks, disturb: 35) { $0.entity.components.set(PhysicsMotionComponent(linearVelocity: [0, 0.5, 0])) })
+        #expect(end.time > 35 && end.faces.map { $0 == YutStickObject.flatFace } == sticks.map(flatPointsUp))
+    }
+
     /// What people see and what the physics reads must be the same thing.
     @Test(arguments: ["yut-stick", "yut-stick-back"])
     func theModelMatchesItsCollisionShape(name: String) async throws {

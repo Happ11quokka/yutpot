@@ -32,6 +32,8 @@ public struct ThrowDetector: Sendable {
         public var freeFallG = 0.45
         /// How long it has to fall. Recorded tosses fell for 180 ms and more, handling for up to 40 ms.
         public var minFreeFall = 0.06
+        /// A shorter fall that ends in a knock this strong was a toss too, only too short to count.
+        public var shortTossLandingG = 3.0
         public var stillGDelta = 0.12
         public var stillSpin = 0.6
         public var stillHold = 0.35
@@ -51,7 +53,11 @@ public struct ThrowDetector: Sendable {
     }
 
     public enum Phase: Sendable { case idle, moving, cooldown }
-    public enum Event: Equatable, Sendable { case launched, thrown(Throw), missed }
+    public enum Event: Equatable, Sendable {
+        case launched, thrown(Throw), missed
+        /// Something fell and landed, but not for long enough to count. No movement began.
+        case tooShort
+    }
 
     public let config: Config
     public private(set) var phase = Phase.idle
@@ -59,6 +65,8 @@ public struct ThrowDetector: Sendable {
     private var startTime: TimeInterval = 0
     private var lastTime: TimeInterval = 0
     private var fallingSince: TimeInterval?
+    /// When a fall that was too short ended.
+    private var shortFallEnd: TimeInterval?
     /// Since when the readings say this movement is over.
     private var endingSince: TimeInterval?
     private var cooldownEnd: TimeInterval = 0
@@ -70,6 +78,8 @@ public struct ThrowDetector: Sendable {
         if let missed = checkForSilence(now: s.time) { lastTime = s.time; return missed }
 
         let isFalling = s.totalG < config.freeFallG
+        // One low reading alone happens all the time while they are handled.
+        if phase == .idle, config.requiresFreeFall, !isFalling, let since = fallingSince, lastTime > since { shortFallEnd = lastTime }
         // Two low readings with a hole between them are not one fall.
         if !isFalling || s.time - lastTime > 0.1 { fallingSince = nil }
         if isFalling, fallingSince == nil { fallingSince = s.time }
@@ -88,7 +98,11 @@ public struct ThrowDetector: Sendable {
             if s.time >= cooldownEnd, !isLaunch { phase = .idle }
             return nil
         case .idle:
-            guard isLaunch else { return nil }
+            guard isLaunch else {
+                guard let end = shortFallEnd, s.time - end < 0.15, s.totalG >= config.shortTossLandingG else { return nil }
+                shortFallEnd = nil
+                return .tooShort
+            }
             phase = .moving
             startTime = s.time
             endingSince = nil
@@ -120,6 +134,7 @@ public struct ThrowDetector: Sendable {
 
     private mutating func finish(_ event: Event, at time: TimeInterval) -> Event {
         phase = .cooldown
+        shortFallEnd = nil
         cooldownEnd = time + config.cooldown
         return event
     }

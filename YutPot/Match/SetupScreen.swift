@@ -12,15 +12,12 @@ struct SetupScreen: View {
     @State private var isPlaying: Bool
     @State private var isAskingToReplace = false
 
-    init(records: MatchRecords) {
+    /// - Parameter opening: a match to be in at once. Going back from it leads to the setup.
+    init(records: MatchRecords, opening: MatchModel?) {
         self.records = records
         _settings = State(initialValue: records.settings)
-        var model: MatchModel?
-        #if DEBUG
-        model = SavedMatch.staged.map { MatchModel($0, records: records) }
-        #endif
-        _model = State(initialValue: model)
-        _isPlaying = State(initialValue: model != nil)
+        _model = State(initialValue: opening)
+        _isPlaying = State(initialValue: opening != nil)
     }
 
     var body: some View {
@@ -51,6 +48,8 @@ struct SetupScreen: View {
                         .accessibilityIdentifier("unreadable")
                 }
             }
+            // They may have been locked away when the app started.
+            .onChange(of: records.settings) { settings = records.settings }
             .safeAreaInset(edge: .bottom) { startButtons }
             .navigationTitle("윷놀이")
             .toolbar {

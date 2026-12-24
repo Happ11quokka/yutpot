@@ -1,12 +1,11 @@
 import Foundation
 import Observation
-import OSLog
 import YutnoriRules
 
 /// The match under way, the finished matches and the last settings, kept in one folder.
 ///
-/// Every change is on disk when the call returns. A file that cannot be read is put aside as
-/// `<name>-unreadable.json` and counts as empty, so it never stops a new match.
+/// Every change is on disk when the call returns. A file that cannot be read counts as empty, so
+/// it never stops a new match, and is never written over; see `RecordFiles`.
 @MainActor @Observable
 public final class MatchRecords {
     /// The match to go on with. Never one that is over.
@@ -15,30 +14,29 @@ public final class MatchRecords {
     public private(set) var finished: [FinishedMatch] = []
     /// What the last match was started with.
     public private(set) var settings = MatchSettings()
+    /// Nothing was ever saved here before.
+    public let isNew: Bool
     /// Some file could not be read this time.
-    public private(set) var hasUnreadableFile = false
+    public var hasUnreadableFile: Bool { hasPutAside || !locked.isEmpty }
 
-    @ObservationIgnored private let folder: URL
-    @ObservationIgnored private let log = Logger(subsystem: "MatchRecords", category: "files")
+    private var hasPutAside = false
+    /// Files that are there but could not be opened yet.
+    private var locked: Set<File> = []
+    /// `finished` has a match that is not in its file.
+    @ObservationIgnored private var isFinishedUnsaved = false
+    @ObservationIgnored private let files: RecordFiles
 
-    private enum File: String { case match, finished, settings }
-
-    /// Raise `version` when the format changes in a way old files do not fit, and convert them in `read`.
-    private struct Header: Codable { var version: Int }
-    private struct Versioned<Content: Codable>: Codable {
-        var version = currentVersion
-        var content: Content
-    }
-    private nonisolated static let currentVersion = 1
+    private enum File: String, CaseIterable { case match, finished, settings }
 
     public init(folder: URL) {
-        self.folder = folder
-        settings = read(.settings) ?? settings
-        finished = read(.finished) ?? []
-        current = read(.match)
-        // The app may have been killed between recording the end and removing the match.
-        if let current { save(current) }
+        let files = RecordFiles(folder: folder)
+        self.files = files
+        isNew = !File.allCases.contains { files.exists($0.rawValue) }
+        File.allCases.forEach(read)
     }
+
+    /// Reads what could not be opened so far. Call when the app comes to the front.
+    public func readAgain() { locked.forEach(read) }
 
     /// Keeps a match to go on with, or records it if it is over.
     public func save(_ saved: SavedMatch) {
@@ -49,14 +47,18 @@ public final class MatchRecords {
         }
         if !finished.contains(where: { $0.id == saved.id }) {
             finished.insert(FinishedMatch(id: saved.id, date: .now, settings: saved.settings, winner: winner), at: 0)
-            write(finished, to: .finished)
         }
-        dropCurrent()
+        saveFinished()
+        // Until it is in the history its own file is the only trace of it. The next start tries again.
+        if isFinishedUnsaved { write(saved, to: .match) } else { removeMatchFile() }
+        current = nil
     }
 
     /// Gives up the match under way, for one with these settings. That one is saved with its first throw.
     public func begin(_ settings: MatchSettings) -> SavedMatch {
-        dropCurrent()
+        if isFinishedUnsaved { saveFinished() }
+        removeMatchFile()
+        current = nil
         self.settings = settings
         write(settings, to: .settings)
         return SavedMatch(settings: settings)
@@ -64,51 +66,67 @@ public final class MatchRecords {
 
     public func removeFinished(_ ids: Set<FinishedMatch.ID>) {
         finished.removeAll { ids.contains($0.id) }
-        write(finished, to: .finished)
+        saveFinished()
     }
 
     public func removeAllFinished() {
         finished = []
         write(finished, to: .finished)
         // What was put aside is a record too.
-        try? FileManager.default.removeItem(at: url(.finished, isUnreadable: true))
+        files.removePutAside(File.finished.rawValue)
     }
 
     // MARK: Files
 
-    private func dropCurrent() {
-        current = nil
-        try? FileManager.default.removeItem(at: url(.match))
-    }
-
-    private func url(_ file: File, isUnreadable: Bool = false) -> URL {
-        folder.appending(path: file.rawValue + (isUnreadable ? "-unreadable" : "") + ".json")
-    }
-
-    private func read<Content: Codable>(_ file: File) -> Content? {
-        let url = url(file)
-        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
-        do {
-            let data = try Data(contentsOf: url)
-            let version = try JSONDecoder().decode(Header.self, from: data).version
-            guard version == Self.currentVersion else { throw CocoaError(.fileReadUnknown) }
-            return try JSONDecoder().decode(Versioned<Content>.self, from: data).content
-        } catch {
-            log.error("Cannot read \(file.rawValue): \(error)")
-            hasUnreadableFile = true
-            let aside = self.url(file, isUnreadable: true)
-            try? FileManager.default.removeItem(at: aside)
-            try? FileManager.default.moveItem(at: url, to: aside)
-            return nil
+    /// What was done since the app started is newer than what a file turns out to say.
+    private func read(_ file: File) {
+        switch file {
+        case .match:
+            guard let saved: SavedMatch = content(of: file), current == nil else { return }
+            // The app may have been killed between recording the end and removing the match.
+            save(saved)
+        case .finished:
+            guard let old: [FinishedMatch] = content(of: file) else { return }
+            finished += old.filter { old in !finished.contains { $0.id == old.id } }
+            if isFinishedUnsaved { saveFinished() }
+        case .settings:
+            settings = content(of: file) ?? settings
         }
+    }
+
+    private func content<Content: Codable>(of file: File) -> Content? {
+        locked.remove(file)
+        switch files.read(file.rawValue, as: Content.self) {
+        case .content(let content): return content
+        case .missing: break
+        case .putAside: hasPutAside = true
+        case .locked: locked.insert(file)
+        }
+        return nil
+    }
+
+    private func saveFinished() {
+        isFinishedUnsaved = true
+        if locked.contains(.finished) { read(.finished) }
+        // Older matches may be in there.
+        guard isFinishedUnsaved, !locked.contains(.finished) else { return }
+        isFinishedUnsaved = !files.write(finished, to: File.finished.rawValue)
     }
 
     private func write(_ content: some Codable, to file: File) {
-        do {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            try JSONEncoder().encode(Versioned(content: content)).write(to: url(file), options: .atomic)
-        } catch {
-            log.error("Cannot write \(file.rawValue): \(error)")
-        }
+        putAsideIfLocked(file)
+        files.write(content, to: file.rawValue)
+    }
+
+    private func removeMatchFile() {
+        putAsideIfLocked(.match)
+        files.remove(File.match.rawValue)
+    }
+
+    /// Nobody has seen what is in it, so it is not simply replaced.
+    private func putAsideIfLocked(_ file: File) {
+        guard locked.remove(file) != nil else { return }
+        files.putAside(file.rawValue)
+        hasPutAside = true
     }
 }

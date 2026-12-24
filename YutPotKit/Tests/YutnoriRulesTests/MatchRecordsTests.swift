@@ -109,6 +109,91 @@ import YutnoriRules
         #expect(reopened().finished.count == 1 && !reopened().hasUnreadableFile)
     }
 
+    @Test func aSecondBadFileDoesNotReplaceTheFirstOnePutAside() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for text in ["first", "second", "third"] {
+            try write(text, to: "finished")
+            #expect(reopened().finished.isEmpty)
+        }
+        let kept = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent.contains("unreadable") }.map { try String(contentsOf: $0, encoding: .utf8) }
+        #expect(kept.sorted() == ["first", "second", "third"])
+        reopened().removeAllFinished()
+        #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).allSatisfy { !$0.contains("unreadable") })
+    }
+
+    /// Stands for a disk that is full or a file that is locked: a folder in the place of the file cannot be written over.
+    @Test func aFinishedMatchIsNotLostWhenTheHistoryCannotBeWritten() throws {
+        let records = reopened()
+        var saved = try wonMatch()
+        let over = saved.match
+        saved.match = Match(saved.settings)
+        records.save(saved)
+        let obstacle = folder.appending(path: "finished.json")
+        try FileManager.default.createDirectory(at: obstacle.appending(path: "in the way"), withIntermediateDirectories: true)
+        saved.match = over
+        records.save(saved)
+        #expect(records.current == nil)
+        #expect(records.finished.map(\.id) == [saved.id], "it was won all the same")
+
+        try FileManager.default.removeItem(at: obstacle)
+        #expect(reopened().finished.map(\.id) == [saved.id])
+        #expect(reopened().current == nil)
+    }
+
+    @Test func theHistoryIsWrittenAgainBeforeTheNextMatchReplacesTheLast() throws {
+        let records = reopened()
+        let obstacle = folder.appending(path: "finished.json")
+        try FileManager.default.createDirectory(at: obstacle.appending(path: "in the way"), withIntermediateDirectories: true)
+        let over = try wonMatch()
+        records.save(over)
+        try FileManager.default.removeItem(at: obstacle)
+        records.save(records.begin(MatchSettings()))
+        #expect(reopened().finished.map(\.id) == [over.id])
+    }
+
+    /// Before the iPhone is unlocked for the first time files are there but cannot be read.
+    @Test func filesThatCannotBeReadYetAreNotTakenForBrokenOnes() throws {
+        let over = try wonMatch(), quick = settings(sides: 3, pieces: 2, usesBackDo: false)
+        reopened().save(over)
+        let going = reopened().begin(quick)
+        reopened().save(going)
+        try lock(true)
+        let records = reopened()
+        #expect(records.current == nil && records.finished.isEmpty && records.hasUnreadableFile && !records.isNew)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).sorted() == ["finished.json", "match.json", "settings.json"])
+        try lock(false)
+        records.readAgain()
+        #expect(records.current == going && records.finished.map(\.id) == [over.id] && records.settings == quick)
+        #expect(!records.hasUnreadableFile)
+    }
+
+    @Test func aMatchWonWhileTheHistoryIsLockedJoinsIt() throws {
+        let first = try wonMatch(), second = try wonMatch(), third = try wonMatch()
+        reopened().save(first)
+        try lock(true)
+        let records = reopened()
+        records.save(second)
+        #expect(records.finished.map(\.id) == [second.id])
+        try lock(false)
+        records.save(third)
+        #expect(records.finished.map(\.id) == [third.id, second.id, first.id])
+        #expect(reopened().finished.map(\.id) == [third.id, second.id, first.id])
+    }
+
+    @Test func onlyAFolderWithoutAnyFileIsNew() throws {
+        let records = reopened()
+        #expect(records.isNew)
+        _ = records.begin(MatchSettings())
+        #expect(!reopened().isNew)
+        for name in ["match", "finished", "settings"] {
+            try FileManager.default.removeItem(at: folder)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try write("broken", to: name)
+            #expect(!reopened().isNew)
+        }
+    }
+
     /// Files that parse but describe a match that cannot be, which must not get as far as the rules.
     @Test(arguments: [
         (#""side":0"#, #""side":7"#), (#""side":0"#, #""side":-1"#), (#""throwsOwed":0"#, #""throwsOwed":-3"#),
@@ -153,6 +238,13 @@ import YutnoriRules
     }
 
     // MARK: Helpers
+
+    /// Takes away the right to read every file, or gives it back.
+    private func lock(_ isLocked: Bool) throws {
+        for file in try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) {
+            try FileManager.default.setAttributes([.posixPermissions: isLocked ? 0 : 0o600], ofItemAtPath: file.path)
+        }
+    }
 
     private func write(_ text: String, to name: String) throws {
         try Data(text.utf8).write(to: folder.appending(path: name + ".json"))

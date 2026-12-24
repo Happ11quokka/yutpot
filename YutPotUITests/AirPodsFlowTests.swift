@@ -74,6 +74,36 @@ final class AirPodsFlowTests: XCTestCase {
         }
     }
 
+    @MainActor func testATossThatIsTooShortIsToldGentlyInTheGameAndTheGuide() {
+        let app = launch("shortTosses"), hint = "조금 짧았어요"
+        let detail = app.staticTexts["detail"]
+        wait(for: [expectation(for: NSPredicate(format: "label BEGINSWITH %@", hint), evaluatedWith: detail)], timeout: 20)
+        XCTAssertEqual(app.staticTexts["status"].label, "호랑이 편 차례", "nothing was thrown")
+        attach(app, "short toss")
+        app.buttons["input"].tap()
+        for _ in 0..<3 { app.buttons["next"].tap(); sleep(1) }
+        XCTAssertTrue(app.staticTexts["살짝 던져보기"].waitForExistence(timeout: 5))
+        let status = app.staticTexts.matching(NSPredicate(format: "identifier == 'guide status' AND label BEGINSWITH %@", hint)).firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 10))
+        attach(app, "short toss in the guide")
+    }
+
+    /// They land every five seconds, also while the settings are open.
+    @MainActor func testNothingIsThrownBehindTheSettings() {
+        let app = launch("tosses")
+        XCTAssertTrue(app.buttons["settings"].waitForExistence(timeout: 20))
+        app.buttons["settings"].tap()
+        XCTAssertTrue(app.switches["sound"].waitForExistence(timeout: 5))
+        attach(app, "settings with AirPods")
+        // Whatever rolled already is at rest by then.
+        sleep(4)
+        let before = [app.staticTexts["status"].label, app.staticTexts["detail"].label]
+        sleep(11)
+        XCTAssertEqual([app.staticTexts["status"].label, app.staticTexts["detail"].label], before)
+        app.buttons["done"].tap()
+        wait(for: [expectation(for: NSPredicate(format: "label != %@", before[0]), evaluatedWith: app.staticTexts["status"])], timeout: 20)
+    }
+
     /// The panel for ticket 07's 20 tosses on a real iPhone.
     @MainActor func testTheCheckPanelKeepsCountingThrows() {
         let app = launch("tosses")

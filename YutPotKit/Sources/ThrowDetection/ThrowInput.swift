@@ -89,7 +89,14 @@ public final class ThrowInput {
     /// Shows the system's question if it was not answered yet. Only call it for a tap.
     public func askForAirPodsPermission() { startAirPods(asking: true) }
 
-    public func beginPractice() { practice = ThrowPractice() }
+    public func beginPractice() {
+        if practice == nil, detector.phase == .moving {
+            // The game would wait for the end of a movement that now belongs to the guide.
+            send(.missed)
+            detector = Self.detector(for: kind)
+        }
+        practice = ThrowPractice()
+    }
     public func endPractice() { practice = nil }
 
     /// Notices silence. Runs by itself after `start`.
@@ -165,6 +172,8 @@ public final class ThrowPractice {
     public var hasThrown: Bool { throwCount > 0 }
     /// The last try could not be read.
     public private(set) var hasMissed = false
+    /// The last try fell too short a way to count.
+    public private(set) var wasTooShort = false
 
     @ObservationIgnored private var lyingSince: TimeInterval?
     @ObservationIgnored private var shakingSince: TimeInterval?
@@ -186,9 +195,10 @@ public final class ThrowPractice {
 
     func receive(_ event: ThrowDetector.Event) {
         switch event {
-        case .launched: hasMissed = false
+        case .launched: (hasMissed, wasTooShort) = (false, false)
         case .thrown: throwCount += 1
         case .missed: (hasMissed, missCount) = (true, missCount + 1)
+        case .tooShort: (hasMissed, wasTooShort) = (false, true)
         }
     }
 }

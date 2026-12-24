@@ -689,6 +689,22 @@
         }
       }
     },
+    "조금 짧았어요. 한 뼘쯤 들고 가볍게 놓아 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was a little short. Raise it about a hand’s length and let go gently."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조금 짧았어요. 한 뼘쯤 들고 가볍게 놓아 보세요."
+          }
+        }
+      }
+    },
     "찾았어요" : {
       "localizations" : {
         "en" : {

@@ -178,7 +178,9 @@ private struct SideTray: View {
         if isTurn { parts.append(String(localized: "지금 차례")) }
         return parts.joined(separator: ", ")
     }
-    private var moves: [Match.Move] { isTurn && model.isBoardOpen ? model.moves : [] }
+    /// What the counters can do now.
+    private var newPiece: Match.Move? { isTurn && model.isBoardOpen ? model.moves.first { $0.from == nil } : nil }
+    private var home: MatchModel.Goal? { isTurn && model.isBoardOpen ? model.goals.first { $0.station == nil } : nil }
 
     var body: some View {
         let isOpen = model.isBoardOpen
@@ -196,10 +198,9 @@ private struct SideTray: View {
             .accessibilityLabel("\(name) 편")
             .accessibilityValue(state)
             Spacer(minLength: 0)
-            counter("대기 \(model.match.waitingCount(of: side))", spoken: "\(name) 편 대기 \(model.match.waitingCount(of: side))", move: moves.first { $0.from == nil }, id: "waiting-\(side)")
-            // Several pieces may be able to finish; keep the one already chosen.
+            counter("대기 \(model.match.waitingCount(of: side))", spoken: "\(name) 편 대기 \(model.match.waitingCount(of: side))", isOpen: newPiece != nil, move: newPiece, id: "waiting-\(side)")
             counter("나기 \(model.match.finishedCount(of: side))", spoken: "\(name) 편 나기 \(model.match.finishedCount(of: side))",
-                    move: moves.first { $0.finishes && $0 == model.choice } ?? moves.first { $0.finishes }, id: "finish-\(side)")
+                    isOpen: home != nil, move: home?.move, id: "finish-\(side)")
         }
         .padding(.leading, 8)
         .padding(.trailing, 3)
@@ -211,7 +212,10 @@ private struct SideTray: View {
         .geometryGroup()
     }
 
-    private func counter(_ text: LocalizedStringResource, spoken: LocalizedStringResource, move: Match.Move?, id: String) -> some View {
+    /// - Parameters:
+    ///   - isOpen: whether pieces can come from here or go here.
+    ///   - move: nil also when several pieces can, so that one has to be chosen on the board first.
+    private func counter(_ text: LocalizedStringResource, spoken: LocalizedStringResource, isOpen: Bool, move: Match.Move?, id: String) -> some View {
         Button {
             if let move { model.choose(move) }
         } label: {
@@ -226,12 +230,12 @@ private struct SideTray: View {
                 // Nothing here can be chosen while the board is small.
                 .frame(minWidth: 44, minHeight: model.isBoardOpen ? 44 : 0)
                 .contentShape(.rect)
-                .overlay { if let move { ChoiceRing(isChosen: move == model.choice) } }
+                .overlay { if isOpen { ChoiceRing(isChosen: move != nil && move == model.choice) } }
         }
         .disabled(move == nil)
         .buttonStyle(PressableStyle())
         .accessibilityLabel(Text(spoken))
-        .accessibilityHint(move.map(model.words) ?? "")
+        .accessibilityHint(move.map(model.words) ?? (isOpen ? String(localized: "움직일 말을 고르세요") : ""))
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier(id)
     }

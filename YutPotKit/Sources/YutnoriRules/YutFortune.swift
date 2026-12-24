@@ -34,6 +34,18 @@ public struct YutFortune: Hashable, Codable, Sendable {
     ]
 }
 
+extension YutFortune {
+    private enum CodingKeys: String, CodingKey { case tosses }
+
+    public init(from decoder: Decoder) throws {
+        let tosses = try decoder.container(keyedBy: CodingKeys.self).decode([YutResult].self, forKey: .tosses)
+        guard let fortune = YutFortune(tosses) else {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "a fortune takes three tosses"))
+        }
+        self = fortune
+    }
+}
+
 extension YutResult {
     /// Do 1, gae 2, geol 3, yut and mo both 4. The old book knows no back-do, so it counts as a do.
     public var fortuneDigit: Int {

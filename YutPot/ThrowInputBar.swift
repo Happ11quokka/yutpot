@@ -2,21 +2,20 @@ import SwiftUI
 import ThrowDetection
 
 /// What people throw with. Put it in the bar at the top of any screen that throws, where it
-/// covers no sticks. It opens the guide, where the input is chosen.
+/// covers no sticks. The guide it asks for is where the input is chosen.
 struct ThrowInputButton: View {
     let input: ThrowInput
+    let openGuide: () -> Void
     /// Only the symbol, looking like the other buttons of the bar.
     var isCompact = false
-    @State private var showsGuide = false
 
     var body: some View {
         Group {
-            if isCompact { Button { showsGuide = true } label: { symbol.symbolRenderingMode(.monochrome) }.tint(.primary) } else { fullButton }
+            if isCompact { Button(action: openGuide) { symbol.symbolRenderingMode(.monochrome) }.tint(.primary) } else { fullButton }
         }
         .accessibilityLabel(Text(ThrowInputText.how))
         .accessibilityValue(Text(ThrowInputText.current(input)))
         .accessibilityIdentifier("input")
-        .sheet(isPresented: $showsGuide) { ThrowGuide(input: input) }
     }
 
     @ViewBuilder private var symbol: some View {
@@ -28,7 +27,7 @@ struct ThrowInputButton: View {
     }
 
     private var fullButton: some View {
-        Button { showsGuide = true } label: {
+        Button(action: openGuide) {
             HStack {
                 symbol
                 Text(ThrowInputText.current(input))
@@ -44,7 +43,7 @@ struct ThrowInputButton: View {
 /// What is wrong with the AirPods, and the ways out. Empty while they work.
 struct ThrowInputBar: View {
     let input: ThrowInput
-    @State private var showsGuide = false
+    let openGuide: () -> Void
 
     var body: some View {
         VStack {
@@ -66,11 +65,10 @@ struct ThrowInputBar: View {
                 .background(.regularMaterial, in: .rect(cornerRadius: 20))
             }
         }
-        .sheet(isPresented: $showsGuide) { ThrowGuide(input: input) }
     }
 
     @ViewBuilder private var troubleButtons: some View {
-        Button { showsGuide = true } label: { Text(ThrowInputText.showGuide) }
+        Button(action: openGuide) { Text(ThrowInputText.showGuide) }
             .buttonStyle(.bordered)
             .accessibilityIdentifier("show guide")
         Button { input.select(.shake) } label: { Text(ThrowInputText.useShake) }

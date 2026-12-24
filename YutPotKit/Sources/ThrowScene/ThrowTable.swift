@@ -22,6 +22,10 @@ public final class ThrowTable {
 
     private var random: any RandomNumberGenerator
     private var stillFor = 0.0
+    /// How the rolling objects were thrown and for how long they have been rolling, in case they never lie still.
+    private var current: (input: Throw, grip: Grip)?
+    private var rollingFor = 0.0
+    private var hasPushed = false
     private let floor = Entity()
     private var collisions: [any Cancellable] = []
     private var clock = 0.0
@@ -30,6 +34,10 @@ public final class ThrowTable {
     private weak var heardScene: Scene?
 
     static let ceiling: Float = 1.0
+
+    /// Seconds after which whatever still moves is pushed, and after which everything is thrown again.
+    /// 99 of 100 throws take less than five.
+    private static let patience = (push: 8.0, throwAgain: 14.0)
 
     /// How far thrown objects may get.
     public enum Bounds: Sendable {
@@ -59,7 +67,8 @@ public final class ThrowTable {
     /// Throws the objects from the near edge. `update` returns their faces, in this order.
     public func throwObjects(_ objects: [ThrownObject], with input: Throw, from grip: Grip = .sticks) {
         rolling = objects
-        stillFor = 0
+        (stillFor, rollingFor, hasPushed) = (0, 0, false)
+        current = (input, grip)
         listenForImpacts()
         let launch = Launch(input)
         if grip == .dice { return throwDice(objects, launch) }
@@ -120,7 +129,21 @@ public final class ThrowTable {
     public func update(deltaTime: Double) -> [Int]? {
         clock += deltaTime
         guard !rolling.isEmpty else { return nil }
-        guard rolling.allSatisfy(isStill) else { stillFor = 0; return nil }
+        rollingFor += deltaTime
+        // Fallen through the floor, wedged or rocking without end: only another throw gives a fair result.
+        if rollingFor > Self.patience.throwAgain, let current {
+            throwObjects(rolling, with: current.input, from: current.grip)
+            return nil
+        }
+        guard rolling.allSatisfy(isStill) else {
+            stillFor = 0
+            if rollingFor > Self.patience.push, !hasPushed {
+                hasPushed = true
+                nudges += 1
+                for object in rolling where !isStill(object) { nudge(object) }
+            }
+            return nil
+        }
         stillFor += deltaTime
         guard stillFor >= 0.2 else { return nil }
         stillFor = 0

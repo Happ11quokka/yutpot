@@ -194,6 +194,62 @@ import Testing
         #expect(status == .streaming(nil))
     }
 
+    // MARK: Other apps' sound
+
+    /// Holding the sound stops the music of other apps, so it is not done for nothing.
+    @Test func theSoundIsHeldOnlyWhileTheAirPodsAreInUse() {
+        pods.hasSoundRoute = false
+        pods.permission = .notAsked
+        useAirPods(connected: false)
+        input.askForAirPodsPermission()
+        pass(0.5)
+        #expect(!pods.isHeld, "nobody has allowed it yet")
+        pods.permission = .allowed
+        pass(5)
+        #expect(status == .notConnected && !pods.isHeld)
+
+        pods.send(.connected)
+        #expect(pods.isHeld && input.airPods.isHeld, "readings need the sound")
+        pods.hasSoundRoute = true
+        pass(1, .right, still)
+        #expect(pods.isHeld)
+        // Out of range for a moment is no reason to start other music.
+        pods.send(.disconnected)
+        #expect(pods.isHeld)
+        pass(3)
+        #expect(!pods.isHeld && !input.airPods.isHeld)
+        pods.send(.connected)
+        #expect(pods.isHeld)
+        input.stop()
+        #expect(!pods.isHeld && !input.airPods.isHeld)
+    }
+
+    @Test(arguments: [AirPodsPermission.denied, .fitnessTrackingOff, .notAsked])
+    func theSoundIsNotHeldWithoutPermission(permission: AirPodsPermission) {
+        pods.permission = permission
+        useAirPods()
+        input.askForAirPodsPermission()
+        pass(5)
+        #expect(!pods.isHeld)
+    }
+
+    @Test func otherHeadphonesDoNotKeepTheSound() {
+        useAirPods(connected: false)
+        pass(5)
+        #expect(status == .unsupportedHeadphones && !pods.isHeld)
+        pass(5)
+        #expect(status == .unsupportedHeadphones && !pods.isHeld)
+    }
+
+    /// Holding on is what brings them back.
+    @Test func theSoundStaysHeldWhileAnotherDeviceHasThem() {
+        useAirPods()
+        pass(1, .right, still)
+        pods.hasSoundRoute = false
+        pass(5)
+        #expect(status == .takenByOtherDevice && pods.isHeld)
+    }
+
     // MARK: Lost while throwing
 
     @Test func losingThemInTheAirIsOneMissAndShakingTakesOver() {
@@ -284,6 +340,32 @@ import Testing
         input.endPractice()
         pass(1.5, .right, tossed)
         #expect(events.count == 2)
+    }
+
+    @Test func openingTheGuideInTheMiddleOfAMovementEndsItForTheGame() {
+        var events: [ThrowDetector.Event] = []
+        input.onEvent = { events.append($0) }
+        useAirPods()
+        pass(0.5, .right, tossed)
+        #expect(events == [.launched])
+        input.beginPractice()
+        #expect(events == [.launched, .missed])
+        pass(1.5, .right, still)
+        #expect(events.count == 2 && input.practice?.throwCount == 0, "the rest of it is nobody's throw")
+        input.endPractice()
+        pass(1.5, .right, tossed)
+        #expect(events.count == 4)
+    }
+
+    @Test func aTossInTheGuideThatWasTooShortIsSaidUntilTheNextOne() throws {
+        input.beginPractice()
+        useAirPods()
+        let practice = try #require(input.practice)
+        practice.step = .toss
+        pass(1, .right) { t in t > 0.29 && t < 0.35 ? (g: 0.3, spin: 8) : t > 0.35 && t < 0.4 ? (g: 4, spin: 8) : (g: 1, spin: 0.1) }
+        #expect(practice.wasTooShort && !practice.hasThrown && !practice.hasMissed)
+        pass(1.5, .right, tossed)
+        #expect(!practice.wasTooShort && practice.hasThrown)
     }
 
     @Test func wornAirPodsDoNotFinishTheHoldStep() throws {

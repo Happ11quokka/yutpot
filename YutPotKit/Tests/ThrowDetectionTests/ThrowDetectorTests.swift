@@ -47,15 +47,7 @@ import ThrowDetection
 
     // MARK: AirPods, recorded
 
-    /// `sensorTime,arrival,totalG,spin,...` rows of a sensor prototype log.
-    private func recording(_ name: String) throws -> [MotionSample] {
-        let root = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../..")
-        let text = try String(contentsOf: root.appending(path: ".scratch/yutpot/sensor-logs/\(name).csv"), encoding: .utf8)
-        return text.split(separator: "\n").filter { $0.hasPrefix("sample,") }.compactMap { line in
-            let v = line.split(separator: ",").dropFirst().prefix(4).compactMap { Double($0) }
-            return v.count == 4 ? MotionSample(time: v[0], totalG: v[2], spin: v[3]) : nil
-        }
-    }
+    private func recording(_ name: String) throws -> [MotionSample] { try Recording.rows(name).map(\.sample) }
 
     /// The last log holds three clear tosses among a lot of picking up and handling.
     /// The other two hold handling only: nothing falls for as long as 60 ms.

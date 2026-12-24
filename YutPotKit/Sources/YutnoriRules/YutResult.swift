@@ -41,19 +41,19 @@ public enum YutResult: String, Codable, Equatable, Hashable, CaseIterable, Senda
     }
 }
 
-/// Four sticks thrown two at a time.
+/// Four sticks, thrown two at a time in a match and all at once for a fortune.
 public struct YutToss: Equatable, Sendable {
     public private(set) var sticks: [YutStick] = []
 
     public init() {}
 
-    /// Adds a thrown pair. A pair after a finished toss starts the next one.
-    public mutating func add(_ pair: [YutStick]) {
-        precondition(pair.count == 2, "sticks are thrown in pairs")
+    /// Adds what was thrown together: a pair or all four. After a finished toss it starts the next one.
+    public mutating func add(_ thrown: [YutStick]) {
         if result != nil { sticks = [] }
-        sticks += pair
+        precondition(thrown.count == 2 || thrown.count == 4 && sticks.isEmpty, "sticks are thrown in pairs or all four")
+        sticks += thrown
     }
 
-    /// Nil until both pairs are down.
+    /// Nil until all four are down.
     public var result: YutResult? { sticks.count == 4 ? YutResult(sticks) : nil }
 }

@@ -57,7 +57,7 @@ struct SetupScreen: View {
                 NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
             }
             .navigationDestination(isPresented: $isPlaying) {
-                if let model { MatchScreen(model: model) }
+                if let model { MatchScreen(model: model).toolbarVisibility(.hidden, for: .tabBar) }
             }
         }
     }

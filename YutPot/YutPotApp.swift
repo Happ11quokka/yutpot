@@ -6,7 +6,7 @@ struct YutPotApp: App {
     @State private var records = MatchRecords(folder: recordsFolder)
 
     var body: some Scene {
-        WindowGroup { SetupScreen(records: records) }
+        WindowGroup { HomeTabs(records: records) }
     }
 
     private static var recordsFolder: URL {

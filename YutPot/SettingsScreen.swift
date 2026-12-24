@@ -1,5 +1,17 @@
 import SwiftUI
 
+/// Opens the settings from the bar of any screen.
+struct SettingsButton: View {
+    @State private var isOpen = false
+
+    var body: some View {
+        Button("설정", systemImage: "gearshape") { isOpen = true }
+            .tint(.primary)
+            .accessibilityIdentifier("settings")
+            .sheet(isPresented: $isOpen) { SettingsScreen() }
+    }
+}
+
 /// Switches for what the game plays. How a match is set up is chosen elsewhere.
 struct SettingsScreen: View {
     @AppStorage(FeedbackSettings.sound.rawValue) private var sound = true

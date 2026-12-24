@@ -5,7 +5,7 @@ import ThrowDetection
 /// Feeds a made-up shake through the real detector, for machines without a motion sensor.
 /// Launch with `-replayShake 2` to shake twice.
 enum ShakeReplay {
-    static func runIfAsked(into model: YutThrowModel) async {
+    static func runIfAsked(into model: Thrower) async {
         for _ in 0..<UserDefaults.standard.integer(forKey: "replayShake") {
             try? await Task.sleep(for: .seconds(1))
             let start = ProcessInfo.processInfo.systemUptime

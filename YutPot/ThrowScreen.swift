@@ -14,8 +14,13 @@ struct ThrowCaption {
 }
 
 struct ThrowScreen: View {
-    let model: YutThrowModel
+    let model: Thrower
     var caption = ThrowCaption()
+    /// How far the picture moves up, for a screen with more below the table than above it.
+    var lift: CGFloat = 0
+    /// Only the symbol of what is thrown with, for a screen with something else in the middle of the bar.
+    var hasCompactInput = false
+    @State private var isOnScreen = false
     @State private var updates: EventSubscription?
     @Environment(\.scenePhase) private var scenePhase
 
@@ -29,6 +34,7 @@ struct ThrowScreen: View {
         } placeholder: {
             Color.clear
         }
+        .offset(y: -lift)
         .background(ThrowScenery.floorColor)
         .ignoresSafeArea()
         .accessibilityHidden(true)
@@ -52,18 +58,30 @@ struct ThrowScreen: View {
         }
         .toolbar {
             if model.acceptsThrows {
-                ToolbarItem(placement: .principal) { ThrowInputButton(input: model.input) }
+                ToolbarItem(placement: hasCompactInput ? .topBarLeading : .principal) {
+                    ThrowInputButton(input: model.input, isCompact: hasCompactInput)
+                }
             }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
-        .onChange(of: scenePhase, initial: true) { _, phase in
+        .onAppear {
+            isOnScreen = true
+            if scenePhase == .active { model.start() }
+        }
+        .onDisappear {
+            isOnScreen = false
+            model.stop()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // In a tab that is not shown it must stay quiet when the app comes back.
+            guard isOnScreen else { return }
             switch phase {
             case .active: model.start()
             case .background: model.stop()
             default: model.pause()
             }
         }
-        .onChange(of: model.input.kind) { if scenePhase == .active { model.startFeedback() } }
+        .onChange(of: model.input.kind) { if scenePhase == .active, isOnScreen { model.startFeedback() } }
         #if DEBUG
         .task { await ShakeReplay.runIfAsked(into: model) }
         #endif
@@ -72,17 +90,17 @@ struct ThrowScreen: View {
 
 /// The result, or what to do next.
 private struct ThrowStatus: View {
-    let model: YutThrowModel
+    let model: Thrower
     let caption: ThrowCaption
 
     /// Nothing is under way: no shake, no roll, and not one pair waiting for the other.
     private var isBetweenTosses: Bool {
-        model.phase == .ready && model.toss.sticks.count != 2 && !model.missedThrow
+        model.phase == .ready && !model.isHalfDone && !model.missedThrow
     }
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(isBetweenTosses ? caption.title ?? title : title)
+            Text(isBetweenTosses ? caption.title ?? model.title : model.title)
                 .font(.title.bold())
                 .accessibilityIdentifier("status")
             Text(isBetweenTosses ? caption.detail ?? detail : detail)
@@ -95,16 +113,6 @@ private struct ThrowStatus: View {
         .onPaper()
     }
 
-    private var flatCount: Int { model.toss.sticks.count(where: \.isFlatUp) }
-
-    private var title: LocalizedStringKey {
-        if let result = model.toss.result { return result.name }
-        if model.toss.sticks.count == 2 { return "첫 번째 \(flatFaces)" }
-        return "윷 던지기"
-    }
-
-    private var flatFaces: String { flatCount == 0 ? String(localized: "모두 둥근 면") : String(localized: "평평한 면 \(flatCount)개") }
-
     private var detail: LocalizedStringKey {
         let usesAirPods = model.input.kind == .airPods
         if model.missedThrow {
@@ -116,7 +124,7 @@ private struct ThrowStatus: View {
         case .rolling: return "구르는 중"
         case .ready: break
         }
-        let isSecond = model.toss.sticks.count == 2
+        let isSecond = model.isHalfDone
         if isSecond, let secondPair = caption.secondPair { return secondPair }
         if usesAirPods, model.input.airPods.isStreaming {
             return isSecond ? "한 번 더 던져 완성하세요" : "AirPods을 베개 위로 살짝 던지세요"

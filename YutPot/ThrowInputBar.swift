@@ -5,16 +5,32 @@ import ThrowDetection
 /// covers no sticks. It opens the guide, where the input is chosen.
 struct ThrowInputButton: View {
     let input: ThrowInput
+    /// Only the symbol, looking like the other buttons of the bar.
+    var isCompact = false
     @State private var showsGuide = false
 
     var body: some View {
+        Group {
+            if isCompact { Button { showsGuide = true } label: { symbol.symbolRenderingMode(.monochrome) }.tint(.primary) } else { fullButton }
+        }
+        .accessibilityLabel(Text(ThrowInputText.how))
+        .accessibilityValue(Text(ThrowInputText.current(input)))
+        .accessibilityIdentifier("input")
+        .sheet(isPresented: $showsGuide) { ThrowGuide(input: input) }
+    }
+
+    @ViewBuilder private var symbol: some View {
+        if input.kind == .airPods, input.airPods.status == .waiting {
+            ProgressView()
+        } else {
+            Image(systemName: input.kind == .shake ? "iphone.radiowaves.left.and.right" : "airpods")
+        }
+    }
+
+    private var fullButton: some View {
         Button { showsGuide = true } label: {
             HStack {
-                if input.kind == .airPods, input.airPods.status == .waiting {
-                    ProgressView()
-                } else {
-                    Image(systemName: input.kind == .shake ? "iphone.radiowaves.left.and.right" : "airpods")
-                }
+                symbol
                 Text(ThrowInputText.current(input))
                 Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.secondary)
             }
@@ -22,10 +38,6 @@ struct ThrowInputButton: View {
             .frame(minHeight: 32)
         }
         .floatingButtonStyle()
-        .accessibilityLabel(Text(ThrowInputText.how))
-        .accessibilityValue(Text(ThrowInputText.current(input)))
-        .accessibilityIdentifier("input")
-        .sheet(isPresented: $showsGuide) { ThrowGuide(input: input) }
     }
 }
 

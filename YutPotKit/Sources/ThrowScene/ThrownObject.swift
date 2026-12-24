@@ -19,13 +19,19 @@ public final class ThrownObject {
     private let restHeights: [Float]
     private let thickness: Float
     let mass: Float
+    /// How straight up a face has to be to count, as the cosine of its tilt.
+    private let straightness: Float
 
     /// - Parameters:
     ///   - massShift: moves the balance point away from that of the shape, in the object's own space.
+    ///   - shape: what collides, if something simpler than the hull will do.
     ///   - restitution: how much it bounces, 0 to 1.
-    public init(model: Entity, hull: [SIMD3<Float>], faces: [SIMD3<Float>], mass: Float,
+    ///   - angularDamping: stands in for rolling friction, which the engine lacks: without it a round
+    ///     side rocks for seconds.
+    ///   - straightness: how straight up a face has to be to count, as the cosine of its tilt.
+    public init(model: Entity, hull: [SIMD3<Float>], shape: ShapeResource? = nil, faces: [SIMD3<Float>], mass: Float,
                 massShift: SIMD3<Float> = .zero,
-                friction: Float, restitution: Float,
+                friction: Float, restitution: Float, angularDamping: Float = 1.2, straightness: Float = 0.93,
                 heldOrientation: simd_quatf = simd_quatf(ix: 0, iy: 0, iz: 0, r: 1)) {
         let ways: [Float] = [-1, 0, 1]
         outline = ways.flatMap { x in ways.flatMap { y in ways.map { z in
@@ -33,12 +39,13 @@ public final class ThrownObject {
             return hull.max { dot($0, way) < dot($1, way) }!
         } } }
         self.mass = mass
+        self.straightness = straightness
         self.faces = faces.map { normalize($0) }
         self.heldOrientation = heldOrientation
         restHeights = self.faces.map { up in -hull.map { dot($0, up) }.min()! }
         thickness = zip(self.faces, restHeights).map { up, rest in hull.map { dot($0, up) }.max()! + rest }.min()!
 
-        let shape = ShapeResource.generateConvex(from: hull)
+        let shape = shape ?? .generateConvex(from: hull)
         entity = Entity()
         entity.addChild(model)
         entity.components.set(CollisionComponent(shapes: [shape]))
@@ -47,8 +54,7 @@ public final class ThrownObject {
         var body = PhysicsBodyComponent(
             massProperties: properties,
             material: .generate(friction: friction, restitution: restitution), mode: .dynamic)
-        // Stands in for rolling friction, which the engine lacks: without it a round side rocks for seconds.
-        body.angularDamping = 1.2
+        body.angularDamping = angularDamping
         body.isContinuousCollisionDetectionEnabled = true
         entity.components.set(body)
     }
@@ -59,7 +65,7 @@ public final class ThrownObject {
         let up = SIMD3<Float>(0, 1, 0)
         let alignment = faces.map { dot((transform * SIMD4($0, 0)).xyz, up) }
         guard let best = alignment.indices.max(by: { alignment[$0] < alignment[$1] }),
-              alignment[best] > 0.93,
+              alignment[best] > straightness,
               abs(transform.columns.3.y - restHeights[best]) < thickness * 0.3 else { return nil }
         return best
     }

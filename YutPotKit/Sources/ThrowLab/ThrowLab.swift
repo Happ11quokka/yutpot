@@ -1,5 +1,6 @@
 import Foundation
 import RealityKit
+import simd
 import ThrowDetection
 import ThrowScene
 import YutnoriRules
@@ -16,19 +17,28 @@ public enum ThrowLab {
         public var times: [Double] = []
         /// Furthest any corner got in the picture, in half screen widths.
         public var reach = SIMD3<Float>(0, .infinity, -.infinity)
+        /// Furthest any corner lay from the middle of the mat at rest, in metres.
+        public var spread: Float = 0
+        /// Highest any object's lowest corner came to rest above the floor. More than a hair means stacked.
+        public var lift: Float = 0
+
+        /// How often each face came up, over all objects.
+        public func counts(of faceCount: Int) -> [Int] {
+            faces.joined().reduce(into: Array(repeating: 0, count: faceCount)) { $0[$1] += 1 }
+        }
     }
 
     /// - Parameter make: the objects of one throw.
     public static func run(_ input: Throw, throws count: Int, seed: UInt64, tracksReach: Bool = false,
-                           make: () -> [ThrownObject]) throws -> Report {
+                           from grip: ThrowTable.Grip = .sticks, within bounds: ThrowTable.Bounds = .picture, make: () -> [ThrownObject]) throws -> Report {
         let step = 1.0 / 60
         var report = Report()
         // Many tables share one simulation, too far apart to touch: far faster than one each.
         let batch = 400, spacing: Float = 12
         for start in stride(from: 0, to: count, by: batch) {
             let renderer = try RealityRenderer()
-            let tables = (start..<min(start + batch, count)).map { ThrowTable(random: Seeded(seed &* 1_000_003 &+ UInt64($0))) }
-            var waiting = tables
+            let tables = (start..<min(start + batch, count)).map { ThrowTable(bounds: bounds, random: Seeded(seed &* 1_000_003 &+ UInt64($0))) }
+            var waiting = tables, resting: [ObjectIdentifier: [ThrownObject]] = [:]
             let world = Entity()
             world.components.set(tables[0].root.components[PhysicsSimulationComponent.self]!)
             renderer.entities.append(world)
@@ -36,7 +46,9 @@ public enum ThrowLab {
                 table.root.components.remove(PhysicsSimulationComponent.self)
                 table.root.position = [Float(i % 20) * spacing, 0, Float(i / 20) * spacing]
                 world.addChild(table.root)
-                table.throwObjects(make(), with: input)
+                let objects = make()
+                resting[ObjectIdentifier(table)] = objects
+                table.throwObjects(objects, with: input, from: grip)
             }
             var results: [ObjectIdentifier: [Int]] = [:]
             var time = 0.0
@@ -47,6 +59,7 @@ public enum ThrowLab {
                     if tracksReach { report.track(table) }
                     guard let faces = table.update(deltaTime: step) else { return false }
                     results[ObjectIdentifier(table)] = faces
+                    report.measureRest(of: resting[ObjectIdentifier(table)]!, on: table)
                     report.times.append(time)
                     table.root.removeFromParent()
                     return true
@@ -66,6 +79,20 @@ public enum ThrowLab {
     /// Sticks nobody looks at.
     public static func yutSticks(_ count: Int) -> [ThrownObject] {
         (0..<count).map { _ in YutStickObject.make(shapes.yutStick, model: Entity(), thrownWith: count) }
+    }
+
+    /// Dice nobody looks at, thrown as in the toolbox.
+    public static func dice(_ count: Int, _ input: Throw, throws throwCount: Int, seed: UInt64, tracksReach: Bool = false) throws -> Report {
+        try run(input, throws: throwCount, seed: seed, tracksReach: tracksReach, from: .dice, within: .mat) {
+            (0..<count).map { _ in DieObject.make(shapes.dice, model: Entity()) }
+        }
+    }
+
+    /// How far counts are from all being equally likely. For a fair object it is about the number
+    /// of faces less one, whatever the number of throws.
+    public static func chiSquare(_ counts: [Int]) -> Double {
+        let expected = Double(counts.reduce(0, +)) / Double(counts.count)
+        return counts.map { pow(Double($0) - expected, 2) / expected }.reduce(0, +)
     }
 
     /// Full yut results of four sticks thrown at once, as for a fortune.
@@ -101,6 +128,13 @@ public enum ThrowLab {
 }
 
 extension ThrowLab.Report {
+    @MainActor fileprivate mutating func measureRest(of objects: [ThrownObject], on table: ThrowTable) {
+        for corners in objects.map({ $0.outline(relativeTo: table.root) }) {
+            spread = max(spread, corners.map { length(SIMD2($0.x, $0.z) - SIMD2(ThrowView.floorCentre.x, ThrowView.floorCentre.z)) }.max()!)
+            lift = max(lift, corners.map(\.y).min()!)
+        }
+    }
+
     @MainActor fileprivate mutating func track(_ table: ThrowTable) {
         for corner in table.rolling.flatMap({ $0.outline(relativeTo: table.root) }) {
             let p = ThrowView.project(corner)

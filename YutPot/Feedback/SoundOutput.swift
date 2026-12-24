@@ -5,15 +5,16 @@ enum Sound: String, CaseIterable {
     case throw1 = "throw-1", throw2 = "throw-2"
     case clack1 = "clack-1", clack2 = "clack-2", clack3 = "clack-3", clack4 = "clack-4", clack5 = "clack-5"
     case mat1 = "mat-1", mat2 = "mat-2"
+    case dice1 = "dice-1", dice2 = "dice-2"
     case capture, win
 
     var url: URL { Bundle.main.url(forResource: rawValue, withExtension: "wav")! }
 
-    /// The mat recordings go on with small bounces of their own. The simulation has the real
+    /// The mat and dice recordings go on with small bounces of their own. The simulation has the real
     /// ones, so only the first knock is used.
     fileprivate var longest: Double? {
         switch self {
-        case .mat1, .mat2: 0.12
+        case .mat1, .mat2, .dice1, .dice2: 0.12
         default: nil
         }
     }

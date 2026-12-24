@@ -45,6 +45,11 @@ public enum ThrowView {
     /// The middle of what the table shows, on the floor.
     public static var floorCentre: SIMD3<Float> { floorPoint([0, (playArea.bottom + playArea.top) / 2]) }
 
+    /// Width and depth of the picture of the mat, which lies round that point.
+    public static let matSize: Float = 1.24
+    /// Where the straw surely still is, inside the frayed edge.
+    static let matRadius: Float = 0.59
+
     /// How far the floor can be seen on the tallest iPhone, from the top of the picture to the bottom.
     public static var visibleFloor: (near: Float, far: Float) { (floorPoint([0, 2.25]).z, floorPoint([0, -2.25]).z) }
 

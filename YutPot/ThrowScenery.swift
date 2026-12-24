@@ -31,7 +31,7 @@ enum ThrowScenery {
             return floor
         }
         load {
-            let mat = plane(try await matPicture.value, brightness: 0.74, width: 1.24, depth: 1.24)
+            let mat = plane(try await matPicture.value, brightness: 0.74, width: ThrowView.matSize, depth: ThrowView.matSize)
             mat.position = ThrowView.floorCentre
             return mat
         }
@@ -65,19 +65,29 @@ enum ThrowScenery {
 
 /// Yut sticks as they are seen: the physics object at once, its model as soon as it is loaded.
 enum YutSticks {
-    private static let shape = try! ObjectShapes(contentsOf: Bundle.main.url(forResource: "faces", withExtension: "json")!).yutStick
-    private static let plain = load("yut-stick"), marked = load("yut-stick-back")
-
-    private static func load(_ name: String) -> Task<Entity, any Error> {
-        Task { try await Entity(contentsOf: Bundle.main.url(forResource: name, withExtension: "usdz")!) }
-    }
+    private static let plain = ThrownModel("yut-stick"), marked = ThrownModel("yut-stick-back")
 
     static func preload() { _ = (plain, marked) }
 
     static func make(isMarked: Bool, thrownWith count: Int = 2) -> ThrownObject {
+        YutStickObject.make(ThrownModel.shapes.yutStick, model: (isMarked ? marked : plain).copy(), thrownWith: count)
+    }
+}
+
+/// A model out of `Assets/Models`, loaded once and copied for every throw.
+struct ThrownModel {
+    static let shapes = try! ObjectShapes(contentsOf: Bundle.main.url(forResource: "faces", withExtension: "json")!)
+
+    private let loading: Task<Entity, any Error>
+
+    init(_ name: String) {
+        loading = Task { try await Entity(contentsOf: Bundle.main.url(forResource: name, withExtension: "usdz")!) }
+    }
+
+    /// Empty until the model is loaded, which it usually is.
+    func copy() -> Entity {
         let model = Entity()
-        let loading = isMarked ? marked : plain
         Task { if let loaded = try? await loading.value { model.addChild(loaded.clone(recursive: true)) } }
-        return YutStickObject.make(shape, model: model, thrownWith: count)
+        return model
     }
 }

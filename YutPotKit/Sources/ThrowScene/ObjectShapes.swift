@@ -14,7 +14,19 @@ public struct ObjectShapes: Decodable, Sendable {
         public let collisionPoints: [SIMD3<Float>]
     }
 
+    public struct Dice: Decodable, Sendable {
+        public struct Face: Decodable, Sendable {
+            public let value: Int
+            public let normal: SIMD3<Float>
+        }
+
+        /// Metres, life size.
+        public let size: SIMD3<Float>
+        public let faces: [Face]
+    }
+
     public let yutStick: YutStick
+    public let dice: Dice
 
     public init(contentsOf url: URL) throws {
         self = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))

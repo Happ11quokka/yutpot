@@ -24,23 +24,42 @@ public final class ThrowTable {
     private var clock = 0.0
     private var lastImpact: [ObjectIdentifier: Double] = [:]
 
+    private weak var heardScene: Scene?
+
     static let ceiling: Float = 1.0
 
+    /// How far thrown objects may get.
+    public enum Bounds: Sendable {
+        case picture
+        /// The round mat as well, for things small enough to roll off it.
+        case mat
+    }
+
+    /// How objects lie in the hand, and so how they leave it.
+    public enum Grip: Sendable {
+        /// Yut sticks, side by side.
+        case sticks
+        /// Dice: up to three abreast, in two rows.
+        case dice
+    }
+
     /// - Parameter random: only jitters the starting values. Pass a seeded one to repeat a run.
-    public init(random: any RandomNumberGenerator = SystemRandomNumberGenerator()) {
+    public init(bounds: Bounds = .picture, random: any RandomNumberGenerator = SystemRandomNumberGenerator()) {
         self.random = random
         var simulation = PhysicsSimulationComponent()
         simulation.gravity = [0, -9.81, 0]
         root.components.set(simulation)
         addBounds()
+        if bounds == .mat { addMatEdge() }
     }
 
     /// Throws the objects from the near edge. `update` returns their faces, in this order.
-    public func throwObjects(_ objects: [ThrownObject], with input: Throw) {
+    public func throwObjects(_ objects: [ThrownObject], with input: Throw, from grip: Grip = .sticks) {
         rolling = objects
         stillFor = 0
         listenForImpacts()
         let launch = Launch(input)
+        if grip == .dice { return throwDice(objects, launch) }
         let middle = Float(objects.count - 1) / 2
         for (i, object) in objects.enumerated() {
             let entity = object.entity
@@ -62,14 +81,34 @@ public final class ThrowTable {
         }
     }
 
+    private func throwDice(_ dice: [ThrownObject], _ launch: Launch) {
+        let columns = min(dice.count, 3), rows = (dice.count + columns - 1) / columns
+        for (i, die) in dice.enumerated() {
+            let entity = die.entity
+            entity.removeFromParent()
+            let column = Float(i % columns) - Float(columns - 1) / 2, row = Float(i / columns) - Float(rows - 1) / 2
+            entity.orientation = simd_quatf(angle: jitter(0.8), axis: [1, 0, 0]) * simd_quatf(angle: jitter(0.8), axis: [0, 1, 0]) * die.heldOrientation
+            entity.position = ThrowView.floorPoint([0, -0.45])
+                + [column * 0.2 + jitter(0.01), 0.3 + row * 0.1 + jitter(0.01), row * 0.2 + jitter(0.01)]
+            entity.components.set(PhysicsMotionComponent(
+                linearVelocity: [column * 0.4 + jitter(0.3), launch.up * (1 + jitter(0.1)), -launch.away * (1 - row * 0.3 + jitter(0.2))],
+                angularVelocity: [-launch.spin * (1 + jitter(0.3)), jitter(15), jitter(15)]))
+            root.addChild(entity)
+        }
+    }
+
     /// Puts objects back where they lay at rest, for going on after an earlier throw.
     /// - Parameters:
     ///   - faces: for each object the face that was up, as `update` returned it.
     ///   - gap: from one object to the next, in picture coordinates.
     public func lay(_ objects: [ThrownObject], showing faces: [Int], gap: Float = 0.4) {
-        for (i, (object, face)) in zip(objects, faces).enumerated() {
-            let spot = ThrowView.floorPoint([0, (Float(i) - Float(objects.count - 1) / 2) * gap])
-            object.lay(on: spot, showing: face)
+        lay(objects, showing: faces, at: objects.indices.map { [0, (Float($0) - Float(objects.count - 1) / 2) * gap] })
+    }
+
+    /// The same, each at its own point of the picture.
+    public func lay(_ objects: [ThrownObject], showing faces: [Int], at points: [SIMD2<Float>]) {
+        for ((object, face), point) in zip(zip(objects, faces), points) {
+            object.lay(on: ThrowView.floorPoint(point), showing: face)
             root.addChild(object.entity)
         }
     }
@@ -132,7 +171,9 @@ public final class ThrowTable {
     // MARK: Impacts
 
     private func listenForImpacts() {
-        guard onImpact != nil, collisions.isEmpty, let scene = root.scene else { return }
+        // The table can move to another scene when its screen is left and opened again.
+        guard onImpact != nil, let scene = root.scene, scene !== heardScene else { return }
+        heardScene = scene
         // Began alone would miss a stick that lands on one end and then slaps down flat.
         collisions = [
             scene.subscribe(to: CollisionEvents.Began.self) { [weak self] in self?.collided($0.entityA, $0.entityB, $0.impulse) },
@@ -177,6 +218,17 @@ public final class ThrowTable {
         }
         bound(floor, size: [4, 1, 4]).position.y = -0.5
         bound(size: [4, 1, 4]).position.y = Self.ceiling + 0.5
+    }
+
+    /// A ring of walls just inside the edge of the mat.
+    private func addMatEdge() {
+        let count = 24, turn = 2 * Float.pi / Float(count), radius = ThrowView.matRadius
+        for i in 0..<count {
+            let rotation = simd_quatf(angle: Float(i) * turn, axis: [0, 1, 0])
+            let wall = bound(size: [2 * (radius + 0.2) * tan(turn / 2), 3, 0.2])
+            wall.orientation = rotation
+            wall.position = ThrowView.floorCentre + rotation.act([0, 0, radius + 0.1])
+        }
     }
 
     @discardableResult

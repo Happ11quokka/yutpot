@@ -7,9 +7,12 @@ final class GameFeedback {
     enum Cue {
         case toss
         /// One knock from the simulation, played the moment it happens.
-        case impact(Impact)
+        case impact(Impact, of: Material)
         case piecePlaced, capture, win
     }
+
+    /// What is thrown, for the sound of it.
+    enum Material { case yut, die }
 
     static let shared = GameFeedback()
 
@@ -57,16 +60,16 @@ final class GameFeedback {
             sound(next(of: [.throw1, .throw2]), 0.7)
             // Wakes the Taptic Engine, so the first knock is felt on time.
             if FeedbackSettings.haptics.isOn { [thud, clack].forEach { $0.prepare() } }
-        case .impact(let impact):
+        case .impact(let impact, let material):
             let strength = impact.strength
             switch impact.kind {
             case .floor:
                 sound(next(of: [.mat1, .mat2]), strength.squareRoot())
                 // Birch on straw still rings a little when it lands hard.
-                if strength > 0.3 { sound(next(of: [.clack1, .clack4, .clack2, .clack5]), 0.45 * strength) }
+                if strength > 0.3 { sound(next(of: material.floorKnocks), 0.45 * strength) }
                 if strength > 0.15 { feel(thud, strength) }
             case .object:
-                sound(next(of: [.clack1, .clack5, .clack3, .clack4, .clack2]), strength.squareRoot())
+                sound(next(of: material.knocks), strength.squareRoot())
                 feel(clack, max(0.3, strength))
             }
         case .piecePlaced:
@@ -95,6 +98,24 @@ final class GameFeedback {
     private func next(of sounds: [Sound]) -> Sound {
         turn += 1
         return sounds[turn % sounds.count]
+    }
+}
+
+private extension GameFeedback.Material {
+    /// Against each other.
+    var knocks: [Sound] {
+        switch self {
+        case .yut: [.clack1, .clack5, .clack3, .clack4, .clack2]
+        case .die: [.dice1, .dice2]
+        }
+    }
+
+    /// On the mat, over the thud of the straw.
+    var floorKnocks: [Sound] {
+        switch self {
+        case .yut: [.clack1, .clack4, .clack2, .clack5]
+        case .die: [.dice1, .dice2]
+        }
     }
 }
 

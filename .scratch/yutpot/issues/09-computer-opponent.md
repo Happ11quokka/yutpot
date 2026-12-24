@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] 판을 시작할 때 컴퓨터 상대를 고를 수 있다
 - [x] 컴퓨터도 사람과 같은 물리 던지기를 쓰고 확률이 같다

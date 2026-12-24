@@ -4,7 +4,7 @@
 
 **Blocked by:** 04, 05
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] 임시 도형이 하나도 남아 있지 않다
 - [x] 버튼과 메뉴는 시스템 컨트롤이고, 놀이판에는 Liquid Glass를 쓰지 않는다

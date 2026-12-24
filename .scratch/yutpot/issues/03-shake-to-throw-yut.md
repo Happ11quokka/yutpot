@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 던지기 감지 상태(프로토타입에서 나온 결정): 대기 → 움직임 → 식힘 → 대기. 움직임은 성공 또는 놓침으로 끝나며, 충격 순간을 찾지 않는다. 01의 기록이 나오면 기준값을 맞춘다.
 
@@ -28,7 +28,7 @@
 
 **테스트 실행**
 - 규칙, 감지, 물리: `cd YutPotKit && swift test` (약 1분, 대부분 분포 확인)
-- 앱 흐름: `xcodebuild test -project YutPot.xcodeproj -scheme YutPot -parallel-testing-enabled NO -destination 'platform=iOS Simulator,name=Zen Kettle 试玩'`
+- 앱 흐름: `xcodebuild test -project YutPot.xcodeproj -scheme YutPot -parallel-testing-enabled NO -destination 'platform=iOS Simulator,id=<시뮬레이터 UDID>'`
 - 분포 측정: `cd YutPotKit && swift build -c release`, 이어서 `for s in gentle button hard; do .build/release/throw-measure $s 1000 1 & done; wait`
 
 **분포** (윷 4개를 완성한 횟수 각 4,000회, 시드 6~9, 물리 시뮬레이션이 멈춘 면을 센 값)

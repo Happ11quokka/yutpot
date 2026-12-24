@@ -1,0 +1,43 @@
+import SwiftUI
+import YutnoriRules
+
+/// The fortune with its buttons, right after the throws or from the past ones.
+struct FortuneResult: View {
+    let fortune: YutFortune
+    /// Nil for a past fortune.
+    var again: (() -> Void)?
+    @State private var image: FortuneImage?
+
+    var body: some View {
+        GeometryReader { geometry in
+            ScrollView {
+                FortuneCard(fortune: fortune).frame(minHeight: geometry.size.height)
+            }
+        }
+        .background { FortunePaper().ignoresSafeArea() }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack(spacing: 12) {
+                if let again {
+                    Button(action: again) { Text(FortuneText.again).frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("again")
+                }
+                if let image, let picture = UIImage(data: image.jpeg) {
+                    ShareLink(item: image, preview: SharePreview(FortuneText.line(fortune), image: Image(uiImage: picture))) {
+                        Label { Text(FortuneText.share) } icon: { Image(systemName: "square.and.arrow.up") }
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("share")
+                }
+            }
+            .controlSize(.extraLarge)
+            .padding(.horizontal)
+            .padding(.vertical, 12)
+            .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)
+        }
+        // The paper is light, whatever the iPhone is set to.
+        .environment(\.colorScheme, .light)
+        .onAppear { if image == nil { image = FortuneImage(fortune) } }
+    }
+}

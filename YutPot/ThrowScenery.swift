@@ -74,10 +74,10 @@ enum YutSticks {
 
     static func preload() { _ = (plain, marked) }
 
-    static func make(isMarked: Bool) -> ThrownObject {
+    static func make(isMarked: Bool, thrownWith count: Int = 2) -> ThrownObject {
         let model = Entity()
         let loading = isMarked ? marked : plain
         Task { if let loaded = try? await loading.value { model.addChild(loaded.clone(recursive: true)) } }
-        return YutStickObject.make(shape, model: model)
+        return YutStickObject.make(shape, model: model, thrownWith: count)
     }
 }

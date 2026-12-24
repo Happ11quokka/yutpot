@@ -53,6 +53,7 @@ struct ThrowScreen: View {
                 ToolbarItem(placement: .principal) { ThrowInputButton(input: model.input) }
             }
         }
+        .toolbarBackground(.hidden, for: .navigationBar)
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
             case .active: model.start()

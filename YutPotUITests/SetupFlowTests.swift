@@ -74,7 +74,8 @@ final class SetupFlowTests: XCTestCase {
         app.buttons["거북"].firstMatch.tap()
         waitUntil(app.buttons["animal-3"], "label CONTAINS '호랑이' OR value CONTAINS '호랑이'")
         let backDo = app.switches["backDo"]
-        if !backDo.isHittable { app.swipeUp() }
+        // Scroll it clear of the start button, which floats above the form.
+        if backDo.frame.maxY > app.buttons["start"].frame.minY { app.swipeUp() }
         backDo.switches.firstMatch.tap()
         attach(app, "1 four sides set up")
         app.buttons["start"].tap()

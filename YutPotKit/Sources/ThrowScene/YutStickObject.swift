@@ -16,8 +16,12 @@ public enum YutStickObject {
     /// Tuned with `throw-measure` for 0.54.
     static let balance: Float = 0.0012
 
-    /// - Parameter model: what is seen: life size, in the axes of the model file, as `shape` is.
-    public static func make(_ shape: ObjectShapes.YutStick, model: Entity) -> ThrownObject {
+    /// - Parameters:
+    ///   - model: what is seen: life size, in the axes of the model file, as `shape` is.
+    ///   - count: how many are thrown at once. Four knock into each other, which already brings the
+    ///     flat side up more often, so they keep the balance point of their shape.
+    public static func make(_ shape: ObjectShapes.YutStick, model: Entity, thrownWith count: Int = 2) -> ThrownObject {
+        let balance = count > 2 ? 0 : balance
         let scaled = Entity()
         scaled.scale = scale
         scaled.addChild(model)

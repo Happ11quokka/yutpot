@@ -49,10 +49,13 @@ public final class ThrowTable {
             entity.orientation = tilt * object.heldOrientation
             // They leave the hand side by side and drift apart, so they seldom land in a pile.
             let side = Float(i) - middle
+            // More than two have to leave one above the other too, or they knock the spin out of
+            // each other, and drift less, or the outer ones hit the walls.
+            let isCrowd = objects.count > 2
             entity.position = ThrowView.floorPoint([0, -0.45])
-                + [side * 0.12 + jitter(0.03), 0.3 + jitter(0.02), side * 0.09]
+                + [side * 0.12 + jitter(0.03), 0.3 + jitter(0.02) + (isCrowd ? Float(i) * 0.05 : 0), isCrowd ? side * 0.06 - 0.1 : side * 0.09]
             entity.components.set(PhysicsMotionComponent(
-                linearVelocity: [side * 0.9 + jitter(0.2), launch.up * (1 + jitter(0.1)), -launch.away * (1 - side * 0.2 + jitter(0.15))],
+                linearVelocity: [side * (isCrowd ? 0.6 : 0.9) + jitter(0.2), launch.up * (1 + jitter(0.1)), -launch.away * (1 - side * 0.2 + jitter(0.15))],
                 // Rolling about its length is what turns a stick over; the rest is wobble.
                 angularVelocity: [-launch.spin * (1 + jitter(0.25)), jitter(6), jitter(6)]))
             root.addChild(entity)

@@ -7,7 +7,7 @@ struct YutPotApp: App {
 
     var body: some Scene {
         WindowGroup {
-            SetupScreen(records: records)
+            HomeTabs(records: records)
                 .task { ThrowScenery.preload() }
         }
     }

@@ -25,7 +25,7 @@ import simd
             return nil
         }
         func pair() -> [ThrownObject] {
-            ThrowLab.yutPair()
+            ThrowLab.yutSticks(2)
         }
     }
 
@@ -68,7 +68,7 @@ import simd
     }
 
     @Test func aStickOnEndDoesNotStayThere() throws {
-        let stage = try Stage(), stick = ThrowLab.yutPair()[0]
+        let stage = try Stage(), stick = ThrowLab.yutSticks(1)[0]
         stage.table.throwObjects([stick], with: .button)
         stick.entity.position = [0, ThrowLab.shapes.yutStick.size.x * YutStickObject.scale.x / 2 + 0.001, 0]
         stick.entity.orientation = simd_quatf(angle: .pi / 2, axis: [0, 0, 1])
@@ -99,7 +99,7 @@ import simd
     }
 
     @Test func impactsComeFromTheSimulation() throws {
-        let stage = try Stage(), stick = ThrowLab.yutPair()[0]
+        let stage = try Stage(), stick = ThrowLab.yutSticks(1)[0]
         var heard: [(time: Double, impact: Impact)] = [], time = 0.0
         stage.table.onImpact = { heard.append((time, $0)) }
         func drop(from height: Float) throws -> Impact {
@@ -138,7 +138,7 @@ import simd
     }
 
     @Test func nothingLeavesThePicture() throws {
-        let report = try ThrowLab.run(Self.hard, throws: 300, seed: 7, tracksReach: true, make: ThrowLab.yutPair)
+        let report = try ThrowLab.run(Self.hard, throws: 300, seed: 7, tracksReach: true, make: { ThrowLab.yutSticks(2) })
         #expect(report.faces.count == 300, "every throw comes to rest")
         #expect(report.reach.x <= 1, "\(report.reach)")
         // The shortest iPhone shows ±1.78; the rest is for the result and the button.

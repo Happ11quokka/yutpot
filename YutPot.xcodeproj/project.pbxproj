@@ -18,7 +18,7 @@
 		B20000000000000000000003 /* YutPot */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YutPot; sourceTree = "<group>"; };
 		B20000000000000000000004 /* YutPotUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YutPotUITests; sourceTree = "<group>"; };
 		B20000000000000000000007 /* Assets */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B20000000000000000000008); path = Assets; sourceTree = "<group>"; };
-		B20000000000000000000008 /* Not in the app */ = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("AppIcon/icon-flat-1024.png", "Preview/app-icon.jpg", "Preview/images.jpg", "Preview/models.jpg", README.md); target = B20000000000000000000010; };
+		B20000000000000000000008 /* Not in the app */ = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("AppIcon/icon-flat-1024.png", "Images/Screens/fortune.jpg", "Preview/app-icon.jpg", "Preview/images.jpg", "Preview/models.jpg", README.md); target = B20000000000000000000010; };
 		B20000000000000000000005 /* root */ = {isa = PBXGroup; children = (B20000000000000000000003, B20000000000000000000007, B20000000000000000000004, B20000000000000000000006); sourceTree = "<group>"; };
 		B20000000000000000000006 /* Products */ = {isa = PBXGroup; children = (B20000000000000000000001, B20000000000000000000002); name = Products; sourceTree = "<group>"; };
 		B20000000000000000000030 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
@@ -97,6 +97,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "윷팟";
 				INFOPLIST_KEY_NSMotionUsageDescription = "AirPods을 던지면 그 움직임으로 화면의 윷을 굴립니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "공유 화면에서 ‘이미지 저장’을 누르면 윷점 그림을 사진 앱에 저장합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -114,6 +115,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "윷팟";
 				INFOPLIST_KEY_NSMotionUsageDescription = "AirPods을 던지면 그 움직임으로 화면의 윷을 굴립니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "공유 화면에서 ‘이미지 저장’을 누르면 윷점 그림을 사진 앱에 저장합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

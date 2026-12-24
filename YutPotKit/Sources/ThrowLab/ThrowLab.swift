@@ -12,8 +12,8 @@ public enum ThrowLab {
     public struct Report: Sendable {
         public var faces: [[Int]] = []
         public var nudges = 0
-        public var longest = 0.0
-        public var totalTime = 0.0
+        /// How long each throw took to come to rest, shortest first.
+        public var times: [Double] = []
         /// Furthest any corner got in the picture, in half screen widths.
         public var reach = SIMD3<Float>(0, .infinity, -.infinity)
     }
@@ -47,15 +47,15 @@ public enum ThrowLab {
                     if tracksReach { report.track(table) }
                     guard let faces = table.update(deltaTime: step) else { return false }
                     results[ObjectIdentifier(table)] = faces
-                    report.totalTime += time
+                    report.times.append(time)
                     table.root.removeFromParent()
                     return true
                 }
             }
-            report.longest = max(report.longest, time)
             report.nudges += tables.map(\.nudges).reduce(0, +)
             report.faces += tables.compactMap { results[ObjectIdentifier($0)] }
         }
+        report.times.sort()
         return report
     }
 
@@ -63,14 +63,22 @@ public enum ThrowLab {
     public static let shapes = try! ObjectShapes(contentsOf: models.appending(path: "faces.json"))
     public static let models = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../Assets/Models").standardized
 
-    /// Two sticks nobody looks at.
-    public static func yutPair() -> [ThrownObject] {
-        (0..<2).map { _ in YutStickObject.make(shapes.yutStick, model: Entity()) }
+    /// Sticks nobody looks at.
+    public static func yutSticks(_ count: Int) -> [ThrownObject] {
+        (0..<count).map { _ in YutStickObject.make(shapes.yutStick, model: Entity(), thrownWith: count) }
+    }
+
+    /// Full yut results of four sticks thrown at once, as for a fortune.
+    public static func yutAtOnce(_ input: Throw, tosses: Int, seed: UInt64) throws -> (results: [YutResult], report: Report) {
+        let report = try run(input, throws: tosses, seed: seed) { yutSticks(4) }
+        return (report.faces.map { faces in
+            YutResult(faces.enumerated().map { YutStick(isFlatUp: $1 == YutStickObject.flatFace, isMarked: $0 == 1) })
+        }, report)
     }
 
     /// Full yut results, two sticks at a time as in the game.
     public static func yut(_ input: Throw, tosses: Int, seed: UInt64) throws -> (results: [YutResult], report: Report) {
-        let report = try run(input, throws: tosses * 2, seed: seed, make: yutPair)
+        let report = try run(input, throws: tosses * 2, seed: seed) { yutSticks(2) }
         var toss = YutToss(), results: [YutResult] = []
         for (i, faces) in report.faces.enumerated() {
             // Only the first pair of the game holds the marked stick.

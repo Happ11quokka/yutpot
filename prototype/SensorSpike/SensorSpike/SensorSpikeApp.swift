@@ -16,16 +16,23 @@ struct LabView: View {
                         ForEach(MotionLab.Source.allCases) { Text($0.rawValue).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                    Toggle("무음 재생으로 연결 유지", isOn: $lab.keepAlive)
+                    Toggle("소리 재생으로 AirPods 붙잡기", isOn: $lab.keepAlive)
                     Button(lab.running ? "멈추기" : "시작") { lab.running ? lab.stop() : lab.start() }
                         .font(.headline)
+                    if lab.source == .airpods { Button("깨우는 소리 재생 (작은 '삐')") { lab.playWakeTone() } }
                     if let message = lab.message { Text(message).foregroundStyle(.red) }
                 } footer: {
-                    Text("설정 › Bluetooth › AirPods ⓘ 에서 '자동 귀 감지'를 끄고, 베개나 이불 위로 손바닥 높이에서 살살 던지세요.")
+                    Text("설정 › Bluetooth › AirPods ⓘ 에서 '자동으로 착용 감지'를 끄고, 베개나 이불 위로 손바닥 높이에서 살살 던지세요.")
                 }
 
                 Section("실시간") {
                     LabeledContent("상태", value: lab.connection)
+                    if lab.source == .airpods {
+                        LabeledContent("동작 권한", value: lab.permission)
+                        LabeledContent("소리 나가는 곳", value: lab.route)
+                        LabeledContent("자동 재시도", value: "\(lab.restarts)회")
+                    }
+                    LabeledContent("받은 데이터", value: "\(lab.sampleTotal)개")
                     LabeledContent("데이터를 보내는 쪽", value: lab.last?.source ?? "-")
                     LabeledContent("좌우 바뀐 횟수", value: "\(lab.budSwitches)")
                     LabeledContent("초당 샘플", value: String(format: "%.0f", lab.rate))

@@ -5,12 +5,12 @@
 ## 벤치마크
 
 - **AirBlocks Pro 2 영상**: 로컬 웹페이지. 흰 배경, 물체 하나, 결과 한 줄. AirPods가 떨어진 뒤에도 화면이 3초쯤 더 돈다. 센서를 실제로 읽는지는 영상만으로 알 수 없다.
-- **博杯 1.1.1** (App Store 6840848305, 확인): SwiftUI, SceneKit, CoreMotion, AVFAudio, Accelerate. 물리 엔진 호출은 찾지 못했다. 센서 자세를 따라가다 착지하면 정해진 자세로 멈춘다. 반대쪽 이어폰은 1.8~14.5kHz 탐지음을 iPhone 마이크로 들어 추정한다. '자동 귀 감지'를 끄라고 안내하고, iPhone 흔들기를 대안으로 제공한다. 착지 후 남은 가속도를 두 번째 던지기로 오인한 버그를 고친 이력이 있다.
+- **博杯 1.1.1** (App Store 6840848305, 확인): SwiftUI, SceneKit, CoreMotion, AVFAudio, Accelerate. 물리 엔진 호출은 찾지 못했다. 센서 자세를 따라가다 착지하면 정해진 자세로 멈춘다. 반대쪽 이어폰은 1.8~14.5kHz 탐지음을 iPhone 마이크로 들어 추정한다. '자동으로 착용 감지'를 끄라고 안내하고, iPhone 흔들기를 대안으로 제공한다. 착지 후 남은 가속도를 두 번째 던지기로 오인한 버그를 고친 이력이 있다.
 
 ## AirPods 센서
 
 - 한 번에 한쪽만 데이터를 준다. 각 샘플에 좌우가 표시된다. (확인: [WWDC23](https://developer.apple.com/videos/play/wwdc2023/10179))
-- 자동 귀 감지가 켜져 있으면 귀에서 뺄 때 끊긴다. (확인: 같은 영상)
+- 자동으로 착용 감지가 켜져 있으면 귀에서 뺄 때 끊긴다. (확인: 같은 영상)
 - 권한 문구가 필요하고, 갱신 간격은 정할 수 없다. (확인: SDK 헤더)
 - 속도는 [25Hz](https://arxiv.org/pdf/2501.06744) 또는 macOS에서 [약 50Hz](https://github.com/Winston774/air-mouse/blob/HEAD/docs/compatibility.md). (보고)
 - 통화용 마이크 입력을 켜면 데이터가 멈췄다. (보고: 위 air-mouse)

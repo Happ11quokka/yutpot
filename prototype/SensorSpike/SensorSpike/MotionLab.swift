@@ -11,7 +11,7 @@ final class MotionLab: NSObject {
 
     var source = Source.airpods { didSet { if running { stop(); start() } } }
     /// Plays a silent loop, to compare streaming with and without an audio session.
-    var keepAlive = false { didSet { updateKeepAlive() } }
+    var keepAlive = true { didSet { updateKeepAlive() } }
 
     private(set) var running = false
     private(set) var connection = "대기 중"
@@ -22,6 +22,10 @@ final class MotionLab: NSObject {
     private(set) var budSwitches = 0
     private(set) var message: String?
     private(set) var logURL: URL?
+    private(set) var permission = "-"
+    private(set) var route = "-"
+    private(set) var restarts = 0
+    private(set) var sampleTotal = 0
 
     @ObservationIgnored private let headphones = CMHeadphoneMotionManager()
     @ObservationIgnored private let phone = CMMotionManager()
@@ -31,29 +35,48 @@ final class MotionLab: NSObject {
     @ObservationIgnored private var log: FileHandle?
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var player: AVAudioPlayer?
+    @ObservationIgnored private var tone: AVAudioPlayer?
+    @ObservationIgnored private var waitingSince: TimeInterval = 0
+    @ObservationIgnored private var lastStatus = ""
     @ObservationIgnored private let haptic = UIImpactFeedbackGenerator(style: .heavy)
 
     override init() {
         super.init()
         headphones.delegate = self
+        NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
+            let reason = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt ?? 0
+            let old = (note.userInfo?[AVAudioSessionRouteChangePreviousRouteKey] as? AVAudioSessionRouteDescription)?.outputs.map(\.portName).joined(separator: "+") ?? "-"
+            MainActor.assumeIsolated {
+                self?.write("route", "reason=\(reason) from=\(old)")
+                self?.updateStatus()
+            }
+        }
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt ?? 99
+            MainActor.assumeIsolated { self?.write("interruption", "type=\(type)") }
+        }
     }
 
     func start() {
         guard !running else { return }
         message = nil
         detector = ThrowDetector()
-        last = nil; rate = 0; recentTimes = []; budSwitches = 0; phase = .idle
+        last = nil; rate = 0; recentTimes = []; budSwitches = 0; phase = .idle; restarts = 0; sampleTotal = 0; lastStatus = ""
         openLog()
         running = true
         UIApplication.shared.isIdleTimerDisabled = true
         switch source {
         case .airpods:
             guard headphones.isDeviceMotionAvailable else { return fail("이 기기에서는 AirPods 동작 센서를 쓸 수 없습니다") }
-            if CMHeadphoneMotionManager.authorizationStatus() == .denied { return fail("설정에서 '동작 및 피트니스' 권한을 켜 주세요") }
-            connection = "AirPods 연결 기다리는 중"
-            headphones.startDeviceMotionUpdates(to: .main) { [weak self] motion, error in
-                MainActor.assumeIsolated { self?.receive(motion, error) }
+            switch CMHeadphoneMotionManager.authorizationStatus() {
+            case .denied: return fail("설정 › 개인정보 보호 및 보안 › 동작 및 피트니스에서 '윷팟 센서'를 켜 주세요")
+            case .restricted: return fail("설정 › 개인정보 보호 및 보안 › 동작 및 피트니스에서 맨 위 '피트니스 추적'을 켜 주세요")
+            default: break
             }
+            connection = "AirPods 연결 기다리는 중"
+            updateKeepAlive()
+            headphones.startConnectionStatusUpdates()
+            startHeadphones()
         case .phone:
             connection = "iPhone 센서"
             phone.deviceMotionUpdateInterval = 1 / 100
@@ -66,7 +89,42 @@ final class MotionLab: NSObject {
         }
     }
 
+    private func startHeadphones() {
+        waitingSince = ProcessInfo.processInfo.systemUptime
+        headphones.startDeviceMotionUpdates(to: .main) { [weak self] motion, error in
+            MainActor.assumeIsolated { self?.receive(motion, error) }
+        }
+    }
+
+    /// A short audible tone: some headphones may only wake their sensors once real audio plays.
+    func playWakeTone() {
+        write("info", "wakeTone")
+        do {
+            let session = AVAudioSession.sharedInstance()
+            if !keepAlive { try session.setCategory(.playback, mode: .default, policy: .longFormAudio) }
+            try session.setActive(true)
+            tone = try AVAudioPlayer(data: Self.wav(seconds: 1, amplitude: 0.05))
+            tone?.play()
+        } catch { message = "오디오: \(error.localizedDescription)" }
+    }
+
+    /// Logs everything that could explain silence, whenever it changes.
+    private func updateStatus() {
+        permission = switch CMHeadphoneMotionManager.authorizationStatus() {
+        case .authorized: "허용됨"
+        case .denied: "거부됨"
+        case .restricted: "피트니스 추적 꺼짐"
+        case .notDetermined: "아직 묻지 않음"
+        @unknown default: "알 수 없음"
+        }
+        route = AVAudioSession.sharedInstance().currentRoute.outputs
+            .map { "\($0.portName) (\($0.portType.rawValue))" }.joined(separator: ", ")
+        let status = "permission=\(permission) route=\(route) connection=\(headphones.isConnectionStatusActive) active=\(headphones.isDeviceMotionActive) available=\(headphones.isDeviceMotionAvailable) polled=\(headphones.deviceMotion != nil)"
+        if status != lastStatus { lastStatus = status; write("status", status) }
+    }
+
     func stop() {
+        headphones.stopConnectionStatusUpdates()
         headphones.stopDeviceMotionUpdates()
         phone.stopDeviceMotionUpdates()
         timer?.invalidate(); timer = nil
@@ -97,6 +155,7 @@ final class MotionLab: NSObject {
                              gravity: SIMD3(g.x, g.y, g.z), source: bud)
         if let last, last.source != s.source { budSwitches += 1; write("switch", "\(last.source)>\(s.source)") }
         last = s
+        sampleTotal += 1
         lastArrival = ProcessInfo.processInfo.systemUptime
         recentTimes.append(s.time)
         recentTimes.removeAll { $0 < s.time - 2 }
@@ -107,6 +166,16 @@ final class MotionLab: NSObject {
     }
 
     private func tick() {
+        if source == .airpods {
+            updateStatus()
+            let quiet = ProcessInfo.processInfo.systemUptime - max(waitingSince, lastArrival)
+            if quiet > 3, restarts < 100 {
+                restarts += 1
+                write("restart", "\(restarts)")
+                headphones.stopDeviceMotionUpdates()
+                startHeadphones()
+            }
+        }
         guard let last else { return }
         let silent = ProcessInfo.processInfo.systemUptime - lastArrival
         if silent > 0.5 { rate = 0 }
@@ -150,9 +219,10 @@ final class MotionLab: NSObject {
         let session = AVAudioSession.sharedInstance()
         do {
             if keepAlive {
-                try session.setCategory(.playback, options: .mixWithOthers)
+                // Not mixable and not fully silent: iOS should treat this as the app that owns the AirPods.
+                try session.setCategory(.playback, mode: .default, policy: .longFormAudio)
                 try session.setActive(true)
-                player = try AVAudioPlayer(data: Self.silence)
+                player = try AVAudioPlayer(data: Self.wav(seconds: 1, amplitude: 0.0005))
                 player?.numberOfLoops = -1
                 player?.play()
             } else {
@@ -162,16 +232,17 @@ final class MotionLab: NSObject {
         } catch { message = "오디오: \(error.localizedDescription)" }
     }
 
-    /// One second of 16-bit mono silence as a WAV file.
-    private static let silence: Data = {
-        let rate: UInt32 = 44_100, bytes = rate * 2
+    /// 16-bit mono 440 Hz tone as a WAV file; amplitude 0 gives silence.
+    private static func wav(seconds: Int, amplitude: Double) -> Data {
+        let rate = 44_100, count = rate * seconds
         var d = Data("RIFF".utf8)
         func put<T: FixedWidthInteger>(_ v: T) { withUnsafeBytes(of: v.littleEndian) { d.append(contentsOf: $0) } }
-        put(36 + bytes); d.append(Data("WAVEfmt ".utf8))
-        put(UInt32(16)); put(UInt16(1)); put(UInt16(1)); put(rate); put(bytes); put(UInt16(2)); put(UInt16(16))
-        d.append(Data("data".utf8)); put(bytes); d.append(Data(count: Int(bytes)))
+        put(UInt32(36 + count * 2)); d.append(Data("WAVEfmt ".utf8))
+        put(UInt32(16)); put(UInt16(1)); put(UInt16(1)); put(UInt32(rate)); put(UInt32(rate * 2)); put(UInt16(2)); put(UInt16(16))
+        d.append(Data("data".utf8)); put(UInt32(count * 2))
+        for i in 0..<count { put(Int16(sin(Double(i) * 440 * 2 * .pi / Double(rate)) * amplitude * 32_767)) }
         return d
-    }()
+    }
 }
 
 extension MotionLab: CMHeadphoneMotionManagerDelegate {

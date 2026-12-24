@@ -8,7 +8,7 @@
 - `AppIcon`: Icon Composer 문서와 한 장짜리 PNG
 - `Preview`: 검수용 모음 그림. 앱에 넣지 않는다
 
-Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하면 저절로 들어간다. `Preview`, `README.md`, `icon-flat-1024.png`만 뺐다. 폴더 구조는 앱 안에서 사라지므로 파일 이름이 겹치면 안 된다.
+Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하면 저절로 들어간다. `Preview`, `README.md`, `icon-flat-1024.png`와 쓰지 않는 `Screens/fortune.jpg`, `guide-3-which-side.jpg`, `clack-6.wav`, `land-1.wav`, `land-2.wav`를 뺐다. 폴더 구조는 앱 안에서 사라지므로 파일 이름이 겹치면 안 된다.
 
 ## 그림
 

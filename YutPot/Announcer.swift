@@ -11,7 +11,12 @@ final class Announcer {
 
     private init() {
         Task { [weak self] in
-            for await _ in NotificationCenter.default.notifications(named: UIAccessibility.announcementDidFinishNotification).map({ _ in () }) {
+            let finished = NotificationCenter.default.notifications(named: UIAccessibility.announcementDidFinishNotification)
+                .map { $0.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool ?? false }
+            for await wasSaid in finished {
+                #if DEBUG
+                self?.transcript.append(wasSaid ? "(said)" : "(cut off)")
+                #endif
                 self?.sayNext()
             }
         }
@@ -64,6 +69,18 @@ extension View {
             guard let text, (try? await Task.sleep(for: .seconds(delay))) != nil else { return }
             Announcer.shared.say(text)
         }
+    }
+}
+
+/// Where VoiceOver goes when what it was on is gone or of no more use. Left alone it would
+/// land on the button that leaves the match.
+enum GameFocus: Hashable { case status, throwButton, piece, otherPiece(Int), confirm }
+
+typealias GameFocusBinding = AccessibilityFocusState<GameFocus?>.Binding
+
+extension View {
+    @ViewBuilder func accessibilityFocused(_ focus: GameFocusBinding?, on part: GameFocus) -> some View {
+        if let focus { accessibilityFocused(focus, equals: part) } else { self }
     }
 }
 

@@ -22,6 +22,9 @@ struct ThrowScreen: View {
     var lift: CGFloat = 0
     /// Only the symbol of what is thrown with, for a screen with something else in the middle of the bar.
     var hasCompactInput = false
+    /// Told how much of the top the words take.
+    var statusHeight: Binding<CGFloat>?
+    var focus: GameFocusBinding?
     @State private var isOnScreen = false
     @State private var updates: EventSubscription?
     @Environment(\.scenePhase) private var scenePhase
@@ -41,7 +44,10 @@ struct ThrowScreen: View {
         .ignoresSafeArea()
         .accessibilityHidden(true)
         .overlay(alignment: .top) {
-            if caption.isShown { ThrowStatus(model: model, caption: caption).padding(.horizontal).padding(.vertical, 8) }
+            if caption.isShown { 
+                ThrowStatus(model: model, caption: caption, focus: focus).padding(.horizontal).padding(.vertical, 8)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { statusHeight?.wrappedValue = $0 }
+            }
         }
         .overlay(alignment: .bottom) {
             if model.acceptsThrows {
@@ -53,7 +59,9 @@ struct ThrowScreen: View {
                     .prominentStyle()
                     .controlSize(.extraLarge)
                     .disabled(model.phase == .rolling)
+                    .besideOthers()
                     .accessibilityIdentifier("throw")
+                    .accessibilityFocused(focus, on: .throwButton)
                 }
                 .padding()
             }
@@ -94,6 +102,7 @@ struct ThrowScreen: View {
 private struct ThrowStatus: View {
     let model: Thrower
     let caption: ThrowCaption
+    let focus: GameFocusBinding?
 
     /// Nothing is under way: no shake, no roll, and not one pair waiting for the other.
     private var isBetweenTosses: Bool {
@@ -108,15 +117,23 @@ private struct ThrowStatus: View {
             Text(title)
                 .font(.title.bold())
                 .accessibilityIdentifier("status")
+                .accessibilityFocused(focus, on: .status)
             Text(line)
                 .font(.body)
                 .accessibilityIdentifier("detail")
         }
         .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .besideOthers()
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
         .onPaper()
-        .announces(model.phase == .ready ? caption.spoken ?? "\(String(localized: title)). \(String(localized: line))" : nil)
+        .announces(model.phase == .ready ? caption.spoken ?? spoken : nil)
+    }
+
+    /// The words as sentences, with a pause between them.
+    private var spoken: String {
+        [title, line].map { String(localized: $0) }.map { $0.last?.isPunctuation == true ? $0 : $0 + "." }.joined(separator: " ")
     }
 
     private var detail: LocalizedStringResource {

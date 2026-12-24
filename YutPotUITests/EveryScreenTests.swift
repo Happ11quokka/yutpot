@@ -16,6 +16,19 @@ final class EveryScreenTests: XCTestCase {
     @MainActor func testKoreanWithTheLargestTextOnTheShortestScreen() throws { try visit(language: "ko", Self.shortScreen + Self.largestText, audits: false) }
     @MainActor func testEnglishWithTheLargestTextOnTheShortestScreen() throws { try visit(language: "en", Self.shortScreen + Self.largestText, audits: false) }
 
+    /// Without looking: what VoiceOver says by itself has to be enough to follow the computer.
+    @MainActor func testTheComputersTurnIsTold() {
+        // Side 0 stands on 1. The computer may capture it, and then throws again.
+        let app = launch(Conditions(language: "en", arguments: [], audits: false), "-forgetRecords", "YES", "-transcript", "YES",
+                         "-playResults", "do", "-computerSides", "1")
+        XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 120), "the turn comes back")
+        sleep(2)
+        let said = app.staticTexts["transcript"].label.components(separatedBy: "\n")
+        XCTAssertEqual(said.first, "Magpie’s turn. The computer throws.")
+        XCTAssertTrue(said.contains { $0.hasPrefix("Magpie. ") && $0.contains("space") }, "\(said)")
+        XCTAssertEqual(said.last, "Tiger’s turn. Press the button to throw.")
+    }
+
     // MARK: The way through the app
 
     private struct Conditions { let language: String, arguments: [String], audits: Bool }

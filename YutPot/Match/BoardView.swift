@@ -4,6 +4,7 @@ import YutnoriRules
 /// The board with its pieces, and while a move is chosen, what can move and where to.
 struct BoardView: View {
     let model: MatchModel
+    let focus: GameFocusBinding
 
     /// Pieces of one side on one station.
     private struct Stack: Identifiable {
@@ -104,6 +105,8 @@ struct BoardView: View {
         .accessibilityHint(move.map(model.words) ?? "")
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier("piece-\(stack.station.number)")
+        // One place on the board to begin at: the first piece that can move.
+        .accessibilityFocused(focus, equals: move != nil && move == model.moves.first { $0.from != nil } ? .piece : .otherPiece(stack.station.number))
         .position(point(stack.station, width))
         // A piece on its way is on top, and must not catch touches while it joins a stack and fades.
         .allowsHitTesting(model.walk?.pieces.first != stack.id)

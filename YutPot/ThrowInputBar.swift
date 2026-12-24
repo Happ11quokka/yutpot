@@ -31,7 +31,7 @@ struct ThrowInputButton: View {
         Button { showsGuide = true } label: {
             HStack {
                 symbol
-                Text(ThrowInputText.current(input))
+                Text(ThrowInputText.current(input)).lineLimit(1).minimumScaleFactor(0.7)
                 Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.secondary)
             }
             .padding(.horizontal, 8)
@@ -63,6 +63,7 @@ struct ThrowInputBar: View {
                 }
                 .padding()
                 .frame(maxWidth: .infinity)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .background(.regularMaterial, in: .rect(cornerRadius: 20))
             }
         }

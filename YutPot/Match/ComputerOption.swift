@@ -6,7 +6,14 @@ struct ComputerOption: View {
     @Binding var isOn: Bool
 
     var body: some View {
-        Toggle(isOn: $isOn) { Label("컴퓨터", systemImage: isOn ? "checkmark" : ComputerMark.symbol).lineLimit(1) }
+        Toggle(isOn: $isOn) {
+            // Not a Label: in a list that keeps a wide column for the symbol.
+            HStack(spacing: 6) {
+                Image(systemName: isOn ? "checkmark" : ComputerMark.symbol)
+                Text("컴퓨터").lineLimit(1).minimumScaleFactor(0.6)
+            }
+            .foregroundStyle(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+        }
             .toggleStyle(.button)
             // With a border it can be pressed by itself in a list row.
             .buttonStyle(.bordered)

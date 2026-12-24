@@ -49,7 +49,7 @@ struct ThrowScreen: View {
         .overlay(alignment: .bottom) {
             if model.acceptsThrows {
                 VStack(spacing: 12) {
-                    ThrowInputBar(input: model.input) { showsGuide = true }
+                    AirPodsTroubleCard(input: model.input) { showsGuide = true }
                     Button(action: model.pressThrowButton) {
                         Text("던지기").frame(maxWidth: .infinity)
                     }

@@ -41,7 +41,7 @@ struct ThrowInputButton: View {
 }
 
 /// What is wrong with the AirPods, and the ways out. Empty while they work.
-struct ThrowInputBar: View {
+struct AirPodsTroubleCard: View {
     let input: ThrowInput
     let openGuide: () -> Void
 

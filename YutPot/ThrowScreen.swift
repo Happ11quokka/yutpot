@@ -1,0 +1,109 @@
+import RealityKit
+import SwiftUI
+import ThrowScene
+import YutnoriRules
+
+struct ThrowScreen: View {
+    @State private var model = YutThrowModel()
+    @State private var updates: EventSubscription?
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        RealityView { content in
+            content.camera = .virtual
+            content.add(model.table.root)
+            content.add(ThrowView.makeCamera())
+            content.add(PlaceholderFloor.make())
+            updates = content.subscribe(to: SceneEvents.Update.self) { model.update(deltaTime: $0.deltaTime) }
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+        .overlay(alignment: .top) { ThrowStatus(model: model).padding() }
+        .overlay(alignment: .bottom) {
+            Button(action: model.pressThrowButton) {
+                Text("던지기").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.extraLarge)
+            .disabled(model.phase == .rolling)
+            .padding()
+            .accessibilityIdentifier("throw")
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { model.start() } else { model.stop() }
+        }
+        #if DEBUG
+        .task { await ShakeReplay.runIfAsked(into: model) }
+        #endif
+    }
+}
+
+/// The result, or what to do next.
+private struct ThrowStatus: View {
+    let model: YutThrowModel
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(title)
+                .font(.largeTitle.bold())
+                .accessibilityIdentifier("status")
+            Text(detail)
+                .font(.body)
+                .accessibilityIdentifier("detail")
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background(.regularMaterial, in: .rect(cornerRadius: 20))
+    }
+
+    private var flatCount: Int { model.toss.sticks.count(where: \.isFlatUp) }
+
+    private var title: LocalizedStringKey {
+        if let result = model.toss.result { return result.name }
+        if model.toss.sticks.count == 2 { return "첫 번째 \(flatFaces)" }
+        return "윷 던지기"
+    }
+
+    private var flatFaces: String { flatCount == 0 ? "모두 둥근 면" : "평평한 면 \(flatCount)개" }
+
+    private var detail: LocalizedStringKey {
+        if model.missedShake { return "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요." }
+        switch model.phase {
+        case .shaking: return "멈추면 던져요"
+        case .rolling: return "구르는 중"
+        case .ready: break
+        }
+        let how: LocalizedStringKey = model.canShake ? "iPhone을 흔들어 던지세요" : "버튼을 눌러 던지세요"
+        let again: LocalizedStringKey = model.canShake ? "한 번 더 흔들어 완성하세요" : "한 번 더 던져 완성하세요"
+        return model.toss.sticks.count == 2 ? again : how
+    }
+}
+
+extension YutResult {
+    var name: LocalizedStringKey {
+        switch self {
+        case .backDo: "빽도"
+        case .do: "도"
+        case .gae: "개"
+        case .geol: "걸"
+        case .yut: "윷"
+        case .mo: "모"
+        }
+    }
+}
+
+/// PLACEHOLDER (ticket 06): a single-colour floor until the real mat exists.
+private enum PlaceholderFloor {
+    static func make() -> Entity {
+        let floor = ModelEntity(mesh: .generatePlane(width: 8, depth: 8),
+                                materials: [SimpleMaterial(color: UIColor(red: 0.80, green: 0.76, blue: 0.68, alpha: 1), roughness: 1, isMetallic: false)])
+        floor.name = "placeholder-floor"
+        let light = DirectionalLight()
+        light.light.intensity = 2500
+        light.shadow = DirectionalLightComponent.Shadow()
+        light.look(at: .zero, from: [0.6, 2, 0.8], relativeTo: nil)
+        floor.addChild(light)
+        return floor
+    }
+}

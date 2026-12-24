@@ -1,0 +1,64 @@
+import RealityKit
+import simd
+
+/// A thing that can be thrown and read once it is at rest.
+///
+/// `hull` is both the collision shape and what decides whether the object lies
+/// properly; a visible model has to match it.
+@MainActor
+public final class ThrownObject {
+    public let entity: Entity
+    /// Outward normals of the faces it can show, in the object's own space.
+    /// A result is an index into this array.
+    public let faces: [SIMD3<Float>]
+    /// How it sits in the hand before a throw.
+    let heldOrientation: simd_quatf
+    private let hull: [SIMD3<Float>]
+    /// Height of the origin above the floor when each face is straight up.
+    private let restHeights: [Float]
+    private let thickness: Float
+
+    /// - Parameter restitution: how much it bounces, 0 to 1.
+    public init(model: Entity, hull: [SIMD3<Float>], faces: [SIMD3<Float>], mass: Float,
+                friction: Float, restitution: Float,
+                heldOrientation: simd_quatf = simd_quatf(ix: 0, iy: 0, iz: 0, r: 1)) {
+        self.hull = hull
+        self.faces = faces.map { normalize($0) }
+        self.heldOrientation = heldOrientation
+        restHeights = self.faces.map { up in -hull.map { dot($0, up) }.min()! }
+        thickness = zip(self.faces, restHeights).map { up, rest in hull.map { dot($0, up) }.max()! + rest }.min()!
+
+        let shape = ShapeResource.generateConvex(from: hull)
+        entity = Entity()
+        entity.addChild(model)
+        entity.components.set(CollisionComponent(shapes: [shape]))
+        var body = PhysicsBodyComponent(
+            shapes: [shape], mass: mass,
+            material: .generate(friction: friction, restitution: restitution), mode: .dynamic)
+        // Stands in for rolling friction, which the engine lacks: without it a round side rocks for seconds.
+        body.angularDamping = 1.2
+        body.isContinuousCollisionDetectionEnabled = true
+        entity.components.set(body)
+    }
+
+    /// The face that is up, or nil when it stands on an edge, leans, or lies on another object.
+    func faceUp(relativeTo floor: Entity) -> Int? {
+        let transform = entity.transformMatrix(relativeTo: floor)
+        let up = SIMD3<Float>(0, 1, 0)
+        let alignment = faces.map { dot((transform * SIMD4($0, 0)).xyz, up) }
+        guard let best = alignment.indices.max(by: { alignment[$0] < alignment[$1] }),
+              alignment[best] > 0.93,
+              abs(transform.columns.3.y - restHeights[best]) < thickness * 0.3 else { return nil }
+        return best
+    }
+
+    /// Hull corners in the table's space, to check what is on screen.
+    public func corners(relativeTo root: Entity) -> [SIMD3<Float>] {
+        let transform = entity.transformMatrix(relativeTo: root)
+        return hull.map { (transform * SIMD4($0, 1)).xyz }
+    }
+}
+
+extension SIMD4<Float> {
+    var xyz: SIMD3<Float> { SIMD3(x, y, z) }
+}

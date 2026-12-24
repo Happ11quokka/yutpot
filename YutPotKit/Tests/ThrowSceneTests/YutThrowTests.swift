@@ -1,0 +1,104 @@
+import RealityKit
+import Testing
+import ThrowDetection
+import ThrowLab
+@testable import ThrowScene
+import simd
+
+@MainActor
+@Suite(.serialized) struct YutThrowTests {
+    nonisolated static let gentle = Throw(peakG: 1.8, peakSpin: 3), hard = Throw(peakG: 12, peakSpin: 30)
+
+    /// A table in a scene without a screen, stepped like the app does.
+    @MainActor private final class Stage {
+        let renderer: RealityRenderer
+        let table = ThrowTable(random: Seeded(1))
+        init() throws {
+            renderer = try RealityRenderer()
+            renderer.entities.append(table.root)
+        }
+        func settle(within seconds: Double = 20) throws -> [Int]? {
+            for _ in 0..<Int(seconds * 60) {
+                try renderer.update(1.0 / 60)
+                if let faces = table.update(deltaTime: 1.0 / 60) { return faces }
+            }
+            return nil
+        }
+        func pair() -> [ThrownObject] {
+            [YutStickObject.make(isMarked: false), YutStickObject.make(isMarked: true)]
+        }
+    }
+
+    private func flatPointsUp(_ stick: ThrownObject) -> Bool { stick.entity.orientation.act([0, 1, 0]).y > 0 }
+
+    @Test func theResultIsHowTheSticksLie() throws {
+        let stage = try Stage()
+        for _ in 0..<5 {
+            let sticks = stage.pair()
+            stage.table.throwObjects(sticks, with: .button)
+            let faces = try #require(try stage.settle())
+            #expect(faces.map { $0 == YutStickObject.flatFace } == sticks.map(flatPointsUp))
+            #expect(stage.table.update(deltaTime: 1) == nil, "a result is reported once")
+            sticks.forEach { $0.entity.removeFromParent() }
+        }
+    }
+
+    @Test func piledSticksFallAgain() throws {
+        let stage = try Stage(), sticks = stage.pair()
+        stage.table.throwObjects(sticks, with: .button)
+        for (i, stick) in sticks.enumerated() {
+            stick.entity.position = [0, 0.02 + Float(i) * 0.035, 0]
+            stick.entity.orientation = simd_quatf(angle: Float(i) * .pi / 2, axis: [0, 1, 0]) * simd_quatf(angle: .pi, axis: [1, 0, 0])
+            stick.entity.components.set(PhysicsMotionComponent())
+        }
+        #expect(try stage.settle() != nil)
+        #expect(stage.table.nudges > 0)
+        #expect(sticks.allSatisfy { $0.entity.position.y < 0.025 }, "both lie on the floor")
+    }
+
+    @Test func aStickOnEndFallsAgain() throws {
+        let stage = try Stage(), stick = YutStickObject.make(isMarked: false)
+        stage.table.throwObjects([stick], with: .button)
+        stick.entity.position = [0, YutStickObject.length / 2 + 0.001, 0]
+        stick.entity.orientation = simd_quatf(angle: .pi / 2, axis: [0, 0, 1])
+        stick.entity.components.set(PhysicsMotionComponent())
+        #expect(try stage.settle() != nil)
+        #expect(stage.table.nudges > 0)
+        #expect(stick.entity.position.y < 0.025)
+    }
+
+    @Test func setAsideSticksKeepTheirFaces() throws {
+        let stage = try Stage(), sticks = stage.pair()
+        stage.table.throwObjects(sticks, with: .button)
+        _ = try #require(try stage.settle())
+        let before = sticks.map(flatPointsUp)
+        stage.table.setAside(sticks)
+        for _ in 0..<60 { try stage.renderer.update(1.0 / 60) }
+        #expect(sticks.map(flatPointsUp) == before)
+        for corner in sticks.flatMap({ $0.corners(relativeTo: stage.table.root) }) {
+            let p = ThrowView.project(corner)
+            #expect(abs(p.x) < 1 && p.y > ThrowView.playArea.top && p.y < 1.3)
+        }
+    }
+
+    @Test func nothingLeavesThePicture() throws {
+        let report = try ThrowLab.run(Self.hard, throws: 300, seed: 7, tracksReach: true) {
+            [YutStickObject.make(isMarked: false, model: Entity()), YutStickObject.make(isMarked: true, model: Entity())]
+        }
+        #expect(report.faces.count == 300, "every throw comes to rest")
+        #expect(report.reach.x <= 1)
+        // The shortest iPhone shows ±1.78; the rest is for the result and the button.
+        #expect(report.reach.y > -1.1 && report.reach.z < 0.85)
+    }
+
+    /// 1500 tosses put the sampling error at about 1.2 points, well inside the 3 allowed.
+    @Test(arguments: [("gentle", gentle), ("hard", hard)])
+    func theDistributionIsTheTargetHoweverHardTheThrow(name: String, input: Throw) throws {
+        let (results, _) = try ThrowLab.yut(input, tosses: 1500, seed: 11)
+        #expect(results.count == 1500)
+        for target in ThrowLab.targets {
+            let measured = ThrowLab.percent(target.results, in: results)
+            #expect(abs(measured - target.percent) < 3, "\(name) \(target.name): \(measured)% for \(target.percent)%")
+        }
+    }
+}

@@ -122,7 +122,7 @@ private struct SideRow: View {
     var body: some View {
         // While a side is being removed its row is still asked for once.
         if settings.sides.indices.contains(side) {
-            let animal = settings.sides[side].animal
+            let animal = settings.sides[side].animal, isComputer = settings.sides[side].isComputer
             // Large words need lines of their own.
             let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 12))
             layout {
@@ -131,7 +131,7 @@ private struct SideRow: View {
                     ForEach(Animal.allCases, id: \.self) { Text($0.name).tag($0) }
                 }
                 .accessibilityIdentifier("animal-\(side)")
-                ComputerOption(side: side, isOn: Binding(get: { settings.sides[side].isComputer }, set: { settings.setComputer($0, ofSide: side) }))
+                ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
             }
         }
     }

@@ -12,6 +12,11 @@ final class ComputerFlowTests: XCTestCase {
         attach(app, "1 option")
         option.tap()
         attach(app, "2 against the computer")
+        // A computer's row can come and go.
+        app.segmentedControls["sideCount"].buttons["3편"].tap()
+        app.descendants(matching: .any)["computer-2"].firstMatch.tap()
+        app.segmentedControls["sideCount"].buttons["2편"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["computer-2"].waitForNonExistence(timeout: 5))
         app.buttons["start"].tap()
 
         let button = app.buttons["throw"], confirm = app.buttons["confirm"], detail = app.staticTexts["detail"]

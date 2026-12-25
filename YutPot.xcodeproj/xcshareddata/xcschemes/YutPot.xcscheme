@@ -5,8 +5,9 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000010" BuildableName="YutPot.app" BlueprintName="YutPot" ReferencedContainer="container:YutPot.xcodeproj"/></BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
-   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
+   <TestAction buildConfiguration="Debug" language="ko" region="KR" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
       <Testables>
+         <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000012" BuildableName="YutPotTests.xctest" BlueprintName="YutPotTests" ReferencedContainer="container:YutPot.xcodeproj"/></TestableReference>
          <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000011" BuildableName="YutPotUITests.xctest" BlueprintName="YutPotUITests" ReferencedContainer="container:YutPot.xcodeproj"/></TestableReference>
       </Testables>
    </TestAction>

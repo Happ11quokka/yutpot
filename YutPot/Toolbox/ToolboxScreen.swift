@@ -15,31 +15,25 @@ struct ToolboxScreen: View {
     /// The one used last comes back.
     @State private var tool = UserDefaults.standard.string(forKey: "tool").flatMap(Tool.init) ?? .yut
     @State private var models = Models()
-    @State private var recentYut: [YutResult] = []
+    @State private var recentYut = RecentResults<YutResult>()
     @State private var guide: JuryeongguGuide?
-    @State private var panelHeight: CGFloat = 0
+    @State private var width: CGFloat = 0
 
     var body: some View {
         NavigationStack {
-            GeometryReader { geometry in
-                screen(lift: lift(in: geometry))
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
-                        panel.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
-                    }
-            }
-            .navigationTitle(Text(ToolboxText.title))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) { toolPicker }
-                ToolbarItem(placement: .topBarTrailing) { SettingsButton() }
-            }
-            .sheet(item: $guide) { $0 }
+            TableWithPanel { screen(lift: $0) } panel: { panel }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+                .navigationTitle(Text(ToolboxText.title))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) { toolPicker }
+                }
+                .settingsButton()
+                .sheet(item: $guide) { $0 }
         }
-        // Nothing rolls behind the sheet, where it would change the face that is being read about.
-        .onChange(of: guide == nil) { _, isClosed in models.juryeonggu.acceptsThrows = isClosed }
         .onChange(of: tool) { UserDefaults.standard.set(tool.rawValue, forKey: "tool") }
         .onChange(of: models.yut.toss.result) { _, result in
-            if let result { recentYut = Array(([result] + recentYut).prefix(DiceModel.recentCount)) }
+            if let result { recentYut.add(result) }
         }
     }
 
@@ -50,7 +44,8 @@ struct ToolboxScreen: View {
             Text(ToolboxText.title)
         }
         .pickerStyle(.segmented)
-        .fixedSize()
+        // What the buttons on both sides leave.
+        .frame(width: max(0, width - 148))
         .accessibilityIdentifier("tool")
     }
 
@@ -65,22 +60,16 @@ struct ToolboxScreen: View {
                 .overlay(alignment: .top) { if showsDice { DiceResult(values: models.dice.values, title: models.dice.title) } }
         case .juryeonggu:
             ThrowScreen(model: models.juryeonggu, caption: ThrowCaption(isShown: !showsForfeit), lift: lift, hasCompactInput: true)
-                .overlay(alignment: .top) { if showsForfeit, let face = models.juryeonggu.face { ForfeitCard(face: face) } }
+                .overlay(alignment: .top) {
+                    // Above the button.
+                    if showsForfeit, let face = models.juryeonggu.face { ForfeitCard(face: face).padding(.bottom, 100) }
+                }
         }
     }
 
     private var showsForfeit: Bool { models.juryeonggu.phase == .ready && !models.juryeonggu.missedThrow && models.juryeonggu.face != nil }
 
     private var showsDice: Bool { models.dice.phase == .ready && !models.dice.missedThrow && !models.dice.values.isEmpty }
-
-    /// On a short iPhone the button would cover the near edge of the mat, while there is room above it.
-    private func lift(in geometry: GeometryProxy) -> CGFloat {
-        let size = geometry.size, safe = geometry.safeAreaInsets
-        let height = size.height + safe.top + safe.bottom
-        let matBottom = height / 2 + 0.8 * size.width / 2
-        let buttonTop = height - safe.bottom - panelHeight - 82
-        return max(0, matBottom - buttonTop)
-    }
 
     // MARK: Below the table
 
@@ -102,11 +91,11 @@ struct ToolboxScreen: View {
             // The same for every tool, so that the throw button stays where it is.
             .frame(maxWidth: .infinity, minHeight: 52)
             switch tool {
-            case .yut: RecentStrip(items: recentYut) { Text($0.name).font(.headline) }
-            case .dice: RecentStrip(items: models.dice.recent) { DiceRow(values: $0) }
+            case .yut: RecentStrip(recent: recentYut) { Text($0.name).font(.headline) }
+            case .dice: RecentStrip(recent: models.dice.recent) { DiceRow(values: $0) }
             case .juryeonggu:
-                RecentStrip(items: models.juryeonggu.recent) { face in
-                    Button { guide = JuryeongguGuide(face: face) } label: { Text(verbatim: face.reading).font(.subheadline.bold()) }
+                RecentStrip(recent: models.juryeonggu.recent) { face in
+                    Button { guide = JuryeongguGuide(face: face) } label: { Text(JuryeongguText.reading(face)).font(.subheadline.bold()) }
                         .buttonStyle(.plain)
                 }
             }
@@ -114,6 +103,7 @@ struct ToolboxScreen: View {
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 8)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onPaper(bleeding: [.horizontal, .bottom])
     }
 
@@ -130,20 +120,27 @@ struct ToolboxScreen: View {
     }
 }
 
-/// The last few results on one line, newest first.
+/// The last few results, newest first.
+struct RecentResults<Item> {
+    private(set) var items: [Item] = []
+
+    mutating func add(_ item: Item) { items = Array(([item] + items).prefix(10)) }
+}
+
+/// The last few results on one line.
 private struct RecentStrip<Item, Label: View>: View {
-    let items: [Item]
+    let recent: RecentResults<Item>
     @ViewBuilder let label: (Item) -> Label
 
     var body: some View {
         HStack(spacing: 12) {
-            if items.isEmpty {
+            if recent.items.isEmpty {
                 Text(ToolboxText.nothingYet).font(.subheadline).foregroundStyle(Color.ink.opacity(0.7)).frame(maxWidth: .infinity)
             } else {
                 Text(ToolboxText.recent).font(.subheadline).foregroundStyle(Color.ink.opacity(0.7))
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
-                        ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                        ForEach(Array(recent.items.enumerated()), id: \.offset) { _, item in
                             label(item)
                                 .padding(.horizontal, 10)
                                 .frame(minHeight: 32)
@@ -163,7 +160,7 @@ private struct RecentStrip<Item, Label: View>: View {
 /// The sum and the dice that make it.
 private struct DiceResult: View {
     let values: [Int]
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
 
     var body: some View {
         VStack(spacing: 4) {
@@ -177,11 +174,18 @@ private struct DiceResult: View {
                 .accessibilityIdentifier("values")
             }
         }
+        .besideOthers()
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
         .onPaper()
         .padding(.horizontal)
         .padding(.vertical, 8)
+        .announces(spoken)
+    }
+
+    private var spoken: String {
+        let title = String(localized: title)
+        return values.count > 1 ? "\(title). \(values.map { $0.formatted() }.joined(separator: ", "))" : title
     }
 }
 

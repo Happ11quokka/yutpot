@@ -21,8 +21,7 @@ final class DiceModel: Thrower {
     }
     /// The last throw, smallest first. Empty before the first one and after `count` changed.
     private(set) var values: [Int] = []
-    /// Newest first.
-    private(set) var recent: [[Int]] = []
+    private(set) var recent = RecentResults<[Int]>()
 
     @ObservationIgnored private var dice: [ThrownObject] = []
 
@@ -31,11 +30,11 @@ final class DiceModel: Thrower {
         layOut()
     }
 
-    override var title: LocalizedStringKey {
+    override var title: LocalizedStringResource {
         switch values.count {
-        case 0: "\(ToolboxText.throwDice)"
+        case 0: ToolboxText.throwDice
         case 1: "\(values[0])"
-        default: "\(ToolboxText.sum(values.reduce(0, +)))"
+        default: ToolboxText.sum(values.reduce(0, +))
         }
     }
 
@@ -47,10 +46,8 @@ final class DiceModel: Thrower {
 
     override func landed(showing faces: [Int]) {
         values = faces.map { ThrownModel.shapes.dice.faces[$0].value }.sorted()
-        recent = Array(([values] + recent).prefix(Self.recentCount))
+        recent.add(values)
     }
-
-    static let recentCount = 10
 
     /// Ready to be picked up, three to a row.
     private func layOut() {

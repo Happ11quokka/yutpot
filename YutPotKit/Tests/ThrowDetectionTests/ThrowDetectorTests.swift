@@ -49,30 +49,32 @@ import ThrowDetection
 
     private func recording(_ name: String) throws -> [MotionSample] { try Recording.rows(name).map(\.sample) }
 
-    /// The last log holds three clear tosses among a lot of picking up and handling.
-    /// The other two hold handling only: nothing falls for as long as 60 ms.
-    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 3)])
-    func onlyRealTossesInARecordingAreThrows(name: String, tosses: Int) throws {
+    /// Each of these came down hard after falling or spinning. Nobody wrote down which movements were
+    /// meant as tosses; grabbing them from the pillow, which knocks too, must not be among them.
+    @Test(arguments: [("AirPods-20261225-010947", 0), ("AirPods-20261225-011005", 0), ("AirPods-20261225-011035", 4)])
+    func onlyLandingsInARecordingAreThrows(name: String, tosses: Int) throws {
         let samples = try recording(name)
         #expect(samples.count > 400)
         let r = run(samples, as: .airPodsToss)
         #expect(r.launched == tosses && r.thrown.count == tosses && r.missed == 0)
-        #expect(r.thrown.allSatisfy { $0.peakG > 5 && $0.peakSpin > 30 })
+    }
+
+    /// Picked up after 26.8 s, fell from 30.2 s to 30.6 s.
+    private func recordedToss(until end: Double) throws -> [MotionSample] {
+        let samples = try recording("AirPods-20261225-011035"), start = samples[0].time
+        return samples.filter { (26.8..<end).contains($0.time - start) }.map { MotionSample(time: $0.time - start, totalG: $0.totalG, spin: $0.spin) }
     }
 
     @Test func aRecordedTossIsKnownSoonAfterLandingWithoutWaitingForRest() throws {
-        // Fell from 23.12 s to 23.36 s, came to full rest almost three seconds later.
-        let samples = try recording("AirPods-20261225-011035"), start = samples[0].time
         var detector = ThrowDetector(config: .airPodsToss), thrownAt: Double?
-        for s in samples where thrownAt == nil {
-            if case .thrown = detector.add(s) { thrownAt = s.time - start }
+        for s in try recordedToss(until: 32) where thrownAt == nil {
+            if case .thrown = detector.add(s) { thrownAt = s.time }
         }
-        #expect(try (23.36..<23.6).contains(#require(thrownAt)))
+        #expect(try (30.5..<30.8).contains(#require(thrownAt)))
     }
 
     @Test func aRecordedTossCutOffInTheAirIsAMiss() throws {
-        let samples = try recording("AirPods-20261225-011035"), start = samples[0].time
-        let r = run(samples.filter { $0.time - start < 23.3 }, as: .airPodsToss, until: start + 26)
+        let r = run(try recordedToss(until: 30.4), as: .airPodsToss, until: 33)
         #expect(r.launched == 1 && r.thrown.isEmpty && r.missed == 1)
     }
 
@@ -89,6 +91,63 @@ import ThrowDetection
     @Test func bouncesAfterLandingAreNotASecondThrow() {
         let r = run(samples(hz: 50) { t in (1.7..<1.85).contains(t) ? (0.1, 9) : toss(t) }, as: .airPodsToss)
         #expect(r.launched == 1 && r.thrown.count == 1)
+    }
+
+    /// Tips the hand and lets go at 1 s, a finger's width above the pillow.
+    private func drop(_ t: Double, falling: Double, landing: Double = 4) -> (g: Double, spin: Double) {
+        switch t {
+        case 0.7..<1: (1.2, 5)
+        case 1..<1 + falling: (0.3, 8)
+        case 1 + falling..<1.04 + falling: (landing, 10)
+        default: (1, 0.02)
+        }
+    }
+
+    @Test func aLowTossIsAThrow() {
+        let r = run(samples(hz: 50) { drop($0, falling: 0.03) }, as: .airPodsToss)
+        #expect(r.launched == 1 && r.thrown.count == 1 && r.missed == 0)
+        #expect(r.thrown.first?.peakG == 4 && r.thrown.first?.peakSpin == 10)
+    }
+
+    /// Turning keeps the sensor's reading up, so this never looks like falling.
+    @Test func aSpinningTossIsAThrow() {
+        let r = run(samples(hz: 50) { t in (1..<1.3).contains(t) ? (0.9, 35) : (1.3..<1.34).contains(t) ? (4, 20) : (1, 0.02) }, as: .airPodsToss)
+        #expect(r.launched == 1 && r.thrown.count == 1 && r.missed == 0)
+    }
+
+    @Test func pickingUpAndPuttingDownIsNotAThrow() {
+        let r = run(samples(hz: 50) { t in (1..<1.6).contains(t) ? (Int(t * 10) % 2 == 0 ? 2.2 : 0.5, 20) : (1, 0.1) }, as: .airPodsToss)
+        #expect(r.launched == 0)
+        #expect(run(samples(hz: 50) { drop($0, falling: 0.05, landing: 1.8) }, as: .airPodsToss).launched == 0, "nothing landed")
+    }
+
+    /// They knock together while being picked up, and are then held as still as a hand can.
+    @Test func knockingTogetherInTheHandIsNotAThrow() {
+        let r = run(samples(hz: 50, seconds: 8) { t in
+            switch t {
+            case 1..<2: (Int(t * 25) % 5 == 0 ? 6 : 0.5, 20)
+            case 2..<8: (1.01, 0.2)
+            default: (1, 0.01)
+            }
+        }, as: .airPodsToss)
+        #expect(r.launched == 0)
+    }
+
+    @Test func grabbingThemFromThePillowIsNotAThrow() {
+        let r = run(samples(hz: 50) { t in (1..<1.04).contains(t) ? (0.4, 6) : (1.04..<1.08).contains(t) ? (4.2, 7) : (1.08..<2).contains(t) ? (1.2, 5) : (1, 0.1) }, as: .airPodsToss)
+        #expect(r.launched == 0)
+    }
+
+    @Test func rollingOnAfterALowTossIsNotASecondThrow() {
+        let r = run(samples(hz: 50) { t in
+            (2.2..<2.3).contains(t) ? (0.9, 9) : (2.3..<2.34).contains(t) ? (3, 9) : t > 1.07 && t < 2.6 ? (1.1, 3) : drop(t, falling: 0.03)
+        }, as: .airPodsToss)
+        #expect(r.launched == 1 && r.thrown.count == 1)
+    }
+
+    @Test func aLowTossAfterARestIsTheNextThrow() {
+        let r = run(samples(hz: 50, seconds: 6) { t in drop(t < 3.5 ? t : t - 2.8, falling: 0.03) }, as: .airPodsToss)
+        #expect(r.launched == 2 && r.thrown.count == 2)
     }
 
     // MARK: Any input

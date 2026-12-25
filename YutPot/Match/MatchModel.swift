@@ -50,6 +50,26 @@ final class MatchModel {
         return match.legalMoves.filter { $0.result == result }
     }
 
+    /// Where moves lead. Several pieces may reach the same place, and then it does not say which of them goes.
+    struct Goal: Identifiable {
+        /// Nil for bringing a piece home.
+        let station: Station?
+        fileprivate(set) var moves: [Match.Move]
+        /// Nil when a piece has to be chosen first.
+        var move: Match.Move? { moves.count == 1 ? moves[0] : nil }
+        var id: Station? { station }
+    }
+
+    /// Once a piece is chosen only its own goal is left, so a goal never exchanges one piece for another.
+    var goals: [Goal] {
+        var goals: [Goal] = []
+        for move in choice.map({ [$0] }) ?? moves {
+            let station = move.finishes ? nil : move.path.last
+            if let i = goals.firstIndex(where: { $0.station == station }) { goals[i].moves.append(move) } else { goals.append(Goal(station: station, moves: [move])) }
+        }
+        return goals
+    }
+
     var isComputerTurn: Bool {
         if case .over = match.phase { return false }
         return settings.sides[match.side].isComputer
@@ -73,7 +93,7 @@ final class MatchModel {
         Task {
             // Leave the sticks in view for a moment.
             try? await Task.sleep(for: .seconds(0.9))
-            withAnimation { isBoardOpen = true }
+            withMotion { isBoardOpen = true }
         }
     }
 
@@ -98,9 +118,12 @@ final class MatchModel {
         match = saved.match
         GameFeedback.shared.newMatch()
         news = nil
-        withAnimation { isBoardOpen = false }
+        withMotion { isBoardOpen = false }
         prepareNextStep()
     }
+
+    /// Goes to a goal, unless several pieces could.
+    func choose(_ goal: Goal) { if let move = goal.move { choose(move) } }
 
     // MARK: The computer's turn
 
@@ -112,6 +135,7 @@ final class MatchModel {
             if match.phase == .throwing {
                 repeat {
                     try await pause(1)
+                    try await Announcer.shared.finish()
                     throwing.throwForComputer()
                     while throwing.phase == .rolling { try await Task.sleep(for: .seconds(0.05)) }
                 } while throwing.toss.sticks.count == 2
@@ -120,16 +144,19 @@ final class MatchModel {
                 result = move.result
                 while !isBoardOpen { try await Task.sleep(for: .seconds(0.05)) }
                 try await pause(0.8)
-                withAnimation { choice = move }
+                withMotion { choice = move }
                 try await pause(1.4)
+                try await Announcer.shared.finish()
                 play(move)
             }
         } catch {} // Cancelled.
     }
 
-    /// Time to look. With Reduce Motion there is less to follow, so it is shorter.
+    /// Time to look, which only counts while the table can be seen. With Reduce Motion there is less to follow, so it is shorter.
     private func pause(_ seconds: Double) async throws {
-        try await Task.sleep(for: .seconds(UIAccessibility.isReduceMotionEnabled ? seconds * 0.6 : seconds))
+        repeat {
+            try await Task.sleep(for: .seconds(UIAccessibility.isReduceMotionEnabled ? seconds * 0.6 : seconds))
+        } while throwing.isCovered()
     }
 
     // MARK: Private
@@ -142,12 +169,12 @@ final class MatchModel {
         // Confirmed is confirmed, even if the app is killed while the pieces walk.
         save(next)
         Task {
-            for station in move.path {
+            for station in move.path where !UIAccessibility.isReduceMotionEnabled {
                 withAnimation(.easeInOut(duration: 0.18)) { walk = (move.pieces, station) }
                 try? await Task.sleep(for: .seconds(0.22))
             }
             let before = match
-            withAnimation {
+            withMotion {
                 match = next
                 walk = nil
             }
@@ -157,7 +184,7 @@ final class MatchModel {
             if match.phase == .throwing {
                 // Let the players see where everything ended up.
                 try? await Task.sleep(for: .seconds(0.7))
-                withAnimation { isBoardOpen = false }
+                withMotion { isBoardOpen = false }
             }
             isMoving = false
             prepareNextStep()
@@ -194,9 +221,16 @@ extension SavedMatch {
     /// The match after the results in `-playResults "geol backDo gae"`, always playing the first
     /// legal move, so that tests and screenshots can start late in a match. Results after a "|"
     /// are left to be used on the screen. `-sides 3 -pieces 2 -noBackDo YES -computerSides "0 1"` change the settings.
-    /// Nil without `-playResults`.
+    /// For positions that take too many results to reach, the environment variable `match` can be
+    /// a whole `Match` as it is saved. Nil without either.
     static var staged: SavedMatch? {
         let defaults = UserDefaults.standard
+        if let text = ProcessInfo.processInfo.environment["match"] {
+            let match = try! JSONDecoder().decode(Match.self, from: Data(text.utf8))
+            var settings = MatchSettings()
+            (settings.sideCount, settings.piecesPerSide, settings.usesBackDo) = (match.sides.count, match.piecesPerSide, match.usesBackDo)
+            return SavedMatch(settings: settings, match: match)
+        }
         guard let script = defaults.string(forKey: "playResults") else { return nil }
         var settings = MatchSettings()
         if defaults.integer(forKey: "sides") > 0 { settings.sideCount = defaults.integer(forKey: "sides") }

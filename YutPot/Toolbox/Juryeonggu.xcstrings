@@ -4,6 +4,12 @@
     "1.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dance for 10 seconds without a sound"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15,6 +21,12 @@
     "1.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dance without a sound"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26,6 +38,12 @@
     "10.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody knows what song “Wolgyeong,” or “moon mirror,” was. Also read as “sing a song to the moon.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +55,12 @@
     "10.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sing a line of a song with the moon in it"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48,6 +72,12 @@
     "10.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sing “Wolgyeong”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +89,12 @@
     "11.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recite a line of poetry. Making one up is fine"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -70,6 +106,12 @@
     "11.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recite a poem"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +123,12 @@
     "12.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also read as “empty two cups right away” or “give two cups away.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -92,6 +140,12 @@
     "12.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk ten steps with two cups of water without spilling"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -103,6 +157,12 @@
     "12.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you have two cups, pour them out"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -114,6 +174,12 @@
     "12.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originally two cups of liquor were poured out. We made it water, and a game of not spilling."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +191,12 @@
     "13.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also read as “don’t brush off a creepy bug” or “don’t throw out leftover liquor.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -136,6 +208,12 @@
     "13.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean up three bits of litter you can see"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -147,6 +225,12 @@
     "13.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t throw out dirty things"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +242,12 @@
     "14.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody knows what song “Goeraeman” was. Also read as “sing while walking like a goblin.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +259,12 @@
     "14.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make up a song called “Goeraeman” and sing a line"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -180,6 +276,12 @@
     "14.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sing “Goeraeman”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -189,11 +291,30 @@
       }
     },
     "1975년 경주 월지(안압지)에서 나왔어요. 원본은 보존 처리를 하다가 불타 없어졌고, 지금은 복제품만 남아 있어요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It was found in 1975 at Wolji Pond (Anapji) in Gyeongju. The original burned during conservation, and only replicas remain."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1975년 경주 월지(안압지)에서 나왔어요. 원본은 보존 처리를 하다가 불타 없어졌고, 지금은 복제품만 남아 있어요."
+          }
+        }
+      }
     },
     "2.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With one character read differently, it is “everybody drinks a cup.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -205,6 +326,12 @@
     "2.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play “ko-ko-ko”: name a part of your face while touching another"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -216,6 +343,12 @@
     "2.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everybody hits your nose"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -227,6 +360,12 @@
     "2.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originally everybody hit one person on the nose. We turned it into a Korean children’s game: tap your own nose saying “ko,” nose, then say one part of the face and touch another. Whoever follows your finger loses."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -238,6 +377,12 @@
     "3.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a sip of water and laugh out loud"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -249,6 +394,12 @@
     "3.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty your cup and laugh out loud"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -260,6 +411,12 @@
     "3.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originally you emptied a cup of liquor and laughed out loud. We made it water."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -271,6 +428,12 @@
     "4.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also read as “drink three cups and walk one step” or “take one away from three cups.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -282,6 +445,12 @@
     "4.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour three glasses of water and hand them out"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -293,6 +462,12 @@
     "4.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three cups in one go"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -304,6 +479,12 @@
     "4.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originally you drank three cups of liquor in one go. Now you pour water for others instead."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -315,6 +496,12 @@
     "5.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also read as “let it pass, even if someone does wrong.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -326,6 +513,12 @@
     "5.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep still for 30 seconds, whoever talks to you"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -337,6 +530,12 @@
     "5.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep still even when provoked"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -348,6 +547,12 @@
     "6.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sing a line of a song by yourself, then take a sip of water"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -359,6 +564,12 @@
     "6.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sing alone, drink alone"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -370,6 +581,12 @@
     "6.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originally you sang by yourself and drank liquor. We made it water."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -381,6 +598,12 @@
     "7.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend both arms to make a big heart"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -392,6 +615,12 @@
     "7.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend your arm and drink up"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -403,6 +632,12 @@
     "7.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originally you bent your arm and emptied your cup. We left out the drinking and kept the arms."
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -414,6 +649,12 @@
     "8.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also read as “do something silly and make everybody laugh.”"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -425,6 +666,12 @@
     "8.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep a straight face for 10 seconds while everybody makes funny ones"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -436,6 +683,12 @@
     "8.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold still while your face is tickled"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -447,6 +700,12 @@
     "9.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick someone and ask for a line of a song"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -458,6 +717,12 @@
     "9.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask anyone for a song"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -466,35 +731,403 @@
         }
       }
     },
+    "곡비즉진" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곡비즉진"
+          }
+        }
+      }
+    },
+    "공영시과" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공영시과"
+          }
+        }
+      }
+    },
+    "금성작무" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "금성작무"
+          }
+        }
+      }
+    },
+    "농면공과" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "농면공과"
+          }
+        }
+      }
+    },
     "벌칙" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forfeit"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "벌칙"
+          }
+        }
+      }
+    },
+    "삼잔일거" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삼잔일거"
+          }
+        }
+      }
     },
     "신라 사람들이 술자리에서 굴리며 놀던 14면 나무 주사위예요. 사각형 여섯 면과 육각형 여덟 면에 벌칙이 새겨져 있어요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A wooden die with 14 faces that people of Silla, an ancient Korean kingdom, rolled at drinking parties. A forfeit is carved into each of its six square and eight hexagonal faces."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신라 사람들이 술자리에서 굴리며 놀던 14면 나무 주사위예요. 사각형 여섯 면과 육각형 여덟 면에 벌칙이 새겨져 있어요."
+          }
+        }
+      }
     },
     "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리는 실물의 전개도를 따랐어요." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The forfeits in the app are new, so the whole family can join in. The old texts are placed as on the original, following a drawing of its unfolded faces."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리는 실물의 전개도를 따랐어요."
+          }
+        }
+      }
+    },
+    "양잔즉방" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양잔즉방"
+          }
+        }
+      }
     },
     "열네 면" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The fourteen faces"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열네 면"
+          }
+        }
+      }
     },
     "옛 뜻" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Old meaning"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "옛 뜻"
+          }
+        }
+      }
     },
     "완료" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
+    },
+    "월경일곡" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "월경일곡"
+          }
+        }
+      }
+    },
+    "유범공과" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "유범공과"
+          }
+        }
+      }
+    },
+    "음진대소" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음진대소"
+          }
+        }
+      }
+    },
+    "임의청가" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "임의청가"
+          }
+        }
+      }
+    },
+    "자창괴래만" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자창괴래만"
+          }
+        }
+      }
+    },
+    "자창자음" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자창자음"
+          }
+        }
+      }
     },
     "주령구" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주령구"
+          }
+        }
+      }
     },
     "주령구 굴리기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roll the juryeonggu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주령구 굴리기"
+          }
+        }
+      }
     },
     "주령구와 14면 알아보기" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What Is a Juryeonggu?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주령구와 14면 알아보기"
+          }
+        }
+      }
+    },
+    "중인타비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중인타비"
+          }
+        }
+      }
+    },
+    "추물막방" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추물막방"
+          }
+        }
+      }
     },
     "해석이 갈려요" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Readings differ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해석이 갈려요"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

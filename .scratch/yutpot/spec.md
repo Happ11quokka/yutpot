@@ -1,4 +1,6 @@
-# 윷팟 (YutPot) 첫 버전 스펙
+# 윷팟 첫 버전 스펙
+
+영어 이름은 YutToss다(2026-12-25 사용자 결정). 코드와 저장소 이름은 YutPot으로 남긴다.
 
 Status: ready-for-agent
 

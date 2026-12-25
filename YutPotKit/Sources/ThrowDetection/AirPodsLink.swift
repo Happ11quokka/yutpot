@@ -22,8 +22,11 @@ public enum AirPodsEvent: Sendable {
     var permission: AirPodsPermission { get }
     /// Whether the iPhone's sound goes to Bluetooth headphones right now. Readings stop when it moves away.
     var hasSoundRoute: Bool { get }
-    /// Starts the readings and holds on to the AirPods. Asks for permission if nobody has yet.
+    /// Starts the readings. Asks for permission if nobody has yet.
     func start(_ receive: @escaping @MainActor (AirPodsEvent) -> Void)
+    /// Keeps the iPhone's sound on the AirPods, without which no readings come. Stops the sound of other apps.
+    func hold()
+    func letGo()
     /// Asks for readings again after they went silent.
     func restart()
     func stop()
@@ -51,6 +54,8 @@ public final class AirPodsLink {
 
     public private(set) var status = Status.notConnected
     public private(set) var isConnected = false
+    /// The iPhone's sound is kept on them, so the sound of other apps has stopped.
+    public private(set) var isHeld = false
     /// Being shaken or thrown right now.
     public private(set) var isMoving = false
 
@@ -95,6 +100,7 @@ public final class AirPodsLink {
 
     func stop() {
         guard isRunning else { return }
+        letGo()
         source.stop()
         isRunning = false
         (isConnected, wasConnected, lastSample, lastFast) = (false, false, nil, nil)
@@ -108,7 +114,8 @@ public final class AirPodsLink {
         lastSignals = signals
 
         if isRunning, signals.permission == .denied || signals.permission == .fitnessTrackingOff {
-            // Refused: let go of the sound, so other music can play. `start` tries again.
+            // Refused. `start` tries again.
+            letGo()
             source.stop()
             isRunning = false
         }
@@ -119,7 +126,29 @@ public final class AirPodsLink {
         }
         let new = status(signals.permission, hasSoundRoute: signals.hasSoundRoute, now: now)
         if status != new { status = new }
+        if isHeld != needsHold(new, hasSoundRoute: signals.hasSoundRoute) {
+            if isHeld { letGo() } else {
+                isHeld = true
+                source.hold()
+            }
+        }
         updateMoving()
+    }
+
+    private func letGo() {
+        guard isHeld else { return }
+        isHeld = false
+        source.letGo()
+    }
+
+    private func needsHold(_ status: Status, hasSoundRoute: Bool) -> Bool {
+        guard isRunning else { return false }
+        return switch status {
+        case .streaming, .noData, .takenByOtherDevice: true
+        // Headphones that hold the sound may turn out to be AirPods. Those that just left may come back.
+        case .waiting: isHeld || isConnected || hasSoundRoute
+        case .permissionNotAsked, .permissionDenied, .fitnessTrackingOff, .notConnected, .disconnected, .unsupportedHeadphones: false
+        }
     }
 
     private func updateMoving() {

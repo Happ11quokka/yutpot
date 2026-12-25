@@ -5,6 +5,23 @@ import XCTest
 final class SetupFlowTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
+    @MainActor func testTheVeryFirstLaunchIsReadyToShake() {
+        let app = launch(["-firstLaunch", "YES", "-throwInput", "shake", "-replayShake", "1"])
+        let status = app.staticTexts["status"]
+        XCTAssertTrue(status.waitForExistence(timeout: 20))
+        attach(app, "very first launch")
+        waitUntil(status, "label BEGINSWITH '첫 번째'")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
+        attach(app, "back on the setup")
+
+        // Leaving without a throw saves no match, and is no first launch any more either.
+        let next = launch(["-firstLaunch", "YES", "-throwInput", "shake"])
+        XCTAssertTrue(next.buttons["throw"].waitForExistence(timeout: 20))
+        relaunch(next)
+        XCTAssertFalse(next.buttons["resume"].exists)
+    }
+
     @MainActor func testAKilledAppGoesOnWhereItWas() {
         let app = launch(["-forgetRecords", "YES"])
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
@@ -55,8 +72,8 @@ final class SetupFlowTests: XCTestCase {
         waitUntil(status, "label == '윷'")
         XCTAssertEqual(app.staticTexts["detail"].label, "까치 편이 한 번 더 던지세요")
         XCTAssertTrue(app.buttons["throw"].isEnabled)
-        XCTAssertEqual(app.buttons["waiting-0"].label, "대기 4")
-        XCTAssertEqual(app.buttons["waiting-1"].label, "대기 3")
+        XCTAssertEqual(app.buttons["waiting-0"].label, "호랑이 편 대기 4")
+        XCTAssertEqual(app.buttons["waiting-1"].label, "까치 편 대기 3")
         attach(app, "owed throw after")
     }
 
@@ -82,7 +99,7 @@ final class SetupFlowTests: XCTestCase {
 
         let status = app.staticTexts["status"], button = app.buttons["throw"]
         waitUntil(status, "label == '거북 편 차례'")
-        for side in 0..<4 { XCTAssertEqual(app.buttons["waiting-\(side)"].label, "대기 2") }
+        for (side, name) in ["거북", "까치", "토끼", "호랑이"].enumerated() { XCTAssertEqual(app.buttons["waiting-\(side)"].label, "\(name) 편 대기 2") }
         attach(app, "2 four sides playing")
         button.tap()
         waitUntil(button, "isEnabled == true")
@@ -116,8 +133,16 @@ final class SetupFlowTests: XCTestCase {
             XCTAssertFalse(app.buttons["resume"].exists, "it is over")
         }
 
+        // The same animal, played by the computer.
+        let home = "geol backDo gae backDo geol backDo geol backDo "
+        let computers = launch(["-sides", "2", "-pieces", "2", "-computerSides", "0", "-playResults", "\(home) do backDo \(home) | geol"])
+        XCTAssertTrue(computers.buttons["restart"].waitForExistence(timeout: 120))
+        relaunch(computers)
+
         let app = XCUIApplication()
         app.buttons["history"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["wins-tiger-computer"].firstMatch.waitForExistence(timeout: 5), "counted apart")
+        XCTAssertTrue(app.staticTexts["1번"].exists || app.otherElements["wins-tiger-computer"].label.contains("1번"))
         XCTAssertTrue(app.staticTexts["3번"].waitForExistence(timeout: 5) || app.otherElements["wins-tiger"].label.contains("3번"))
         attach(app, "history")
         let rows = app.descendants(matching: .any).matching(identifier: "finished")

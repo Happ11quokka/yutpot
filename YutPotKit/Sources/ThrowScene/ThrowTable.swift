@@ -17,8 +17,15 @@ public final class ThrowTable {
     /// Told of every knock loud enough to notice, at the moment the simulation makes it.
     public var onImpact: ((Impact) -> Void)?
 
+    /// False puts objects where they belong at once instead of gliding there. Throws roll either way.
+    public var glides = true
+
     private var random: any RandomNumberGenerator
     private var stillFor = 0.0
+    /// How the rolling objects were thrown and for how long they have been rolling, in case they never lie still.
+    private var current: (input: Throw, grip: Grip)?
+    private var rollingFor = 0.0
+    private var hasPushed = false
     private let floor = Entity()
     private var collisions: [any Cancellable] = []
     private var clock = 0.0
@@ -27,6 +34,10 @@ public final class ThrowTable {
     private weak var heardScene: Scene?
 
     static let ceiling: Float = 1.0
+
+    /// Seconds after which whatever still moves is pushed, and after which everything is thrown again.
+    /// 99 of 100 throws take less than five.
+    private static let patience = (push: 8.0, throwAgain: 14.0)
 
     /// How far thrown objects may get.
     public enum Bounds: Sendable {
@@ -56,7 +67,8 @@ public final class ThrowTable {
     /// Throws the objects from the near edge. `update` returns their faces, in this order.
     public func throwObjects(_ objects: [ThrownObject], with input: Throw, from grip: Grip = .sticks) {
         rolling = objects
-        stillFor = 0
+        (stillFor, rollingFor, hasPushed) = (0, 0, false)
+        current = (input, grip)
         listenForImpacts()
         let launch = Launch(input)
         if grip == .dice { return throwDice(objects, launch) }
@@ -117,7 +129,22 @@ public final class ThrowTable {
     public func update(deltaTime: Double) -> [Int]? {
         clock += deltaTime
         guard !rolling.isEmpty else { return nil }
-        guard rolling.allSatisfy(isStill) else { stillFor = 0; return nil }
+        // The first step after a pause can be as long as the pause.
+        rollingFor += min(deltaTime, 0.1)
+        // Fallen through the floor, wedged or rocking without end: only another throw gives a fair result.
+        if rollingFor > Self.patience.throwAgain, let current {
+            throwObjects(rolling, with: current.input, from: current.grip)
+            return nil
+        }
+        guard rolling.allSatisfy(isStill) else {
+            stillFor = 0
+            if rollingFor > Self.patience.push, !hasPushed {
+                hasPushed = true
+                nudges += 1
+                for object in rolling where !isStill(object) { nudge(object) }
+            }
+            return nil
+        }
         stillFor += deltaTime
         guard stillFor >= 0.2 else { return nil }
         stillFor = 0
@@ -145,7 +172,7 @@ public final class ThrowTable {
             // Turn about the vertical only, so the same face stays up.
             let along = end.rotation.act([1, 0, 0])
             end.rotation = simd_quatf(angle: atan2(along.z, along.x), axis: [0, 1, 0]) * end.rotation
-            entity.move(to: end, relativeTo: root, duration: 0.35)
+            move(entity, to: end, duration: 0.35)
         }
     }
 
@@ -162,8 +189,15 @@ public final class ThrowTable {
         let up = normalize(simd_float3(0, 1, 0) - toCamera * toCamera.y)
         let normal = object.faces[face]
         let from = simd_float3x3(cross(top, normal), top, normal), to = simd_float3x3(cross(up, toCamera), up, toCamera)
-        entity.move(to: Transform(scale: .init(repeating: scale), rotation: simd_quatf(to * from.transpose), translation: spot),
-                    relativeTo: root, duration: 0.5, timingFunction: .easeInOut)
+        move(entity, to: Transform(scale: .init(repeating: scale), rotation: simd_quatf(to * from.transpose), translation: spot), duration: 0.5)
+    }
+
+    private func move(_ entity: Entity, to end: Transform, duration: Double) {
+        if glides {
+            entity.move(to: end, relativeTo: root, duration: duration, timingFunction: .easeInOut)
+        } else {
+            entity.setTransformMatrix(end.matrix, relativeTo: root)
+        }
     }
 
     private func isStill(_ object: ThrownObject) -> Bool {

@@ -18,6 +18,8 @@ class Thrower {
     /// False while a person's throw would mean nothing, such as when a piece has to be moved
     /// first or the computer has the turn.
     var acceptsThrows = true
+    /// Whether something lies over the table, such as a sheet. The screen that shows the table knows.
+    @ObservationIgnored var isCovered: () -> Bool = { false }
 
     @ObservationIgnored let table: ThrowTable
     /// The input and the sound are shared, so a screen that closes late must not take them from the next one.
@@ -32,7 +34,7 @@ class Thrower {
     // MARK: For the subclass
 
     /// What the screen says above the table: the result, or what to throw.
-    var title: LocalizedStringKey { "" }
+    var title: LocalizedStringResource { "" }
     /// One throw is done and another one completes it.
     var isHalfDone: Bool { false }
     /// Puts the objects of one throw on the table and throws them.
@@ -49,8 +51,8 @@ class Thrower {
         startFeedback()
     }
 
-    /// Call again when what people throw with changes: while AirPods are held on to, the audio session is theirs.
-    func startFeedback() { GameFeedback.shared.start(throwingAirPods: input.kind == .airPods) }
+    /// Call again when the AirPods are taken hold of or let go: meanwhile the audio session is theirs.
+    func startFeedback() { GameFeedback.shared.start(holdingAirPods: input.airPods.isHeld) }
 
     /// Something covers the app, but it is still on the screen.
     func pause() {
@@ -79,17 +81,19 @@ class Thrower {
     }
 
     private func handle(_ event: ThrowDetector.Event) {
+        // Nobody means to throw at a table that cannot be seen.
+        let isListening = acceptsThrows && !isCovered()
         // A shake that started while something rolled must not throw again.
         switch event {
-        case .launched where phase == .ready && acceptsThrows:
+        case .launched where phase == .ready && isListening:
             phase = .shaking
             missedThrow = false
         case .thrown(let input) where phase == .shaking:
-            // Something that takes no throws may have opened meanwhile.
-            if acceptsThrows { makeThrow(input) } else { phase = .ready }
+            // Something may have opened meanwhile.
+            if isListening { makeThrow(input) } else { phase = .ready }
         case .missed where phase == .shaking:
             phase = .ready
-            missedThrow = true
+            missedThrow = isListening
         default: break
         }
     }
@@ -99,6 +103,7 @@ class Thrower {
         guard phase != .rolling else { return }
         missedThrow = false
         phase = .rolling
+        table.glides = !UIAccessibility.isReduceMotionEnabled
         throwObjects(with: input)
         GameFeedback.shared.play(.toss)
     }

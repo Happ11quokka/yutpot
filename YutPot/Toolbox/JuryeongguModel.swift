@@ -12,8 +12,7 @@ final class JuryeongguModel: Thrower {
 
     /// The face that came up last. Nil while it rolls and before the first throw.
     private(set) var face: Face?
-    /// Newest first.
-    private(set) var recent: [Face] = []
+    private(set) var recent = RecentResults<Face>()
 
     @ObservationIgnored private var object: ThrownObject?
 
@@ -25,7 +24,7 @@ final class JuryeongguModel: Thrower {
         table.lay([replaceObject()], showing: [3])
     }
 
-    override var title: LocalizedStringKey { "\(JuryeongguText.roll)" }
+    override var title: LocalizedStringResource { JuryeongguText.roll }
 
     override func throwObjects(with input: Throw) {
         face = nil
@@ -37,7 +36,7 @@ final class JuryeongguModel: Thrower {
         let face = Self.faces[index]
         table.show(object, face: index, top: face.up, scale: 2.4)
         self.face = face
-        recent = Array(([face] + recent).prefix(DiceModel.recentCount))
+        recent.add(face)
     }
 
     private func replaceObject() -> ThrownObject {

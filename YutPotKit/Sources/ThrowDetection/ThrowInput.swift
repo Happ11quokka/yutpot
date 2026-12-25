@@ -89,7 +89,14 @@ public final class ThrowInput {
     /// Shows the system's question if it was not answered yet. Only call it for a tap.
     public func askForAirPodsPermission() { startAirPods(asking: true) }
 
-    public func beginPractice() { practice = ThrowPractice() }
+    public func beginPractice() {
+        if practice == nil, detector.phase == .moving {
+            // The game would wait for the end of a movement that now belongs to the guide.
+            send(.missed)
+            detector = Self.detector(for: kind)
+        }
+        practice = ThrowPractice()
+    }
     public func endPractice() { practice = nil }
 
     /// Notices silence. Runs by itself after `start`.

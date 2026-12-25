@@ -21,6 +21,10 @@ enum JuryeongguText {
     ]
     static let changed = Text("앱의 벌칙은 온 가족이 함께할 수 있게 새로 정했어요. 글자가 놓인 자리는 실물의 전개도를 따랐어요.", table: "Juryeonggu")
 
+    /// How the old text sounds: in Hangul, and in Latin letters for people who cannot read that.
+    static func reading(_ face: JuryeongguModel.Face) -> String {
+        Bundle.main.localizedString(forKey: face.reading, value: nil, table: "Juryeonggu")
+    }
     static func meaning(_ face: JuryeongguModel.Face) -> String { text(face, "meaning")! }
     static func forfeit(_ face: JuryeongguModel.Face) -> String { text(face, "forfeit")! }
     static func origin(_ face: JuryeongguModel.Face) -> String? { text(face, "origin") }

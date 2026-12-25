@@ -8,7 +8,7 @@
 - `AppIcon`: Icon Composer 문서와 한 장짜리 PNG
 - `Preview`: 검수용 모음 그림. 앱에 넣지 않는다
 
-Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하면 저절로 들어간다. `Preview`, `README.md`, `icon-flat-1024.png`만 뺐다. 폴더 구조는 앱 안에서 사라지므로 파일 이름이 겹치면 안 된다.
+Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하면 저절로 들어간다. `Preview`, `README.md`, `icon-flat-1024.png`와 쓰지 않는 `Screens/fortune.jpg`, `guide-3-which-side.jpg`, `clack-6.wav`, `land-1.wav`, `land-2.wav`를 뺐다. 폴더 구조는 앱 안에서 사라지므로 파일 이름이 겹치면 안 된다.
 
 ## 그림
 
@@ -29,7 +29,7 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 | `Images/Guide/guide-1-connect.jpg` | 꺼내서 연결하기 | 1200×1200 | 275 KB | N-3.0 | guide-1 |
 | `Images/Guide/guide-2-setting.jpg` | 자동으로 착용 감지 끄기. 줄은 비어 있고 글자는 앱이 얹는다 | 1200×1200 | 277 KB | N-3.0 | guide-2 |
 | `Images/Guide/guide-3-which-side.jpg` | 어느 쪽인지 흔들어 보기 | 1200×1200 | 268 KB | N-3.0 | guide-3 |
-| `Images/Guide/guide-4-toss.jpg` | 베개 위로 살짝 던지기 | 1200×1200 | 261 KB | N-3.0 | guide-4 |
+| `Images/Guide/guide-4-toss.jpg` | 두 쪽을 함께 베개 위로 살짝 던지기 | 1200×1200 | 301 KB | N-3.0 | guide-4 |
 | `Images/Guide/guide-shake-iphone.jpg` | iPhone 흔들기 | 1200×1200 | 294 KB | N-3.0 | guide-shake |
 | `Images/Guide/bud-left.png` | 왼쪽 이어폰. 데이터를 보낼 때 앱이 움직인다 | 480×583 | 261 KB | N-3.0 | buds |
 | `Images/Guide/bud-right.png` | 오른쪽 이어폰 | 480×583 | 264 KB | N-3.0 | buds |
@@ -139,9 +139,9 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 
 > Use the reference only for its painting style: authentic Korean Joseon minhwa folk painting, bold simple black ink outlines, flat mineral pigments, naive and warm. Clean instructional picture for a phone app, one clear idea, large subject centred, plain warm cream hanji paper background with nothing else on it. Any arm wears a Korean hanbok sleeve with saekdong stripes (red, yellow, blue, green, white bands) and a white cuff. Not Japanese, not Chinese. No tiger, no bird, no tree, no sun, no text, no letters, no numbers, no logo, no seal. Picture: one hand holding a single small white wireless earbud with a short stem between thumb and index finger and gently shaking it from side to side; two pairs of simple curved ink motion lines on the left and right of the earbud.
 
-**guide-4** (N-3.0, 1:1, 2K)
+**guide-4** (N-3.0, 1:1, 2K, 처음 만든 한쪽 그림을 참고 그림으로)
 
-> Use the reference only for its painting style: authentic Korean Joseon minhwa folk painting, bold simple black ink outlines, flat mineral pigments, naive and warm. Clean instructional picture for a phone app, one clear idea, large subject centred, plain warm cream hanji paper background with nothing else on it. Any arm wears a Korean hanbok sleeve with saekdong stripes (red, yellow, blue, green, white bands) and a white cuff. Not Japanese, not Chinese. No tiger, no bird, no tree, no sun, no text, no letters, no numbers, no logo, no seal. Picture: a soft plump Korean cushion pillow with saekdong striped ends lies on a folded quilt at the bottom. One small white wireless earbud with a short stem floats just a hand's width above the pillow, with a short low dotted ink arc showing a gentle toss from an open relaxed palm at the left. The toss is very low and gentle.
+> Keep the reference picture exactly the same: same Korean hanbok sleeve with saekdong stripes, same open hand, same cushion and quilt, same hanji paper, same ink outlines and colours. Only one change: instead of one earbud there are exactly TWO small white wireless earbuds with short stems, a left one and a right one, falling together side by side and slightly turned, just above the pillow, each with its own short low dotted ink arc coming from the open palm. No other earbuds, no text, no logo, no seal.
 
 **guide-shake** (N-3.0, 1:1, 2K)
 

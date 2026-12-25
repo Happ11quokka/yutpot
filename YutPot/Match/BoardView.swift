@@ -4,6 +4,7 @@ import YutnoriRules
 /// The board with its pieces, and while a move is chosen, what can move and where to.
 struct BoardView: View {
     let model: MatchModel
+    let focus: GameFocusBinding
 
     /// Pieces of one side on one station.
     private struct Stack: Identifiable {
@@ -16,30 +17,38 @@ struct BoardView: View {
         GeometryReader { geometry in
             let width = geometry.size.width
             ZStack {
-                ForEach(BoardLayout.lines.indices, id: \.self) { line(BoardLayout.lines[$0], width: width) }
-                ForEach(Station.all, id: \.self) { station in
-                    StationArt(isLarge: BoardLayout.isLarge(station))
-                        .frame(width: width * BoardLayout.size(station))
-                        .position(point(station, width))
-                }
-                Text("출발")
-                    .font(.system(size: width * 0.04, weight: .semibold))
-                    .position(x: point(.start, width).x, y: width * 0.995)
-                    .opacity(model.isBoardOpen ? 1 : 0)
-                if model.isBoardOpen {
-                    ForEach(passed, id: \.self) { station in
-                        Circle().fill(.tint).frame(width: width * 0.03).position(point(station, width))
+                // Pieces and goals say where they are, so the empty stations say nothing.
+                Group {
+                    ForEach(BoardLayout.lines.indices, id: \.self) { line(BoardLayout.lines[$0], width: width) }
+                    ForEach(Station.all, id: \.self) { station in
+                        StationArt(isLarge: BoardLayout.isLarge(station))
+                            .frame(width: width * BoardLayout.size(station))
+                            .position(point(station, width))
+                    }
+                    Text("출발")
+                        .font(.system(size: width * 0.04, weight: .semibold))
+                        .position(x: point(.start, width).x, y: width * 0.995)
+                        .opacity(model.isBoardOpen ? 1 : 0)
+                    if model.isBoardOpen {
+                        ForEach(passed, id: \.self) { station in
+                            Circle().fill(.tint).frame(width: width * 0.03).position(point(station, width))
+                        }
                     }
                 }
+                .accessibilityHidden(true)
                 ForEach(stacks) { piece($0, width: width) }
                 if model.isBoardOpen {
-                    ForEach(goals, id: \.path) { goal($0, width: width) }
+                    ForEach(model.goals) { goal in
+                        if let station = goal.station { self.goal(goal, at: station, width: width) }
+                    }
                 }
             }
         }
         // Pieces and goals move with the board while it grows, not each on its own.
         .geometryGroup()
         .allowsHitTesting(model.isBoardOpen)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("말판")
     }
 
     private func point(_ station: Station, _ width: CGFloat) -> CGPoint {
@@ -94,8 +103,12 @@ struct BoardView: View {
         .disabled(move == nil)
         .buttonStyle(PressableStyle())
         .accessibilityLabel("\(animal.name) 편 말 \(stack.count)개")
+        .accessibilityValue(stack.station.name)
+        .accessibilityHint(move.map(model.words) ?? "")
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier("piece-\(stack.station.number)")
+        // One place on the board to begin at: the first piece that can move.
+        .accessibilityFocused(focus, equals: move != nil && move == model.moves.first { $0.from != nil } ? .piece : .otherPiece(stack.station.number))
         .position(point(stack.station, width))
         // A piece on its way is on top, and must not catch touches while it joins a stack and fades.
         .allowsHitTesting(model.walk?.pieces.first != stack.id)
@@ -110,14 +123,14 @@ struct BoardView: View {
         return choice.finishes ? choice.path : choice.path.dropLast()
     }
 
-    /// Moves that end on the board. Finishing ones are shown beside it.
-    private var goals: [Match.Move] { model.moves.filter { !$0.finishes } }
-
-    private func goal(_ move: Match.Move, width: CGFloat) -> some View {
-        let isChosen = move == model.choice
+    /// One that ends on the board. Going home is shown beside it.
+    private func goal(_ goal: MatchModel.Goal, at station: Station, width: CGFloat) -> some View {
+        let isChosen = goal.move != nil && goal.move == model.choice
         // Whoever stands there stays clear to see; the ring is enough.
-        let isTaken = stacks.contains { $0.station == move.path.last }
-        return Button { model.choose(move) } label: {
+        let isTaken = stacks.contains { $0.station == station }
+        // A touch there is for the piece, which may want to be chosen itself.
+        let isOwn = stacks.contains { $0.station == station && $0.id.side == model.match.side }
+        return Button { model.choose(goal) } label: {
             PieceArt(animal: model.animal(of: model.match.side))
                 .opacity(isTaken ? 0 : isChosen ? 0.8 : 0.45)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
@@ -125,10 +138,15 @@ struct BoardView: View {
                 .touchArea()
         }
         .buttonStyle(PressableStyle())
-        .accessibilityLabel(move.captured.isEmpty ? "갈 수 있는 자리" : "상대 말을 잡는 자리")
+        .disabled(goal.move == nil)
+        .accessibilityLabel(goal.moves[0].captured.isEmpty ? "갈 수 있는 자리" : "상대 말을 잡는 자리")
+        .accessibilityValue(station.name)
+        .accessibilityHint(goal.move.map(model.words) ?? String(localized: "움직일 말을 고르세요"))
         .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .accessibilityIdentifier("goal-\(move.path.last!.number)")
-        .position(point(move.path.last!, width))
+        .accessibilityIdentifier("goal-\(station.number)")
+        .accessibilityHidden(isOwn)
+        .position(point(station, width))
+        .allowsHitTesting(!isOwn)
     }
 }
 

@@ -45,10 +45,10 @@ enum ThrowInputText {
 
     static func line(_ step: ThrowPractice.Step) -> LocalizedStringResource {
         switch step {
-        case .connect: Text("한쪽만 꺼내도 돼요.", table: "ThrowInput")
+        case .connect: Text("두 쪽을 모두 꺼내세요.", table: "ThrowInput")
         case .hold: Text("‘자동으로 착용 감지’를 끄고, 빼서 내려놓으세요.", table: "ThrowInput")
-        case .side: Text("흔들어 보세요. 반응하는 쪽을 던지면 돼요.", table: "ThrowInput")
-        case .toss: Text("베개나 이불 위, 한 뼘 높이에서 가볍게 던지세요.", table: "ThrowInput")
+        case .side: Text("한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요.", table: "ThrowInput")
+        case .toss: Text("두 쪽을 함께, 베개나 이불 위 한 뼘 높이에서 가볍게 던지세요.", table: "ThrowInput")
         }
     }
 
@@ -74,6 +74,7 @@ enum ThrowInputText {
     static let models = Text("AirPods 3 이후 모델과 AirPods Pro에서 쓸 수 있어요. AirPods Max는 던지지 마세요.", table: "ThrowInput")
     static let earDetectionPath = Text("설정 › AirPods 이름 › 자동으로 착용 감지", table: "ThrowInput")
     static let connectPath = Text("자꾸 넘어가면 설정 › AirPods 이름 › 이 iPhone에 연결에서 ‘마지막 연결 기기가 이 iPhone인 경우’를 고르세요.", table: "ThrowInput")
+    static let voiceOver = Text("VoiceOver 소리도 AirPods에서 나와요. 던지는 동안 잘 들리지 않으면 iPhone을 흔들거나 버튼을 누르세요.", table: "ThrowInput")
     static let missedToss = Text("던지기를 읽지 못했어요. 한 번 더 던져 보세요.", table: "ThrowInput")
 
     static let shakeLine = Text("꼭 쥐고 가볍게 흔들었다가 멈추세요.", table: "ThrowInput")

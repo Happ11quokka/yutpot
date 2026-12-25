@@ -1,49 +1,14 @@
+import MatchRecords
 import SwiftUI
 import YutnoriRules
 
-/// The one way in: put it anywhere, it needs nothing.
-struct FortuneEntry: View {
-    @State private var isOpen = false
-
-    var body: some View {
-        Button { isOpen = true } label: {
-            HStack(spacing: 12) {
-                magpie
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(FortuneText.title).font(.headline)
-                    Text(FortuneText.forFun).font(.subheadline).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
-            }
-            .padding(12)
-            .background(.regularMaterial, in: .rect(cornerRadius: 20))
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("fortune")
-        .fullScreenCover(isPresented: $isOpen) { FortuneScreen() }
-    }
-
-    /// The bird out of the finished picture.
-    private var magpie: some View {
-        Image("fortune").resizable()
-            .frame(width: 126, height: 224)
-            .offset(x: -30, y: -12)
-            .frame(width: 60, height: 60, alignment: .topLeading)
-            .clipShape(.rect(cornerRadius: 12))
-            .accessibilityHidden(true)
-    }
-}
-
 /// Three tosses of all four sticks, then the fortune they make.
-private struct FortuneScreen: View {
-    @State private var history = FortuneHistory()
+struct FortuneScreen: View {
+    @State private var history = FortuneHistory(folder: RecordsFolder.url)
     @State private var throwing = YutThrowModel(throwsAllAtOnce: true)
     @State private var tosses: [YutResult] = []
     @State private var shown: YutFortune?
     @State private var showsHistory = false
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -51,37 +16,34 @@ private struct FortuneScreen: View {
                 if let shown {
                     FortuneResult(fortune: shown, again: startOver)
                 } else {
-                    ThrowScreen(model: throwing, caption: caption)
-                        .safeAreaInset(edge: .bottom, spacing: 0) { slots }
-                        .onDisappear { throwing.stop() }
+                    TableWithPanel { ThrowScreen(model: throwing, caption: caption, lift: $0) } panel: { slots }
                 }
             }
             .navigationTitle(Text(FortuneText.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }
-                        .accessibilityLabel(Text(FortuneText.close))
-                        .accessibilityIdentifier("close")
-                }
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItem(placement: .topBarLeading) {
                     Button { showsHistory = true } label: { Image(systemName: "clock.arrow.circlepath") }
+                        .tint(.primary)
                         .accessibilityLabel(Text(FortuneText.past))
                         .accessibilityIdentifier("past")
                 }
             }
+            .settingsButton()
         }
         .sheet(isPresented: $showsHistory) { PastFortunes(history: history) }
         .onChange(of: throwing.toss.result) { _, result in
             if let result { finishToss(result) }
         }
-        // Nothing is thrown behind the list, nor after the third toss.
-        .onChange(of: showsHistory || tosses.count == 3) { _, isBusy in throwing.acceptsThrows = !isBusy }
+        // Nothing is thrown after the third toss.
+        .onChange(of: tosses.count == 3) { _, isDone in throwing.acceptsThrows = !isDone }
         // Long enough to see how the last sticks lie.
         .task(id: tosses.count) {
             guard let fortune = YutFortune(tosses) else { return }
             try? await Task.sleep(for: .seconds(1.6))
-            guard !Task.isCancelled else { return }
+            // The table goes away and would take the guide along.
+            while throwing.isCovered(), !Task.isCancelled { try? await Task.sleep(for: .seconds(0.2)) }
+            guard (try? await Announcer.shared.finish()) != nil, !Task.isCancelled else { return }
             withAnimation { shown = fortune }
         }
     }
@@ -98,8 +60,8 @@ private struct FortuneScreen: View {
     }
 
     private var caption: ThrowCaption {
-        guard let last = tosses.last else { return ThrowCaption(title: "\(FortuneText.throwThreeTimes)") }
-        let detail: LocalizedStringKey? = tosses.count == 3 ? "\(FortuneText.opening)" : last == .backDo ? "\(FortuneText.backDoIsDo)" : nil
+        guard let last = tosses.last else { return ThrowCaption(title: FortuneText.throwThreeTimes) }
+        let detail = tosses.count == 3 ? FortuneText.opening : last == .backDo ? FortuneText.backDoIsDo : nil
         return ThrowCaption(title: last.fortuneName, detail: detail)
     }
 
@@ -108,12 +70,12 @@ private struct FortuneScreen: View {
             HStack(spacing: 8) {
                 ForEach(0..<3, id: \.self) { i in
                     VStack(spacing: 2) {
-                        Text(FortuneText.order[i]).font(.caption).foregroundStyle(.ink.opacity(0.75))
+                        Text(FortuneText.order[i]).font(.caption).foregroundStyle(.ink)
                         Group {
                             if tosses.indices.contains(i) {
                                 Text(tosses[i].fortuneName)
                             } else {
-                                Text(verbatim: "–").foregroundStyle(.secondary).accessibilityLabel(Text(FortuneText.notYet))
+                                Text(verbatim: "–").foregroundStyle(.ink.opacity(0.75)).accessibilityLabel(Text(FortuneText.notYet))
                             }
                         }
                         .font(.title2.bold())
@@ -129,7 +91,9 @@ private struct FortuneScreen: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 12)
+        .padding(.bottom, 8)
         .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onPaper(bleeding: [.horizontal, .bottom])
     }
 }
@@ -139,6 +103,7 @@ private struct PastFortunes: View {
     let history: FortuneHistory
     @State private var isAsking = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         NavigationStack {
@@ -149,9 +114,10 @@ private struct PastFortunes: View {
                             NavigationLink(value: record) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(FortuneText.line(record.fortune)).font(.headline)
-                                    HStack {
+                                    let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+                                    layout {
                                         FortuneText.tosses(record.fortune)
-                                        Spacer()
+                                        if !textSize.isAccessibilitySize { Spacer() }
                                         Text(record.date, format: .dateTime.month().day().hour().minute())
                                     }
                                     .font(.subheadline)
@@ -165,7 +131,11 @@ private struct PastFortunes: View {
                         Text(FortuneText.onlyHere)
                     }
                 }
+                if history.hasUnreadableFile {
+                    Text(FortuneText.unreadable).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("unreadable")
+                }
             }
+            .onAppear(perform: history.readAgain)
             .overlay {
                 if history.records.isEmpty {
                     ContentUnavailableView {

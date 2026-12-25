@@ -42,9 +42,9 @@ final class EngineSoundOutput: SoundOutput {
     /// Opening the audio session waits for the system, sometimes for seconds. The screen must not wait with it.
     private let queue: DispatchQueue
 
-    init(ownsSession: Bool) {
+    init(ownsSession: Bool, engine: AVAudioEngine = AVAudioEngine()) {
         queue = DispatchQueue(label: "sound", qos: .userInteractive)
-        engine = SoundEngine(ownsSession: ownsSession, queue: queue)
+        self.engine = SoundEngine(engine, ownsSession: ownsSession, queue: queue)
     }
 
     func start(sounds: [Sound]) { queue.async { [engine] in engine.start(sounds: sounds) } }
@@ -55,7 +55,7 @@ final class EngineSoundOutput: SoundOutput {
 
 /// The work of `EngineSoundOutput`. Everything in it runs on `queue`, which is what makes it safe to send there.
 private nonisolated final class SoundEngine: @unchecked Sendable {
-    private let engine = AVAudioEngine()
+    private let engine: AVAudioEngine
     private let players = (0..<8).map { _ in AVAudioPlayerNode() }
     private let musicPlayer = AVAudioPlayerNode()
     private var buffers: [Sound: AVAudioPCMBuffer] = [:]
@@ -63,14 +63,17 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
     private var nextPlayer = 0
     private var wantsMusic = false
     private var isStarted = false
-    /// When false, the audio session belongs to somebody else and is left exactly as it is.
+    /// Counts how often the music began, to tell the end of a round from an earlier time.
+    private var musicStart = 0
+    /// When false, this plays only while the audio session is held for the AirPods, and leaves it exactly as it is.
     private let ownsSession: Bool
     private let queue: DispatchQueue
     private var observers: [any NSObjectProtocol] = []
 
     private static let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2)!
 
-    init(ownsSession: Bool, queue: DispatchQueue) {
+    init(_ engine: AVAudioEngine, ownsSession: Bool, queue: DispatchQueue) {
+        self.engine = engine
         self.ownsSession = ownsSession
         self.queue = queue
     }
@@ -85,7 +88,7 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
         isStarted = false
         musicPlayer.stop()
         engine.stop()
-        if ownsSession, closingSession { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        if ownsSession, closingSession { SharedAudioSession.closeAfterGame() }
     }
 
     func play(_ sound: Sound, volume: Float) {
@@ -130,12 +133,10 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
 
     private func run() {
         guard isStarted, !engine.isRunning else { return }
-        if ownsSession {
-            let session = AVAudioSession.sharedInstance()
-            try? session.setCategory(.ambient)
-            // Fails during a call. The end of the interruption brings us back here.
-            guard (try? session.setActive(true)) != nil else { return }
-        }
+        // Fails during a call. The end of the interruption brings us back here.
+        guard ownsSession ? SharedAudioSession.openForGame() : SharedAudioSession.isHeldForAirPods else { return }
+        // An engine that stopped by itself leaves its players saying that they play, and silent.
+        musicPlayer.stop()
         guard (try? engine.start()) != nil else { return }
         updateMusic()
     }
@@ -144,6 +145,7 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
         let plays = wantsMusic && engine.isRunning && !AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint
         guard plays != musicPlayer.isPlaying else { return }
         guard plays else { return musicPlayer.stop() }
+        musicStart += 1
         // Always one round ahead, so there is no gap between two.
         scheduleMusic()
         scheduleMusic()
@@ -152,10 +154,11 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
 
     private func scheduleMusic() {
         guard let music else { return }
+        let start = musicStart
         musicPlayer.scheduleFile(music, at: nil) { [weak self] in
             guard let self else { return }
             // Stopping also ends a round.
-            queue.async { if self.musicPlayer.isPlaying { self.scheduleMusic() } }
+            queue.async { if self.musicPlayer.isPlaying, self.musicStart == start { self.scheduleMusic() } }
         }
     }
 

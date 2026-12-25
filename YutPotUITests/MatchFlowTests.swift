@@ -38,7 +38,7 @@ final class MatchFlowTests: XCTestCase {
         attach(app, "2 the piece on the board")
         app.buttons["waiting-0"].tap()
         XCTAssertTrue(app.buttons["goal-4"].isSelected)
-        XCTAssertFalse(app.buttons["goal-5"].isSelected)
+        XCTAssertFalse(app.buttons["goal-5"].exists, "only the chosen piece's goal is left")
         app.segmentedControls["results"].buttons["개"].tap()
         XCTAssertFalse(confirm.isEnabled, "another result needs another choice")
         app.buttons["goal-2"].tap()
@@ -70,7 +70,7 @@ final class MatchFlowTests: XCTestCase {
         app.buttons["confirm"].tap()
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5), "a capture earns a throw")
         XCTAssertEqual(app.staticTexts["status"].label, "잡았어요!")
-        XCTAssertEqual(app.buttons["waiting-0"].label, "대기 4")
+        XCTAssertEqual(app.buttons["waiting-0"].label, "호랑이 편 대기 4")
         attach(app, "captured")
 
         app = launch(after: toStart + "| geol")
@@ -78,10 +78,77 @@ final class MatchFlowTests: XCTestCase {
         attach(app, "finishing")
         app.buttons["confirm"].tap()
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons["finish-0"].label, "나기 1")
+        XCTAssertEqual(app.buttons["finish-0"].label, "호랑이 편 나기 1")
+    }
+
+    /// 14 and 24 are both one step before the corner 15.
+    @MainActor func testTheChosenOneOfTwoPiecesWithTheSameGoalMoves() {
+        for (chosen, other) in [("piece-14", "piece-24"), ("piece-24", "piece-14")] {
+            let app = launch(on: [14, 24], with: "do")
+            let goal = app.buttons["goal-15"], confirm = app.buttons["confirm"]
+            XCTAssertTrue(goal.waitForExistence(timeout: 20))
+            XCTAssertFalse(goal.isEnabled, "it does not say which piece goes")
+            XCTAssertFalse(confirm.isEnabled)
+            attach(app, "\(chosen) 1 shared goal")
+            app.buttons[other].tap()
+            app.buttons[chosen].tap()
+            goal.tap()
+            XCTAssertTrue(app.buttons[chosen].isSelected && goal.isSelected)
+            XCTAssertFalse(app.buttons[other].isSelected)
+            attach(app, "\(chosen) 2 chosen")
+            confirm.tap()
+            XCTAssertTrue(app.buttons["piece-15"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons[other].exists)
+            XCTAssertFalse(app.buttons[chosen].exists)
+        }
+    }
+
+    @MainActor func testAPieceStandingOnTheGoalOfAnotherCanBeChosen() {
+        let app = launch(on: [1, 3], with: "gae")
+        let first = app.buttons["piece-1"], second = app.buttons["piece-3"]
+        XCTAssertTrue(first.waitForExistence(timeout: 20))
+        first.tap()
+        XCTAssertTrue(first.isSelected)
+        attach(app, "goal under a piece")
+        second.tap()
+        XCTAssertTrue(second.isSelected && app.buttons["goal-5"].isSelected)
+        XCTAssertFalse(first.isSelected)
+        app.buttons["confirm"].tap()
+        XCTAssertTrue(app.buttons["piece-5"].waitForExistence(timeout: 5))
+        XCTAssertTrue(first.exists)
+        XCTAssertFalse(second.exists)
+    }
+
+    @MainActor func testEachOfTwoPiecesThatCanGoHomeCanBeChosen() {
+        for (chosen, other) in [("piece-19", "piece-28"), ("piece-28", "piece-19")] {
+            let app = launch(on: [19, 28], with: "geol")
+            let home = app.buttons["finish-0"]
+            XCTAssertTrue(app.buttons[chosen].waitForExistence(timeout: 20))
+            XCTAssertFalse(home.isEnabled, "it does not say which piece goes")
+            attach(app, "\(chosen) 1 two can go home")
+            app.buttons[chosen].tap()
+            XCTAssertTrue(app.buttons[chosen].isSelected && home.isSelected)
+            attach(app, "\(chosen) 2 goes home")
+            app.buttons["confirm"].tap()
+            XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5))
+            XCTAssertEqual(home.label, "호랑이 편 나기 1")
+            XCTAssertTrue(app.buttons[other].exists)
+            XCTAssertFalse(app.buttons[chosen].exists)
+        }
     }
 
     // MARK: Helpers
+
+    /// Side 0 has pieces on these stations and one result to use.
+    @MainActor private func launch(on stations: [Int], with result: String) -> XCUIApplication {
+        let own = stations.map { "[\($0)]" } + Array(repeating: #""waiting""#, count: 4 - stations.count)
+        let app = XCUIApplication()
+        app.launchArguments = ["-forgetRecords", "YES"]
+        app.launchEnvironment["match"] = #"{"pieces":[[\#(own.joined(separator: ","))],["waiting","waiting","waiting","waiting"]],"side":0,"#
+            + #""unused":["\#(result)"],"throwsOwed":0,"usesBackDo":true}"#
+        app.launch()
+        return app
+    }
 
     @MainActor private func launch(after results: String) -> XCUIApplication {
         let app = XCUIApplication()
@@ -105,9 +172,9 @@ final class MatchFlowTests: XCTestCase {
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), side)
         for _ in 0..<10 where confirm.exists && !restart.exists {
             if !confirm.isEnabled {
-                let goal = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'goal-' OR identifier BEGINSWITH 'finish-'"))
+                let piece = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'piece-' OR identifier BEGINSWITH 'waiting-'"))
                     .allElementsBoundByIndex.first { $0.isEnabled && $0.isHittable }
-                goal?.tap()
+                piece?.tap()
             }
             if confirm.exists, confirm.isEnabled { confirm.tap() }
             usleep(2_500_000)

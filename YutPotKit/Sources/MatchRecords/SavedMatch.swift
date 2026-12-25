@@ -40,7 +40,7 @@ public struct FinishedMatch: Equatable, Identifiable, Sendable {
     /// Index into the sides.
     public let winner: Int
 
-    public var winningAnimal: Animal { settings.sides[winner].animal }
+    public var winningSide: MatchSettings.Side { settings.sides[winner] }
 }
 
 extension FinishedMatch: Codable {

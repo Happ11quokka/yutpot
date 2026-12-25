@@ -6,31 +6,46 @@ struct VictoryScreen: View {
     let winner: Animal
     let restart: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
+    @AccessibilityFocusState private var isTitleFocused: Bool
 
-    var body: some View {
+    private var words: some View {
         VStack(spacing: 8) {
-            Spacer()
-            PieceArt(animal: winner)
-                .frame(width: 88, height: 88)
-                .shadow(color: .black.opacity(0.35), radius: 4, y: 3)
-                .accessibilityHidden(true)
             Text("\(winner.name) 편 승리!")
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("status")
+                .accessibilityFocused($isTitleFocused)
             Text("말이 모두 났어요").font(.title3)
-            HStack(spacing: 12) {
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Spacer()
+            // Large words reach up into the painting, so they get paper of their own.
+            if textSize.isAccessibilitySize {
+                words.padding(.horizontal, 20).padding(.vertical, 8).onPaper()
+            } else {
+                PieceArt(animal: winner)
+                    .frame(width: 88, height: 88)
+                    .shadow(color: .black.opacity(0.35), radius: 4, y: 3)
+                    .accessibilityHidden(true)
+                words
+            }
+            ButtonRow {
                 Button { dismiss() } label: { Text("처음으로").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
                     .accessibilityIdentifier("leave")
                 Button(action: restart) { Text("다시 하기").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("restart")
             }
             .controlSize(.extraLarge)
             .padding(.top, 12)
         }
         .multilineTextAlignment(.center)
+        .besideOthers()
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
@@ -41,5 +56,11 @@ struct VictoryScreen: View {
                 .accessibilityHidden(true)
         }
         .environment(\.colorScheme, .light)
+        .accessibilityAddTraits(.isModal)
+        .task {
+            // Once it has faded in: the button that was pressed is gone, and this is the news.
+            try? await Task.sleep(for: .seconds(1))
+            isTitleFocused = true
+        }
     }
 }

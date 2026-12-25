@@ -41,6 +41,26 @@ final class ThrowFlowTests: XCTestCase {
         attach(app, "result by shaking")
     }
 
+    /// The button that opened it goes away when a move is due.
+    @MainActor func testTheGuideStaysOpenWhenAResultLands() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-forgetRecords", "YES", "-throwInput", "shake"]
+        app.launch()
+        app.buttons["start"].tap()
+        let button = app.buttons["throw"]
+        XCTAssertTrue(button.waitForExistence(timeout: 20))
+        button.tap()
+        wait(for: button, toBeEnabledWithin: 20)
+        button.tap()
+        app.buttons["input"].tap()
+        XCTAssertTrue(app.buttons["guide start"].waitForExistence(timeout: 5))
+        sleep(6)
+        XCTAssertTrue(app.buttons["guide start"].isHittable)
+        attach(app, "guide after a result")
+        app.buttons["close guide"].tap()
+        XCTAssertTrue(results.contains(app.staticTexts["status"].label), app.staticTexts["status"].label)
+    }
+
     @MainActor private func wait(for button: XCUIElement, toBeEnabledWithin seconds: Double) {
         wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)], timeout: seconds)
     }

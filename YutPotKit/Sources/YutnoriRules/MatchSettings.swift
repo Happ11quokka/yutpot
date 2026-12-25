@@ -5,7 +5,7 @@ public enum Animal: String, CaseIterable, Codable, Sendable {
 
 /// What is agreed on before a match. The defaults are ready to play.
 public struct MatchSettings: Equatable, Sendable {
-    public struct Side: Equatable, Codable, Sendable {
+    public struct Side: Hashable, Codable, Sendable {
         public fileprivate(set) var animal: Animal
         /// Played by the computer rather than a person.
         public fileprivate(set) var isComputer = false

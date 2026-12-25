@@ -7,16 +7,19 @@ struct FortuneResult: View {
     /// Nil for a past fortune.
     var again: (() -> Void)?
     @State private var image: FortuneImage?
+    @AccessibilityFocusState private var isCardFocused: Bool
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
                 FortuneCard(fortune: fortune).frame(minHeight: geometry.size.height)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityFocused($isCardFocused)
             }
         }
         .background { FortunePaper().ignoresSafeArea() }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            HStack(spacing: 12) {
+            ButtonRow {
                 if let again {
                     Button(action: again) { Text(FortuneText.again).frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered)
@@ -27,17 +30,23 @@ struct FortuneResult: View {
                         Label { Text(FortuneText.share) } icon: { Image(systemName: "square.and.arrow.up") }
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("share")
                 }
             }
             .controlSize(.extraLarge)
+            .besideOthers()
             .padding(.horizontal)
             .padding(.vertical, 12)
             .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)
         }
         // The paper is light, whatever the iPhone is set to.
         .environment(\.colorScheme, .light)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .onAppear { if image == nil { image = FortuneImage(fortune) } }
+        .task {
+            try? await Task.sleep(for: .seconds(0.6))
+            isCardFocused = true
+        }
     }
 }

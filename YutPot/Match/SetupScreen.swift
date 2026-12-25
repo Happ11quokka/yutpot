@@ -12,15 +12,12 @@ struct SetupScreen: View {
     @State private var isPlaying: Bool
     @State private var isAskingToReplace = false
 
-    init(records: MatchRecords) {
+    /// - Parameter opening: a match to be in at once. Going back from it leads to the setup.
+    init(records: MatchRecords, opening: MatchModel?) {
         self.records = records
         _settings = State(initialValue: records.settings)
-        var model: MatchModel?
-        #if DEBUG
-        model = SavedMatch.staged.map { MatchModel($0, records: records) }
-        #endif
-        _model = State(initialValue: model)
-        _isPlaying = State(initialValue: model != nil)
+        _model = State(initialValue: opening)
+        _isPlaying = State(initialValue: opening != nil)
     }
 
     var body: some View {
@@ -51,10 +48,17 @@ struct SetupScreen: View {
                         .accessibilityIdentifier("unreadable")
                 }
             }
+            // They may have been locked away when the app started.
+            .onChange(of: records.settings) { settings = records.settings }
             .safeAreaInset(edge: .bottom) { startButtons }
             .navigationTitle("윷놀이")
             .toolbar {
-                NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink { HowToPlay() } label: { Label("노는 법", systemImage: "questionmark.circle") }.accessibilityIdentifier("how to play")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
+                }
             }
             .navigationDestination(isPresented: $isPlaying) {
                 if let model { MatchScreen(model: model).toolbarVisibility(.hidden, for: .tabBar) }
@@ -85,7 +89,7 @@ struct SetupScreen: View {
         VStack(spacing: 8) {
             if let current = records.current {
                 Button { play(current) } label: { Text("이어하기").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("resume")
                 Button { isAskingToReplace = true } label: { Text("새로 시작").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
@@ -95,7 +99,7 @@ struct SetupScreen: View {
                     }
             } else {
                 Button(action: start) { Text("시작").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .prominentStyle()
                     .accessibilityIdentifier("start")
             }
         }
@@ -127,8 +131,12 @@ private struct SideRow: View {
             let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 12))
             layout {
                 AnimalBadge(animal: animal).frame(width: 36, height: 36)
-                Picker("\(side + 1)번", selection: Binding(get: { animal }, set: { settings.setAnimal($0, ofSide: side) })) {
+                Picker(selection: Binding(get: { animal }, set: { settings.setAnimal($0, ofSide: side) })) {
                     ForEach(Animal.allCases, id: \.self) { Text($0.name).tag($0) }
+                } label: {
+                    // On the words, not on the picker, where it would take the place of the animal too.
+                    Text(LocalizedStringResource("side.number", defaultValue: "\(side + 1)번"))
+                        .accessibilityLabel(Text(LocalizedStringResource("side.number.spoken", defaultValue: "\(side + 1)번")))
                 }
                 .accessibilityIdentifier("animal-\(side)")
                 ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
@@ -140,15 +148,17 @@ private struct SideRow: View {
 /// Whose turn it is and how far everybody got.
 private struct MatchSummary: View {
     let saved: SavedMatch
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("\(saved.settings.sides[saved.match.side].animal.name) 편 차례").font(.headline)
-            HStack(spacing: 16) {
+            let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 16))
+            layout {
                 ForEach(saved.match.sides, id: \.self) { side in
                     HStack(spacing: 6) {
                         AnimalBadge(animal: saved.settings.sides[side].animal).frame(width: 28, height: 28)
-                        Text(verbatim: "\(saved.match.finishedCount(of: side))/\(saved.match.piecesPerSide)").monospacedDigit()
+                        Text(verbatim: "\(saved.match.finishedCount(of: side))/\(saved.match.piecesPerSide)").monospacedDigit().lineLimit(1)
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(saved.settings.sides[side].animal.name) 편 나기 \(saved.match.finishedCount(of: side))")

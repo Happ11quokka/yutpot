@@ -17,10 +17,10 @@ extension ThrowInput {
 private let log = Logger(subsystem: "com.elidova.yutpot", category: "AirPods")
 
 /// The real AirPods. Readings only come while the iPhone's sound goes to them (ticket 01),
-/// so this also plays something for as long as it runs.
+/// so this also plays something for as long as it holds them.
 final class AirPodsMotion: NSObject, AirPodsSource {
     private let manager = CMHeadphoneMotionManager()
-    private let hold = AirPodsHold()
+    private let sound = AirPodsHold()
     private var receive: (@MainActor (AirPodsEvent) -> Void)?
 
     override init() {
@@ -37,20 +37,29 @@ final class AirPodsMotion: NSObject, AirPodsSource {
         }
     }
 
-    var hasSoundRoute: Bool { hold.isOnHeadphones }
+    var hasSoundRoute: Bool { sound.isOnHeadphones }
 
     func start(_ receive: @escaping @MainActor (AirPodsEvent) -> Void) {
         self.receive = receive
         // Nobody touches the screen while throwing AirPods.
         UIApplication.shared.isIdleTimerDisabled = true
-        hold.start()
+        sound.watch()
         manager.startConnectionStatusUpdates()
         startReadings()
     }
 
+    func hold() {
+        sound.start()
+        // Readings asked for before the sound was there may never begin.
+        manager.stopDeviceMotionUpdates()
+        startReadings()
+    }
+
+    func letGo() { sound.stop() }
+
     func restart() {
-        log.info("restart, motion available: \(self.manager.isDeviceMotionAvailable), on headphones: \(self.hold.isOnHeadphones)")
-        hold.keepPlaying()
+        log.info("restart, motion available: \(self.manager.isDeviceMotionAvailable), on headphones: \(self.sound.isOnHeadphones)")
+        sound.keepPlaying()
         manager.stopDeviceMotionUpdates()
         startReadings()
     }
@@ -59,7 +68,7 @@ final class AirPodsMotion: NSObject, AirPodsSource {
         receive = nil
         manager.stopDeviceMotionUpdates()
         manager.stopConnectionStatusUpdates()
-        hold.stop()
+        sound.stopWatching()
         UIApplication.shared.isIdleTimerDisabled = false
     }
 
@@ -93,43 +102,51 @@ extension AirPodsMotion: CMHeadphoneMotionManagerDelegate {
 
 /// Keeps the iPhone's sound on the AirPods with an almost silent loop.
 ///
-/// Not mixable and long-form, so that iOS sees this app as the one using the AirPods. It worked
-/// in ticket 01's one session; which of its parts are needed was never tested separately.
+/// It worked in ticket 01's one session; which of its parts are needed was never tested separately.
 private final class AirPodsHold {
     private(set) var isOnHeadphones = false
+    private var isHolding = false
     private var player: AVAudioPlayer?
     private var observers: [any NSObjectProtocol] = []
 
-    func start() {
+    /// Follows where the sound goes, without changing it.
+    func watch() {
         guard observers.isEmpty else { return }
         observe(AVAudioSession.routeChangeNotification) { hold, _ in hold.readRoute() }
         observe(AVAudioSession.interruptionNotification) { hold, type in
-            if type == AVAudioSession.InterruptionType.ended.rawValue { hold.play() }
+            if type == AVAudioSession.InterruptionType.ended.rawValue, hold.isHolding { hold.play() }
         }
         observe(AVAudioSession.mediaServicesWereResetNotification) { hold, _ in
             hold.player = nil
-            hold.play()
+            hold.keepPlaying()
         }
-        play()
+        readRoute()
     }
 
-    /// Losing the AirPods pauses the loop. Does nothing while it still plays.
-    func keepPlaying() { if player?.isPlaying != true { play() } }
-
-    func stop() {
+    func stopWatching() {
         observers.forEach(NotificationCenter.default.removeObserver)
         observers = []
-        player?.stop()
-        player = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         isOnHeadphones = false
     }
 
+    func start() {
+        isHolding = true
+        play()
+    }
+
+    func stop() {
+        isHolding = false
+        player?.stop()
+        player = nil
+        SharedAudioSession.letGoOfAirPods()
+    }
+
+    /// Losing the AirPods pauses the loop. Does nothing while it still plays.
+    func keepPlaying() { if isHolding, player?.isPlaying != true { play() } else { readRoute() } }
+
     private func play() {
         do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .default, policy: .longFormAudio)
-            try session.setActive(true)
+            try SharedAudioSession.holdForAirPods()
             if player == nil {
                 player = try AVAudioPlayer(data: Tone.wav(seconds: 1, amplitude: 0.0005))
                 player?.numberOfLoops = -1

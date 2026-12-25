@@ -1,0 +1,206 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "animals.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do is a pig, gae a dog, yut an ox and mo a horse. On these four of the five throws, most scholars agree."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도는 돼지, 개는 개, 윷은 소, 모는 말. 이 넷은 학자들의 생각이 대체로 같아요."
+          }
+        }
+      }
+    },
+    "animals.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One explanation is speed: while the pig covers one pace, the horse covers five. So do moves one space and mo five."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "돼지가 한 걸음 갈 때 말은 다섯 걸음. 그래서 도는 한 칸, 모는 다섯 칸이라는 풀이가 있어요."
+          }
+        }
+      }
+    },
+    "animals.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The middle throw, geol, is a puzzle. It has been read as a sheep, a goat, an elephant and even a sacred horse."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가운데 ‘걸’은 수수께끼예요. 양, 염소, 코끼리, 신령한 말까지 풀이가 갈려요."
+          }
+        }
+      }
+    },
+    "animals.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One scholar thinks geol was never an animal at all, but an old Korean word meaning “big.”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸은 짐승이 아니라 ‘크다’는 뜻의 우리말이었다고 보는 학자도 있어요."
+          }
+        }
+      }
+    },
+    "animals.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Folk Culture, “Yut Nori” (Korean page)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민속대백과사전 「윷놀이」"
+          }
+        }
+      }
+    },
+    "animals.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Yutnori”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「윷놀이」"
+          }
+        }
+      }
+    },
+    "animals.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper on yut boards carved in rock, abstract (earticle)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷판암각화 논문 초록 (earticle)"
+          }
+        }
+      }
+    },
+    "animals.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도·개·걸·윷·모"
+          }
+        }
+      }
+    },
+    "다음 장면" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next scene"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 장면"
+          }
+        }
+      }
+    },
+    "서가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서가"
+          }
+        }
+      }
+    },
+    "앞 장면" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous scene"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞 장면"
+          }
+        }
+      }
+    },
+    "출처" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출처"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -11,6 +11,8 @@ final class GameFeedback {
         /// Everything thrown lies still and the result can be read.
         case settled
         case piecePlaced, capture, win
+        /// A paper puppet in the library was touched.
+        case puppet
     }
 
     /// What is thrown, for the sound of it.
@@ -81,6 +83,7 @@ final class GameFeedback {
                 feel(clack, max(0.3, strength))
             }
         case .settled: sound(.chime, 0.4)
+        case .puppet: feel(clack, 0.5)
         case .piecePlaced:
             sound(.clack4, 0.35)
             feel(clack, 0.4)

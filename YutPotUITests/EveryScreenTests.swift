@@ -25,7 +25,7 @@ final class EveryScreenTests: XCTestCase {
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 120), "the turn comes back")
         sleep(2)
         let said = app.staticTexts["transcript"].label.components(separatedBy: "\n")
-        XCTAssertEqual(said.first, "Magpie’s turn. The computer throws.")
+        XCTAssertEqual(said.first, "Magpie’s turn. The dokkaebi throws.")
         XCTAssertTrue(said.contains { $0.hasPrefix("Magpie. ") && $0.contains("space") }, "\(said)")
         XCTAssertEqual(said.last, "Tiger’s turn. Press the button to throw.")
     }
@@ -40,6 +40,7 @@ final class EveryScreenTests: XCTestCase {
         try match(now)
         try toolbox(now)
         try fortune(now)
+        try library(now)
         try guide(now)
     }
 
@@ -104,8 +105,6 @@ final class EveryScreenTests: XCTestCase {
             if tool == "juryeonggu" {
                 app.buttons["learn more"].tap()
                 try check(app, "juryeonggu faces", now)
-                for _ in 0..<12 where !app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1975'")).firstMatch.exists { app.swipeDown() }
-                try check(app, "juryeonggu about", now)
                 app.buttons["done"].tap()
                 app.buttons["settings"].tap()
                 try check(app, "settings", now)
@@ -131,6 +130,19 @@ final class EveryScreenTests: XCTestCase {
         app.buttons["delete all"].tap()
         try check(app, "past fortunes asking", now)
         app.alerts.buttons.element(boundBy: app.alerts.buttons.count - 1).tap()
+    }
+
+    @MainActor private func library(_ now: Conditions) throws {
+        let app = launch(now, "-screen", "library")
+        XCTAssertTrue(app.buttons["book-yutnori"].waitForExistence(timeout: 20))
+        try check(app, "library", now)
+        for book in ["stars", "sounds"] {
+            press(app.buttons["book-\(book)"], app)
+            XCTAssertTrue(app.staticTexts["book title"].waitForExistence(timeout: 5))
+            try check(app, "book \(book)", now)
+            app.navigationBars.buttons.firstMatch.tap()
+            XCTAssertTrue(app.buttons["book-\(book)"].waitForExistence(timeout: 5))
+        }
     }
 
     @MainActor private func guide(_ now: Conditions) throws {
@@ -169,7 +181,7 @@ final class EveryScreenTests: XCTestCase {
         for element in Self.all(in: tree) {
             let words = [element.label, element.value as? String ?? ""].joined(separator: " ")
             // The debug panel is not translated, and what the keyboard or the system says is not ours.
-            if now.language == "en", words != "기기 확인 ", words.unicodeScalars.contains(where: { (0xAC00...0xD7A3).contains($0.value) }) {
+            if now.language != "ko", words != "기기 확인 ", words.unicodeScalars.contains(where: { (0xAC00...0xD7A3).contains($0.value) }) {
                 XCTFail("\(name): Korean in \(words)")
             }
         }
@@ -186,7 +198,7 @@ final class EveryScreenTests: XCTestCase {
 
     @MainActor private func launch(_ now: Conditions, _ arguments: String...) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(\(now.language))", "-AppleLocale", now.language == "en" ? "en_US" : "ko_KR",
+        app.launchArguments = ["-AppleLanguages", "(\(now.language))", "-AppleLocale", now.language == "ko" ? "ko_KR" : now.language,
                                "-throwInput", "shake"] + now.arguments + arguments
         app.launch()
         return app

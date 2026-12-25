@@ -54,14 +54,22 @@ final class ToolboxFlowTests: XCTestCase {
         app.buttons["learn more"].tap()
         let row = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'face-' AND label CONTAINS %@", forfeit)).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5), "opens at the face that came up")
-        XCTAssertTrue(row.isHittable)
         sleep(1)
         attach(app, "jury 4 its face")
-        // One swipe too many would close the sheet.
-        let about = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1975년'")).firstMatch
-        for _ in 0..<8 where !(about.exists && about.isHittable) { app.swipeDown() }
-        XCTAssertTrue(about.isHittable, "what a juryeonggu is")
-        attach(app, "jury 5 about")
+        XCTAssertTrue(row.isSelected)
+        XCTAssertEqual(app.staticTexts["open forfeit"].label, forfeit)
+        let other = app.buttons["face-\(row.identifier == "face-1" ? 2 : 1)"]
+        for _ in 0..<4 where !other.isHittable { app.swipeUp() }
+        other.tap()
+        XCTAssertTrue(other.isSelected && !row.isSelected)
+        XCTAssertNotEqual(app.staticTexts["open forfeit"].label, forfeit)
+        let story = app.buttons["story"]
+        for _ in 0..<4 where !story.isHittable { app.swipeUp() }
+        story.tap()
+        XCTAssertTrue(app.staticTexts["book title"].waitForExistence(timeout: 5))
+        attach(app, "jury 5 story")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["done"].waitForExistence(timeout: 5))
         app.buttons["done"].tap()
         // Eight of the fourteen are disputed.
         for _ in 0..<15 where !app.staticTexts["disputed"].exists { throwOnce(app) }

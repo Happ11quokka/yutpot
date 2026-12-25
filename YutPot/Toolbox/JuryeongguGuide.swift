@@ -61,38 +61,45 @@ private struct OldText: View {
     }
 }
 
-/// What a juryeonggu is, and all fourteen faces.
+/// All fourteen faces to look at. One is open: its forfeit in large words, the old text beside it.
+/// The story of the thing itself is a book in the library.
 struct JuryeongguGuide: View, Identifiable, Equatable {
-    /// The one to open at. Nil opens at the beginning.
-    let face: JuryeongguModel.Face?
     let id = UUID()
+    @State private var open: JuryeongguModel.Face
     @Environment(\.dismiss) private var dismiss
+    @ScaledMetric(relativeTo: .headline) private var tile: CGFloat = 74
+
+    /// - Parameter face: the one to open. Nil opens the first.
+    init(face: JuryeongguModel.Face?) { _open = State(initialValue: face ?? JuryeongguModel.faces[0]) }
 
     static func == (a: Self, b: Self) -> Bool { a.id == b.id }
 
     var body: some View {
         NavigationStack {
-            ScrollViewReader { list in
-                List {
-                    Section {
-                        ForEach(JuryeongguText.about, id: \.key) { Text($0) }
-                    } footer: {
-                        Text(JuryeongguText.changed)
-                    }
-                    .nightRow()
-                    Section {
+            ScrollView {
+                VStack(spacing: 20) {
+                    OpenFace(face: open).id(open.face).transition(.opacity)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: tile, maximum: tile * 1.4), spacing: 10)], spacing: 10) {
                         ForEach(JuryeongguModel.faces) { face in
-                            FaceRow(face: face)
-                                .listRowBackground(face.face == self.face?.face ? Color.accentColor.opacity(0.28) : Color.dusk.opacity(0.88))
-                                .id(face.face)
+                            Button { withAnimation(.easeInOut(duration: 0.2)) { open = face } } label: { FaceTile(face: face, isOpen: face.face == open.face) }
+                                .buttonStyle(PressableStyle())
+                                .accessibilityLabel("\(JuryeongguText.reading(face)). \(JuryeongguText.forfeit(face))")
+                                .accessibilityAddTraits(face.face == open.face ? .isSelected : [])
+                                .accessibilityIdentifier("face-\(face.face)")
                         }
-                    } header: {
-                        Text(JuryeongguText.allFaces)
+                    }
+                    if let book = Book.juryeonggu {
+                        NavigationLink { BookPage(book: book) } label: {
+                            Label { Text(JuryeongguText.story) } icon: { Image(systemName: "book.closed") }.frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                        .accessibilityIdentifier("story")
                     }
                 }
-                .onNight()
-                .onAppear { if let face { list.scrollTo(face.face, anchor: .center) } }
+                .padding()
             }
+            .background { NightPaper().ignoresSafeArea() }
             .navigationTitle(Text(JuryeongguText.name))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -104,43 +111,73 @@ struct JuryeongguGuide: View, Identifiable, Equatable {
     }
 }
 
-private struct FaceRow: View {
-    let face: JuryeongguModel.Face
-    @Environment(\.dynamicTypeSize) private var textSize
+/// The characters as they stand on the die: in columns, from the right.
+private struct CarvedText: View {
+    let hanja: String
+    let size: CGFloat
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            OldText(face: face)
-            Group {
-                if textSize.isAccessibilitySize {
-                    ForEach([(JuryeongguText.oldMeaning, JuryeongguText.meaning(face)), (JuryeongguText.forfeitLabel, JuryeongguText.forfeit(face))], id: \.1) { label, text in
-                        Text(label).foregroundStyle(.secondary)
-                        Text(text).fixedSize(horizontal: false, vertical: true)
-                    }
-                } else {
-                    Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 4) {
-                        line(JuryeongguText.oldMeaning, JuryeongguText.meaning(face))
-                        line(JuryeongguText.forfeitLabel, JuryeongguText.forfeit(face))
-                    }
+        let characters = hanja.map(String.init), rows = characters.count > 4 ? 3 : 2
+        HStack(alignment: .top, spacing: size * 0.12) {
+            ForEach(Array(stride(from: 0, to: characters.count, by: rows)).reversed(), id: \.self) { start in
+                VStack(spacing: 0) {
+                    ForEach(characters[start..<min(start + rows, characters.count)], id: \.self) { Text(verbatim: $0) }
                 }
             }
-            .font(.subheadline)
-            if let origin = JuryeongguText.origin(face) {
-                Text(origin).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            }
-            if let dispute = JuryeongguText.dispute(face) {
-                (Text(JuryeongguText.disputed).bold() + Text(verbatim: " ") + Text(dispute)).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            }
         }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("face-\(face.face)")
+        .font(.system(size: characters.count > 4 ? size * 0.76 : size, weight: .semibold, design: .serif))
+        .foregroundStyle(.ink)
+        .accessibilityHidden(true)
     }
+}
 
-    private func line(_ label: LocalizedStringResource, _ text: String) -> some View {
-        GridRow {
-            Text(label).foregroundStyle(.secondary)
-            Text(text).fixedSize(horizontal: false, vertical: true)
+private struct FaceTile: View {
+    let face: JuryeongguModel.Face
+    let isOpen: Bool
+    @ScaledMetric(relativeTo: .headline) private var size: CGFloat = 22
+
+    var body: some View {
+        VStack(spacing: 4) {
+            CarvedText(hanja: face.hanja, size: size).frame(minHeight: size * 2.5)
+            Text(JuryeongguText.reading(face)).font(.caption).foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.6)
         }
+        .padding(8)
+        .frame(maxWidth: .infinity)
+        .background(isOpen ? Color.accentColor.opacity(0.28) : Color.dusk.opacity(0.88), in: .rect(cornerRadius: 14))
+        .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.accentColor.opacity(isOpen ? 1 : 0.35), lineWidth: isOpen ? 2 : 1) }
+    }
+}
+
+private struct OpenFace: View {
+    let face: JuryeongguModel.Face
+    @State private var showsMore = false
+    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 40
+
+    private var more: [String] { [JuryeongguText.origin(face), JuryeongguText.dispute(face)].compactMap(\.self) }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            CarvedText(hanja: face.hanja, size: size)
+            Text(JuryeongguText.forfeit(face)).font(.brush(.title)).foregroundStyle(.ink).accessibilityIdentifier("open forfeit")
+            Text("\(Text(JuryeongguText.oldMeaning))  \(JuryeongguText.meaning(face))" as LocalizedStringKey).font(.subheadline).foregroundStyle(.secondary)
+            if !more.isEmpty {
+                Button { withAnimation { showsMore.toggle() } } label: {
+                    Label { Text(JuryeongguText.more) } icon: { Image(systemName: showsMore ? "chevron.up" : "chevron.down") }.font(.footnote)
+                }
+                .touchArea()
+                .accessibilityIdentifier("more")
+                if showsMore {
+                    ForEach(more, id: \.self) { Text($0).font(.footnote).foregroundStyle(.secondary) }
+                }
+            }
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        .padding(20)
+        .onPaper()
+        .padding(.horizontal, 12)
+        .padding(.top, 12)
+        .accessibilityElement(children: .contain)
     }
 }

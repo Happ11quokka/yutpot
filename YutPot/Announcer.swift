@@ -28,6 +28,13 @@ final class Announcer {
         if current == nil { sayNext() }
     }
 
+    /// Drops everything else, also what is being said now. For pages people turn at their own pace.
+    func sayInstead(_ text: String) {
+        guard isListening else { return }
+        waiting = text.isEmpty ? [] : [text]
+        sayNext()
+    }
+
     /// Waits until everything has been said, so that the game does not run ahead of the voice.
     func finish() async throws {
         while current != nil { try await Task.sleep(for: .seconds(0.1)) }
@@ -64,10 +71,11 @@ final class Announcer {
 extension View {
     /// Has VoiceOver say `text` when it appears or changes. Nil and "" say nothing.
     /// - Parameter delay: long enough for words that change in several steps to settle.
-    func announces(_ text: String?, after delay: Double = 0.35) -> some View {
+    /// - Parameter replacing: whether it takes the place of what is still to be said.
+    func announces(_ text: String?, after delay: Double = 0.35, replacing: Bool = false) -> some View {
         task(id: text) {
             guard let text, (try? await Task.sleep(for: .seconds(delay))) != nil else { return }
-            Announcer.shared.say(text)
+            if replacing { Announcer.shared.sayInstead(text) } else { Announcer.shared.say(text) }
         }
     }
 }

@@ -57,6 +57,11 @@ final class ComputerFlowTests: XCTestCase {
         XCTAssertTrue(app.segmentedControls["mode"].buttons["둘러앉아 놀기"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.segmentedControls["mode"].buttons["둘러앉아 놀기"].isSelected)
         XCTAssertTrue(option.exists)
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.segmentedControls["mode"].buttons["둘러앉아 놀기"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.segmentedControls["mode"].buttons["둘러앉아 놀기"].isSelected, "also after the app was killed")
     }
 
     @MainActor func testTheComputerGoesOnAfterTheAppWasKilled() {

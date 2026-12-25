@@ -132,10 +132,13 @@ struct BookPage: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .onAppear {
             isOpen = true
+            GameFeedback.shared.isMusicMuted = true
             startSound()
         }
         .onDisappear {
             isOpen = false
+            GameFeedback.shared.isMusicMuted = false
+            Announcer.shared.sayInstead("")
             GameFeedback.shared.stop(for: soundOwner)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -152,7 +155,7 @@ struct BookPage: View {
 
     /// Unless a game under this already has it on.
     private func startSound() {
-        if !GameFeedback.shared.isActive { GameFeedback.shared.start(holdingAirPods: false, withMusic: false, for: soundOwner) }
+        if !GameFeedback.shared.isActive { GameFeedback.shared.start(holdingAirPods: false, for: soundOwner) }
     }
 
     private static var initialPage: Int {
@@ -181,7 +184,7 @@ struct BookPage: View {
                     .padding(.horizontal, 28)
                     .padding(.bottom, 108)
                     .accessibilityIdentifier("caption-\(i + 1)")
-                    .announces(page == i ? String(localized: LibraryText.caption(i + 1, of: book)) : nil)
+                    .announces(page == i ? String(localized: LibraryText.caption(i + 1, of: book)) : nil, replacing: true)
             }
     }
 

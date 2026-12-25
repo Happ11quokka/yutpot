@@ -102,9 +102,12 @@ struct ShadowStage: View {
             }
         }
         .onScrollVisibilityChange(threshold: 0.15) { isVisible in
-            if isVisible { start = .now } else if isPlaying { stoppedAt = Date.now.timeIntervalSince(start) }
+            // On from where it stood: starting over would empty the stage in full view.
+            if isVisible { start = .now - stoppedAt } else if isPlaying { stoppedAt = Date.now.timeIntervalSince(start) }
             isPlaying = isVisible
         }
+        // Out of sight it goes back to the beginning.
+        .onScrollVisibilityChange(threshold: 0.01) { if !$0 { stoppedAt = 0 } }
         .accessibilityHidden(true)
     }
 

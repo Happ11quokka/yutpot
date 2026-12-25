@@ -41,6 +41,16 @@ import Testing
         #expect(!output.hasMusic && !feedback.isActive)
     }
 
+    @Test func musicRestsWhileABookIsOpenAndComesBackForTheGame() throws {
+        try #require(FeedbackSettings.music.isOn)
+        let output = FakeOutput(), feedback = GameFeedback(iPhone: output, airPods: FakeOutput())
+        feedback.start(holdingAirPods: false)
+        feedback.isMusicMuted = true
+        #expect(!output.hasMusic && feedback.isActive, "over a game too")
+        feedback.isMusicMuted = false
+        #expect(output.hasMusic)
+    }
+
     /// Whether anything but silence comes out of the engine's players within two seconds.
     private func isHeard(_ engine: AVAudioEngine) async throws -> Bool {
         nonisolated final class Loudest: @unchecked Sendable { let lock = NSLock(); var value: Float = 0 }

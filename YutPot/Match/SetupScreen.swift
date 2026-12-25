@@ -98,7 +98,7 @@ struct SetupScreen: View {
         Section {
             Picker("놀이 방식", selection: Binding { isAlone } set: { alone in
                 withAnimation {
-                    (isAlone, picksAlone) = (alone, alone)
+                    isAlone = alone
                     settings.seat(alone: alone)
                 }
             }) {
@@ -153,7 +153,11 @@ struct SetupScreen: View {
         .background { LinearGradient(colors: [.night.opacity(0), .night, .night], startPoint: .top, endPoint: .bottom).ignoresSafeArea() }
     }
 
-    private func start() { play(records.begin(settings)) }
+    private func start() {
+        // Together with the settings, so that the two agree.
+        picksAlone = isAlone
+        play(records.begin(settings))
+    }
 
     private func play(_ saved: SavedMatch) {
         model = MatchModel(saved, records: records)

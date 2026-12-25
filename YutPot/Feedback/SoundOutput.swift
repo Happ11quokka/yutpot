@@ -86,6 +86,8 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
 
     func stop(closingSession: Bool) {
         isStarted = false
+        // Whoever starts it next says so again.
+        wantsMusic = false
         musicPlayer.stop()
         engine.stop()
         if ownsSession, closingSession { SharedAudioSession.closeAfterGame() }

@@ -14,7 +14,7 @@ extension ThrowInput {
     }()
 }
 
-private let log = Logger(subsystem: "com.elidova.yutpot", category: "AirPods")
+private let log = Logger(subsystem: "com.donghyun.yutpot", category: "AirPods")
 
 /// The real AirPods. Readings only come while the iPhone's sound goes to them (ticket 01),
 /// so this also plays something for as long as it holds them.

@@ -97,7 +97,7 @@
 		B20000000000000000000611 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donghyun.yutpot;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -117,7 +117,7 @@
 		B20000000000000000000612 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donghyun.yutpot;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -138,7 +138,7 @@
 		B20000000000000000000621 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donghyun.yutpot.uitests;
 				TEST_TARGET_NAME = YutPot;
 			};
 			name = Debug;
@@ -146,7 +146,7 @@
 		B20000000000000000000622 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donghyun.yutpot.uitests;
 				TEST_TARGET_NAME = YutPot;
 			};
 			name = Release;
@@ -154,7 +154,7 @@
 		B20000000000000000000631 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donghyun.yutpot.tests;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YutPot.app/YutPot";
@@ -164,7 +164,7 @@
 		B20000000000000000000632 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = com.elidova.yutpot.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.donghyun.yutpot.tests;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YutPot.app/YutPot";

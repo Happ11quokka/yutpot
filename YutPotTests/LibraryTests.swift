@@ -3,14 +3,17 @@ import Testing
 @testable import YutPot
 
 @Suite struct LibraryTests {
-    @Test(arguments: Book.all) func everyBookHasAllItsWordsAndPictures(book: Book) {
-        let keys = ["title"] + (1...book.scenes.count).map(String.init) + (1...book.sources.count).map { "source.\($0)" }
-        for key in keys.map({ "\(book.id).\($0)" }) {
-            #expect(Bundle.main.localizedString(forKey: key, value: "?", table: "Library") != "?", "\(key)")
-        }
-        #expect(book.sources.allSatisfy { URL(string: $0)?.scheme == "https" })
-        for art in book.scenes.flatMap(\.puppets).filter({ $0.writing == nil }).map(\.art) + [book.emblem] {
-            #expect(Bundle.main.url(forResource: "puppet-\(art)", withExtension: "heic") != nil, "\(art)")
+    @MainActor @Test func everyBookHasAllItsWordsAndPictures() {
+        #expect(Book.all.count == 11)
+        for book in Book.all {
+            let keys = ["title"] + (1...book.scenes.count).map(String.init) + (1...book.sources.count).map { "source.\($0)" }
+            for key in keys.map({ "\(book.id).\($0)" }) {
+                #expect(Bundle.main.localizedString(forKey: key, value: "?", table: "Library") != "?", "\(key)")
+            }
+            #expect(book.sources.allSatisfy { URL(string: $0)?.scheme == "https" })
+            for art in book.scenes.flatMap(\.puppets).filter({ $0.writing == nil }).map(\.art) + [book.emblem] {
+                #expect(Bundle.main.url(forResource: "puppet-\(art)", withExtension: "heic") != nil, "\(art)")
+            }
         }
     }
 

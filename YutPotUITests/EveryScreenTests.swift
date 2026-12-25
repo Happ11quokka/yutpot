@@ -27,7 +27,7 @@ final class EveryScreenTests: XCTestCase {
         let said = app.staticTexts["transcript"].label.components(separatedBy: "\n")
         XCTAssertEqual(said.first, "Magpie’s turn. The dokkaebi throws.")
         XCTAssertTrue(said.contains { $0.hasPrefix("Magpie. ") && $0.contains("space") }, "\(said)")
-        XCTAssertEqual(said.last, "Tiger’s turn. Press the button to throw.")
+        XCTAssertEqual(said.last, "Tiger’s turn. Tap the button to throw.")
     }
 
     // MARK: The way through the app

@@ -24,13 +24,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you throw your AirPods, their motion rolls the yut sticks on the screen. Motion data never leaves your iPhone."
+            "value" : "When you throw your AirPods, their motion throws the yut sticks on the screen. Motion data never leaves your iPhone."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirPods을 던지면 그 움직임으로 화면의 윷을 굴립니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다."
+            "value" : "AirPods을 던지면 그 움직임으로 화면의 윷을 던집니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다."
           }
         }
       }

@@ -18,7 +18,7 @@ struct ComputerOption: View {
             // With a border it can be pressed by itself in a list row.
             .buttonStyle(.bordered)
             .tint(isOn ? Color.accentColor : .secondary)
-            .accessibilityLabel("\(side + 1)번은 컴퓨터가 맡는 도깨비")
+            .accessibilityLabel("\(side + 1)번을 컴퓨터 도깨비에게 맡기기")
             .accessibilityIdentifier("computer-\(side)")
     }
 }

@@ -17,7 +17,7 @@ struct VictoryScreen: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("status")
                 .accessibilityFocused($isTitleFocused)
-            Text("말이 모두 하늘길을 건넜어요").font(.title3)
+            Text("말이 모두 별길을 건넜어요").font(.title3)
         }
     }
 

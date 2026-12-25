@@ -43,7 +43,7 @@ struct BoardView: View {
         .geometryGroup()
         .allowsHitTesting(model.isBoardOpen)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("말판")
+        .accessibilityLabel("윷판")
     }
 
     private func point(_ station: Station, _ width: CGFloat) -> CGPoint {

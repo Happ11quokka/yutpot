@@ -46,7 +46,7 @@ struct SetupScreen: View {
                 Section {
                     Toggle("빽도", isOn: $settings.usesBackDo).accessibilityIdentifier("backDo")
                 } footer: {
-                    Text(settings.usesBackDo ? "빽도가 나오면 한 칸 뒤로 가요." : "빽도가 나와도 도로 세요.")
+                    Text(settings.usesBackDo ? "빽도가 나오면 한 칸 뒤로 가요." : "빽도가 나와도 도처럼 한 칸 앞으로 가요.")
                 }
                 if records.hasUnreadableFile {
                     Text("저장된 기록 일부를 읽지 못했어요. 새 판은 그대로 할 수 있어요.")

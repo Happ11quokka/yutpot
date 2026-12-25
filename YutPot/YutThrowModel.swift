@@ -39,7 +39,7 @@ final class YutThrowModel: Thrower {
         if let result = toss.result { return result.name }
         guard isHalfDone else { return "윷 던지기" }
         let flatCount = toss.sticks.count(where: \.isFlatUp)
-        return "첫 번째 \(flatCount == 0 ? String(localized: "모두 둥근 면") : String(localized: "평평한 면 \(flatCount)개"))"
+        return "첫 번째, \(flatCount == 0 ? String(localized: "모두 둥근 면") : String(localized: "평평한 면 \(flatCount)개"))"
     }
 
     override func throwObjects(with input: Throw) {

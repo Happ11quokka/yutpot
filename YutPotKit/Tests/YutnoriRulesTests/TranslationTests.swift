@@ -4,7 +4,7 @@ import Testing
 /// Every text of the app exists in Korean and in English, with the same blanks to fill in.
 struct TranslationTests {
     private static let app = URL(filePath: #filePath).appending(path: "../../../../YutPot").standardizedFileURL
-    static let catalogs = ["Localizable", "ThrowInput", "InfoPlist", "Toolbox/Toolbox", "Toolbox/Juryeonggu", "Fortune/Fortune"]
+    static let catalogs = ["Localizable", "ThrowInput", "InfoPlist", "Toolbox/Toolbox", "Toolbox/Juryeonggu", "Fortune/Fortune", "Library/Library"]
 
     @Test(arguments: catalogs) func everythingIsTranslated(_ name: String) throws {
         let data = try Data(contentsOf: Self.app.appending(path: "\(name).xcstrings"))

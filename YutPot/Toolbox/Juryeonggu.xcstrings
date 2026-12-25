@@ -92,7 +92,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recite a line of poetry. Making one up is fine"
+            "value" : "Recite a line of poetry, remembered or made up"
           }
         },
         "ko" : {
@@ -177,7 +177,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originally two cups of liquor were poured out. We made it water, and a game of not spilling."
+            "value" : "The old die told you to pour out two cups of liquor. We made it water, and a game of not spilling."
           }
         },
         "ko" : {
@@ -245,7 +245,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nobody knows what song “Goeraeman” was. Also read as “sing while walking like a goblin.”"
+            "value" : "Nobody knows what song “Goeraeman” was. Also read as “sing while walking like a dokkaebi,” a Korean goblin."
           }
         },
         "ko" : {
@@ -347,7 +347,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originally everybody hit one person on the nose. We turned it into a Korean children’s game: tap your own nose saying “ko,” nose, then say one part of the face and touch another. Whoever follows your finger loses."
+            "value" : "The old die let everybody hit one person on the nose. We turned it into a Korean children’s game: tap your own nose saying “ko,” nose, then say one part of the face and touch another. Whoever follows your finger loses."
           }
         },
         "ko" : {
@@ -398,7 +398,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originally you emptied a cup of liquor and laughed out loud. We made it water."
+            "value" : "The old die told you to empty a cup of liquor and laugh out loud. We made it water."
           }
         },
         "ko" : {
@@ -466,7 +466,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originally you drank three cups of liquor in one go. Now you pour water for others instead."
+            "value" : "The old die told you to drink three cups of liquor in one go. Now you pour water for others instead."
           }
         },
         "ko" : {
@@ -568,7 +568,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originally you sang by yourself and drank liquor. We made it water."
+            "value" : "The old die told you to sing by yourself and drink liquor. We made it water."
           }
         },
         "ko" : {
@@ -619,7 +619,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originally you bent your arm and emptied your cup. We left out the drinking and kept the arms."
+            "value" : "The old die told you to bend your arm and empty your cup. We left out the drinking and kept the arms."
           }
         },
         "ko" : {
@@ -788,7 +788,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The forfeits are new, made for the whole family."
+            "value" : "The dares are new, made for the whole family."
           }
         },
         "ko" : {
@@ -937,7 +937,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The story behind this forfeit"
+            "value" : "The old tale behind this dare"
           }
         },
         "ko" : {
@@ -1020,7 +1020,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roll the juryeonggu"
+            "value" : "Roll the juryeonggu, a die of dares"
           }
         },
         "ko" : {
@@ -1036,7 +1036,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read the Story of the Juryeonggu"
+            "value" : "Read the Tale of the Juryeonggu"
           }
         },
         "ko" : {
@@ -1086,7 +1086,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Readings differ"
+            "value" : "Scholars disagree"
           }
         },
         "ko" : {

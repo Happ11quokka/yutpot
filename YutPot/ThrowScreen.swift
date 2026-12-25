@@ -193,19 +193,19 @@ private struct ThrowStatus: View {
                 : "흔들기를 읽지 못했어요. 다시 흔들거나 버튼을 누르세요."
         }
         switch model.phase {
-        case .shaking: return usesAirPods ? "떨어지는 중" : "멈추면 던져요"
+        case .shaking: return usesAirPods ? "떨어지는 중" : "손을 멈추면 윷이 날아요"
         case .rolling: return "하늘에 맡기는 중"
         case .ready: break
         }
         let isSecond = model.isHalfDone
         if isSecond, let secondPair = caption.secondPair { return secondPair }
         if usesAirPods, model.input.airPods.isStreaming {
-            return isSecond ? "한 번 더 던져 완성하세요" : "AirPods을 베개 위로 살짝 던지세요"
+            return isSecond ? "남은 두 가락도 던지세요" : "AirPods을 베개 위로 살짝 던지세요"
         }
         if !usesAirPods, model.input.canShake {
-            return isSecond ? "한 번 더 흔들어 완성하세요" : "iPhone을 흔들어 던지세요"
+            return isSecond ? "한 번 더 흔들어 남은 두 가락을 던지세요" : "iPhone을 흔들어 던지세요"
         }
-        return isSecond ? "한 번 더 던져 완성하세요" : "버튼을 눌러 던지세요"
+        return isSecond ? "남은 두 가락도 던지세요" : "버튼을 눌러 던지세요"
     }
 }
 

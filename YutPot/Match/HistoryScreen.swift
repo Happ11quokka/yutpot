@@ -45,7 +45,7 @@ struct HistoryScreen: View {
             if !records.finished.isEmpty {
                 Button("모두 지우기", role: .destructive) { isAskingToRemoveAll = true }
                     .accessibilityIdentifier("removeAll")
-                    .confirmationDialog("지난 판을 모두 지울까요?", isPresented: $isAskingToRemoveAll, titleVisibility: .visible) {
+                    .confirmationDialog("지난 판과 이긴 횟수를 모두 지울까요? 되돌릴 수 없어요.", isPresented: $isAskingToRemoveAll, titleVisibility: .visible) {
                         Button("모두 지우기", role: .destructive) { withAnimation { records.removeAllFinished() } }
                     }
             }

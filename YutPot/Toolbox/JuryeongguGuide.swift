@@ -19,7 +19,7 @@ struct ForfeitCard: View {
     private func card(_ amount: Amount) -> some View {
         VStack(spacing: 6) {
             Text(JuryeongguText.forfeit(face))
-                .font(.title2.bold())
+                .font(.brush(.title2))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("status")
             VStack(spacing: 2) {
@@ -79,16 +79,18 @@ struct JuryeongguGuide: View, Identifiable, Equatable {
                     } footer: {
                         Text(JuryeongguText.changed)
                     }
+                    .nightRow()
                     Section {
                         ForEach(JuryeongguModel.faces) { face in
                             FaceRow(face: face)
-                                .listRowBackground(face.face == self.face?.face ? AnyView(Color.accentColor.opacity(0.18).background(Color(.secondarySystemGroupedBackground))) : nil)
+                                .listRowBackground(face.face == self.face?.face ? Color.accentColor.opacity(0.28) : Color.dusk.opacity(0.88))
                                 .id(face.face)
                         }
                     } header: {
                         Text(JuryeongguText.allFaces)
                     }
                 }
+                .onNight()
                 .onAppear { if let face { list.scrollTo(face.face, anchor: .center) } }
             }
             .navigationTitle(Text(JuryeongguText.name))

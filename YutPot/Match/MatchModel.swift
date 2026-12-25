@@ -20,6 +20,8 @@ final class MatchModel {
     /// Pieces on their way, and the station they are passing.
     private(set) var walk: (pieces: [PieceID], station: Station)?
     private(set) var isMoving = false
+    /// The way the last piece went, until the next one is thrown for.
+    private(set) var trail: [Station] = []
     private(set) var news: News?
     let settings: MatchSettings
     /// Goes up whenever somebody has to act, so that the screen can let the computer do so.
@@ -86,6 +88,7 @@ final class MatchModel {
     private func finishToss(_ result: YutResult) {
         let side = match.side
         match.record(result)
+        trail = []
         save(match)
         news = match.side == side ? nil : .passed
         prepareNextStep()
@@ -118,6 +121,7 @@ final class MatchModel {
         match = saved.match
         GameFeedback.shared.newMatch()
         news = nil
+        trail = []
         withMotion { isBoardOpen = false }
         prepareNextStep()
     }
@@ -159,21 +163,29 @@ final class MatchModel {
         } while throwing.isCovered()
     }
 
+    /// Every station of a move, with the one it begins at. New pieces come from the start.
+    static func way(_ move: Match.Move) -> [Station] { [move.from ?? .start] + move.path }
+
     // MARK: Private
 
     private func play(_ move: Match.Move) {
         isMoving = true
         choice = nil
+        trail = Self.way(move).prefix(1).map(\.self)
         var next = match
         next.play(move)
         // Confirmed is confirmed, even if the app is killed while the pieces walk.
         save(next)
         Task {
             for station in move.path where !UIAccessibility.isReduceMotionEnabled {
-                withAnimation(.easeInOut(duration: 0.18)) { walk = (move.pieces, station) }
+                withAnimation(.easeInOut(duration: 0.18)) {
+                    walk = (move.pieces, station)
+                    trail.append(station)
+                }
                 try? await Task.sleep(for: .seconds(0.22))
             }
             let before = match
+            trail = Self.way(move)
             withMotion {
                 match = next
                 walk = nil

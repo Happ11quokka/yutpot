@@ -164,7 +164,7 @@ private struct DiceResult: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(title).font(.title.bold()).monospacedDigit().accessibilityIdentifier("status")
+            Text(title).font(.brush(.title)).foregroundStyle(.ink).accessibilityIdentifier("status")
             if values.count > 1 {
                 HStack(spacing: 6) {
                     ForEach(values.indices, id: \.self) { DieSymbol(value: values[$0]) }

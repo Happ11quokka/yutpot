@@ -8,6 +8,7 @@ struct YutPotApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        BrushFont.install()
         let records = MatchRecords(folder: RecordsFolder.url)
         _records = State(initialValue: records)
         opening = Self.opening(records)

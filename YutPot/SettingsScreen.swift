@@ -34,6 +34,7 @@ struct SettingsScreen: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 Section {
                     Toggle("효과음", isOn: $sound).accessibilityIdentifier("sound")
                     Toggle("배경 음악", isOn: $music).accessibilityIdentifier("music")
@@ -47,7 +48,10 @@ struct SettingsScreen: View {
                 Section {
                     Toggle("진동", isOn: $haptics).accessibilityIdentifier("haptics")
                 }
+                }
+                .nightRow()
             }
+            .onNight()
             .navigationTitle("설정")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

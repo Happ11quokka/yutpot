@@ -5,6 +5,7 @@ import YutnoriRules
 struct HowToPlay: View {
     var body: some View {
         List {
+            Group {
             Section {
                 Text("번갈아 윷을 던져 말을 움직여요. 말판을 돌아 말을 모두 먼저 내보내는 편이 이겨요.")
             }
@@ -23,7 +24,10 @@ struct HowToPlay: View {
                 Text("모퉁이나 한가운데에 딱 멈춘 말은 다음에 지름길로 가요.")
                 Text("출발점을 지나면 말이 나요.")
             }
+            }
+            .nightRow()
         }
+        .onNight()
         .navigationTitle("노는 법")
         .navigationBarTitleDisplayMode(.inline)
     }

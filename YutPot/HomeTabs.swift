@@ -15,6 +15,9 @@ struct HomeTabs: View {
             Tab(value: Page.toolbox) { ToolboxScreen() } label: { Label { Text(ToolboxText.title) } icon: { Image(systemName: "dice") } }
             Tab("윷점", systemImage: "sparkles", value: Page.fortune) { FortuneScreen() }
         }
+        // It is always night here.
+        .preferredColorScheme(.dark)
+        .tint(Color("AccentColor"))
     }
 
     private static var initialPage: Page {

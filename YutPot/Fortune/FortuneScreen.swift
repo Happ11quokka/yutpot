@@ -78,7 +78,7 @@ struct FortuneScreen: View {
                                 Text(verbatim: "–").foregroundStyle(.ink.opacity(0.75)).accessibilityLabel(Text(FortuneText.notYet))
                             }
                         }
-                        .font(.title2.bold())
+                        .font(.brush(.title2))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
@@ -108,6 +108,7 @@ private struct PastFortunes: View {
     var body: some View {
         NavigationStack {
             List {
+                Group {
                 if !history.records.isEmpty {
                     Section {
                         ForEach(history.records) { record in
@@ -134,7 +135,10 @@ private struct PastFortunes: View {
                 if history.hasUnreadableFile {
                     Text(FortuneText.unreadable).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("unreadable")
                 }
+                }
+                .nightRow()
             }
+            .onNight()
             .onAppear(perform: history.readAgain)
             .overlay {
                 if history.records.isEmpty {

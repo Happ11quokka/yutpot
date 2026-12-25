@@ -27,13 +27,17 @@ enum BoardLayout {
     }()
 
     /// The strokes between neighbouring stations, each from the edge of one ring to the edge of the next.
-    static let lines: [(from: CGPoint, to: CGPoint)] = runs.flatMap { run in
+    struct Line {
+        let from, to: CGPoint
+        let stations: Set<Station>
+    }
+    static let lines: [Line] = runs.flatMap { run in
         zip(run, run.dropFirst()).map { a, b in
             let from = positions[a]!, to = positions[b]!, length = hypot(to.x - from.x, to.y - from.y)
             func point(_ distance: CGFloat) -> CGPoint {
                 CGPoint(x: from.x + (to.x - from.x) * distance / length, y: from.y + (to.y - from.y) * distance / length)
             }
-            return (point(size(a) / 2), point(length - size(b) / 2))
+            return Line(from: point(size(a) / 2), to: point(length - size(b) / 2), stations: [a, b])
         }
     }
 
@@ -42,5 +46,5 @@ enum BoardLayout {
 
     /// Sizes as a share of the board's width.
     static func size(_ station: Station) -> CGFloat { isLarge(station) ? 0.15 : 0.095 }
-    static let piece = 0.135, lineWidth = 0.02
+    static let piece = 0.135, lineWidth = 0.012
 }

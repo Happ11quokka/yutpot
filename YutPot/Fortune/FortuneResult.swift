@@ -40,9 +40,6 @@ struct FortuneResult: View {
             .padding(.vertical, 12)
             .background(.regularMaterial, ignoresSafeAreaEdges: .bottom)
         }
-        // The paper is light, whatever the iPhone is set to.
-        .environment(\.colorScheme, .light)
-        .toolbarColorScheme(.light, for: .navigationBar)
         .onAppear { if image == nil { image = FortuneImage(fortune) } }
         .task {
             try? await Task.sleep(for: .seconds(0.6))

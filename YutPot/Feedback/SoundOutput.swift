@@ -6,7 +6,7 @@ nonisolated enum Sound: String, CaseIterable {
     case clack1 = "clack-1", clack2 = "clack-2", clack3 = "clack-3", clack4 = "clack-4", clack5 = "clack-5"
     case mat1 = "mat-1", mat2 = "mat-2"
     case dice1 = "dice-1", dice2 = "dice-2", juryeonggu = "juryeonggu-1"
-    case capture, win
+    case capture, win, chime, jing
 
     var url: URL { Bundle.main.url(forResource: rawValue, withExtension: "wav")! }
 

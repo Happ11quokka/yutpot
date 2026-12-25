@@ -62,5 +62,6 @@ final class YutThrowModel: Thrower {
         toss.add(faces.enumerated().map { i, face in
             YutStick(isFlatUp: face == YutStickObject.flatFace, isMarked: isFirst && i == 1)
         })
+        if toss.result != nil { GameFeedback.shared.play(.settled) }
     }
 }

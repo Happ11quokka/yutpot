@@ -1,3 +1,4 @@
+import CoreText
 import SwiftUI
 import YutnoriRules
 
@@ -9,10 +10,10 @@ extension Image {
 // The pictures from `Assets/Images`, in the parts the screens put together.
 // Sizes and places are set by whoever uses them.
 
-/// A sheet of hanji of any size. Only the middle stretches; the torn edges keep their shape.
+/// A sheet of hanji of any size, dyed indigo. Only the middle stretches; the torn edges keep their shape.
 struct PaperArt: View {
     private static let sheet: UIImage = {
-        let picture = UIImage(named: "hanji.png")!
+        let picture = UIImage(named: "sheet-night.png")!
         return UIImage(cgImage: picture.cgImage!, scale: 3, orientation: .up)
     }()
 
@@ -23,16 +24,26 @@ struct PaperArt: View {
 }
 
 extension ShapeStyle where Self == Color {
-    /// The colour of the brush.
-    static var ink: Color { Color(red: 0.13, green: 0.10, blue: 0.08) }
+    /// The colour of the brush: pale gold, for words on the indigo paper.
+    static var ink: Color { Color(red: 0.96, green: 0.89, blue: 0.72) }
+    /// The indigo paper, where it is only a colour.
+    static var night: Color { Color(red: 0.055, green: 0.105, blue: 0.21) }
+    /// A little lighter, for rows and cards on the paper.
+    static var dusk: Color { Color(red: 0.10, green: 0.165, blue: 0.30) }
 }
 
 extension View {
-    /// The button to press next. Its green carries white words in dark mode too, where the accent colour is too light for that.
-    func prominentStyle() -> some View { buttonStyle(.borderedProminent).tint(Color("ProminentFill")) }
+    /// The button to press next: gold with dark words.
+    func prominentStyle() -> some View { modifier(ProminentStyle()) }
 
-    /// Puts a view on a loose sheet of hanji. The paper is the same by day and by night, so
-    /// everything on it uses light mode's colours.
+    /// For a list or a form: the indigo paper behind it. Its rows take `nightRow`.
+    func onNight() -> some View {
+        scrollContentBackground(.hidden).background { NightPaper().ignoresSafeArea() }
+    }
+
+    func nightRow() -> some View { listRowBackground(Color.dusk.opacity(0.88)) }
+
+    /// Puts a view on a loose sheet of the indigo paper.
     func onPaper(bleeding edges: Edge.Set = []) -> some View {
         background {
             PaperArt()
@@ -42,20 +53,70 @@ extension View {
                 .shadow(color: .black.opacity(0.45), radius: 6, y: 3)
                 .ignoresSafeArea(edges: edges.contains(.bottom) ? .bottom : [])
         }
-        .environment(\.colorScheme, .light)
     }
 }
 
-/// The ring of one station.
-struct StationArt: View {
-    let isLarge: Bool
+private struct ProminentStyle: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
 
-    var body: some View { Image(file: isLarge ? "ring-large.png" : "ring-small.png").resizable().scaledToFit() }
+    func body(content: Content) -> some View {
+        content.buttonStyle(.borderedProminent).tint(Color("ProminentFill"))
+            // The system would write in white, which cannot be read on gold.
+            .foregroundStyle(isEnabled ? Color.night : Color.ink.opacity(0.6))
+    }
 }
 
-/// One brush stroke between two stations, drawn lying flat.
-struct InkLineArt: View {
-    var body: some View { Image(file: "ink-line.png").resizable() }
+/// Plain indigo paper, for whole screens.
+struct NightPaper: View {
+    var body: some View {
+        Color.night
+            .overlay { Image(file: "indigo.jpg").resizable().scaledToFill() }
+            .clipped()
+            .accessibilityHidden(true)
+    }
+}
+
+/// Titles are written with a brush, everything to press or to read with the system's font.
+enum BrushFont {
+    static let name = "YeonSung-Regular"
+
+    /// Call once, before the first screen.
+    static func install() {
+        CTFontManagerRegisterFontsForURL(Bundle.main.url(forResource: name, withExtension: "ttf")! as CFURL, .process, nil)
+        let bar = UINavigationBar.appearance(), gold = UIColor(Color.ink)
+        bar.largeTitleTextAttributes = [.font: font(40, .largeTitle), .foregroundColor: gold]
+        bar.titleTextAttributes = [.font: font(21, .headline), .foregroundColor: gold]
+    }
+
+    private static func font(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
+        UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: name, size: size)!)
+    }
+}
+
+extension Font {
+    /// The brush in about the size of a text style, growing with it.
+    static func brush(_ style: TextStyle) -> Font {
+        let size: CGFloat = switch style {
+        case .largeTitle: 44
+        case .title: 34
+        case .title2: 27
+        default: 21
+        }
+        return .custom(BrushFont.name, size: size, relativeTo: style)
+    }
+}
+
+/// The ring of one station. The centre of the board is the pole star.
+struct StationArt: View {
+    enum Kind: String { case small = "station-small.png", corner = "station-corner.png", pole = "station-pole.png" }
+    let kind: Kind
+
+    var body: some View { Image(file: kind.rawValue).resizable().scaledToFit() }
+}
+
+/// One gold line between two stars, drawn lying flat.
+struct GoldLineArt: View {
+    var body: some View { Image(file: "gold-line.png").resizable() }
 }
 
 /// The piece of an animal: a wooden disc, each with its own animal and colour.

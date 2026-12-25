@@ -9,6 +9,7 @@ struct HistoryScreen: View {
 
     var body: some View {
         List {
+            Group {
             if !records.finished.isEmpty {
                 Section("이긴 횟수") {
                     ForEach(wins, id: \.side) { side, count in
@@ -29,7 +30,10 @@ struct HistoryScreen: View {
                         .onDelete { rows in records.removeFinished(Set(rows.map { records.finished[$0].id })) }
                 }
             }
+            }
+            .nightRow()
         }
+        .onNight()
         .overlay {
             if records.finished.isEmpty {
                 ContentUnavailableView("아직 끝난 판이 없어요", systemImage: "flag.checkered", description: Text("한 판을 끝내면 여기에 남아요."))

@@ -21,10 +21,10 @@ struct FortuneCard: View {
                     .accessibilityIdentifier("for fun")
                 FortuneText.tosses(fortune)
                     .font(.headline)
-                    .foregroundStyle(Color(red: 0.55, green: 0.13, blue: 0.10))
+                    .foregroundStyle(Color(red: 0.98, green: 0.62, blue: 0.40))
                     .accessibilityIdentifier("tosses")
                 VStack(spacing: 2) {
-                    Text(FortuneText.line(fortune)).font(.title2.bold()).accessibilityIdentifier("line")
+                    Text(FortuneText.line(fortune)).font(.brush(.title2)).accessibilityIdentifier("line")
                     Text(Self.spokenInKorean(fortune.hanja)).font(.body).tracking(4).accessibilityIdentifier("hanja")
                 }
                 Text(FortuneText.reading(fortune)).font(.callout).lineSpacing(3).accessibilityIdentifier("reading")
@@ -42,7 +42,7 @@ struct FortuneCard: View {
 
 /// The picture at any height: only the empty paper in its middle stretches.
 private struct FortuneArt: View {
-    static let width: CGFloat = 1440, top: CGFloat = 1015, bottom: CGFloat = 625
+    static let width: CGFloat = 1440, top: CGFloat = 1110, bottom: CGFloat = 625
 
     var body: some View {
         GeometryReader { geometry in
@@ -61,10 +61,10 @@ private struct FortuneArt: View {
 struct FortunePaper: View {
     var body: some View {
         GeometryReader { geometry in
-            let height = geometry.size.height / 0.35
+            let height = geometry.size.height / 0.30
             Image("fortune").resizable()
                 .frame(width: geometry.size.width, height: height)
-                .offset(y: -height * 0.4)
+                .offset(y: -height * 0.44)
         }
         .clipped()
         .accessibilityHidden(true)
@@ -78,7 +78,7 @@ nonisolated struct FortuneImage: Transferable {
     @MainActor init?(_ fortune: YutFortune) {
         // The same text size for everyone, whatever they read with.
         let card = FortuneCard(fortune: fortune).frame(width: 360, height: 640)
-            .environment(\.dynamicTypeSize, .large).environment(\.colorScheme, .light)
+            .environment(\.dynamicTypeSize, .large).environment(\.colorScheme, .dark)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 3
         renderer.isOpaque = true

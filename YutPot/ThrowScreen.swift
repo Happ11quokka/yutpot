@@ -164,7 +164,8 @@ private struct ThrowStatus: View {
     var body: some View {
         VStack(spacing: 4) {
             Text(title)
-                .font(.title.bold())
+                .font(.brush(.title))
+                .foregroundStyle(.ink)
                 .accessibilityIdentifier("status")
                 .accessibilityFocused(focus, on: .status)
             Text(line)

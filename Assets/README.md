@@ -8,24 +8,28 @@
 - `AppIcon`: Icon Composer 문서와 한 장짜리 PNG
 - `Preview`: 검수용 모음 그림. 앱에 넣지 않는다
 
-Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하면 저절로 들어간다. `Preview`, `README.md`, `icon-flat-1024.png`와 쓰지 않는 `Screens/fortune.jpg`, `guide-3-which-side.jpg`, `clack-6.wav`, `land-1.wav`, `land-2.wav`를 뺐다. 폴더 구조는 앱 안에서 사라지므로 파일 이름이 겹치면 안 된다.
+Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하면 저절로 들어간다. `Preview`, `README.md`, `icon-flat-1024.png`, 글꼴 사용 조건과 쓰지 않는 `guide-3-which-side.jpg`, `clack-6.wav`, `land-1.wav`, `land-2.wav`를 뺐다. 폴더 구조는 앱 안에서 사라지므로 파일 이름이 겹치면 안 된다.
 
 ## 그림
 
 | 파일 | 내용 | 크기 | 용량 | 모델 | 프롬프트 |
 |---|---|---|---|---|---|
-| `Images/Board/floor.jpg` | 놀이 화면 배경, 한옥 대청마루 | 1440×2560 | 946 KB | Seedream 5.5 | floor |
+| `Images/Board/floor-night.jpg` | 놀이 화면 배경. 달빛과 촛불이 비치는 대청마루 | 1440×2560 | 362 KB | N-3.0 | floor-night |
 | `Images/Board/mat.png` | 둥근 멍석, 투명 배경 | 1200×1200 | 2.8 MB | Seedream 5.5 | mat |
-| `Images/Board/hanji.png` | 말판 바탕 한지, 투명 배경 | 1200×1188 | 2.2 MB | Seedream 5.5 | hanji |
-| `Images/Board/ring-small.png` | 보통 자리 | 384×384 | 108 KB | Seedream 5.5 | ring-small |
-| `Images/Board/ring-large.png` | 모퉁이와 중앙 자리 | 384×384 | 130 KB | Seedream 5.5 | ring-large |
-| `Images/Board/ink-line.png` | 자리 사이 선. 길이를 바꿀 때는 가운데만 늘린다 | 1024×69 | 110 KB | Seedream 5.5 | ink-line |
+| `Images/Board/sheet-night.png` | 글과 말판의 바탕. 가장자리에 금박이 남은 쪽빛 한지, 투명 배경 | 1200×1200 | 3.3 MB | N-3.0 | sheet-night |
+| `Images/Board/indigo.jpg` | 목록 뒤의 쪽빛 한지 | 1080×1920 | 296 KB | N-3.0 | indigo |
+| `Images/Board/station-small.png` | 보통 자리. 금 고리에 별을 얹었다 | 384×384 | 229 KB | N-3.0 | ring, star |
+| `Images/Board/station-corner.png` | 모퉁이 자리 | 384×384 | 296 KB | N-3.0 | corner |
+| `Images/Board/station-pole.png` | 한가운데 자리, 북극성 | 512×512 | 711 KB | N-3.0 | pole-star |
+| `Images/Board/star.png` | 하늘의 별 하나 | 128×128 | 33 KB | N-3.0 | star |
+| `Images/Board/gold-line.png` | 별과 별 사이의 금선 | 1024×16 | 47 KB | N-3.0 | gold-line |
 | `Images/Pieces/piece-tiger.png` | 호랑이, 빨강 | 512×512 | 440 KB | N-3.0 | pieces |
 | `Images/Pieces/piece-magpie.png` | 까치, 파랑 | 512×512 | 390 KB | N-3.0 | pieces |
 | `Images/Pieces/piece-rabbit.png` | 토끼, 노랑 | 512×512 | 372 KB | N-3.0 | pieces |
 | `Images/Pieces/piece-turtle.png` | 거북, 검정 | 512×512 | 397 KB | N-3.0 | pieces |
-| `Images/Screens/victory.jpg` | 승리 화면. 아래 1/3이 글자 자리 | 1440×2560 | 916 KB | Seedream 5.5 | victory |
-| `Images/Screens/fortune.jpg` | 윷점 화면과 공유 이미지. 가운데 절반이 글자 자리 | 1440×2560 | 652 KB | N-3.0 | fortune |
+| `Images/Screens/victory-night.jpg` | 승리 화면. 아래 1/3이 글자 자리 | 1440×2560 | 572 KB | N-3.0 | victory-night |
+| `Images/Screens/home-night.jpg` | 첫 화면의 산과 호랑이. 북두칠성은 앱이 얹는다 | 1440×1440 | 411 KB | N-3.0 | home-night |
+| `YutPot/Fortune/Fortune.xcassets`의 `fortune-night.jpg` | 윷점 화면과 공유 이미지. 가운데가 글자 자리 | 1440×2560 | 496 KB | N-3.0 | fortune-night |
 | `Images/Guide/guide-1-connect.jpg` | 꺼내서 연결하기 | 1200×1200 | 275 KB | N-3.0 | guide-1 |
 | `Images/Guide/guide-2-setting.jpg` | 자동으로 착용 감지 끄기. 줄은 비어 있고 글자는 앱이 얹는다 | 1200×1200 | 277 KB | N-3.0 | guide-2 |
 | `Images/Guide/guide-3-which-side.jpg` | 어느 쪽인지 흔들어 보기 | 1200×1200 | 268 KB | N-3.0 | guide-3 |
@@ -33,7 +37,7 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 | `Images/Guide/guide-shake-iphone.jpg` | iPhone 흔들기 | 1200×1200 | 294 KB | N-3.0 | guide-shake |
 | `Images/Guide/bud-left.png` | 왼쪽 이어폰. 데이터를 보낼 때 앱이 움직인다 | 480×583 | 261 KB | N-3.0 | buds |
 | `Images/Guide/bud-right.png` | 오른쪽 이어폰 | 480×583 | 264 KB | N-3.0 | buds |
-| `AppIcon/AppIcon.icon/Assets/layer-1-background.png` | 아이콘 배경, 붉은 한지 | 1024×1024 | 1.4 MB | Seedream 5.5 | icon-bg |
+| `AppIcon/AppIcon.icon/Assets/layer-1-background.png` | 아이콘 배경, 쪽빛 한지 | 1024×1024 | 1.4 MB | Seedream 5.5 | icon-bg |
 | `AppIcon/AppIcon.icon/Assets/layer-2-tiger.png` | 아이콘 호랑이 얼굴 | 1024×1024 | 919 KB | N-3.0 | icon-tiger |
 | `AppIcon/AppIcon.icon/Assets/layer-3-yut.png` | 아이콘 윷가락 | 1024×1024 | 175 KB | N-3.0 | icon-yut |
 | `AppIcon/icon-flat-1024.png` | 세 층을 합친 한 장, 투명도 없음 | 1024×1024 | 1.7 MB | 합성 | icon-bg, icon-tiger, icon-yut |
@@ -233,3 +237,59 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 ### 음악 (ElevenLabs, music_v2, 90초, 연주만)
 
 > Calm, warm background music for a Korean family board game on New Year's Day. Traditional Korean instruments only: gentle gayageum plucking a simple pentatonic gyemyeonjo-free, bright pyeongjo melody, soft daegeum bamboo flute long tones, light janggu keeping a slow relaxed semachi 9/8 jangdan. Sparse, quiet, steady dynamics from start to finish, no intro, no build-up, no ending, no crescendo, suitable for looping. Not Japanese koto, not Chinese guzheng or erhu, no synth, no drums kit, no vocals.
+
+## 달밤 그림의 프롬프트 (2026-12-25)
+
+모두 N-3.0, 2K. 처음 시안(쪽빛 종이에 금선으로 그린 첫 화면, 달빛이 드는 대청마루)을 참고 그림으로 썼다.
+
+**home-night**
+
+> Same painting style, same indigo paper, same gold line tiger, pine, five mountain peaks, waterfalls, red sun at the left and white full moon at the right as the reference, recomposed as a wide header picture: the scene fills only the middle band of the square; the upper 40 percent is completely empty deep indigo sky without any stars, constellations or clouds; the lowest 15 percent dissolves softly into plain empty indigo paper. The tiger sits clearly visible in the middle right. Style: Goryeo dynasty Korean illuminated sutra painting (gamji geumni): deep indigo-dyed mulberry paper, drawn only in fine lines of real gold with a little silver ink, solemn, quiet, mystical. Authentic Korean, not Japanese, not Chinese. No text, no letters, no characters, no numbers, no seal.
+
+**indigo**
+
+> Flat full-frame texture of one sheet of thick Korean hanji mulberry paper dyed very deep indigo blue, subtle long fibres, perfectly even colour and light edge to edge, no vignette, no drawing, no gold, no border, no text, no shadow.
+
+**sheet-night**
+
+> One square sheet of thick Korean hanji mulberry paper dyed very deep indigo blue, seen straight from above, lying flat, all four edges softly hand-torn with pale fibres and a very thin worn line of gold leaf along the torn edge. The surface inside is plain and perfectly even, no drawing, no text. The sheet fills the frame almost to the borders. Isolated on a transparent background, no shadow.
+
+**ring**
+
+> One single perfectly round thin ring hand-painted with real gold ink by a fine brush, slightly uneven worn gold line, with one tiny bright gold dot star exactly in its centre. Empty inside otherwise. The ring fills 90 percent of the frame, exactly centred. Isolated on a transparent background, no paper, no glow, no shadow, no text.
+
+**corner**
+
+> Two concentric perfectly round rings hand-painted with real gold ink by a fine brush, the outer ring bold, the inner ring thin and close to it, slightly uneven worn gold, with one small eight-petalled gold lotus flower exactly in the centre, plain and simple. The outer ring fills 92 percent of the frame, exactly centred. Isolated on a transparent background, no paper, no glow, no shadow, no text.
+
+**pole-star**
+
+> A radiant round medallion for the pole star, hand-painted with real gold ink and a little silver by a fine brush: a bold outer ring, many very fine short rays between the outer ring and a thin inner ring, and one bright round gold star disc exactly in the centre. Korean Goryeo style, simple, readable when very small, perfectly symmetrical, exactly centred, fills 92 percent of the frame. Isolated on a transparent background, no paper, no shadow, no text.
+
+**gold-line**
+
+> One single straight horizontal brush line of real gold ink, thin and even with slightly worn edges, running through the exact middle of the frame from the left side to the right side, same thickness everywhere. Isolated on a transparent background, nothing else, no glow, no shadow, no text.
+
+**star**
+
+> One single small round star as drawn on old Korean star charts: a solid round dot of real gold leaf with a soft faint gold halo, exactly centred, the dot takes 45 percent of the frame width. No rays, no points. Isolated on a transparent background, nothing else, no text.
+
+**floor-night**
+
+> Keep the reference exactly: same old dark polished hanok floorboards, same cool moonlight pattern through the lattice door, same small brass candle holder with a lit candle at the upper left, same thin wisp of incense smoke, same view from above. Remove the straw mat and all the wooden sticks completely, so the floor is empty and continues naturally. No text.
+
+**victory-night**
+
+> Same painting style, same indigo paper and gold lines as the reference. New picture for the end of a won game: a joyful grinning Korean folk tiger sitting upright, large in the middle of the upper two thirds, its fur in gold and warm orange, big round friendly eyes; a cheerful Korean magpie on a pine branch at the upper left, a big silver full moon behind the tiger, fine gold auspicious clouds and scattered tiny gold petals. The lowest third is completely empty plain indigo paper. Style: Goryeo dynasty Korean illuminated sutra painting (gamji geumni): deep indigo-dyed mulberry paper, drawn only in fine lines of real gold with a little silver ink, solemn, quiet, mystical. Authentic Korean, not Japanese, not Chinese. No text, no letters, no characters, no numbers, no seal.
+
+**fortune-night**
+
+> Same painting style, same indigo paper and gold lines as the reference. New Year fortune scene: in the top third a persimmon branch in gold line with a few softly orange persimmons and one cheerful Korean magpie on it, a red sun at the left and a silver full moon at the right. At the very bottom edge two embroidered Korean bokjumeoni lucky silk pouches with tasselled knotted cords drawn in gold with a little red and blue, and a small silver-white rabbit looking up. The whole middle half is completely empty plain even indigo paper. Style: Goryeo dynasty Korean illuminated sutra painting (gamji geumni): deep indigo-dyed mulberry paper, drawn only in fine lines of real gold with a little silver ink, solemn, quiet, mystical. Authentic Korean, not Japanese, not Chinese. No text, no letters, no characters, no numbers, no seal.
+
+**icon-tiger (밤)**
+
+> Only the front-facing head of a goofy friendly Korean minhwa folk tiger drawn in bold simple lines of bright real gold, perfectly symmetrical, very big round eyes filled with pale gold, bold gold stripes, fur between the lines warm orange, wide closed grin. Extremely simple bold shapes that stay readable at tiny size. Isolated on a transparent background, centred, no body, no text, no shadow, nothing else.
+
+## 글꼴
+
+`Fonts/YeonSung-Regular.ttf`: 배달의민족 연성체, SIL Open Font License 1.1. 조건은 `Fonts/YeonSung-OFL.txt`에 있다. 화면 제목에만 쓴다.

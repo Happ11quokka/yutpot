@@ -12,7 +12,8 @@ struct VictoryScreen: View {
     private var words: some View {
         VStack(spacing: 8) {
             Text("\(winner.name) 편 승리!")
-                .font(.largeTitle.bold())
+                .font(.brush(.largeTitle))
+                .foregroundStyle(.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("status")
                 .accessibilityFocused($isTitleFocused)
@@ -50,12 +51,11 @@ struct VictoryScreen: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             Color.clear
-                .overlay { Image(file: "victory.jpg").resizable().scaledToFill() }
+                .overlay { Image(file: "victory-night.jpg").resizable().scaledToFill() }
                 .clipped()
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
         }
-        .environment(\.colorScheme, .light)
         .accessibilityAddTraits(.isModal)
         .task {
             // Once it has faded in: the button that was pressed is gone, and this is the news.

@@ -8,6 +8,8 @@ final class GameFeedback {
         case toss
         /// One knock from the simulation, played the moment it happens.
         case impact(Impact, of: Material)
+        /// Everything thrown lies still and the result can be read.
+        case settled
         case piecePlaced, capture, win
     }
 
@@ -78,6 +80,7 @@ final class GameFeedback {
                 sound(next(of: material.knocks), strength.squareRoot())
                 feel(clack, max(0.3, strength))
             }
+        case .settled: sound(.chime, 0.4)
         case .piecePlaced:
             sound(.clack4, 0.35)
             feel(clack, 0.4)
@@ -87,7 +90,8 @@ final class GameFeedback {
         case .win:
             isMusicPaused = true
             updateMusic()
-            sound(.win, 0.9)
+            sound(.jing, 0.8)
+            sound(.win, 0.7)
             if FeedbackSettings.haptics.isOn { outcome.notificationOccurred(.success) }
         }
     }

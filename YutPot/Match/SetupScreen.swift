@@ -11,6 +11,7 @@ struct SetupScreen: View {
     @State private var model: MatchModel?
     @State private var isPlaying: Bool
     @State private var isAskingToReplace = false
+    @State private var skyHeight: CGFloat = 180
 
     /// - Parameter opening: a match to be in at once. Going back from it leads to the setup.
     init(records: MatchRecords, opening: MatchModel?) {
@@ -23,6 +24,9 @@ struct SetupScreen: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Lets the mountains and the tiger be seen above the lists.
+                Section { Color.clear.frame(height: skyHeight).listRowBackground(Color.clear).accessibilityHidden(true) }
+                Group {
                 if let current = records.current {
                     Section("하던 판") { MatchSummary(saved: current) }
                 }
@@ -47,6 +51,15 @@ struct SetupScreen: View {
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("unreadable")
                 }
+                }
+                .nightRow()
+            }
+            .listSectionSpacing(.compact)
+            .scrollContentBackground(.hidden)
+            .background { NightSky() }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                // Less of it on a short iPhone, so that the sides are still in view.
+                skyHeight = min(size.width * 0.50, max(0, size.height - 430))
             }
             // They may have been locked away when the app started.
             .onChange(of: records.settings) { settings = records.settings }
@@ -106,7 +119,7 @@ struct SetupScreen: View {
         .controlSize(.extraLarge)
         .padding(.horizontal)
         .padding(.vertical, 12)
-        .background(.bar)
+        .background { LinearGradient(colors: [.night.opacity(0), .night, .night], startPoint: .top, endPoint: .bottom).ignoresSafeArea() }
     }
 
     private func start() { play(records.begin(settings)) }

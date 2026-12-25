@@ -21,7 +21,7 @@ struct BoardView: View {
                 Group {
                     ForEach(BoardLayout.lines.indices, id: \.self) { line(BoardLayout.lines[$0], width: width) }
                     ForEach(Station.all, id: \.self) { station in
-                        StationArt(isLarge: BoardLayout.isLarge(station))
+                        StationArt(kind: station == 22 ? .pole : BoardLayout.isLarge(station) ? .corner : .small)
                             .frame(width: width * BoardLayout.size(station))
                             .position(point(station, width))
                     }
@@ -29,11 +29,6 @@ struct BoardView: View {
                         .font(.system(size: width * 0.04, weight: .semibold))
                         .position(x: point(.start, width).x, y: width * 0.995)
                         .opacity(model.isBoardOpen ? 1 : 0)
-                    if model.isBoardOpen {
-                        ForEach(passed, id: \.self) { station in
-                            Circle().fill(.tint).frame(width: width * 0.03).position(point(station, width))
-                        }
-                    }
                 }
                 .accessibilityHidden(true)
                 ForEach(stacks) { piece($0, width: width) }
@@ -56,10 +51,14 @@ struct BoardView: View {
         return CGPoint(x: unit.x * width, y: unit.y * width)
     }
 
-    private func line(_ ends: (from: CGPoint, to: CGPoint), width: CGFloat) -> some View {
-        let (a, b) = ends
-        return InkLineArt()
+    /// Dim, but bright where the chosen move leads and where the last piece has walked.
+    private func line(_ line: BoardLayout.Line, width: CGFloat) -> some View {
+        let a = line.from, b = line.to, isLit = trail.contains(line.stations)
+        return GoldLineArt()
             .frame(width: hypot(b.x - a.x, b.y - a.y) * width, height: width * BoardLayout.lineWidth)
+            .scaleEffect(y: isLit ? 2.2 : 1)
+            .opacity(isLit ? 1 : 0.55)
+            .shadow(color: Color.accentColor.opacity(isLit ? 0.9 : 0), radius: width * 0.012)
             .rotationEffect(.radians(atan2(b.y - a.y, b.x - a.x)))
             .position(x: (a.x + b.x) / 2 * width, y: (a.y + b.y) / 2 * width)
     }
@@ -91,7 +90,7 @@ struct BoardView: View {
                     if stack.count > 1 {
                         Text(verbatim: "\(stack.count)")
                             .font(.system(size: width * 0.045, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.night)
                             .frame(width: width * 0.065, height: width * 0.065)
                             .background(.ink, in: .circle)
                             .offset(x: width * 0.015, y: -width * 0.015)
@@ -117,10 +116,10 @@ struct BoardView: View {
 
     // MARK: Goals
 
-    /// Stations the chosen move only passes.
-    private var passed: [Station] {
-        guard let choice = model.choice else { return [] }
-        return choice.finishes ? choice.path : choice.path.dropLast()
+    /// Neighbouring stations on the way of the chosen move, or else on the way just walked.
+    private var trail: Set<Set<Station>> {
+        let way = model.choice.map(MatchModel.way) ?? model.trail
+        return Set(zip(way, way.dropFirst()).map { [$0, $1] })
     }
 
     /// One that ends on the board. Going home is shown beside it.
@@ -132,7 +131,7 @@ struct BoardView: View {
         let isOwn = stacks.contains { $0.station == station && $0.id.side == model.match.side }
         return Button { model.choose(goal) } label: {
             PieceArt(animal: model.animal(of: model.match.side))
-                .opacity(isTaken ? 0 : isChosen ? 0.8 : 0.45)
+                .opacity(isTaken ? 0 : isChosen ? 0.9 : 0.65)
                 .frame(width: width * BoardLayout.piece, height: width * BoardLayout.piece)
                 .overlay { ChoiceRing(isChosen: isChosen, cornerRadius: 100).padding(-4) }
                 .touchArea()

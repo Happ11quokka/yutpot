@@ -26,6 +26,7 @@ struct ThrowGuide: View {
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
             }
+            .background { NightPaper().ignoresSafeArea() }
             .navigationTitle(Text(ThrowInputText.how))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -171,7 +172,7 @@ private struct GuidePage<Picture: View, Status: View>: View {
             VStack(spacing: 16) {
                 // Leaves room for the words and the button that goes on, also on a short iPhone.
                 picture.containerRelativeFrame(.vertical, alignment: .center) { height, _ in max(150, min(height * (textSize.isAccessibilitySize ? 0.3 : 0.46), height - 270, 370)) }
-                Text(title).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                Text(title).font(.brush(.title)).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
                 Text(line).font(.body).foregroundStyle(.secondary)
                 status.padding(.top, 8)
             }

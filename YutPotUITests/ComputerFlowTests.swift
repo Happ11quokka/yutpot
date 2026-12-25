@@ -44,6 +44,21 @@ final class ComputerFlowTests: XCTestCase {
         attach(app, "4 the person's turn again")
     }
 
+    @MainActor func testGivingAllOtherSeatsToTheComputerIsStillPlayingTogether() {
+        let app = launch([])
+        let option = app.descendants(matching: .any)["computer-1"].firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 20))
+        app.segmentedControls["mode"].buttons["홀로 겨루기"].tap()
+        app.segmentedControls["mode"].buttons["둘러앉아 놀기"].tap()
+        option.tap()
+        app.buttons["start"].tap()
+        XCTAssertTrue(app.staticTexts["status"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.segmentedControls["mode"].buttons["둘러앉아 놀기"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.segmentedControls["mode"].buttons["둘러앉아 놀기"].isSelected)
+        XCTAssertTrue(option.exists)
+    }
+
     @MainActor func testTheComputerGoesOnAfterTheAppWasKilled() {
         // Side 1 is the computer and throws first thing.
         let app = launch(["-playResults", "do", "-computerSides", "1"])

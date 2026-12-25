@@ -52,7 +52,7 @@ class Thrower {
     }
 
     /// Call again when the AirPods are taken hold of or let go: meanwhile the audio session is theirs.
-    func startFeedback() { GameFeedback.shared.start(holdingAirPods: input.airPods.isHeld) }
+    func startFeedback() { GameFeedback.shared.start(holdingAirPods: input.airPods.isHeld, for: self) }
 
     /// Something covers the app, but it is still on the screen.
     func pause() {
@@ -65,7 +65,7 @@ class Thrower {
         guard Self.active === self else { return }
         Self.active = nil
         input.stop()
-        GameFeedback.shared.stop()
+        GameFeedback.shared.stop(for: self)
     }
 
     func pressThrowButton() { if acceptsThrows { makeThrow(.button) } }

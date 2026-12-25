@@ -9,6 +9,9 @@ struct SetupScreen: View {
     @State private var settings: MatchSettings
     /// Alone, the computer plays all others. Together, each side can be given to it.
     @State private var isAlone: Bool
+    /// What was picked last, because people who give every other seat to the computer still play together.
+    @AppStorage(SetupScreen.modeKey) private var picksAlone = true
+    static let modeKey = "playsAlone"
     /// Kept after leaving, so the screen does not empty while it slides away.
     @State private var model: MatchModel?
     @State private var isPlaying: Bool
@@ -19,7 +22,7 @@ struct SetupScreen: View {
     init(records: MatchRecords, opening: MatchModel?) {
         self.records = records
         _settings = State(initialValue: records.settings)
-        _isAlone = State(initialValue: records.settings.isAlone)
+        _isAlone = State(initialValue: Self.isAlone(records.settings))
         _model = State(initialValue: opening)
         _isPlaying = State(initialValue: opening != nil)
     }
@@ -65,7 +68,10 @@ struct SetupScreen: View {
                 skyHeight = min(size.width * 0.50, max(0, size.height - 430))
             }
             // They may have been locked away when the app started.
-            .onChange(of: records.settings) { (settings, isAlone) = (records.settings, records.settings.isAlone) }
+            .onChange(of: records.settings) {
+                guard records.settings != settings else { return }
+                (settings, isAlone) = (records.settings, Self.isAlone(records.settings))
+            }
             .safeAreaInset(edge: .bottom) { startButtons }
             .navigationTitle("윷놀이")
             .toolbar {
@@ -82,13 +88,17 @@ struct SetupScreen: View {
         }
     }
 
+    private static func isAlone(_ settings: MatchSettings) -> Bool {
+        settings.isAlone && UserDefaults.standard.object(forKey: modeKey) as? Bool ?? true
+    }
+
     // MARK: Sides
 
     private var sideSection: some View {
         Section {
             Picker("놀이 방식", selection: Binding { isAlone } set: { alone in
                 withAnimation {
-                    isAlone = alone
+                    (isAlone, picksAlone) = (alone, alone)
                     settings.seat(alone: alone)
                 }
             }) {

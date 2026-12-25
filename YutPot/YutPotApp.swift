@@ -40,7 +40,10 @@ enum RecordsFolder {
     static let url: URL = {
         let folder = URL.applicationSupportDirectory.appending(path: "Records")
         #if DEBUG
-        if isForgetting || UserDefaults.standard.bool(forKey: "firstLaunch") { try? FileManager.default.removeItem(at: folder) }
+        if isForgetting || UserDefaults.standard.bool(forKey: "firstLaunch") {
+            try? FileManager.default.removeItem(at: folder)
+            UserDefaults.standard.removeObject(forKey: SetupScreen.modeKey)
+        }
         #endif
         return folder
     }()

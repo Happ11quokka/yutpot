@@ -74,16 +74,18 @@ struct PuppetPose: Equatable {
 
 struct ShadowStage: View {
     let scene: PlayScene
-    /// Only the scene in front moves.
-    let isPlaying: Bool
+    /// It begins when it comes into view, and stands still out of view.
+    @State private var isPlaying = false
     @State private var start = Date.now
+    /// Where it stopped, so that it does not fall apart while it is swiped away.
+    @State private var stoppedAt = 0.0
     @State private var touched: [Int: Date] = [:]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { geometry in
-            TimelineView(.animation(paused: !isPlaying || reduceMotion)) { timeline in
-                let time = reduceMotion ? 60 : isPlaying ? timeline.date.timeIntervalSince(start) : 0
+            TimelineView(.animation(minimumInterval: 1 / 30, paused: !isPlaying || reduceMotion)) { timeline in
+                let time = reduceMotion ? 60 : isPlaying ? max(0, timeline.date.timeIntervalSince(start)) : stoppedAt
                 ZStack {
                     Image(file: "stage.jpg").resizable().scaledToFill().frame(width: geometry.size.width, height: geometry.size.height).clipped()
                     // The lantern behind the paper.
@@ -95,16 +97,28 @@ struct ShadowStage: View {
                 }
             }
         }
-        .onChange(of: isPlaying, initial: true) { if isPlaying { start = .now } }
+        .onScrollVisibilityChange(threshold: 0.15) { isVisible in
+            if isVisible { start = .now } else if isPlaying { stoppedAt = Date.now.timeIntervalSince(start) }
+            isPlaying = isVisible
+        }
         .accessibilityHidden(true)
     }
 
-    private func isLight(_ puppet: Puppet) -> Bool { scene.isNight && ["star", "flame", "moon", "lantern"].contains(puppet.art) }
+    /// At night lights shine instead of throwing a shadow. The many stars glow in their picture already.
+    private func glow(_ puppet: Puppet) -> (color: Color, radius: Double, offset: Double) {
+        guard scene.isNight else { return (.black.opacity(0.35), puppet.art == "star" ? 0 : 5, 1) }
+        return switch puppet.art {
+        case "star": (.clear, 0, 0)
+        case "flame": (.cyan.opacity(0.9), 7, 0)
+        case "moon", "lantern": (.orange.opacity(0.9), 7, 0)
+        default: (.black.opacity(0.35), 5, 1)
+        }
+    }
 
     private func puppet(_ i: Int, at time: Double, now: Date, in size: CGSize) -> some View {
-        let puppet = scene.puppets[i], pose = PuppetPose(puppet.act, at: time - puppet.delay), width = size.width
+        let puppet = scene.puppets[i], pose = PuppetPose(puppet.act, at: time - puppet.delay), width = size.width, glow = glow(puppet)
         // A little jump when it is touched.
-        let since = touched[i].map { now.timeIntervalSince($0) } ?? 9, jump = since < 0.6 ? sin(since / 0.6 * .pi) * 0.09 : 0
+        let since = touched[i].map { now.timeIntervalSince($0) } ?? 9, jump = !reduceMotion && (0..<0.6).contains(since) ? sin(since / 0.6 * .pi) * 0.09 : 0
         return Image(file: "puppet-\(puppet.art).heic").resizable().scaledToFit()
             .frame(width: puppet.width * width)
             .scaleEffect(x: puppet.isMirrored ? -1 : 1)
@@ -113,8 +127,7 @@ struct ShadowStage: View {
             .rotationEffect(.degrees(pose.degrees))
             .blur(radius: pose.blur)
             .opacity(time < puppet.delay && puppet.act != .still ? 0 : pose.opacity)
-            // At night lights shine instead of throwing a shadow.
-            .shadow(color: isLight(puppet) ? (puppet.art == "flame" ? Color.cyan : .orange).opacity(0.9) : .black.opacity(0.35), radius: isLight(puppet) ? 7 : 5, x: isLight(puppet) ? 0 : 3, y: isLight(puppet) ? 0 : 5)
+            .shadow(color: glow.color, radius: glow.radius, x: glow.offset * 3, y: glow.offset * 5)
             .contentShape(.rect)
             .onTapGesture {
                 touched[i] = .now

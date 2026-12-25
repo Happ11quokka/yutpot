@@ -76,12 +76,16 @@ struct JuryeongguGuide: View, Identifiable, Equatable {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollViewReader { scroll in ScrollView {
                 VStack(spacing: 20) {
                     OpenFace(face: open).id(open.face).transition(.opacity)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: tile, maximum: tile * 1.4), spacing: 10)], spacing: 10) {
                         ForEach(JuryeongguModel.faces) { face in
-                            Button { withAnimation(.easeInOut(duration: 0.2)) { open = face } } label: { FaceTile(face: face, isOpen: face.face == open.face) }
+                            Button { withAnimation(.easeInOut(duration: 0.2)) {
+                                open = face
+                                // On a short iPhone the card is out of view by now.
+                                scroll.scrollTo("top", anchor: .top)
+                            } } label: { FaceTile(face: face, isOpen: face.face == open.face) }
                                 .buttonStyle(PressableStyle())
                                 .accessibilityLabel("\(JuryeongguText.reading(face)). \(JuryeongguText.forfeit(face))")
                                 .accessibilityAddTraits(face.face == open.face ? .isSelected : [])
@@ -97,7 +101,8 @@ struct JuryeongguGuide: View, Identifiable, Equatable {
                     Text(JuryeongguText.changed).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .padding()
-            }
+                .id("top")
+            } }
             .background { NightPaper().ignoresSafeArea() }
             .navigationTitle(Text(JuryeongguText.name))
             .navigationBarTitleDisplayMode(.inline)

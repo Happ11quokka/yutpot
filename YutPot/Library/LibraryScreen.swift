@@ -103,8 +103,10 @@ private struct Cover: View {
 struct BookPage: View {
     let book: Book
     @State private var page: Int? = Self.initialPage
-    /// Unless a game under this already has the sound on.
-    @State private var ownsSound = false
+    /// Stands for this page where the sound asks who turned it on.
+    @State private var soundOwner = SoundOwner()
+    @State private var isOpen = false
+    @Environment(\.scenePhase) private var scenePhase
     private var last: Int { book.scenes.count }
 
     var body: some View {
@@ -129,10 +131,28 @@ struct BookPage: View {
         .toolbarVisibility(.hidden, for: .tabBar)
         .toolbarBackground(.hidden, for: .navigationBar)
         .onAppear {
-            ownsSound = !GameFeedback.shared.isActive
-            if ownsSound { GameFeedback.shared.start(holdingAirPods: false) }
+            isOpen = true
+            startSound()
         }
-        .onDisappear { if ownsSound { GameFeedback.shared.stop() } }
+        .onDisappear {
+            isOpen = false
+            GameFeedback.shared.stop(for: soundOwner)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard isOpen else { return }
+            switch phase {
+            case .active: startSound()
+            case .background: GameFeedback.shared.stop(for: soundOwner)
+            default: break
+            }
+        }
+    }
+
+    private final class SoundOwner {}
+
+    /// Unless a game under this already has it on.
+    private func startSound() {
+        if !GameFeedback.shared.isActive { GameFeedback.shared.start(holdingAirPods: false, for: soundOwner) }
     }
 
     private static var initialPage: Int {
@@ -144,7 +164,7 @@ struct BookPage: View {
     }
 
     private func scene(_ i: Int) -> some View {
-        ShadowStage(scene: book.scenes[i], isPlaying: page == i)
+        ShadowStage(scene: book.scenes[i])
             .overlay(alignment: .bottom) {
                 Text(LibraryText.caption(i + 1, of: book))
                     .font(.brush(.title2))
@@ -159,6 +179,7 @@ struct BookPage: View {
                     .padding(.horizontal, 28)
                     .padding(.bottom, 108)
                     .accessibilityIdentifier("caption-\(i + 1)")
+                    .announces(page == i ? String(localized: LibraryText.caption(i + 1, of: book)) : nil)
             }
     }
 
@@ -186,7 +207,8 @@ struct BookPage: View {
             HStack(spacing: 7) {
                 ForEach(0...last, id: \.self) { i in Circle().fill(Color.accentColor.opacity(i == page ? 1 : 0.35)).frame(width: 7, height: 7) }
             }
-            .accessibilityHidden(true)
+            .accessibilityElement()
+            .accessibilityLabel(Text(verbatim: "\((page ?? 0) + 1) / \(last + 1)"))
             turn("chevron.right", by: 1, LibraryText.next, "next page")
         }
         .padding(.bottom, 8)

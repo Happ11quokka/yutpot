@@ -29,6 +29,18 @@ import Testing
         #expect(output.hasMusic)
     }
 
+    @Test func aScreenThatClosesLateDoesNotSilenceTheNextOne() throws {
+        try #require(FeedbackSettings.music.isOn)
+        final class Screen {}
+        let output = FakeOutput(), feedback = GameFeedback(iPhone: output, airPods: FakeOutput()), book = Screen(), game = Screen()
+        feedback.start(holdingAirPods: false, for: book)
+        feedback.start(holdingAirPods: false, for: game)
+        feedback.stop(for: book)
+        #expect(output.hasMusic && feedback.isActive)
+        feedback.stop(for: game)
+        #expect(!output.hasMusic && !feedback.isActive)
+    }
+
     /// Whether anything but silence comes out of the engine's players within two seconds.
     private func isHeard(_ engine: AVAudioEngine) async throws -> Bool {
         nonisolated final class Loudest: @unchecked Sendable { let lock = NSLock(); var value: Float = 0 }

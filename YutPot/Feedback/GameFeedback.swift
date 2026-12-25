@@ -24,6 +24,8 @@ final class GameFeedback {
     private let airPodsOutput: any SoundOutput
     private lazy var output: any SoundOutput = iPhoneOutput
     private(set) var isActive = false
+    /// Whoever turned it on last. A screen that closes late must not silence the next one.
+    private weak var owner: AnyObject?
     /// The victory tune and the background music would clash.
     private var isMusicPaused = false
     private var turns: [[Sound]: Int] = [:]
@@ -37,7 +39,8 @@ final class GameFeedback {
     }
 
     /// Call when a game comes to the front, and again when the AirPods are taken hold of or let go.
-    func start(holdingAirPods: Bool) {
+    func start(holdingAirPods: Bool, for owner: AnyObject? = nil) {
+        self.owner = owner
         let next: any SoundOutput = holdingAirPods ? airPodsOutput : iPhoneOutput
         // The audio session goes straight to whoever needs it next, so nobody closes it in between.
         if next !== output { output.stop(closingSession: false) }
@@ -47,7 +50,9 @@ final class GameFeedback {
         updateMusic()
     }
 
-    func stop() {
+    /// - Parameter owner: nil stops it whoever turned it on.
+    func stop(for owner: AnyObject? = nil) {
+        guard owner == nil || owner === self.owner else { return }
         isActive = false
         // It rests for the end of one match, not for the games after it.
         isMusicPaused = false

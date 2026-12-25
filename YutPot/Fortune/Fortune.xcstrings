@@ -22,6 +22,12 @@
             "value" : "Un niño ve a su madre amorosa"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un niño ve a su madre amorosa"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -82,6 +88,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay alguien cerca en quien puedes apoyarte. Hoy, déjate cuidar."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay alguien cerca en quien puedes apoyarte. Hoy, déjate cuidar."
@@ -152,6 +164,12 @@
             "value" : "Un ratón entra en el granero"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ratón entra en el granero"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,6 +230,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que necesitas está a mano, y de sobra. Sin prisa: disfrútalo poco a poco."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que necesitas está a mano, y de sobra. Sin prisa: disfrútalo poco a poco."
@@ -282,6 +306,12 @@
             "value" : "En la noche oscura aparece una vela"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la noche oscura aparece una vela"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -342,6 +372,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asoma una pequeña pista en algo que no avanzaba. Sigue esa luz, aunque sea un solo paso."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Asoma una pequeña pista en algo que no avanzaba. Sigue esa luz, aunque sea un solo paso."
@@ -412,6 +448,12 @@
             "value" : "Una mosca encuentra la primavera"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mosca encuentra la primavera"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -472,6 +514,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasó el tiempo de encogerse; toca estirarse. Empieza sin peso algo que tenías ganas de hacer."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pasó el tiempo de encogerse; toca estirarse. Empieza sin peso algo que tenías ganas de hacer."
@@ -542,6 +590,12 @@
             "value" : "Las grandes aguas corren hacia atrás"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las grandes aguas corren hacia atrás"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -602,6 +656,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay días en que nada sale como quieres. No luches contra la corriente: descansa hasta que se calme."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay días en que nada sale como quieres. No luches contra la corriente: descansa hasta que se calme."
@@ -672,6 +732,12 @@
             "value" : "En plena culpa, una gran hazaña"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En plena culpa, una gran hazaña"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -732,6 +798,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes ocasión de reparar un error. Reconócelo con franqueza e inténtalo otra vez."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tienes ocasión de reparar un error. Reconócelo con franqueza e inténtalo otra vez."
@@ -802,6 +874,12 @@
             "value" : "Una polilla vuela hacia la lámpara"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una polilla vuela hacia la lámpara"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -862,6 +940,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que brilla mete prisa al corazón. Da un paso atrás y consúltalo una noche más con la almohada."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que brilla mete prisa al corazón. Da un paso atrás y consúltalo una noche más con la almohada."
@@ -932,6 +1016,12 @@
             "value" : "El metal encuentra el fuego"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El metal encuentra el fuego"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -992,6 +1082,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un momento ardiente te está forjando de nuevo. Cuesta porque estás tomando forma."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un momento ardiente te está forjando de nuevo. Cuesta porque estás tomando forma."
@@ -1062,6 +1158,12 @@
             "value" : "Una grulla pierde las plumas de sus alas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una grulla pierde las plumas de sus alas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1122,6 +1224,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una grulla que no vuela por un tiempo sigue siendo una grulla. Descansa hasta que crezcan las plumas."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una grulla que no vuela por un tiempo sigue siendo una grulla. Descansa hasta que crezcan las plumas."
@@ -1192,6 +1300,12 @@
             "value" : "Quien tiene hambre encuentra comida"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quien tiene hambre encuentra comida"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1252,6 +1366,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que esperabas llega justo cuando hace falta. Agradécelo y come a gusto."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que esperabas llega justo cuando hace falta. Agradécelo y come a gusto."
@@ -1322,6 +1442,12 @@
             "value" : "Un dragón entra en el gran mar"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dragón entra en el gran mar"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1382,6 +1508,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora te sienta bien un escenario más amplio. Sueña un poco más en grande."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ahora te sienta bien un escenario más amplio. Sueña un poco más en grande."
@@ -1452,6 +1584,12 @@
             "value" : "Una tortuga se mete entre los brotes de bambú"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una tortuga se mete entre los brotes de bambú"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1512,6 +1650,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es hora de descansar en un rincón acogedor. Ir despacio está bien si es tu propio paso."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es hora de descansar en un rincón acogedor. Ir despacio está bien si es tu propio paso."
@@ -1582,6 +1726,12 @@
             "value" : "Un árbol no tiene raíces"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un árbol no tiene raíces"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1642,6 +1792,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuida primero lo de dentro y luego lo que se ve. Empieza por lo básico: dormir, comer, pasear."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuida primero lo de dentro y luego lo que se ve. Empieza por lo básico: dormir, comer, pasear."
@@ -1712,6 +1868,12 @@
             "value" : "Los muertos vuelven a la vida"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los muertos vuelven a la vida"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1772,6 +1934,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasta en lo que dabas por terminado hay un camino nuevo. Vuelve a mirar lo que dejaste guardado."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hasta en lo que dabas por terminado hay un camino nuevo. Vuelve a mirar lo que dejaste guardado."
@@ -1842,6 +2010,12 @@
             "value" : "Quien tiene frío recibe ropa"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quien tiene frío recibe ropa"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1902,6 +2076,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llega justo el calor que necesitas. Toma sin reparo la mano que te tienden."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Llega justo el calor que necesitas. Toma sin reparo la mano que te tienden."
@@ -1972,6 +2152,12 @@
             "value" : "Quien es pobre halla un tesoro"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quien es pobre halla un tesoro"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2032,6 +2218,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay una alegría inesperada escondida. Mira también los tesoros que ya tienes al lado."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay una alegría inesperada escondida. Mira también los tesoros que ya tienes al lado."
@@ -2102,6 +2294,12 @@
             "value" : "El sol se esconde entre las nubes"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sol se esconde entre las nubes"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2162,6 +2360,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aunque se nuble un rato, el sol sigue ahí. Hoy haz un poco menos y tómatelo con calma."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aunque se nuble un rato, el sol sigue ahí. Hoy haz un poco menos y tómatelo con calma."
@@ -2232,6 +2436,12 @@
             "value" : "Tras largas lluvias, se ve el sol"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras largas lluvias, se ve el sol"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2292,6 +2502,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se despeja algo que te pesaba desde hace tiempo. Abre la ventana y disfruta de la luz."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se despeja algo que te pesaba desde hace tiempo. Abre la ventana y disfruta de la luz."
@@ -2362,6 +2578,12 @@
             "value" : "Un arco pierde sus flechas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un arco pierde sus flechas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2422,6 +2644,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quizá el corazón va por delante de los preparativos. Ocúpate primero de lo que falta."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quizá el corazón va por delante de los preparativos. Ocúpate primero de lo que falta."
@@ -2492,6 +2720,12 @@
             "value" : "Un pájaro no tiene plumas en las alas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pájaro no tiene plumas en las alas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2552,6 +2786,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora es mejor andar que volar. Con pasos pequeños también se llega lejos."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ahora es mejor andar que volar. Con pasos pequeños también se llega lejos."
@@ -2622,6 +2862,12 @@
             "value" : "Un caballo débil lleva una carga pesada"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un caballo débil lleva una carga pesada"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2682,6 +2928,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Llevas demasiado peso a solas? Deja una cosa en el suelo y comparte otra."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Llevas demasiado peso a solas? Deja una cosa en el suelo y comparte otra."
@@ -2752,6 +3004,12 @@
             "value" : "Una grulla se eleva al cielo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una grulla se eleva al cielo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2812,6 +3070,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo lo que has ido reuniendo está listo para volar. Abre las alas con confianza."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todo lo que has ido reuniendo está listo para volar. Abre las alas con confianza."
@@ -2882,6 +3146,12 @@
             "value" : "Un halcón hambriento consigue su carne"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un halcón hambriento consigue su carne"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2942,6 +3212,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que tanto buscabas aparece ante tus ojos. No dudes: concéntrate."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que tanto buscabas aparece ante tus ojos. No dudes: concéntrate."
@@ -3012,6 +3288,12 @@
             "value" : "Un carro no tiene sus dos ruedas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un carro no tiene sus dos ruedas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3072,6 +3354,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún falta algo para salir. No empujes: reúne lo que necesitas, una cosa cada vez."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún falta algo para salir. No empujes: reúne lo que necesitas, una cosa cada vez."
@@ -3142,6 +3430,12 @@
             "value" : "Un recién nacido encuentra la leche"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un recién nacido encuentra la leche"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3202,6 +3496,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibes justo el cuidado que necesitas. Con comer bien y dormir a gusto ya es bastante."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recibes justo el cuidado que necesitas. Con comer bien y dormir a gusto ya es bastante."
@@ -3272,6 +3572,12 @@
             "value" : "Para un mal profundo aparece el remedio"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para un mal profundo aparece el remedio"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3332,6 +3638,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay ayuda a la vista para esa preocupación que no se iba. No aguantes a solas: pregunta."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay ayuda a la vista para esa preocupación que no se iba. No aguantes a solas: pregunta."
@@ -3402,6 +3714,12 @@
             "value" : "Una mariposa encuentra una flor"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mariposa encuentra una flor"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3462,6 +3780,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estás a punto de toparte con algo que te encanta. Ve hacia donde se te alegre el corazón."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estás a punto de toparte con algo que te encanta. Ve hacia donde se te alegre el corazón."
@@ -3532,6 +3856,12 @@
             "value" : "Un arco consigue sus flechas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un arco consigue sus flechas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3592,6 +3922,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya tienes todo lo necesario. Si has elegido el blanco, tensa con todas tus fuerzas."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ya tienes todo lo necesario. Si has elegido el blanco, tensa con todas tus fuerzas."
@@ -3662,6 +3998,12 @@
             "value" : "Se recibe con una reverencia a quien aún es extraño"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se recibe con una reverencia a quien aún es extraño"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3722,6 +4064,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuanto menos conoces a alguien, más brilla el primer saludo. Hoy, sonríe tú primero a una persona."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuanto menos conoces a alguien, más brilla el primer saludo. Hoy, sonríe tú primero a una persona."
@@ -3792,6 +4140,12 @@
             "value" : "Un pez de río pierde el agua"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pez de río pierde el agua"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3852,6 +4206,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quizá añoras un lugar que sea tuyo. Vuelve un rato adonde puedas respirar."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quizá añoras un lugar que sea tuyo. Vuelve un rato adonde puedas respirar."
@@ -3922,6 +4282,12 @@
             "value" : "Sobre el agua nacen ondas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre el agua nacen ondas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3982,6 +4348,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una pequeña onda agita la calma. Mira pasar el cambio con tranquilidad."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una pequeña onda agita la calma. Mira pasar el cambio con tranquilidad."
@@ -4052,6 +4424,12 @@
             "value" : "Un dragón obtiene su perla de los deseos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dragón obtiene su perla de los deseos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4112,6 +4490,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que deseabas gana fuerza. Ve por ello con todas tus ganas."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que deseabas gana fuerza. Ve por ello con todas tus ganas."
@@ -4182,6 +4566,12 @@
             "value" : "Un gran pez entra en el agua"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un gran pez entra en el agua"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4242,6 +4632,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentras tu sitio y te sientes a gusto. Muéstrate tal como eres."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encuentras tu sitio y te sientes a gusto. Muéstrate tal como eres."
@@ -4312,6 +4708,12 @@
             "value" : "En pleno verano se regala un abanico"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pleno verano se regala un abanico"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4372,6 +4774,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pequeño gesto en el momento justo es una gran alegría. Saluda a quien te venga a la mente."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un pequeño gesto en el momento justo es una gran alegría. Saluda a quien te venga a la mente."
@@ -4442,6 +4850,12 @@
             "value" : "Un halcón no tiene garras"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un halcón no tiene garras"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4502,6 +4916,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejor ir con suavidad que a la fuerza. Haz una pausa y toma aire."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mejor ir con suavidad que a la fuerza. Haz una pausa y toma aire."
@@ -4572,6 +4992,12 @@
             "value" : "Se arroja una perla al río"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se arroja una perla al río"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4632,6 +5058,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Pones tu cariño donde no toca? Da lo valioso donde sepan apreciarlo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Pones tu cariño donde no toca? Da lo valioso donde sepan apreciarlo."
@@ -4702,6 +5134,12 @@
             "value" : "A un dragón le brotan cuernos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A un dragón le brotan cuernos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4762,6 +5200,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sale a la luz un talento escondido. Fuera la timidez: deja que lo vean."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sale a la luz un talento escondido. Fuera la timidez: deja que lo vean."
@@ -4832,6 +5276,12 @@
             "value" : "Pobre y, además, de humilde cuna"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobre y, además, de humilde cuna"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4892,6 +5342,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay días en que los demás parecen más grandes. Tu valor es el mismo: trátate con cariño."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay días en que los demás parecen más grandes. Tu valor es el mismo: trátate con cariño."
@@ -4962,6 +5418,12 @@
             "value" : "Un letrado pobre obtiene un cargo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un letrado pobre obtiene un cargo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5022,6 +5484,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguien nota el trabajo que haces en silencio. Dite también tú: “bien hecho”."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alguien nota el trabajo que haces en silencio. Dite también tú: “bien hecho”."
@@ -5092,6 +5560,12 @@
             "value" : "Un gato se encuentra con un ratón"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un gato se encuentra con un ratón"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5152,6 +5626,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El momento que esperabas está delante. Muévete con ligereza y rapidez."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El momento que esperabas está delante. Muévete con ligereza y rapidez."
@@ -5222,6 +5702,12 @@
             "value" : "Un pez se convierte en dragón"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pez se convierte en dragón"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5282,6 +5768,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creces de un gran salto. Compárate con quien eras antes y te sorprenderás."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creces de un gran salto. Compárate con quien eras antes y te sorprenderás."
@@ -5352,6 +5844,12 @@
             "value" : "Un buey recibe heno y habas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un buey recibe heno y habas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5412,6 +5910,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras el trabajo honrado, la comida sabe mejor. Hoy, date un capricho rico."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tras el trabajo honrado, la comida sabe mejor. Hoy, date un capricho rico."
@@ -5482,6 +5986,12 @@
             "value" : "Las flores del árbol dan fruto"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las flores del árbol dan fruto"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5542,6 +6052,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que has cuidado madura poco a poco. Dale solo un poco más de tiempo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que has cuidado madura poco a poco. Dale solo un poco más de tiempo."
@@ -5612,6 +6128,12 @@
             "value" : "Un monje vuelve a la vida de todos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un monje vuelve a la vida de todos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5672,6 +6194,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Está bien cambiar de idea. El camino que elijas ahora también es tuyo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Está bien cambiar de idea. El camino que elijas ahora también es tuyo."
@@ -5742,6 +6270,12 @@
             "value" : "Quien está de viaje añora su casa"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quien está de viaje añora su casa"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5802,6 +6336,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echas de menos algo cálido y conocido. Escribe a esa persona que quieres ver."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Echas de menos algo cálido y conocido. Escribe a esa persona que quieres ver."
@@ -5872,6 +6412,12 @@
             "value" : "No hay fusta para el caballo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay fusta para el caballo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5932,6 +6478,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quizá cueste tomar velocidad. No te apures: recupera tu propio paso."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quizá cueste tomar velocidad. No te apures: recupera tu propio paso."
@@ -6002,6 +6554,12 @@
             "value" : "Quien va de camino encuentra la senda"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quien va de camino encuentra la senda"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6062,6 +6620,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya se ve un rumbo donde andabas sin saber. Ahora solo sigue caminando."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ya se ve un rumbo donde andabas sin saber. Ahora solo sigue caminando."
@@ -6132,6 +6696,12 @@
             "value" : "El sol brilla en el rocío de la hierba"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sol brilla en el rocío de la hierba"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6192,6 +6762,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que brilla un instante es más bello por ser breve. No te pierdas la alegría que tienes delante."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que brilla un instante es más bello por ser breve. No te pierdas la alegría que tienes delante."
@@ -6262,6 +6838,12 @@
             "value" : "Un padre y una madre reciben un hijo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un padre y una madre reciben un hijo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6322,6 +6904,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es día para noticias que hacen sonreír a toda la casa. La alegría crece al compartirla."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es día para noticias que hacen sonreír a toda la casa. La alegría crece al compartirla."
@@ -6392,6 +6980,12 @@
             "value" : "Hay mérito, pero no hay premio"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay mérito, pero no hay premio"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6452,6 +7046,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duele que nadie note tu esfuerzo. Hoy, date tú el premio."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duele que nadie note tu esfuerzo. Hoy, date tú el premio."
@@ -6522,6 +7122,12 @@
             "value" : "Un dragón entra en la poza profunda"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dragón entra en la poza profunda"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6582,6 +7188,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es tiempo de reunir fuerzas en silencio. Creces por dentro, aunque nadie lo vea."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es tiempo de reunir fuerzas en silencio. Creces por dentro, aunque nadie lo vea."
@@ -6652,6 +7264,12 @@
             "value" : "Quien no ve va derecho a la puerta"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quien no ve va derecho a la puerta"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6712,6 +7330,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vas por buen camino aunque no lo veas claro. Confía en tu intuición."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vas por buen camino aunque no lo veas claro. Confía en tu intuición."
@@ -6782,6 +7406,12 @@
             "value" : "En la oscuridad se ve un fuego"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la oscuridad se ve un fuego"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6842,6 +7472,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay un rincón luminoso en lo que te preocupa. Mira primero el lado bueno."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay un rincón luminoso en lo que te preocupa. Mira primero el lado bueno."
@@ -6912,6 +7548,12 @@
             "value" : "Alguien no tiene manos ni brazos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguien no tiene manos ni brazos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6972,6 +7614,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay cosas que pesan demasiado para una sola persona. Pedir ayuda también es valentía."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay cosas que pesan demasiado para una sola persona. Pedir ayuda también es valentía."
@@ -7042,6 +7690,12 @@
             "value" : "Es bueno encontrar a una gran persona"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es bueno encontrar a una gran persona"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7102,6 +7756,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buen momento para hablar con alguien de quien aprender. Pregunta eso que te intriga."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buen momento para hablar con alguien de quien aprender. Pregunta eso que te intriga."
@@ -7172,6 +7832,12 @@
             "value" : "Un arco de cuerno no tiene cuerda"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un arco de cuerno no tiene cuerda"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7232,6 +7898,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talento tienes de sobra, pero falta una pieza. Busca esa última y átala."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Talento tienes de sobra, pero falta una pieza. Busca esa última y átala."
@@ -7302,6 +7974,12 @@
             "value" : "Se alza un viento junto al oído"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alza un viento junto al oído"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7362,6 +8040,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede que te rocen palabras de todo tipo. Las que no importan, déjalas ir con el viento."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puede que te rocen palabras de todo tipo. Las que no importan, déjalas ir con el viento."
@@ -7432,6 +8116,12 @@
             "value" : "Un niño pequeño encuentra un tesoro"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un niño pequeño encuentra un tesoro"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7492,6 +8182,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A un corazón sencillo le llega un día como un regalo. Alégrate también con lo pequeño."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A un corazón sencillo le llega un día como un regalo. Alégrate también con lo pequeño."
@@ -7562,6 +8258,12 @@
             "value" : "Se gana a alguien y se vuelve a perder"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se gana a alguien y se vuelve a perder"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7622,6 +8324,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A veces nos acercamos y a veces nos alejamos. Dale las gracias a quien tienes al lado."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A veces nos acercamos y a veces nos alejamos. Dale las gracias a quien tienes al lado."
@@ -7692,6 +8400,12 @@
             "value" : "Todo es desorden, y la suerte no llega"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo es desorden, y la suerte no llega"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7752,6 +8466,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando todo parece enredado, puedes parar un momento. Empieza con calma, ordenando tu mesa."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuando todo parece enredado, puedes parar un momento. Empieza con calma, ordenando tu mesa."
@@ -7822,6 +8542,12 @@
             "value" : "Todo quehacer se pierde en la bruma"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo quehacer se pierde en la bruma"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7882,6 +8608,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando hay bruma, no hace falta mirar lejos. Elige una sola cosa para hoy."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuando hay bruma, no hace falta mirar lejos. Elige una sola cosa para hoy."
@@ -7952,6 +8684,12 @@
             "value" : "Un pez se traga el anzuelo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pez se traga el anzuelo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8012,6 +8750,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuanto más tentadora la historia, más merece otra mirada. Sin prisa es difícil picar."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuanto más tentadora la historia, más merece otra mirada. Sin prisa es difícil picar."
@@ -8082,6 +8826,12 @@
             "value" : "Un pájaro en vuelo encuentra a una persona"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pájaro en vuelo encuentra a una persona"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8142,6 +8892,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede haber un encuentro cauteloso. Acércate despacio: conocerse lleva su tiempo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puede haber un encuentro cauteloso. Acércate despacio: conocerse lleva su tiempo."
@@ -8212,6 +8968,12 @@
             "value" : "Un hermano mayor gana uno menor"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un hermano mayor gana uno menor"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8272,6 +9034,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganas a alguien que está de tu lado. En compañía todo es más divertido."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ganas a alguien que está de tu lado. En compañía todo es más divertido."
@@ -8341,6 +9109,12 @@
             "value" : "Compartir"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8400,6 +9174,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra pregunta"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otra pregunta"
@@ -8469,6 +9249,12 @@
             "value" : "Segundo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8528,6 +9314,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar todo"
@@ -8597,6 +9389,12 @@
             "value" : "Las estrellas dibujan tu oráculo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las estrellas dibujan tu oráculo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8656,6 +9454,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí, el do atrás vale como un do"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aquí, el do atrás vale como un do"
@@ -8725,6 +9529,12 @@
             "value" : "Pregunta a las estrellas: lanza tres veces"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta a las estrellas: lanza tres veces"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8784,6 +9594,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tercero"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tercero"
@@ -8853,6 +9669,12 @@
             "value" : "Aún no"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8912,6 +9734,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
@@ -8981,6 +9809,12 @@
             "value" : "Lanza tres veces y tu oráculo se guardará aquí. No sale de este iPhone."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza tres veces y tu oráculo se guardará aquí. No sale de este iPhone."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9040,6 +9874,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oráculo yut"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oráculo yut"
@@ -9109,6 +9949,12 @@
             "value" : "Solo se guarda en este iPhone."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se guarda en este iPhone."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9168,6 +10014,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un oráculo solo por diversión"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un oráculo solo por diversión"
@@ -9237,6 +10089,12 @@
             "value" : "Oráculos pasados"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oráculos pasados"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9296,6 +10154,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron leer algunos oráculos pasados. Los nuevos se siguen guardando."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron leer algunos oráculos pasados. Los nuevos se siguen guardando."
@@ -9365,6 +10229,12 @@
             "value" : "¿Eliminar todos los oráculos pasados?"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar todos los oráculos pasados?"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9424,6 +10294,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay oráculos pasados"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay oráculos pasados"
@@ -9493,6 +10369,12 @@
             "value" : "Esta acción no se puede deshacer."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta acción no se puede deshacer."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9557,6 +10439,12 @@
             "value" : "Primero"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9616,6 +10504,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"

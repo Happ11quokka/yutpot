@@ -21,6 +21,12 @@
             "value" : "AirPods"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPods"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -80,6 +86,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona con los AirPods 3 y posteriores, y con los AirPods Pro. No lances los AirPods Max."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona con los AirPods 3 y posteriores, y con los AirPods Pro. No lances los AirPods Max."
@@ -149,6 +161,12 @@
             "value" : "Volver a elegir AirPods"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a elegir AirPods"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -208,6 +226,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPod derecho"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "AirPod derecho"
@@ -277,6 +301,12 @@
             "value" : "AirPod izquierdo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPod izquierdo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -336,6 +366,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voz de VoiceOver también sale de los AirPods. Si no la oyes al lanzarlos, agita el iPhone o toca el botón."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La voz de VoiceOver también sale de los AirPods. Si no la oyes al lanzarlos, agita el iPhone o toca el botón."
@@ -405,6 +441,12 @@
             "value" : "Agitar el iPhone"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitar el iPhone"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -464,6 +506,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenerlos conectados"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantenerlos conectados"
@@ -533,6 +581,12 @@
             "value" : "Desactiva “Detección automática”; luego quítatelos y déjalos a un lado."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactiva “Detección automática de oreja”; luego quítatelos y déjalos a un lado."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -592,6 +646,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continuar"
@@ -661,6 +721,12 @@
             "value" : "Sacarlos y conectar"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sacarlos y conectar"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -720,6 +786,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujétalo bien, agítalo con suavidad y para."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sujétalo bien, agítalo con suavidad y para."
@@ -789,6 +861,12 @@
             "value" : "Déjalos quietos y espera 5 segundos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjalos quietos y espera 5 segundos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -848,6 +926,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguen conectados aunque los dejes a un lado"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Siguen conectados aunque los dejes a un lado"
@@ -917,6 +1001,12 @@
             "value" : "Siguiente"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -976,6 +1066,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerrar"
@@ -1045,6 +1141,12 @@
             "value" : "Esperando un lanzamiento"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando un lanzamiento"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1104,6 +1206,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer el lanzamiento. Prueba otra vez."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo leer el lanzamiento. Prueba otra vez."
@@ -1173,6 +1281,12 @@
             "value" : "Cómo lanzar"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo lanzar"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1237,6 +1351,12 @@
             "value" : "El acceso al movimiento está desactivado. Activa “Actividad física” en Ajustes."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El acceso al movimiento está desactivado. Activa “Condición y actividad física” en Configuración."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1296,6 +1416,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saca los dos."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saca los dos."
@@ -1365,6 +1491,12 @@
             "value" : "Lanza los dos juntos, con suavidad, desde un palmo por encima de una almohada o una manta."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza los dos juntos, con suavidad, desde un palmo por encima de una almohada o una manta."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1424,6 +1556,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba un tiro suave"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prueba un tiro suave"
@@ -1493,6 +1631,12 @@
             "value" : "Ajustes › nombre de tus AirPods › Detección automática"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuración › nombre de tus AirPods › Detección automática de oreja"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1555,6 +1699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activa “Seguimiento deportivo” en Ajustes › Privacidad y seguridad › Actividad física."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa “Monitor de condición” en Configuración › Privacidad y seguridad › Condición y actividad física."
           }
         },
         "fr" : {
@@ -1621,6 +1771,12 @@
             "value" : "Abrir Ajustes"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Configuración"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1680,6 +1836,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sonido no sale de los AirPods. Puede que hayan pasado a otro dispositivo, como un Mac."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El sonido no sale de los AirPods. Puede que hayan pasado a otro dispositivo, como un Mac."
@@ -1749,6 +1911,12 @@
             "value" : "Empezar"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1808,6 +1976,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver la guía"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ver la guía"
@@ -1877,6 +2051,12 @@
             "value" : "Buscar el que detecta"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar el que detecta"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1936,6 +2116,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectados"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conectados"
@@ -2005,6 +2191,12 @@
             "value" : "Están conectados, pero no llega movimiento. Póntelos y quítatelos, o vuelve a elegirlos."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Están conectados, pero no llega movimiento. Póntelos y quítatelos, o vuelve a elegirlos."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2064,6 +2256,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay AirPods conectados. Sácalos del estuche."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay AirPods conectados. Sácalos del estuche."
@@ -2133,6 +2331,12 @@
             "value" : "Comprobando la conexión"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando la conexión"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2192,6 +2396,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectados. Puede que estén en el estuche o que hayan pasado a otro dispositivo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desconectados. Puede que estén en el estuche o que hayan pasado a otro dispositivo."
@@ -2261,6 +2471,12 @@
             "value" : "Derecho"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derecho"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2320,6 +2536,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
@@ -2389,6 +2611,12 @@
             "value" : "Izquierdo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izquierdo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2448,6 +2676,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para leer el movimiento hace falta tu permiso."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para leer el movimiento hace falta tu permiso."
@@ -2517,6 +2751,12 @@
             "value" : "Este dispositivo no detecta las sacudidas. Toca el botón para lanzar."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no detecta las sacudidas. Toca el botón para lanzar."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2576,6 +2816,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estos auriculares no envían movimiento. Agita tu iPhone para lanzar."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estos auriculares no envían movimiento. Agita tu iPhone para lanzar."
@@ -2645,6 +2891,12 @@
             "value" : "Si siguen cambiando, ve a Ajustes › nombre de tus AirPods › Conectar a este iPhone y elige “Si fue el último dispositivo al que se han conectado”."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si siguen cambiando, ve a Configuración › nombre de tus AirPods › Conexión al iPhone y elige “Si fue el último dispositivo usado”."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2704,6 +2956,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sacudida recibida"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sacudida recibida"
@@ -2773,6 +3031,12 @@
             "value" : "Encontrado"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrado"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2832,6 +3096,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Funciona! Ahora lanza los palitos de yut"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¡Funciona! Ahora lanza los palitos de yut"
@@ -2901,6 +3171,12 @@
             "value" : "Agítalos de uno en uno. El que reacciona es el que detecta tus lanzamientos."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agítalos de uno en uno. El que reacciona es el que detecta tus lanzamientos."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2960,6 +3236,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejor agitar"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mejor agitar"
@@ -3029,6 +3311,12 @@
             "value" : "Esperando una sacudida"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando una sacudida"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3093,6 +3381,12 @@
             "value" : "No se pudo leer la sacudida. Prueba otra vez."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer la sacudida. Prueba otra vez."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3152,6 +3446,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agítalo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agítalo"

@@ -27,6 +27,12 @@
             "value" : "%@ (dokkaebi)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (dokkaebi)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -86,6 +92,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@"
@@ -155,6 +167,12 @@
             "value" : "%1$@, %2$lld en la meta"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld en la meta"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -214,6 +232,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld listas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$lld listas"
@@ -322,6 +346,40 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %#@pieces@"
+          },
+          "substitutions" : {
+            "pieces" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ficha"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg fichas"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg fichas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %#@pieces@"
@@ -527,6 +585,12 @@
             "value" : "Gana %@"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gana %@"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -586,6 +650,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turno de %@"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turno de %@"
@@ -655,6 +725,12 @@
             "value" : "¡%@ triunfa!"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡%@ triunfa!"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -714,6 +790,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ lanza otra vez"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ lanza otra vez"
@@ -822,6 +904,40 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@pieces@ a la meta desde %1$@."
+          },
+          "substitutions" : {
+            "pieces" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ficha llega"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg fichas llegan"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg fichas llegan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%#@pieces@ a la meta desde %1$@."
@@ -1099,6 +1215,40 @@
             }
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@pieces@ de %1$@ a %3$@."
+          },
+          "substitutions" : {
+            "pieces" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ficha va"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg fichas van"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg fichas van"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1316,6 +1466,30 @@
             }
           }
         },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ficha"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fichas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fichas"
+                }
+              }
+            }
+          }
+        },
         "fr" : {
           "variations" : {
             "plural" : {
@@ -1470,6 +1644,30 @@
             }
           }
         },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld victoria"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld victorias"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld victorias"
+                }
+              }
+            }
+          }
+        },
         "fr" : {
           "variations" : {
             "plural" : {
@@ -1582,6 +1780,12 @@
             "value" : "Dejar que un dokkaebi, la máquina, juegue por el equipo %lld"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar que un dokkaebi, la máquina, juegue por el equipo %lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1665,6 +1869,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld equipo"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld equipos"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld equipos"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -1800,6 +2028,12 @@
             "value" : "2 fichas · Rápida"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 fichas · Rápida"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1859,6 +2093,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras lanzas los AirPods, el sonido sale de ellos, incluso en modo Silencio. La música de fondo se pausa y el sonido de otras apps se detiene."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mientras lanzas los AirPods, el sonido sale de ellos, incluso en modo Silencio. La música de fondo se pausa y el sonido de otras apps se detiene."
@@ -1928,6 +2168,12 @@
             "value" : "Lanza tus AirPods con suavidad sobre una almohada"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza tus AirPods con suavidad sobre una almohada"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1987,6 +2233,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un solo iPhone pasa de mano en mano, de arriba abajo en la lista. Un sitio libre puede ser para un dokkaebi, un duende: por él juega la máquina."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un solo iPhone pasa de mano en mano, de arriba abajo en la lista. Un sitio libre puede ser para un dokkaebi, un duende: por él juega la máquina."
@@ -2056,6 +2308,12 @@
             "value" : "Agita tu iPhone para lanzar"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agita tu iPhone para lanzar"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2115,6 +2373,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do atrás: retrocede 1"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do atrás: retrocede 1"
@@ -2184,6 +2448,12 @@
             "value" : "Do: 1 casilla"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do: 1 casilla"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2243,6 +2513,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gae: 2 casillas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gae: 2 casillas"
@@ -2312,6 +2588,12 @@
             "value" : "Geol: 3 casillas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geol: 3 casillas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2371,6 +2653,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo: 5 casillas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mo: 5 casillas"
@@ -2440,6 +2728,12 @@
             "value" : "Yut: 4 casillas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yut: 4 casillas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2504,6 +2798,12 @@
             "value" : "%lld"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2563,6 +2863,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipo %lld"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Equipo %lld"
@@ -2633,6 +2939,12 @@
             "value" : "la salida"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la salida"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2692,6 +3004,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ficha puede ir aquí"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una ficha puede ir aquí"
@@ -2761,6 +3079,12 @@
             "value" : "Una ficha que cae sobre una compañera se la sube a la espalda. Desde entonces caminan juntas."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ficha que cae sobre una compañera se la sube a la espalda. Desde entonces caminan juntas."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2820,6 +3144,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gae"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gae"
@@ -2889,6 +3219,12 @@
             "value" : "La compañera que espera allí se sube a su espalda."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La compañera que espera allí se sube a su espalda."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2948,6 +3284,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tortuga"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tortuga"
@@ -3017,6 +3359,12 @@
             "value" : "Geol"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geol"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3076,6 +3424,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partidas jugadas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partidas jugadas"
@@ -3145,6 +3499,12 @@
             "value" : "Urraca"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urraca"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3204,6 +3564,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tú"
@@ -3273,6 +3639,12 @@
             "value" : "Meta %lld"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta %lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3332,6 +3704,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza ahora los otros dos palitos"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lanza ahora los otros dos palitos"
@@ -3401,6 +3779,12 @@
             "value" : "Cómo se juega"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo se juega"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3460,6 +3844,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quién juega"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quién juega"
@@ -3529,6 +3919,12 @@
             "value" : "Listas %lld"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listas %lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3588,6 +3984,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanzar"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lanzar"
@@ -3657,6 +4059,12 @@
             "value" : "No se pudo leer el lanzamiento. Lanza otra vez o toca el botón."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer el lanzamiento. Lanza otra vez o toca el botón."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3716,6 +4124,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do"
@@ -3785,6 +4199,12 @@
             "value" : "Dokkaebi"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3844,6 +4264,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dokkaebi trama algo…"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dokkaebi trama algo…"
@@ -3913,6 +4339,12 @@
             "value" : "Lanza el dokkaebi"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza el dokkaebi"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3972,6 +4404,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dokkaebi recorre el camino de estrellas…"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dokkaebi recorre el camino de estrellas…"
@@ -4041,6 +4479,12 @@
             "value" : "El dokkaebi lanza otra vez"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dokkaebi lanza otra vez"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4100,6 +4544,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los dokkaebi son los duendes de los viejos cuentos coreanos; aquí, por ellos juega la máquina. Se lanza por turnos, de arriba abajo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los dokkaebi son los duendes de los viejos cuentos coreanos; aquí, por ellos juega la máquina. Se lanza por turnos, de arriba abajo."
@@ -4169,6 +4619,12 @@
             "value" : "En grupo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En grupo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4233,6 +4689,12 @@
             "value" : "Cayendo…"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cayendo…"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4292,6 +4754,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fichas"
@@ -4380,6 +4848,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ficha"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fichas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld fichas"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -4515,6 +5007,12 @@
             "value" : "Colocar la ficha"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colocar la ficha"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4574,6 +5072,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca “Colocar la ficha” para confirmar tu jugada"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca “Colocar la ficha” para confirmar tu jugada"
@@ -4643,6 +5147,12 @@
             "value" : "Mover las fichas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover las fichas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4702,6 +5212,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las fichas han recorrido el camino de estrellas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todas las fichas han recorrido el camino de estrellas"
@@ -4771,6 +5287,12 @@
             "value" : "Mo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4830,6 +5352,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dos caras redondas arriba"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "dos caras redondas arriba"
@@ -4899,6 +5427,12 @@
             "value" : "Eliminar todo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4958,6 +5492,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ficha que se detiene justo en una estrella de esquina, o en la estrella polar del centro, toma después el atajo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una ficha que se detiene justo en una estrella de esquina, o en la estrella polar del centro, toma después el atajo."
@@ -5027,6 +5567,12 @@
             "value" : "En modo Silencio no hay sonido. La música de fondo se pausa mientras escuchas música en otra app."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En modo Silencio no hay sonido. La música de fondo se pausa mientras escuchas música en otra app."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5086,6 +5632,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la casilla %lld del camino exterior"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "la casilla %lld del camino exterior"
@@ -5155,6 +5707,12 @@
             "value" : "Música de fondo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Música de fondo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5214,6 +5772,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el botón para lanzar"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca el botón para lanzar"
@@ -5283,6 +5847,12 @@
             "value" : "El yutnori es un antiguo juego coreano con cuatro palitos de madera, los yut. Se lanzan por turnos para mover las fichas por el tablero. Gana el equipo que antes lleva todas a la meta."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El yutnori es un antiguo juego coreano con cuatro palitos de madera, los yut. Se lanzan por turnos para mover las fichas por el tablero. Gana el equipo que antes lleva todas a la meta."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5342,6 +5912,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por el camino de estrellas…"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por el camino de estrellas…"
@@ -5430,6 +6006,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casilla de la estrella polar"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casillas de la estrella polar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casillas de la estrella polar"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -5565,6 +6165,12 @@
             "value" : "Do atrás"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do atrás"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5624,6 +6230,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin do atrás"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin do atrás"
@@ -5693,6 +6305,12 @@
             "value" : "Un palito tiene una marca. Si solo ese cae con la cara plana arriba, es un do atrás: se retrocede una casilla."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un palito tiene una marca. Si solo ese cae con la cara plana arriba, es un do atrás: se retrocede una casilla."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5752,6 +6370,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si solo el palito marcado cae con la cara plana arriba, vale como un do: se avanza una casilla."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si solo el palito marcado cae con la cara plana arriba, vale como un do: se avanza una casilla."
@@ -5840,6 +6464,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Atrapas %lld ficha rival."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Atrapas %lld fichas rivales."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Atrapas %lld fichas rivales."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -5975,6 +6623,12 @@
             "value" : "Aquí atrapas una ficha"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí atrapas una ficha"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6034,6 +6688,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si caes sobre una ficha rival, la atrapas. Sale del tablero para volver a empezar, y tú lanzas otra vez."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si caes sobre una ficha rival, la atrapas. Sale del tablero para volver a empezar, y tú lanzas otra vez."
@@ -6103,6 +6763,12 @@
             "value" : "Una ficha nueva sale hacia %@."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ficha nueva sale hacia %@."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6162,6 +6828,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar otra partida"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empezar otra partida"
@@ -6231,6 +6903,12 @@
             "value" : "Ajustes"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuración"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6290,6 +6968,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No te muevas y los palitos volarán"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No te muevas y los palitos volarán"
@@ -6359,6 +7043,12 @@
             "value" : "Tirada que usar"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirada que usar"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6418,6 +7108,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna partida terminada"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna partida terminada"
@@ -6487,6 +7183,12 @@
             "value" : "¿Qué ficha se mueve?"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué ficha se mueve?"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6546,6 +7248,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la esquina superior derecha"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "la esquina superior derecha"
@@ -6615,6 +7323,12 @@
             "value" : "Listo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6674,6 +7388,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la esquina inferior izquierda"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "la esquina inferior izquierda"
@@ -6762,6 +7482,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casilla de la esquina inferior izquierda"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casillas de la esquina inferior izquierda"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casillas de la esquina inferior izquierda"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -6897,6 +7641,12 @@
             "value" : "la esquina superior izquierda"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la esquina superior izquierda"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6956,6 +7706,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna ficha puede moverse. Lanza %@"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna ficha puede moverse. Lanza %@"
@@ -7025,6 +7781,12 @@
             "value" : "Ninguna ficha puede moverse. Lanza el dokkaebi"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna ficha puede moverse. Lanza el dokkaebi"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7084,6 +7846,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yut"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yut"
@@ -7153,6 +7921,12 @@
             "value" : "Lanzar los palitos de yut"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanzar los palitos de yut"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7212,6 +7986,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer los palitos"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer los palitos"
@@ -7281,6 +8061,12 @@
             "value" : "Yutnori"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7340,6 +8126,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oráculo yut"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oráculo yut"
@@ -7409,6 +8201,12 @@
             "value" : "Tablero"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tablero"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7468,6 +8266,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tablero es el cielo nocturno, con la estrella polar en el centro. Así lo explicó Kim Munpyo, un estudioso del reino de Joseon."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El tablero es el cielo nocturno, con la estrella polar en el centro. Así lo explicó Kim Munpyo, un estudioso del reino de Joseon."
@@ -7537,6 +8341,12 @@
             "value" : "Victorias"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Victorias"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7596,6 +8406,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Atrapada!"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¡Atrapada!"
@@ -7665,6 +8481,12 @@
             "value" : "No se pudieron leer algunas partidas guardadas. Aun así, puedes empezar una nueva."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron leer algunas partidas guardadas. Aun así, puedes empezar una nueva."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7729,10 +8551,16 @@
             "value" : "es su turno"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "es su turno"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "à son tour"
+            "value" : "c’est son tour"
           }
         },
         "id" : {
@@ -7788,6 +8616,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partidas pasadas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partidas pasadas"
@@ -7857,6 +8691,12 @@
             "value" : "¿Eliminar todas las partidas pasadas y las victorias? Esta acción no se puede deshacer."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar todas las partidas pasadas y las victorias? Esta acción no se puede deshacer."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7916,6 +8756,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar y empezar otra"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar y empezar otra"
@@ -7985,6 +8831,12 @@
             "value" : "Vibración"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibración"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8044,6 +8896,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salida"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salida"
@@ -8132,6 +8990,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casilla de la salida"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casillas de la salida"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la casilla del atajo que está a %lld casillas de la salida"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -8267,6 +9149,12 @@
             "value" : "Las fichas parten de la salida, el chammeogi, y dan la vuelta hasta ella. Al pasarla, llegan a la meta."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fichas parten de la salida, el chammeogi, y dan la vuelta hasta ella. Al pasarla, llegan a la meta."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8326,6 +9214,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer par: %@"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primer par: %@"
@@ -8395,6 +9289,12 @@
             "value" : "Conejo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conejo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8454,6 +9354,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar la mesa"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dejar la mesa"
@@ -8523,6 +9429,12 @@
             "value" : "¡Que empiece el juego!"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Que empiece el juego!"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8582,6 +9494,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número de equipos"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Número de equipos"
@@ -8670,6 +9588,30 @@
           }
         },
         "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cara plana arriba"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caras planas arriba"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caras planas arriba"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
           "variations" : {
             "plural" : {
               "one" : {
@@ -8805,6 +9747,12 @@
             "value" : "Cuatro caras planas: cuatro casillas y otra tirada"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuatro caras planas: cuatro casillas y otra tirada"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8864,6 +9812,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos caras planas: dos casillas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dos caras planas: dos casillas"
@@ -8933,6 +9887,12 @@
             "value" : "Tres caras planas: tres casillas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres caras planas: tres casillas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8992,6 +9952,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna cara plana: cinco casillas y otra tirada"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna cara plana: cinco casillas y otra tirada"
@@ -9061,6 +10027,12 @@
             "value" : "Una cara plana: una casilla"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una cara plana: una casilla"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9120,6 +10092,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada palito tiene una cara plana y una redonda. Cuenta las caras planas que quedan arriba. Si solo es plana la del palito marcado, es un do atrás."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada palito tiene una cara plana y una redonda. Cuenta las caras planas que quedan arriba. Si solo es plana la del palito marcado, es un do atrás."
@@ -9189,6 +10167,12 @@
             "value" : "En manos del cielo…"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En manos del cielo…"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9248,6 +10232,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partida en curso"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partida en curso"
@@ -9317,6 +10307,12 @@
             "value" : "Seguir jugando"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir jugando"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9376,6 +10372,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La partida en curso se eliminará. ¿Empezar otra?"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La partida en curso se eliminará. ¿Empezar otra?"
@@ -9445,6 +10447,12 @@
             "value" : "Agita otra vez para lanzar los otros dos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agita otra vez para lanzar los otros dos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9504,6 +10512,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una casilla atrás"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una casilla atrás"
@@ -9573,6 +10587,12 @@
             "value" : "Otra partida"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra partida"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9632,6 +10652,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí se guardan las partidas que terminas."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aquí se guardan las partidas que terminas."
@@ -9701,6 +10727,12 @@
             "value" : "la estrella polar del centro"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la estrella polar del centro"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9760,6 +10792,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tigre"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tigre"
@@ -9829,6 +10867,12 @@
             "value" : "En solitario"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En solitario"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9893,6 +10937,12 @@
             "value" : "Efectos de sonido"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectos de sonido"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9952,6 +11002,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer la sacudida. Agita otra vez o toca el botón."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo leer la sacudida. Agita otra vez o toca el botón."

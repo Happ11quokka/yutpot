@@ -21,6 +21,12 @@
             "value" : "%lld"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -80,6 +86,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retos"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retos"
@@ -149,6 +161,12 @@
             "value" : "Saco de juegos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saco de juegos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -208,6 +226,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí se guardan tus tiradas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aquí se guardan tus tiradas"
@@ -277,6 +301,12 @@
             "value" : "Casillas: Do 1 · Gae 2 · Geol 3 · Yut 4 · Mo 5 · Do atrás −1"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casillas: Do 1 · Gae 2 · Geol 3 · Yut 4 · Mo 5 · Do atrás −1"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -336,6 +366,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yut"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yut"
@@ -405,6 +441,12 @@
             "value" : "Dados"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -464,6 +506,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número de dados"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Número de dados"
@@ -533,6 +581,12 @@
             "value" : "Lanzar los dados"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanzar los dados"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -597,6 +651,12 @@
             "value" : "Recientes"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recientes"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -656,6 +716,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total %lld"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total %lld"

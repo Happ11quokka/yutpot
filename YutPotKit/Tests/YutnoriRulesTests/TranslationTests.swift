@@ -5,7 +5,7 @@ import Testing
 struct TranslationTests {
     private static let app = URL(filePath: #filePath).appending(path: "../../../../YutPot").standardizedFileURL
     static let catalogs = ["Localizable", "ThrowInput", "InfoPlist", "Toolbox/Toolbox", "Toolbox/Juryeonggu", "Fortune/Fortune", "Library/Library"]
-    private static let others = ["en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "vi", "id"]
+    private static let others = ["en", "ja", "zh-Hans", "zh-Hant", "es", "es-419", "fr", "de", "vi", "id"]
 
     @Test(arguments: catalogs) func everythingIsTranslated(_ name: String) throws {
         let data = try Data(contentsOf: Self.app.appending(path: "\(name).xcstrings"))

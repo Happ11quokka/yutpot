@@ -22,6 +22,12 @@
             "value" : "YutToss"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,6 +93,12 @@
             "value" : "Cuando lanzas tus AirPods, su movimiento lanza los palitos de yut en la pantalla. Los datos de movimiento nunca salen de tu iPhone."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando lanzas tus AirPods, su movimiento lanza los palitos de yut en la pantalla. Los datos de movimiento nunca salen de tu iPhone."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -147,6 +159,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si eliges “Guardar imagen” al compartir, la imagen de tu oráculo yut se guarda en Fotos."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si eliges “Guardar imagen” al compartir, la imagen de tu oráculo yut se guarda en Fotos."

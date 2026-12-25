@@ -22,6 +22,12 @@
             "value" : "Bailar 10 segundos sin hacer ruido"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bailar 10 segundos sin hacer ruido"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -82,6 +88,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bailar sin hacer ruido"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bailar sin hacer ruido"
@@ -152,6 +164,12 @@
             "value" : "Nadie sabe qué canción era “Wolgyeong”, o “espejo de luna”. También se lee “cantarle una canción a la luna”."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe qué canción era “Wolgyeong”, o “espejo de luna”. También se lee “cantarle una canción a la luna”."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,6 +230,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar un verso de una canción en la que salga la luna"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cantar un verso de una canción en la que salga la luna"
@@ -282,6 +306,12 @@
             "value" : "Cantar “Wolgyeong”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar “Wolgyeong”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -342,6 +372,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recitar un verso, recordado o inventado"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recitar un verso, recordado o inventado"
@@ -412,6 +448,12 @@
             "value" : "Recitar un poema"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recitar un poema"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -472,6 +514,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “vaciar dos copas enseguida” o “ceder dos copas”."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "También se lee “vaciar dos copas enseguida” o “ceder dos copas”."
@@ -542,6 +590,12 @@
             "value" : "Dar diez pasos con dos vasos de agua sin derramarla"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dar diez pasos con dos vasos de agua sin derramarla"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -602,6 +656,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si hay dos copas, derramarlas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si hay dos copas, derramarlas"
@@ -672,6 +732,12 @@
             "value" : "El dado antiguo mandaba tirar dos copas de licor. Lo cambiamos por agua y por un juego de no derramarla."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba tirar dos copas de licor. Lo cambiamos por agua y por un juego de no derramarla."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -732,6 +798,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “no quitarse de encima un bicho repugnante” o “no tirar el licor que sobra”."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "También se lee “no quitarse de encima un bicho repugnante” o “no tirar el licor que sobra”."
@@ -802,6 +874,12 @@
             "value" : "Recoger tres trozos de basura que veas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recoger tres trozos de basura que veas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -862,6 +940,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tirar lo sucio"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No tirar lo sucio"
@@ -932,6 +1016,12 @@
             "value" : "Nadie sabe qué canción era “Goeraeman”. También se lee “cantar andando como un dokkaebi”, un duende coreano."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe qué canción era “Goeraeman”. También se lee “cantar andando como un dokkaebi”, un duende coreano."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -992,6 +1082,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventar una canción llamada “Goeraeman” y cantar un verso"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inventar una canción llamada “Goeraeman” y cantar un verso"
@@ -1062,6 +1158,12 @@
             "value" : "Cantar “Goeraeman”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar “Goeraeman”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1122,6 +1224,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si un carácter se lee de otro modo, es “todos beben una copa”."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si un carácter se lee de otro modo, es “todos beben una copa”."
@@ -1192,6 +1300,12 @@
             "value" : "Jugar al “ko-ko-ko”: nombrar una parte de la cara y tocar otra"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jugar al “ko-ko-ko”: nombrar una parte de la cara y tocar otra"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1252,6 +1366,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos te dan en la nariz"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos te dan en la nariz"
@@ -1322,6 +1442,12 @@
             "value" : "El dado antiguo dejaba que todos golpearan a alguien en la nariz. Lo cambiamos por un juego infantil coreano: tócate la nariz diciendo “ko”, nariz; luego nombra una parte de la cara y toca otra. Quien siga tu dedo pierde."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo dejaba que todos golpearan a alguien en la nariz. Lo cambiamos por un juego infantil coreano: tócate la nariz diciendo “ko”, nariz; luego nombra una parte de la cara y toca otra. Quien siga tu dedo pierde."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1382,6 +1508,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beber un sorbo de agua y reír a carcajadas"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beber un sorbo de agua y reír a carcajadas"
@@ -1452,6 +1584,12 @@
             "value" : "Vaciar la copa y reír a carcajadas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaciar la copa y reír a carcajadas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1512,6 +1650,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba vaciar una copa de licor y reír a carcajadas. La cambiamos por agua."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dado antiguo mandaba vaciar una copa de licor y reír a carcajadas. La cambiamos por agua."
@@ -1582,6 +1726,12 @@
             "value" : "También se lee “beber tres copas y dar un paso” o “quitar una de tres copas”."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “beber tres copas y dar un paso” o “quitar una de tres copas”."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1642,6 +1792,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servir tres vasos de agua y repartirlos"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servir tres vasos de agua y repartirlos"
@@ -1712,6 +1868,12 @@
             "value" : "Tres copas de una vez"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres copas de una vez"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1772,6 +1934,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba beber tres copas de licor de una vez. Ahora, en cambio, sirves agua a los demás."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dado antiguo mandaba beber tres copas de licor de una vez. Ahora, en cambio, sirves agua a los demás."
@@ -1842,6 +2010,12 @@
             "value" : "También se lee “dejarlo pasar aunque alguien obre mal”."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “dejarlo pasar aunque alguien obre mal”."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1902,6 +2076,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No moverse durante 30 segundos, te hable quien te hable"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No moverse durante 30 segundos, te hable quien te hable"
@@ -1972,6 +2152,12 @@
             "value" : "No moverse ni ante una provocación"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No moverse ni ante una provocación"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2032,6 +2218,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar a solas un verso de una canción y beber un sorbo de agua"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cantar a solas un verso de una canción y beber un sorbo de agua"
@@ -2102,6 +2294,12 @@
             "value" : "Cantar a solas y beber a solas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar a solas y beber a solas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2162,6 +2360,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba cantar a solas y beber licor. Lo cambiamos por agua."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dado antiguo mandaba cantar a solas y beber licor. Lo cambiamos por agua."
@@ -2232,6 +2436,12 @@
             "value" : "Doblar los dos brazos para hacer un gran corazón"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doblar los dos brazos para hacer un gran corazón"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2292,6 +2502,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doblar el brazo y beberlo todo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doblar el brazo y beberlo todo"
@@ -2362,6 +2578,12 @@
             "value" : "El dado antiguo mandaba doblar el brazo y vaciar la copa. Quitamos la bebida y dejamos los brazos."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba doblar el brazo y vaciar la copa. Quitamos la bebida y dejamos los brazos."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2422,6 +2644,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “hacer una payasada para que todos rían”."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "También se lee “hacer una payasada para que todos rían”."
@@ -2492,6 +2720,12 @@
             "value" : "Aguantar 10 segundos sin reír mientras los demás hacen muecas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguantar 10 segundos sin reír mientras los demás hacen muecas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2552,6 +2786,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguantar aunque te hagan cosquillas en la cara"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aguantar aunque te hagan cosquillas en la cara"
@@ -2622,6 +2862,12 @@
             "value" : "Elegir a alguien y pedirle un verso de una canción"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir a alguien y pedirle un verso de una canción"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2682,6 +2928,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedirle una canción a cualquiera"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pedirle una canción a cualquiera"
@@ -2752,6 +3004,12 @@
             "value" : "gokbi jeukjin"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2812,6 +3070,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "gongyeong sigwa"
@@ -2882,6 +3146,12 @@
             "value" : "geumseong jangmu"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2947,6 +3217,12 @@
             "value" : "nongmyeon gonggwa"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3006,6 +3282,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los retos son nuevos, pensados para toda la familia."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los retos son nuevos, pensados para toda la familia."
@@ -3076,6 +3358,12 @@
             "value" : "samjan ilgeo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3136,6 +3424,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "yangjan jeukbang"
@@ -3205,6 +3499,12 @@
             "value" : "Ver las catorce caras"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver las catorce caras"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3269,6 +3569,12 @@
             "value" : "Sentido antiguo"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentido antiguo"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3328,6 +3634,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
@@ -3398,6 +3710,12 @@
             "value" : "wolgyeong ilgok"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3458,6 +3776,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "yubeom gonggwa"
@@ -3528,6 +3852,12 @@
             "value" : "eumjin daeso"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3587,6 +3917,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vieja historia de este reto"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La vieja historia de este reto"
@@ -3657,6 +3993,12 @@
             "value" : "imui cheongga"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3717,6 +4059,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "jachang goeraeman"
@@ -3787,6 +4135,12 @@
             "value" : "jachang jaeum"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3846,6 +4200,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Juryeonggu"
@@ -3915,6 +4275,12 @@
             "value" : "Lanzar el juryeonggu, un dado de retos"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanzar el juryeonggu, un dado de retos"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3974,6 +4340,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la historia del juryeonggu"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer la historia del juryeonggu"
@@ -4044,6 +4416,12 @@
             "value" : "jungin tabi"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4109,6 +4487,12 @@
             "value" : "chumul makbang"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4168,6 +4552,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los estudiosos discrepan"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los estudiosos discrepan"

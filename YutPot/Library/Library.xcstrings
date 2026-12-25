@@ -22,6 +22,12 @@
             "value" : "El do es un cerdo; el gae, un perro; el yut, un buey; el mo, un caballo. En estos cuatro, casi todos los estudiosos coinciden."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El do es un cerdo; el gae, un perro; el yut, un buey; el mo, un caballo. En estos cuatro, casi todos los estudiosos coinciden."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -82,6 +88,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Por qué? Hay quien habla de velocidad: por cada paso del cerdo, el caballo da cinco. Así, el do avanza una casilla y el mo, cinco."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Por qué? Hay quien habla de velocidad: por cada paso del cerdo, el caballo da cinco. Así, el do avanza una casilla y el mo, cinco."
@@ -152,6 +164,12 @@
             "value" : "El de en medio, el geol, es un enigma. Se ha leído como oveja, cabra, elefante y hasta caballo sagrado."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El de en medio, el geol, es un enigma. Se ha leído como oveja, cabra, elefante y hasta caballo sagrado."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,6 +230,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un estudioso cree que el geol nunca fue un animal, sino una antigua palabra coreana que significaba “grande”."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un estudioso cree que el geol nunca fue un animal, sino una antigua palabra coreana que significaba “grande”."
@@ -282,6 +306,12 @@
             "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -342,6 +372,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
@@ -412,6 +448,12 @@
             "value" : "Artículo sobre tableros de yut tallados en roca, resumen (earticle)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artículo sobre tableros de yut tallados en roca, resumen (earticle)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -472,6 +514,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do, Gae, Geol, Yut, Mo"
@@ -542,6 +590,12 @@
             "value" : "Dicen que escobas y manos de mortero gastadas por el uso se vuelven dokkaebi, los duendes de los cuentos coreanos."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicen que escobas y manos de mortero gastadas por el uso se vuelven dokkaebi, los duendes de los cuentos coreanos."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -602,6 +656,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cuenta que de noche te salen al paso para luchar. En algunos cuentos, una persona les gana a las adivinanzas."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se cuenta que de noche te salen al paso para luchar. En algunos cuentos, una persona les gana a las adivinanzas."
@@ -672,6 +732,12 @@
             "value" : "Las luces que vagan de noche son fuego de dokkaebi. Si iban de este a oeste en la primera luna llena, auguraban buena cosecha."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las luces que vagan de noche son fuego de dokkaebi. Si iban de este a oeste en la primera luna llena, auguraban buena cosecha."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -732,6 +798,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tienen forma fija. Varios estudios ven en los cuernos de los libros ilustrados la huella del oni, el ogro de Japón."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No tienen forma fija. Varios estudios ven en los cuernos de los libros ilustrados la huella del oni, el ogro de Japón."
@@ -802,6 +874,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “Cuentos de dokkaebi”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Cuentos de dokkaebi”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -862,6 +940,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Dokkaebi”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Dokkaebi”"
@@ -932,6 +1016,12 @@
             "value" : "Lee Hayoung, estudio sobre la imagen del dokkaebi (2019)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, estudio sobre la imagen del dokkaebi (2019)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -992,6 +1082,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dokkaebi"
@@ -1062,6 +1158,12 @@
             "value" : "El día de Año Nuevo se lanzaban palitos de yut para saber cómo iría el año. Lo cuenta un libro de Joseon, el Gyeongdo japji."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El día de Año Nuevo se lanzaban palitos de yut para saber cómo iría el año. Lo cuenta un libro de Joseon, el Gyeongdo japji."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1122,6 +1224,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lanza tres veces. El do vale 1; el gae, 2, y el geol, 3. El yut y el mo valen 4 los dos."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se lanza tres veces. El do vale 1; el gae, 2, y el geol, 3. El yut y el mo valen 4 los dos."
@@ -1192,6 +1300,12 @@
             "value" : "Tres números en fila dan sesenta y cuatro signos. Cada uno tiene su propio dicho breve."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres números en fila dan sesenta y cuatro signos. Cada uno tiene su propio dicho breve."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1252,6 +1366,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-do-do dice: un niño ve a su madre amorosa. Do-do-gae dice: un ratón entra en el granero."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do-do-do dice: un niño ve a su madre amorosa. Do-do-gae dice: un ratón entra en el granero."
@@ -1322,6 +1442,12 @@
             "value" : "Gyeongdo japji, libro 2 (Wikisource, en chino clásico)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, libro 2 (Wikisource, en chino clásico)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1382,6 +1508,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Oráculo yut”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Oráculo yut”"
@@ -1452,6 +1584,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “Gyeongdo japji”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Gyeongdo japji”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1512,6 +1650,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oráculo yut"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oráculo yut"
@@ -1582,6 +1726,12 @@
             "value" : "Letras de oro sobre papel teñido de azul muy oscuro. La pintura es polvo de oro mezclado con cola."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letras de oro sobre papel teñido de azul muy oscuro. La pintura es polvo de oro mezclado con cola."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1642,6 +1792,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Así copiaba la gente del reino de Goryeo las escrituras budistas. Era una buena obra, y daba mérito."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Así copiaba la gente del reino de Goryeo las escrituras budistas. Era una buena obra, y daba mérito."
@@ -1712,6 +1868,12 @@
             "value" : "El sutra en oro más antiguo que se conoce de Goryeo es de 1055, con plegarias por los padres y abuelos de quien lo hizo."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sutra en oro más antiguo que se conoce de Goryeo es de 1055, con plegarias por los padres y abuelos de quien lo hizo."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1772,6 +1934,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al principio, finas líneas de oro muestran a Buda enseñando. La noche de esta app toma de ellas sus colores."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Al principio, finas líneas de oro muestran a Buda enseñando. La noche de esta app toma de ellas sus colores."
@@ -1842,6 +2010,12 @@
             "value" : "Servicio de Patrimonio de Corea, nota de prensa sobre un sutra de Goryeo recuperado (2025)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio de Patrimonio de Corea, nota de prensa sobre un sutra de Goryeo recuperado (2025)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1902,6 +2076,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Sutra de oro de 1055”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Sutra de oro de 1055”"
@@ -1972,6 +2152,12 @@
             "value" : "Portal del Patrimonio de Corea, “Sutra de oro de 1055”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portal del Patrimonio de Corea, “Sutra de oro de 1055”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2032,6 +2218,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oro sobre papel índigo"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oro sobre papel índigo"
@@ -2102,6 +2294,12 @@
             "value" : "El juryeonggu apareció en 1975: un dado de roble en el barro de Wolji, el estanque de un antiguo palacio de Gyeongju."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El juryeonggu apareció en 1975: un dado de roble en el barro de Wolji, el estanque de un antiguo palacio de Gyeongju."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2162,6 +2360,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seis caras son cuadradas y ocho tienen seis lados. En cada una, unos caracteres chinos dicen qué hacer entre copas."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seis caras son cuadradas y ocho tienen seis lados. En cada una, unos caracteres chinos dicen qué hacer entre copas."
@@ -2232,6 +2436,12 @@
             "value" : "Bailar sin hacer ruido. Vaciar la copa y reír a carcajadas. Algunas caras se leen de distintas maneras."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bailar sin hacer ruido. Vaciar la copa y reír a carcajadas. Algunas caras se leen de distintas maneras."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2294,13 +2504,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El original se quemó durante su conservación. Hoy, las réplicas nos muestran cómo era."
+            "value" : "El original se quemó durante los trabajos de conservación. Hoy, las réplicas nos muestran cómo era."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El original se quemó durante los trabajos de conservación. Hoy, las réplicas nos muestran cómo era."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’original a brûlé pendant sa conservation. Aujourd’hui, des répliques nous montrent à quoi il ressemblait."
+            "value" : "L’original a brûlé pendant les travaux de conservation. Aujourd’hui, des répliques nous montrent à quoi il ressemblait."
           }
         },
         "id" : {
@@ -2357,6 +2573,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instituto Nacional de Historia de Corea, “El dado de 14 caras de Wolji”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instituto Nacional de Historia de Corea, “El dado de 14 caras de Wolji”"
@@ -2427,6 +2649,12 @@
             "value" : "Servicio de Patrimonio de Corea, datos 3D del juryeonggu"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio de Patrimonio de Corea, datos 3D del juryeonggu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2487,6 +2715,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok y otros, estudio de las probabilidades del dado (2005)"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wang Munok y otros, estudio de las probabilidades del dado (2005)"
@@ -2557,6 +2791,12 @@
             "value" : "Juryeonggu"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2617,6 +2857,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras el trono de los reyes de Joseon se alzaba este biombo, el Irworobongdo: un sol, una luna y cinco picos."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tras el trono de los reyes de Joseon se alzaba este biombo, el Irworobongdo: un sol, una luna y cinco picos."
@@ -2687,6 +2933,12 @@
             "value" : "El sol y la luna comparten el cielo. De las montañas caen cascadas, y a cada lado se alzan grandes pinos."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sol y la luna comparten el cielo. De las montañas caen cascadas, y a cada lado se alzan grandes pinos."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2747,6 +2999,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol y luna se leen como el yin y el yang; los picos, como los cinco elementos. Ningún escrito cuenta de dónde viene el diseño."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sol y luna se leen como el yin y el yang; los picos, como los cinco elementos. Ningún escrito cuenta de dónde viene el diseño."
@@ -2817,6 +3075,12 @@
             "value" : "También se ponía donde se guardaba el retrato de un rey. La propia pintura decía: aquí está el rey."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se ponía donde se guardaba el retrato de un rey. La propia pintura decía: aquí está el rey."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2877,6 +3141,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Irworobongdo”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Irworobongdo”"
@@ -2947,6 +3217,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “El biombo del santuario Gyeonggijeon”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “El biombo del santuario Gyeonggijeon”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3007,6 +3283,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol, luna y cinco picos"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sol, luna y cinco picos"
@@ -3077,6 +3359,12 @@
             "value" : "Títeres de Kaesong para el nacimiento de Buda, cuando los faroles llenaban la ciudad. No se dice ni una palabra."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Títeres de Kaesong para el nacimiento de Buda, cuando los faroles llenaban la ciudad. No se dice ni una palabra."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3137,6 +3425,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un monje de madera, Manseokjung, se golpea el pecho y la cabeza. A su lado, un dragón y una carpa se disputan una perla mágica."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un monje de madera, Manseokjung, se golpea el pecho y la cabeza. A su lado, un dragón y una carpa se disputan una perla mágica."
@@ -3207,6 +3501,12 @@
             "value" : "Los relatos antiguos no coinciden. Unos hablan de títeres colgados de cuerdas; otros, de sombras sobre una tela."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los relatos antiguos no coinciden. Unos hablan de títeres colgados de cuerdas; otros, de sombras sobre una tela."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3267,6 +3567,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La obra se había perdido. Sim Woosung la devolvió a escena en 1983. Hoy, títeres de papel teñido dan sombras de color."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La obra se había perdido. Sim Woosung la devolvió a escena en 1983. Hoy, títeres de papel teñido dan sombras de color."
@@ -3337,6 +3643,12 @@
             "value" : "Seo Seungu, informe de campo sobre el Manseokjung nori (2002)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, informe de campo sobre el Manseokjung nori (2002)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3397,6 +3709,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Manseokjung nori”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Manseokjung nori”"
@@ -3467,6 +3785,12 @@
             "value" : "Artículo sobre el teatro de sombras Manseokjung nori, resumen (earticle)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artículo sobre el teatro de sombras Manseokjung nori, resumen (earticle)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3527,6 +3851,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sombras de Corea"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sombras de Corea"
@@ -3597,6 +3927,12 @@
             "value" : "La campanita del alero de un templo es un punggyeong, una campana de viento. Es el viento quien la hace sonar."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campanita del alero de un templo es un punggyeong, una campana de viento. Es el viento quien la hace sonar."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3657,6 +3993,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De la campana cuelga un pez de metal. Los peces duermen con los ojos abiertos, y así pide a los monjes seguir en vela."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De la campana cuelga un pez de metal. Los peces duermen con los ojos abiertos, y así pide a los monjes seguir en vela."
@@ -3727,6 +4069,12 @@
             "value" : "El jing es un gran gong de latón. El metal fundido se vierte, se enfría y se martilla una y otra vez hasta darle forma."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El jing es un gran gong de latón. El metal fundido se vierte, se enfría y se martilla una y otra vez hasta darle forma."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3787,6 +4135,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicen que, en el ejército de Goryeo, el tambor mandaba avanzar y el metal, retroceder. Aquí, el jing suena cuando gana un equipo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dicen que, en el ejército de Goryeo, el tambor mandaba avanzar y el metal, retroceder. Aquí, el jing suena cuando gana un equipo."
@@ -3857,6 +4211,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “Punggyeong”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Punggyeong”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3917,6 +4277,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Jing”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Coreana, “Jing”"
@@ -3987,6 +4353,12 @@
             "value" : "The Korea Times, “Gongs de madera en forma de pez y campanas de viento” (2010, en inglés)"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, “Gongs de madera en forma de pez y campanas de viento” (2010, en inglés)"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4047,6 +4419,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campana de viento y gong"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Campana de viento y gong"
@@ -4117,6 +4495,12 @@
             "value" : "Kim Munpyo, del reino de Joseon, vio el cielo en el tablero: en el centro, la estrella polar; alrededor, 28 constelaciones antiguas."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo, del reino de Joseon, vio el cielo en el tablero: en el centro, la estrella polar; alrededor, 28 constelaciones antiguas."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4177,6 +4561,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyó los caminos como los del sol. El más corto es el solsticio de invierno; el más largo, el de verano."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leyó los caminos como los del sol. El más corto es el solsticio de invierno; el más largo, el de verano."
@@ -4247,6 +4637,12 @@
             "value" : "También se tallaron tableros en la roca. Un estudio contó 281, en 85 lugares de Corea."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se tallaron tableros en la roca. Un estudio contó 281, en 85 lugares de Corea."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4309,13 +4705,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otros ven la Osa Mayor girando en torno a la estrella polar en las cuatro estaciones. Los estudiosos aún discrepan."
+            "value" : "Otros ven el Carro, siete estrellas, girando en torno a la estrella polar en las cuatro estaciones. Los estudiosos aún discrepan."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros ven el Carro, siete estrellas, girando en torno a la estrella polar en las cuatro estaciones. Los estudiosos aún discrepan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D’autres y voient la Grande Ourse tourner autour de l’étoile polaire au fil des quatre saisons. Les savants en débattent encore."
+            "value" : "D’autres y voient la Grande Casserole tourner autour de l’étoile polaire au fil des quatre saisons. Les savants en débattent encore."
           }
         },
         "id" : {
@@ -4372,6 +4774,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
@@ -4442,6 +4850,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4502,6 +4916,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artículo sobre los tableros tallados de Chilpo-ri, resumen (earticle)"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Artículo sobre los tableros tallados de Chilpo-ri, resumen (earticle)"
@@ -4572,6 +4992,12 @@
             "value" : "El tablero y las estrellas"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tablero y las estrellas"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4632,6 +5058,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una urraca en un pino y, a su lado, un tigre. En la pintura popular coreana del siglo XIX, esta pareja gustaba muchísimo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una urraca en un pino y, a su lado, un tigre. En la pintura popular coreana del siglo XIX, esta pareja gustaba muchísimo."
@@ -4702,6 +5134,12 @@
             "value" : "Se creía que el tigre ahuyentaba la mala suerte y que la urraca traía buenas noticias."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creía que el tigre ahuyentaba la mala suerte y que la urraca traía buenas noticias."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4762,6 +5200,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo empezó con pinturas de tigres de China. En Corea, poco a poco, el tigre se volvió gracioso y simpático."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todo empezó con pinturas de tigres de China. En Corea, poco a poco, el tigre se volvió gracioso y simpático."
@@ -4832,6 +5276,12 @@
             "value" : "La urraca, orgullosa; el tigre, en apuros. Hay quien ve al pueblo riéndose de los funcionarios que abusaban de su poder."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La urraca, orgullosa; el tigre, en apuros. Hay quien ve al pueblo riéndose de los funcionarios que abusaban de su poder."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4892,6 +5342,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “La urraca y el tigre” (página en coreano)"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Popular Coreana, “La urraca y el tigre” (página en coreano)"
@@ -4962,6 +5418,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “Jakhodo”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Jakhodo”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5022,6 +5484,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Museo Nacional de Corea, “Pinturas de tigres I”"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Museo Nacional de Corea, “Pinturas de tigres I”"
@@ -5092,6 +5560,12 @@
             "value" : "La urraca y el tigre"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La urraca y el tigre"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5152,6 +5626,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza cuatro palitos de madera, los yut, y mueve tus fichas. Se jugaba del Año Nuevo lunar a la primera luna llena."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lanza cuatro palitos de madera, los yut, y mueve tus fichas. Se jugaba del Año Nuevo lunar a la primera luna llena."
@@ -5222,6 +5702,12 @@
             "value" : "Nadie sabe bien cuándo empezó. Yi Gyubo, poeta del reino de Goryeo, ya describió un juego así en sus versos."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe bien cuándo empezó. Yi Gyubo, poeta del reino de Goryeo, ya describió un juego así en sus versos."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5282,6 +5768,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En una región jugaban cerros contra llanos. Si ganaban los cerros, irían bien los campos secos; si ganaban los llanos, el arroz."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "En una región jugaban cerros contra llanos. Si ganaban los cerros, irían bien los campos secos; si ganaban los llanos, el arroz."
@@ -5352,6 +5844,12 @@
             "value" : "Pasada la luna llena, los palitos se escondían. Si sigues jugando, advertía un viejo dicho, el arroz se morirá."
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasada la luna llena, los palitos se escondían. Si sigues jugando, advertía un viejo dicho, el arroz se morirá."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5412,6 +5910,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
@@ -5482,6 +5986,12 @@
             "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5542,6 +6052,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yutnori"
@@ -5611,6 +6127,12 @@
             "value" : "Escena siguiente"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escena siguiente"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5670,6 +6192,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estantería"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estantería"
@@ -5739,6 +6267,12 @@
             "value" : "Escena anterior"
           }
         },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escena anterior"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5798,6 +6332,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes"
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuentes"

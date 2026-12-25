@@ -629,13 +629,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "相传，被人用旧的扫帚和木杵会变成多可比，也就是韩国故事里爱捣蛋的精怪。"
+            "value" : "相传，被人用旧的扫帚和木杵会变成鬼怪（Dokkaebi），韩国故事里爱捣蛋的精怪。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "相傳，被人用舊的掃帚和木杵會變成多可比，也就是韓國故事裡愛惡作劇的精怪。"
+            "value" : "相傳，被人用舊的掃帚和木杵會變成鬼怪（Dokkaebi），韓國故事裡愛惡作劇的精怪。"
           }
         }
       }
@@ -771,13 +771,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "夜里飘荡的火光叫多可比火。人们说，正月十五夜里它从东往西走，就会丰收。"
+            "value" : "夜里飘荡的火光叫鬼怪火。人们说，正月十五夜里它从东往西走，就会丰收。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "夜裡飄蕩的火光叫多可比火。人們說，正月十五夜裡它由東往西走，就會豐收。"
+            "value" : "夜裡飄蕩的火光叫鬼怪火。人們說，正月十五夜裡它由東往西走，就會豐收。"
           }
         }
       }
@@ -842,13 +842,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它们没有固定的模样。多项研究认为，图画书里长角的多可比，是受了日本“鬼”（oni）的影响。"
+            "value" : "它们没有固定的模样。多项研究认为，图画书里长角的鬼怪，是受了日本“鬼”（oni）的影响。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它們沒有固定的模樣。多項研究認為，繪本裡長角的多可比，是受到日本「鬼」（oni）的影響。"
+            "value" : "它們沒有固定的模樣。多項研究認為，繪本裡長角的鬼怪，是受到日本「鬼」（oni）的影響。"
           }
         }
       }
@@ -913,13 +913,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "《韩国民族文化大百科词典》“多可比故事”"
+            "value" : "《韩国民族文化大百科词典》“鬼怪故事”"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "《韓國民族文化大百科事典》「多可比故事」"
+            "value" : "《韓國民族文化大百科事典》「鬼怪故事」"
           }
         }
       }
@@ -984,13 +984,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "《韩国民族文化大百科词典》“多可比”"
+            "value" : "《韩国民族文化大百科词典》“鬼怪”"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "《韓國民族文化大百科事典》「多可比」"
+            "value" : "《韓國民族文化大百科事典》「鬼怪」"
           }
         }
       }
@@ -1055,13 +1055,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lee Hayoung，多可比形象研究（《韩国内容学会论文志》，2019）"
+            "value" : "Lee Hayoung，鬼怪形象研究（《韩国内容学会论文志》，2019）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lee Hayoung，多可比形象研究（《韓國內容學會論文誌》，2019）"
+            "value" : "Lee Hayoung，鬼怪形象研究（《韓國內容學會論文誌》，2019）"
           }
         }
       }
@@ -1126,13 +1126,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比"
+            "value" : "鬼怪"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比"
+            "value" : "鬼怪"
           }
         }
       }

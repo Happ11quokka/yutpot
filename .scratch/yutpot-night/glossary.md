@@ -101,3 +101,8 @@ Taken from iOS 27.2. Copy them exactly.
 
 - Vietnamese iOS writes Motion & Fitness in two ways. The one above is from the Privacy page; the files for the page of a single app have "Di chuyển & Thể chất".
 - Not looked up yet: **Silent Mode**, **Save Image** in the share sheet, and the name of the **Photos** app. They are in the settings and permission texts. Take them from iOS too.
+
+## 정한 것
+
+- 중국어(간체, 번체)에서 도깨비는 **鬼怪**다(2026-12-25 사용자 결정). 처음 설명하는 곳에서는 鬼怪（Dokkaebi）로 적는다.
+- 스페인어는 중남미용(es-419)을 따로 둔다. 다른 것은 iOS 메뉴 이름뿐이므로, es를 고치면 es-419도 함께 고친다.

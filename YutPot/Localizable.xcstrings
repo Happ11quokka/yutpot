@@ -66,13 +66,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@（多可比）"
+            "value" : "%@（鬼怪）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@（多可比）"
+            "value" : "%@（鬼怪）"
           }
         }
       }
@@ -1819,13 +1819,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 队交给多可比（电脑）"
+            "value" : "第 %lld 队交给鬼怪（电脑）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 隊交給多可比（電腦）"
+            "value" : "第 %lld 隊交給鬼怪（電腦）"
           }
         }
       }
@@ -2277,13 +2277,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "大家轮流用一台 iPhone 掷，从上面的队伍开始。空位可以交给多可比（由电脑扮演的精怪）。"
+            "value" : "大家轮流用一台 iPhone 掷，从上面的队伍开始。空位可以交给鬼怪（由电脑扮演的精怪）。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "大家輪流用一部 iPhone 擲，從上面的隊伍開始。空位可以交給多可比（由電腦扮演的精怪）。"
+            "value" : "大家輪流用一部 iPhone 擲，從上面的隊伍開始。空位可以交給鬼怪（由電腦扮演的精怪）。"
           }
         }
       }
@@ -4238,13 +4238,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比"
+            "value" : "鬼怪"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比"
+            "value" : "鬼怪"
           }
         }
       }
@@ -4308,13 +4308,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比正在盘算…"
+            "value" : "鬼怪正在盘算…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比正在盤算⋯"
+            "value" : "鬼怪正在盤算⋯"
           }
         }
       }
@@ -4378,13 +4378,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比来掷"
+            "value" : "鬼怪来掷"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "換多可比擲"
+            "value" : "換鬼怪擲"
           }
         }
       }
@@ -4448,13 +4448,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比走在星路上…"
+            "value" : "鬼怪走在星路上…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比走在星路上⋯"
+            "value" : "鬼怪走在星路上⋯"
           }
         }
       }
@@ -4518,13 +4518,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比再掷一次"
+            "value" : "鬼怪再掷一次"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比再擲一次"
+            "value" : "鬼怪再擲一次"
           }
         }
       }
@@ -4588,13 +4588,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比是韩国老故事里爱捣蛋的精怪，在这里由电脑扮演。从上面的队伍开始依次掷。"
+            "value" : "鬼怪（Dokkaebi）是韩国老故事里爱捣蛋的精怪，在这里由电脑扮演。从上面的队伍开始依次掷。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多可比是韓國老故事裡愛惡作劇的精怪，在這裡由電腦扮演。從上面的隊伍開始依序擲。"
+            "value" : "鬼怪（Dokkaebi）是韓國老故事裡愛惡作劇的精怪，在這裡由電腦扮演。從上面的隊伍開始依序擲。"
           }
         }
       }
@@ -7820,13 +7820,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有能走的棋子。轮到多可比掷"
+            "value" : "没有能走的棋子。轮到鬼怪掷"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "沒有能走的棋子。輪到多可比擲"
+            "value" : "沒有能走的棋子。輪到鬼怪擲"
           }
         }
       }

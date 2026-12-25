@@ -46,7 +46,7 @@ extension Book {
             Puppet(art: "stick", x: 0.4, y: 0.575, width: 0.24, delay: 0.18),
             Puppet(art: "stick", x: 0.24, y: 0.61, width: 0.24, delay: 0.36),
             Puppet(art: "stick", x: 0.44, y: 0.64, width: 0.24, delay: 0.54),
-        ]),
+        ], isNight: true),
     ], sources: [
         "https://folkency.nfm.go.kr/topic/detail/1595",
         "https://encykorea.aks.ac.kr/Article/E0042794",
@@ -78,10 +78,10 @@ extension Book {
     ])
 
     static let stars = Book(id: "stars", cover: .blue, emblem: "star", scenes: [
-        PlayScene(puppets: [Puppet(art: "scholar", x: 0.5, y: 0.62, width: 0.5, act: .walk)] + Stars.board),
-        PlayScene(puppets: Stars.board + [Puppet(art: "sun", x: 0.5, y: 0.37, width: 0.16, act: .circle)]),
-        PlayScene(puppets: [Puppet(art: "rock", x: 0.5, y: 0.52, width: 0.98)] + Stars.carved),
-        PlayScene(puppets: Stars.dippers),
+        PlayScene(puppets: [Puppet(art: "scholar", x: 0.5, y: 0.57, width: 0.44, act: .walk)] + Stars.board, isNight: true),
+        PlayScene(puppets: Stars.board + [Puppet(art: "sun", x: 0.5, y: 0.37, width: 0.16, act: .circle)], isNight: true),
+        PlayScene(puppets: [Puppet(art: "rock", x: 0.5, y: 0.52, width: 0.98)] + Stars.carved, isNight: true),
+        PlayScene(puppets: Stars.dippers, isNight: true),
     ], sources: [
         "https://folkency.nfm.go.kr/topic/detail/1595",
         "https://encykorea.aks.ac.kr/Article/E0042794",
@@ -99,8 +99,8 @@ extension Book {
             Puppet(art: "stick", x: 0.6, y: 0.275, width: 0.24, act: .fall, delay: 0.38),
             Puppet(art: "stick", x: 0.44, y: 0.31, width: 0.24, act: .fall, delay: 0.56),
             Puppet(art: "stick", x: 0.64, y: 0.34, width: 0.24, act: .fall, delay: 0.74),
-        ] + lights(1, y: 0.44, delay: 1.4) + lights(2, y: 0.52, delay: 2.0) + lights(4, y: 0.60, delay: 2.6)),
-        PlayScene(puppets: Stars.windows),
+        ] + lights(1, y: 0.44, delay: 1.4) + lights(2, y: 0.52, delay: 2.0) + lights(4, y: 0.60, delay: 2.6), isNight: true),
+        PlayScene(puppets: Stars.windows, isNight: true),
         PlayScene(puppets: [
             Puppet(art: "mother", x: 0.38, y: 0.33, width: 0.66, act: .rise),
             Puppet(art: "mouse", x: 0.68, y: 0.58, width: 0.42, act: .walkLeft, delay: 0.9),
@@ -132,7 +132,7 @@ extension Book {
             Puppet(art: "star", x: 0.86, y: 0.52, width: 0.05, act: .rise, delay: 0.5),
             Puppet(art: "star", x: 0.3, y: 0.62, width: 0.05, act: .rise, delay: 1.1),
             Puppet(art: "star", x: 0.7, y: 0.64, width: 0.05, act: .rise, delay: 0.8),
-        ]),
+        ], isNight: true),
     ], sources: [
         "https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_036_0050",
         "https://www.data.go.kr/data/15165322/fileData.do",
@@ -144,11 +144,11 @@ extension Book {
             Puppet(art: "moon", x: 0.74, y: 0.2, width: 0.28, act: .rise),
             Puppet(art: "broom", x: 0.22, y: 0.52, width: 0.34),
             Puppet(art: "dokkaebi", x: 0.66, y: 0.5, width: 0.62, act: .walkLeft, delay: 1.4),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "traveler", x: 0.27, y: 0.48, width: 0.56, act: .walk),
             Puppet(art: "dokkaebi", x: 0.7, y: 0.46, width: 0.64, act: .walkLeft, delay: 0.3),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "moon", x: 0.5, y: 0.2, width: 0.3, act: .rise),
             Puppet(art: "flame", x: 0.16, y: 0.36, width: 0.13, act: .walkLeft, delay: 0.2),
@@ -159,13 +159,13 @@ extension Book {
             Puppet(art: "rice", x: 0.2, y: 0.6, width: 0.28, act: .rise, delay: 1.6),
             Puppet(art: "rice", x: 0.5, y: 0.6, width: 0.28, act: .rise, delay: 1.9),
             Puppet(art: "rice", x: 0.8, y: 0.6, width: 0.28, act: .rise, delay: 2.2),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "dokkaebi", x: 0.5, y: 0.42, width: 0.74, act: .glow),
             Puppet(art: "flame", x: 0.16, y: 0.32, width: 0.16, act: .drift),
             Puppet(art: "flame", x: 0.85, y: 0.36, width: 0.16, act: .drift, delay: 0.4),
             Puppet(art: "broom", x: 0.84, y: 0.6, width: 0.22),
-        ]),
+        ], isNight: true),
     ], sources: [
         "https://encykorea.aks.ac.kr/Article/E0015531",
         "https://encykorea.aks.ac.kr/Article/E0015527",
@@ -230,12 +230,12 @@ extension Book {
         PlayScene(puppets: [
             Puppet(art: "lantern", x: 0.2, y: 0.25, width: 0.26, act: .drift),
             Puppet(art: "monk", x: 0.52, y: 0.5, width: 0.78, act: .walkLeft),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "sutra", x: 0.5, y: 0.5, width: 0.9, act: .rise),
             Puppet(art: "lantern", x: 0.24, y: 0.24, width: 0.28, act: .drift, delay: 0.5),
             Puppet(art: "lantern", x: 0.76, y: 0.24, width: 0.28, act: .drift, delay: 0.8),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "buddha", x: 0.5, y: 0.42, width: 0.74, act: .rise),
             Puppet(art: "star", x: 0.14, y: 0.24, width: 0.045, act: .glow, delay: 1),
@@ -244,7 +244,7 @@ extension Book {
             Puppet(art: "star", x: 0.9, y: 0.48, width: 0.045, act: .glow, delay: 1.9),
             Puppet(art: "star", x: 0.22, y: 0.64, width: 0.045, act: .glow, delay: 2.2),
             Puppet(art: "star", x: 0.78, y: 0.65, width: 0.045, act: .glow, delay: 2.5),
-        ]),
+        ], isNight: true),
     ], sources: [
         "https://khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155705505&sectionId=b_sec_1&mn=NS_01_02",
         "https://encykorea.aks.ac.kr/Article/E0000836",
@@ -255,7 +255,7 @@ extension Book {
         PlayScene(puppets: [
             Puppet(art: "eave", x: 0.32, y: 0.27, width: 0.72),
             Puppet(art: "chime", x: 0.62, y: 0.46, width: 0.36, act: .drift, sound: .chime),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "chime", x: 0.62, y: 0.32, width: 0.52, act: .drift, sound: .chime),
             Puppet(art: "monk", x: 0.4, y: 0.58, width: 0.52, act: .walkLeft, delay: 0.5),
@@ -284,7 +284,7 @@ extension Book {
             Puppet(art: "lantern", x: 0.82, y: 0.33, width: 0.28, act: .rise, delay: 0.6),
             Puppet(art: "lantern", x: 0.36, y: 0.5, width: 0.32, act: .rise, delay: 0.9),
             Puppet(art: "lantern", x: 0.7, y: 0.53, width: 0.34, act: .rise, delay: 1.2),
-        ]),
+        ], isNight: true),
         PlayScene(puppets: [
             Puppet(art: "manseok", x: 0.5, y: 0.47, width: 0.52),
             Puppet(art: "dragon", x: 0.34, y: 0.26, width: 0.6, act: .walk, delay: 0.3),

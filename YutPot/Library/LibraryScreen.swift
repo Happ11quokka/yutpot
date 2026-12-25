@@ -124,6 +124,8 @@ struct BookPage: View {
         .overlay(alignment: .bottom) { turner }
         .navigationTitle(Text(book.title))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .principal) { Text(book.title).font(.brush(.headline)).foregroundStyle(.ink) } }
+        .clearTopEdge()
         .toolbarVisibility(.hidden, for: .tabBar)
         .toolbarBackground(.hidden, for: .navigationBar)
         .onAppear {
@@ -196,6 +198,13 @@ struct BookPage: View {
             .disabled(!(0...last).contains(target))
             .accessibilityLabel(Text(name))
             .accessibilityIdentifier(id)
+    }
+}
+
+private extension View {
+    /// iOS 26 blurs what scrolls under the bar. The clouds of the stage are meant to be seen there.
+    @ViewBuilder func clearTopEdge() -> some View {
+        if #available(iOS 26, *) { scrollEdgeEffectHidden(true, for: .top) } else { self }
     }
 }
 

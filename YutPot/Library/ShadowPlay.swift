@@ -3,6 +3,8 @@ import SwiftUI
 /// One scene on the lit paper: who is on it, and what they do.
 struct PlayScene: Hashable {
     let puppets: [Puppet]
+    /// With the lantern turned low, for stars and fires.
+    var isNight = false
 }
 
 struct Puppet: Hashable {
@@ -88,6 +90,7 @@ struct ShadowStage: View {
                     RadialGradient(colors: [.orange.opacity(0.16 + 0.05 * sin(time * 5.1) * sin(time * 2.3)), .clear],
                                    center: .init(x: 0.5, y: 0.46), startRadius: 0, endRadius: geometry.size.width * 0.8)
                         .blendMode(.plusLighter)
+                    if scene.isNight { Color.night.opacity(0.72) }
                     ForEach(scene.puppets.indices, id: \.self) { puppet($0, at: time, now: timeline.date, in: geometry.size) }
                 }
             }
@@ -95,6 +98,8 @@ struct ShadowStage: View {
         .onChange(of: isPlaying, initial: true) { if isPlaying { start = .now } }
         .accessibilityHidden(true)
     }
+
+    private func isLight(_ puppet: Puppet) -> Bool { scene.isNight && ["star", "flame", "moon", "lantern"].contains(puppet.art) }
 
     private func puppet(_ i: Int, at time: Double, now: Date, in size: CGSize) -> some View {
         let puppet = scene.puppets[i], pose = PuppetPose(puppet.act, at: time - puppet.delay), width = size.width
@@ -108,7 +113,8 @@ struct ShadowStage: View {
             .rotationEffect(.degrees(pose.degrees))
             .blur(radius: pose.blur)
             .opacity(time < puppet.delay && puppet.act != .still ? 0 : pose.opacity)
-            .shadow(color: .black.opacity(0.35), radius: 5, x: 3, y: 5)
+            // At night lights shine instead of throwing a shadow.
+            .shadow(color: isLight(puppet) ? .orange.opacity(0.9) : .black.opacity(0.35), radius: isLight(puppet) ? 7 : 5, x: isLight(puppet) ? 0 : 3, y: isLight(puppet) ? 0 : 5)
             .contentShape(.rect)
             .onTapGesture {
                 touched[i] = .now

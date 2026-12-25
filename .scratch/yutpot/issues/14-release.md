@@ -2,7 +2,7 @@
 
 **What to build:** 설날(2027년 2월 7일) 전에 App Store에서 윷팟을 받을 수 있게 한다. 심사 제출 목표는 1월 중순이다. 계정 작업과 제출은 사용자가 승인한다.
 
-**Blocked by:** 13
+**Blocked by:** 13, 15
 
 **Status:** ready-for-human
 

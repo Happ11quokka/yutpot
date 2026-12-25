@@ -783,6 +783,22 @@
         }
       }
     },
+    "벌칙은 온 가족이 함께하도록 새로 지었어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The forfeits are new, made for the whole family."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "벌칙은 온 가족이 함께하도록 새로 지었어요."
+          }
+        }
+      }
+    },
     "삼잔일거" : {
       "extractionState" : "manual",
       "localizations" : {

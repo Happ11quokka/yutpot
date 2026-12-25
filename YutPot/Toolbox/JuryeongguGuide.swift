@@ -88,14 +88,13 @@ struct JuryeongguGuide: View, Identifiable, Equatable {
                                 .accessibilityIdentifier("face-\(face.face)")
                         }
                     }
-                    if let book = Book.juryeonggu {
-                        NavigationLink { BookPage(book: book) } label: {
-                            Label { Text(JuryeongguText.story) } icon: { Image(systemName: "book.closed") }.frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
-                        .accessibilityIdentifier("story")
+                    NavigationLink { BookPage(book: .juryeonggu) } label: {
+                        Label { Text(JuryeongguText.story) } icon: { Image(systemName: "book.closed") }.frame(maxWidth: .infinity)
                     }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .accessibilityIdentifier("story")
+                    Text(JuryeongguText.changed).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .padding()
             }

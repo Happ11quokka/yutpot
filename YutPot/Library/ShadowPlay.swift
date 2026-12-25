@@ -19,6 +19,8 @@ struct Puppet: Hashable {
         case fall
         /// Turns slowly around its middle.
         case turn
+        /// Goes around its place.
+        case circle
         /// Glows up and down.
         case glow
         case still
@@ -32,6 +34,8 @@ struct Puppet: Hashable {
     /// Seconds after the curtain.
     var delay = 0.0
     var isMirrored = false
+    /// What it sounds like when it is touched. Nil knocks like wood.
+    var sound: Sound?
 }
 
 /// Where a puppet is at one moment. Lengths are shares of the stage's width.
@@ -59,7 +63,8 @@ struct PuppetPose: Equatable {
             let far = 1 - min(t / 0.9, 1) * min(t / 0.9, 1)
             (y, degrees, blur) = (-1.3 * far, 540 * far, far * 3)
         case .turn: degrees = t * 14
-        case .glow: opacity = 0.7 + 0.3 * breath
+        case .circle: (x, y) = (cos(t * 0.8 - .pi / 2) * 0.24, sin(t * 0.8 - .pi / 2) * 0.24)
+        case .glow: opacity = min(t / 0.5, 1) * (0.8 + 0.2 * breath)
         case .still: degrees = breath * 0.6
         }
     }
@@ -98,6 +103,8 @@ struct ShadowStage: View {
         return Image(file: "puppet-\(puppet.art).heic").resizable().scaledToFit()
             .frame(width: puppet.width * width)
             .scaleEffect(x: puppet.isMirrored ? -1 : 1)
+            // Stars are many and small, and nothing is gained from touching them.
+            .allowsHitTesting(puppet.art != "star")
             .rotationEffect(.degrees(pose.degrees))
             .blur(radius: pose.blur)
             .opacity(time < puppet.delay && puppet.act != .still ? 0 : pose.opacity)
@@ -105,7 +112,7 @@ struct ShadowStage: View {
             .contentShape(.rect)
             .onTapGesture {
                 touched[i] = .now
-                GameFeedback.shared.play(.puppet)
+                GameFeedback.shared.play(.puppet(puppet.sound))
             }
             .position(x: (puppet.x + pose.x) * width, y: puppet.y * size.height + (pose.y - jump) * width)
     }

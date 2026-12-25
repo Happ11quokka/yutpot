@@ -12,7 +12,7 @@ final class GameFeedback {
         case settled
         case piecePlaced, capture, win
         /// A paper puppet in the library was touched.
-        case puppet
+        case puppet(Sound?)
     }
 
     /// What is thrown, for the sound of it.
@@ -23,7 +23,7 @@ final class GameFeedback {
     private let iPhoneOutput: any SoundOutput
     private let airPodsOutput: any SoundOutput
     private lazy var output: any SoundOutput = iPhoneOutput
-    private var isActive = false
+    private(set) var isActive = false
     /// The victory tune and the background music would clash.
     private var isMusicPaused = false
     private var turns: [[Sound]: Int] = [:]
@@ -83,7 +83,9 @@ final class GameFeedback {
                 feel(clack, max(0.3, strength))
             }
         case .settled: sound(.chime, 0.4)
-        case .puppet: feel(clack, 0.5)
+        case .puppet(let own):
+            sound(own ?? next(of: [.clack1, .clack3, .clack5]), own == nil ? 0.4 : 0.7)
+            feel(clack, 0.5)
         case .piecePlaced:
             sound(.clack4, 0.35)
             feel(clack, 0.4)

@@ -14,6 +14,7 @@ enum JuryeongguText {
     static let done = Text("완료", table: "Juryeonggu")
 
     static let more = Text("이 벌칙의 옛이야기", table: "Juryeonggu")
+    static let changed = Text("벌칙은 온 가족이 함께하도록 새로 지었어요.", table: "Juryeonggu")
     static let story = Text("주령구 이야기 읽기", table: "Juryeonggu")
 
     /// How the old text sounds: in Hangul, and in Latin letters for people who cannot read that.

@@ -137,6 +137,1332 @@
         }
       }
     },
+    "dokkaebi.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Old brooms and pestles, worn by human hands, are said to turn into dokkaebi, the goblins of Korean folk tales."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사람 손때가 묻은 낡은 빗자루나 절굿공이가 도깨비로 변한다고 전해요."
+          }
+        }
+      }
+    },
+    "dokkaebi.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They stop travelers at night and demand a wrestling match. In other tales a person beats one at riddles."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "밤길에서 씨름을 걸어온대요. 수수께끼 시합을 해서 사람이 이기는 이야기도 있어요."
+          }
+        }
+      }
+    },
+    "dokkaebi.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lights drifting in the dark are dokkaebi fire. If they moved from east to west at the first full moon, crops would be good."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "밤에 떠도는 불은 도깨비불이에요. 대보름 밤에 동에서 서로 가면 풍년이 든다고 했어요."
+          }
+        }
+      }
+    },
+    "dokkaebi.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They have no fixed shape. Several studies trace the horned ones in picture books to the oni, a Japanese ogre."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정해진 모습은 없어요. 그림책의 뿔 난 도깨비는 일본 오니의 영향이라는 연구가 여럿이에요."
+          }
+        }
+      }
+    },
+    "dokkaebi.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Dokkaebi Tales”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「도깨비 설화」"
+          }
+        }
+      }
+    },
+    "dokkaebi.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Dokkaebi”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「도깨비」"
+          }
+        }
+      }
+    },
+    "dokkaebi.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, study of dokkaebi images (2019)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이하영, 도깨비 이미지 연구 (한국콘텐츠학회논문지, 2019)"
+          }
+        }
+      }
+    },
+    "dokkaebi.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비"
+          }
+        }
+      }
+    },
+    "fortune.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On New Year’s Day people threw yut sticks to ask about the year. Gyeongdo japji, a book of the Joseon era, tells how."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새해 첫날, 윷을 던져 한 해의 운을 보았어요. 조선의 책 『경도잡지』에 적혀 있어요."
+          }
+        }
+      }
+    },
+    "fortune.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You throw three times. Do counts 1, gae 2 and geol 3, while yut and mo both count 4."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "던지는 건 세 번. 도는 1, 개는 2, 걸은 3, 윷과 모는 똑같이 4로 읽어요."
+          }
+        }
+      }
+    },
+    "fortune.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three numbers in a row make 64 combinations. Each one has a short saying of its own."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세 숫자를 나란히 놓으면 예순네 가지가 나와요. 저마다 짧은 점괘가 하나씩 있어요."
+          }
+        }
+      }
+    },
+    "fortune.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-do-do says: a child sees its loving mother. Do-do-gae says: a mouse gets into the storehouse."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘도도도’는 아이가 자애로운 어머니를 보는 괘예요. ‘도도개’는 쥐가 곳간에 드는 괘고요."
+          }
+        }
+      }
+    },
+    "fortune.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, book 2 (Wikisource, in classical Chinese)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "『경도잡지』 권2 (위키문헌, 한문)"
+          }
+        }
+      }
+    },
+    "fortune.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Yut Fortune”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「윷점」"
+          }
+        }
+      }
+    },
+    "fortune.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Gyeongdo japji”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「경도잡지」"
+          }
+        }
+      }
+    },
+    "fortune.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yut Fortune"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷점"
+          }
+        }
+      }
+    },
+    "gold.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing in gold on paper dyed a deep dark blue. The paint is gold powder mixed with glue."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검푸르게 물들인 종이에 금으로 글씨를 써요. 금가루를 아교풀에 개어 만든 물감이에요."
+          }
+        }
+      }
+    },
+    "gold.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People of the Goryeo kingdom copied Buddhist scriptures this way. Copying was a good deed that earned merit."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고려 사람들은 불교 경전을 이렇게 옮겨 적었어요. 공덕을 쌓는 일이었어요."
+          }
+        }
+      }
+    },
+    "gold.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The oldest Goryeo scripture in gold known today was made in 1055, with prayers for the maker’s parents and grandparents."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알려진 고려의 금글씨 경전 중 가장 오래된 것은 1055년 작품이에요. 부모와 조부모의 명복을 빌었어요."
+          }
+        }
+      }
+    },
+    "gold.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine gold lines at the front picture the Buddha teaching. The night in this app borrows those colors."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경전 앞에는 가는 금선으로 부처의 이야기를 그렸어요. 이 앱의 밤도 그 빛깔을 닮았어요."
+          }
+        }
+      }
+    },
+    "gold.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korea Heritage Service, press release on a returned Goryeo sutra (2025)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "국가유산청 보도자료 「고려 사경과 조선 불화의 귀환」 (2025)"
+          }
+        }
+      }
+    },
+    "gold.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Gold Sutra of 1055”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「감지금니 대반야바라밀다경 권175」"
+          }
+        }
+      }
+    },
+    "gold.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korea Heritage Portal, “Gold Sutra of 1055”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "국가유산포털 「감지금니대반야바라밀다경 권175」"
+          }
+        }
+      }
+    },
+    "gold.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold on Indigo Paper"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "쪽빛 종이와 금"
+          }
+        }
+      }
+    },
+    "juryeonggu.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In 1975, diggers at Wolji, an old palace pond in Gyeongju, found an oak die in the mud."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1975년, 경주 월지를 발굴하다가 갯벌 속에서 참나무 주사위 하나를 찾았어요."
+          }
+        }
+      }
+    },
+    "juryeonggu.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It has six square faces and eight with six sides. Each bears Chinese characters saying what to do at a drinking party."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사각형 여섯 면과 육각형 여덟 면. 열네 면마다 술자리에서 할 일이 한자로 새겨져 있어요."
+          }
+        }
+      }
+    },
+    "juryeonggu.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dance without a sound. Empty your cup and laugh out loud. Scholars read some of the faces in different ways."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소리 없이 춤추기, 잔을 비우고 크게 웃기. 학자마다 풀이가 다른 면도 있어요."
+          }
+        }
+      }
+    },
+    "juryeonggu.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The original burned while it was being preserved. Replicas now show us what it looked like."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본은 보존 처리를 하다가 불에 타 버렸어요. 지금은 복제품이 그 모습을 전해요."
+          }
+        }
+      }
+    },
+    "juryeonggu.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "National Institute of Korean History, “The 14-sided die from Wolji”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "우리역사넷 「동궁과 월지 출토 14면체 주사위」"
+          }
+        }
+      }
+    },
+    "juryeonggu.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korea Heritage Service, 3D data for the juryeonggu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "국가유산청 3D 자료 「주령구」"
+          }
+        }
+      }
+    },
+    "juryeonggu.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok et al., study of the die’s odds (2005)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왕문옥 외, 목제주령구의 확률 연구 (2005)"
+          }
+        }
+      }
+    },
+    "juryeonggu.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Fourteen-Sided Die"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주령구"
+          }
+        }
+      }
+    },
+    "peaks.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behind the throne of Joseon’s kings stood a painted screen, the Irworobongdo: sun, moon and five peaks."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조선 임금의 자리 뒤에는 이 병풍이 있었어요. 해와 달, 다섯 봉우리를 그린 일월오봉도예요."
+          }
+        }
+      }
+    },
+    "peaks.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sun and moon share one sky. Waterfalls drop from the mountains, and tall pines stand on both sides."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해와 달이 함께 떠 있어요. 산에서 폭포가 떨어지고, 양쪽에는 큰 소나무가 서 있어요."
+          }
+        }
+      }
+    },
+    "peaks.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sun and moon are read as yin and yang, the peaks as the five elements. No record of the design’s origin survives."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해와 달은 음양, 다섯 산은 오행을 뜻한다고 풀이해요. 그림의 유래를 적은 기록은 전하지 않아요."
+          }
+        }
+      }
+    },
+    "peaks.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It also stood where a king’s portrait was kept. The painting itself meant: the king is here."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "임금의 초상화를 모신 곳에도 이 그림을 두었어요. 임금이 계신 자리라는 뜻이었어요."
+          }
+        }
+      }
+    },
+    "peaks.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Irworobongdo”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「일월오봉도」"
+          }
+        }
+      }
+    },
+    "peaks.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “The Screen of Gyeonggijeon Shrine”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「경기전 일월오봉도」"
+          }
+        }
+      }
+    },
+    "peaks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sun, Moon, Five Peaks"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해와 달과 다섯 산"
+          }
+        }
+      }
+    },
+    "shadow.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A puppet play from Kaesong, a city full of lanterns on Buddha’s Birthday. Not one word is spoken."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부처님 오신 날, 등불이 가득한 개성에서 놀던 인형 놀이예요. 대사는 한마디도 없어요."
+          }
+        }
+      }
+    },
+    "shadow.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A wooden monk, Manseokjung, claps his own chest and head. Beside him a dragon and a carp fight over a magic pearl."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나무 인형 만석중이 제 가슴과 머리를 딱딱 쳐요. 곁에서는 용과 잉어가 여의주를 다퉈요."
+          }
+        }
+      }
+    },
+    "shadow.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accounts of the old play differ. Some describe puppets hung on lines, others shadows thrown on a cloth."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "옛 모습은 기록마다 달라요. 줄에 매단 인형이었다고도 하고, 천에 비친 그림자였다고도 해요."
+          }
+        }
+      }
+    },
+    "shadow.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The play had died out. Sim Woosung staged it again in 1983, and today dyed paper puppets cast shadows in color."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끊겼던 놀이를 심우성이 1983년에 다시 무대에 올렸어요. 물들인 한지 인형이 색 그림자를 드리워요."
+          }
+        }
+      }
+    },
+    "shadow.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, field report on Manseokjung nori (2002)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서승우, 만석중놀음 조사보고 (2002)"
+          }
+        }
+      }
+    },
+    "shadow.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Manseokjung nori”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「만석중놀이」"
+          }
+        }
+      }
+    },
+    "shadow.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper on the shadow play Manseokjung nori, abstract (earticle)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「그림자극 만석중놀이와 그 연구 실태」 초록 (earticle)"
+          }
+        }
+      }
+    },
+    "shadow.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korea’s Shadow Play"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만석중놀이"
+          }
+        }
+      }
+    },
+    "sounds.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The small bell under a temple’s eaves is a punggyeong, a wind chime. The wind rings it."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "절 처마 끝에 달린 작은 종이 풍경이에요. 바람이 흔들면 소리가 나요."
+          }
+        }
+      }
+    },
+    "sounds.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A metal fish hangs below the bell. Fish sleep with open eyes, so it reminds monks to stay alert."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종 아래에는 물고기가 매달려 있어요. 잘 때도 눈을 감지 않는 물고기처럼 깨어 있으라는 뜻이에요."
+          }
+        }
+      }
+    },
+    "sounds.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The jing is a big brass gong. Molten metal is poured and cooled, then hammered again and again into shape."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "징은 커다란 놋쇠 악기예요. 쇳물을 부어 굳힌 뒤 메로 여러 번 두드려 만들어요."
+          }
+        }
+      }
+    },
+    "sounds.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Goryeo’s army a drum meant advance and ringing metal meant retreat. In this app the jing rings when a team wins."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고려 군대는 북이 울리면 나아가고 쇠가 울리면 물러났대요. 앱에서는 이기면 징이 울려요."
+          }
+        }
+      }
+    },
+    "sounds.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Punggyeong”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「풍경」"
+          }
+        }
+      }
+    },
+    "sounds.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Jing”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「징」"
+          }
+        }
+      }
+    },
+    "sounds.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, “Wooden fish gongs and wind chimes” (2010)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코리아타임스 「목어와 풍경」 (2010, 영어)"
+          }
+        }
+      }
+    },
+    "sounds.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind Chime and Gong"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "풍경과 징"
+          }
+        }
+      }
+    },
+    "stars.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo of the Joseon kingdom saw the board as sky: the pole star in the middle, 28 old constellations around it."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조선의 김문표는 윷판을 하늘로 보았어요. 한가운데가 북극성, 나머지 스물여덟 자리는 별자리예요."
+          }
+        }
+      }
+    },
+    "stars.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "He read the paths as the sun’s. The shortest way home is the winter solstice, the longest is the summer solstice."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말이 가는 길은 해의 길이래요. 가장 짧은 길은 동지, 가장 먼 길은 하지예요."
+          }
+        }
+      }
+    },
+    "stars.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boards were also carved into rock. One study counted 281 of them at 85 places in Korea."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바위에 새긴 윷판도 있어요. 한 연구는 우리나라에서 85곳, 281점을 헤아렸어요."
+          }
+        }
+      }
+    },
+    "stars.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Others see the Big Dipper circling the pole star in the four seasons. Scholars still disagree."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "북두칠성이 북극성을 도는 모습이라는 풀이도 있어요. 학자마다 답이 달라요."
+          }
+        }
+      }
+    },
+    "stars.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Folk Culture, “Yut Nori” (Korean page)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민속대백과사전 「윷놀이」"
+          }
+        }
+      }
+    },
+    "stars.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Yutnori”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「윷놀이」"
+          }
+        }
+      }
+    },
+    "stars.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper on the carved boards of Chilpo-ri, abstract (earticle)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "칠포리 윷판형 암각화 논문 초록 (earticle)"
+          }
+        }
+      }
+    },
+    "stars.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Board and the Stars"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷판과 별"
+          }
+        }
+      }
+    },
+    "tiger.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A magpie in a pine tree, a tiger beside it. This picture was a great favorite in Korean folk painting of the 1800s."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소나무에는 까치, 그 곁에는 호랑이. 19세기 민화에서 크게 유행한 그림이에요."
+          }
+        }
+      }
+    },
+    "tiger.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tiger was thought to drive off bad luck, and the magpie to bring good news."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호랑이는 나쁜 기운을 쫓고, 까치는 기쁜 소식을 가져온다고 여겼어요."
+          }
+        }
+      }
+    },
+    "tiger.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It began with tiger paintings from China. In Korea the tiger slowly became funny and friendly."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작은 중국의 호랑이 그림이었어요. 조선에서 점점 우스꽝스럽고 친근한 호랑이로 바뀌었어요."
+          }
+        }
+      }
+    },
+    "tiger.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The magpie stands proud and the tiger squirms. Some read it as ordinary people mocking corrupt officials."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "까치는 당당하고 호랑이는 쩔쩔매요. 힘을 휘두르는 벼슬아치를 놀린 그림으로도 풀이해요."
+          }
+        }
+      }
+    },
+    "tiger.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Folk Culture, “Magpie and Tiger” (Korean page)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민속대백과사전 「까치호랑이」"
+          }
+        }
+      }
+    },
+    "tiger.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Jakhodo”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「작호도」"
+          }
+        }
+      }
+    },
+    "tiger.source.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "National Museum of Korea, “Tiger Paintings I”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "국립중앙박물관 「호랑이 그림Ⅰ」"
+          }
+        }
+      }
+    },
+    "tiger.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magpie and Tiger"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "까치와 호랑이"
+          }
+        }
+      }
+    },
+    "yutnori.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Throw four wooden sticks, called yut, to move your pieces. It was played from Lunar New Year to the first full moon."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷가락 네 개를 던져 말을 움직이는 놀이예요. 설날부터 대보름까지 즐겼어요."
+          }
+        }
+      }
+    },
+    "yutnori.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody knows exactly when it began. A poet of the Goryeo kingdom, Yi Gyubo, already wrote verses about such a game."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언제 시작됐는지는 정확히 몰라요. 고려 문인 이규보의 시에 이미 놀이 장면이 보여요."
+          }
+        }
+      }
+    },
+    "yutnori.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In one region hill folk played plain folk. If the hills won, dry fields would do well; if the plains won, rice would."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "산 편과 들 편으로 겨룬 지방도 있어요. 산이 이기면 밭농사, 들이 이기면 논농사가 잘된다고 여겼어요."
+          }
+        }
+      }
+    },
+    "yutnori.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After the full moon the sticks were hidden away. Play any longer, an old saying warned, and the rice will die."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대보름이 지나면 윷을 거두어 감췄대요. 더 놀면 벼가 죽는다는 속담이 있었거든요."
+          }
+        }
+      }
+    },
+    "yutnori.source.1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Folk Culture, “Yut Nori” (Korean page)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민속대백과사전 「윷놀이」"
+          }
+        }
+      }
+    },
+    "yutnori.source.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopedia of Korean Culture, “Yutnori”"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국민족문화대백과사전 「윷놀이」"
+          }
+        }
+      }
+    },
+    "yutnori.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷놀이"
+          }
+        }
+      }
+    },
     "다음 장면" : {
       "localizations" : {
         "en" : {

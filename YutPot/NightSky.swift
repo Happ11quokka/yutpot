@@ -25,13 +25,19 @@ struct NightSky: View {
 }
 
 /// The seven stars of the Big Dipper where they really stand to each other, seen from the ground.
-private struct BigDipper: View {
+struct BigDipper: View {
     /// Right ascension and declination in degrees (J2000), from the tip of the bowl to the end of the handle.
     private static let sky: [(ascension: Double, declination: Double)] = [
         (165.93, 61.75), (165.46, 56.38), (178.46, 53.69), (183.86, 57.03), (193.51, 55.96), (200.98, 54.93), (206.89, 49.31),
     ]
     /// The bowl is closed; the handle goes on from its fourth star.
     private static let lines = [(0, 1), (1, 2), (2, 3), (3, 0), (3, 4), (4, 5), (5, 6)]
+
+    /// The same around (0, 0) and one wide.
+    static let unit: [CGPoint] = {
+        let xs = points.map(\.x), ys = points.map(\.y), width = xs.max()! - xs.min()!
+        return points.map { CGPoint(x: ($0.x - (xs.min()! + xs.max()!) / 2) / width, y: ($0.y - (ys.min()! + ys.max()!) / 2) / width) }
+    }()
 
     /// On a flat picture around the middle of the seven, east to the left, in degrees.
     private static let points: [CGPoint] = {

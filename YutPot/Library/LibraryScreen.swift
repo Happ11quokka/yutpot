@@ -94,6 +94,8 @@ private struct Cover: View {
 struct BookPage: View {
     let book: Book
     @State private var page: Int? = 0
+    /// Unless a game under this already has the sound on.
+    @State private var ownsSound = false
     private var last: Int { book.scenes.count }
 
     var body: some View {
@@ -115,6 +117,11 @@ struct BookPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.hidden, for: .tabBar)
         .toolbarBackground(.hidden, for: .navigationBar)
+        .onAppear {
+            ownsSound = !GameFeedback.shared.isActive
+            if ownsSound { GameFeedback.shared.start(holdingAirPods: false) }
+        }
+        .onDisappear { if ownsSound { GameFeedback.shared.stop() } }
     }
 
     private func scene(_ i: Int) -> some View {

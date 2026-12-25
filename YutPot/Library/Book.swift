@@ -199,7 +199,7 @@ extension Book {
     static let peaks = Book(id: "peaks", cover: .blue, emblem: "peaks", scenes: [
         PlayScene(puppets: [
             Puppet(art: "peaks", x: 0.5, y: 0.37, width: 0.92, act: .rise),
-            Puppet(art: "throne", x: 0.5, y: 0.58, width: 0.44, act: .rise, delay: 1.0),
+            Puppet(art: "throne", x: 0.5, y: 0.53, width: 0.48, act: .rise, delay: 1.0),
         ]),
         PlayScene(puppets: [
             Puppet(art: "peaks", x: 0.5, y: 0.5, width: 0.92, act: .rise),
@@ -215,7 +215,7 @@ extension Book {
         ]),
         PlayScene(puppets: [
             Puppet(art: "peaks", x: 0.5, y: 0.33, width: 0.84, act: .glow),
-            Puppet(art: "throne", x: 0.62, y: 0.52, width: 0.4),
+            Puppet(art: "throne", x: 0.6, y: 0.49, width: 0.44),
             Puppet(art: "scholar", x: 0.24, y: 0.6, width: 0.38, act: .walk, delay: 0.5),
         ]),
     ], sources: [

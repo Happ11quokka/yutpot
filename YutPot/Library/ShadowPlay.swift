@@ -66,7 +66,7 @@ struct PuppetPose: Equatable {
             (y, degrees, blur) = (-1.3 * far, 540 * far, far * 3)
         case .turn: degrees = t * 14
         case .circle: (x, y) = (cos(t * 0.8 - .pi / 2) * 0.24, sin(t * 0.8 - .pi / 2) * 0.24)
-        case .glow: opacity = min(t / 0.5, 1) * (0.8 + 0.2 * breath)
+        case .glow: opacity = min(t / 0.5, 1) * (0.91 + 0.09 * breath)
         case .still: degrees = breath * 0.6
         }
     }
@@ -114,7 +114,7 @@ struct ShadowStage: View {
             .blur(radius: pose.blur)
             .opacity(time < puppet.delay && puppet.act != .still ? 0 : pose.opacity)
             // At night lights shine instead of throwing a shadow.
-            .shadow(color: isLight(puppet) ? .orange.opacity(0.9) : .black.opacity(0.35), radius: isLight(puppet) ? 7 : 5, x: isLight(puppet) ? 0 : 3, y: isLight(puppet) ? 0 : 5)
+            .shadow(color: isLight(puppet) ? (puppet.art == "flame" ? Color.cyan : .orange).opacity(0.9) : .black.opacity(0.35), radius: isLight(puppet) ? 7 : 5, x: isLight(puppet) ? 0 : 3, y: isLight(puppet) ? 0 : 5)
             .contentShape(.rect)
             .onTapGesture {
                 touched[i] = .now

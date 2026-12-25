@@ -87,6 +87,8 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 | `Sounds/dice-1.wav` | 주사위 | 0.80 s | -3.9 | 71 KB | dice-land-1 |
 | `Sounds/dice-2.wav` | 주사위 | 0.60 s | -4.0 | 53 KB | dice-land-2 |
 | `Sounds/juryeonggu-1.wav` | 주령구 구르기 | 2.09 s | -3.0 | 184 KB | bigdice-1 |
+| `Sounds/chime.wav` | 윷이 멈출 때, 풍경 | 2.8 s | -3.5 (샘플) | 247 KB | chime |
+| `Sounds/jing.wav` | 이겼을 때, 징 | 4.7 s | -3.5 (샘플) | 415 KB | jing |
 | `Sounds/bgm.caf` | 배경 음악, 반복 | 64.01 s | -6.1 | 1.3 MB | bgm |
 
 `bgm.caf`는 처음부터 끝까지 그대로 반복한다. 90초 곡에서 가락이 되풀이되는 두 지점(10.5초와 74.5초)을 찾아 1.2초 겹쳐 이었다. 평균 음량은 −19.6 LUFS다. `AVAudioFile`처럼 앞뒤 여분 표본을 처리하는 방식으로 재생해야 틈이 없다.
@@ -293,3 +295,70 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 ## 글꼴
 
 `Fonts/YeonSung-Regular.ttf`: 배달의민족 연성체, SIL Open Font License 1.1. 조건은 `Fonts/YeonSung-OFL.txt`에 있다. 화면 제목에만 쓴다.
+
+## 서가와 그림자극 (2026-12-25)
+
+모두 N-3.0, 2K. `Images/Library`에 책장, 책 표지 네 색, 무대가 있고, `Images/Puppets`에 인형이 있다(720×720 HEIC, 투명 배경). 인형은 여러 책이 나눠 쓴다. 어느 장면에 무엇이 나오는지는 `YutPot/Library/Book.swift`에 있다.
+
+**shelf**
+
+> Straight frontal view of an empty Korean Joseon chaekgado bookshelf seen exactly from the front with no perspective: dark indigo lacquered wooden shelf filling the whole frame edge to edge, exactly four horizontal shelf boards evenly spaced, thin gold line ornament along the front edge of every board and of the two side posts, the back wall of the shelf is very deep indigo hanji paper, softly lit by warm candlelight from the left. Completely empty shelves, no books, no objects. No text, no letters.
+
+**books**
+
+> Four traditional Korean Joseon thread-bound books (seonjangbon), standing upright, front covers facing the viewer straight on, arranged in a two by two grid with wide empty gaps, all exactly the same size, portrait format: top left cover dyed indigo blue, top right cover cinnabar red, bottom left cover warm ochre yellow, bottom right cover pine green. Each cover has five stitches of thread along the RIGHT edge, a subtle embossed lattice pattern, and one long narrow blank cream paper title strip at the upper left, completely empty without any writing. Thin gold edges. Isolated on a transparent background, no shadow, no text, no letters.
+
+**stage**
+
+> The empty screen of a Korean shadow theatre at night, frontal view, filling the frame: one large sheet of handmade hanji mulberry paper lit from behind by a warm lantern, glowing amber in the middle and falling off to deep indigo blue darkness at all edges, visible long paper fibres; along the very bottom a low silhouette of layered cut-paper hills and grass in dark indigo; at the top left and right corners cut-paper clouds in dark indigo with thin gold edges. The middle is completely empty. No figures, no text.
+
+**인형 공통**
+
+> Korean traditional shadow play puppet made of cut translucent hanji mulberry paper and thin leather, seen from the side, delicate cut-out patterns through which warm light shines, dyed in deep obangsaek colours (indigo, cinnabar, ochre, pine green, ink black) with thin gold edges, visible jointed parts with small round rivets, handmade paper fibres. Authentic Korean folk style, not Chinese, not Japanese. Whole figure visible, isolated on a transparent background, no stick, no shadow, no text, no letters, no characters. Figure: …
+
+| 인형 | Figure |
+|---|---|
+| `broom` | a worn old Korean straw hand broom standing upright. |
+| `buddha` | a seated Korean Goryeo style Buddha drawn only in fine gold lines on dark indigo paper cut to the outline, calm, halo behind the head. |
+| `carp` | a big leaping carp with curved body, mouth open towards the left. |
+| `chime` | a small bronze Korean temple wind chime bell with a flat metal fish hanging below it on a chain. |
+| `crane` | a white red-crowned crane flying with spread wings, facing left. |
+| `dancer` | a Silla kingdom Korean noblewoman dancing with long flowing sleeves, one foot lifted, facing left. |
+| `deer` | a Korean sika deer with antlers, head lowered as if to butt, facing right. |
+| `die` | 앱의 3D 주령구를 찍은 그림을 본으로 다시 그렸다. "Keep exactly the same solid shape, edges, corners, viewing angle and outline as the reference: a die whose faces are only squares and hexagons. Redraw it as a Korean traditional shadow play puppet made of cut translucent hanji mulberry paper: every face a flat panel of dyed paper in deep obangsaek colours (indigo, cinnabar, ochre, pine green), each with a delicate cut-out Korean lattice pattern through which warm light shines, thin gold edges along all the edges of the die. No pentagons. No text, no letters, no characters." |
+| `digger` | a modern Korean archaeologist in a sun hat kneeling and brushing the ground with a small brush, facing left. |
+| `dog` | a lively Korean jindo-like village dog with curled tail walking to the right. |
+| `dokkaebi` | a big friendly Korean dokkaebi goblin, man-shaped, wild shaggy hair, bare feet, simple Korean peasant clothes, no horns, no fangs, grinning, arms stretched out to wrestle, facing left. |
+| `dragon` | a long Korean dragon with four clawed feet, flying in curves, mouth open towards the right. |
+| `eave` | the upturned corner of a Korean temple roof with tiles and painted dancheong rafters, reaching in from the left. |
+| `flame` | one single blue will-o-the-wisp flame, soft and teardrop shaped, glowing. |
+| `goldbowl` | a small dish of liquid gold with a fine writing brush resting across it. |
+| `gong` | a large plain round bronze Korean jing gong seen from the front, hammered warm bronze with a few simple cut rings, hanging from one thick braided cotton cord loop. Only the gong and its cord, no mallet, no hands, no other parts. |
+| `horse` | a galloping Korean horse with flying mane and saddle cloth, running to the right. |
+| `lantern` | a round Korean paper lotus lantern glowing warmly, hanging from a cord with a tassel. |
+| `laugher` | a round-bellied Silla kingdom Korean nobleman laughing out loud with his head thrown back, holding an empty bowl. |
+| `magpie` | a Korean magpie, black and white with a long tail, wings half open, beak open, facing left. |
+| `manseok` | a jointed wooden puppet of a Korean monk, simple carved face, arms and legs on strings, seen from the front, hands before the chest. |
+| `monk` | a Korean Buddhist monk in grey robe and brown kasa sitting at a low desk and writing with a brush on a long scroll, facing left. |
+| `moon` | a large full moon disc of glowing silver-white paper with soft cut cloud patterns, perfectly round. |
+| `mother` | a Korean mother in hanbok kneeling with open arms and a small child running into her arms. |
+| `mouse` | a small mouse sitting upright beside a heap of grain, holding a grain. |
+| `oldbook` | an open traditional Korean thread-bound book lying flat, pages completely blank. |
+| `ox` | a strong brown Korean hanwoo ox with a rope through its nose walking to the right. |
+| `peaks` | five mountain peaks in a row, the middle one tallest, two waterfalls between them, rows of scale-like waves at the bottom, symmetrical, in green and blue, without sun or moon. |
+| `pig` | a round black Korean native pig walking to the right. |
+| `pine` | an old twisted Korean red pine tree with layered cloud-like needle clusters. |
+| `rice` | one tall sheaf of ripe golden rice bending with heavy ears. |
+| `rock` | a large flat dark granite boulder on a grassy mound, smooth empty top. |
+| `scholar` | a Korean Joseon scholar in a white durumagi coat and black gat hat kneeling, both hands raised in front of him with open palms, facing right. |
+| `sheep` | a woolly horned sheep walking to the right, wool as cut spiral patterns. |
+| `smith` | a Korean smith with rolled-up sleeves and headband swinging a long hammer high, facing right. |
+| `soldier` | a Goryeo dynasty Korean foot soldier with helmet and spear marching to the right. |
+| `star` | `Images/Board/star.png`와 같은 그림. |
+| `stick` | 아이콘의 윷가락 그림을 잘라 썼다. |
+| `sun` | a red sun disc of glowing cinnabar paper with a thin gold rim, perfectly round. |
+| `sutra` | a long unrolled scroll of deep indigo paper with thin gold ruled lines and a gold lotus scroll border, no writing. |
+| `throne` | an empty red and gold Joseon royal throne seen from the front, no person. |
+| `thrower` | a cheerful Korean villager in white hanbok sitting on the ground, one arm swung high after throwing, facing right. |
+| `tiger` | a funny Korean minhwa folk tiger sitting, crossed big round eyes and a silly grin, looking up, facing right. |
+| `traveler` | a Korean Joseon traveler with a bundle on his back and a straw hat, arms stretched out to wrestle, facing right. |

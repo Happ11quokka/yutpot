@@ -2,9 +2,9 @@
 
 **What to build:** 설날(2027년 2월 7일) 전에 App Store에서 윷팟을 받을 수 있게 한다. 심사 제출 목표는 1월 중순이다. 계정 작업과 제출은 사용자가 승인한다.
 
-**Blocked by:** 13, 15
+**Blocked by:** 13
 
-**Status:** ready-for-human
+**Status:** wontfix
 
 - [ ] '윷팟'과 'YutPot' 이름을 App Store에서 쓸 수 있는지, 비슷한 상표가 없는지 확인했다
 - [ ] TestFlight로 여러 AirPods 기종과 iPhone에서 한 판을 끝까지 해봤다
@@ -30,3 +30,7 @@
 ### 2026-12-25 영어 이름 결정
 
 영어 이름을 **YutToss**로 정했다. App Store 미국, 한국, 영국, 일본 검색과 웹 검색에서 같은 이름의 앱은 나오지 않았다. 상표는 확인하지 않았다. 최종 확인은 App Store Connect에서 앱을 만들 때 된다.
+
+### 옮김
+
+남은 일은 `.scratch/yutpot-night/issues/13-release.md`로 옮겼다. 이름 조사 기록은 여기 둔다.

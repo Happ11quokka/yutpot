@@ -1,10 +1,11 @@
 # 윷팟 (YutToss)
 
-AirPods를 베개 위로 살짝 던지거나 iPhone을 흔들어 즐기는 한국 전통 놀이 앱입니다. 윷놀이, 주사위, 신라 주령구, 윷점을 담을 예정이며 지금 개발 중입니다.
+AirPods를 베개 위로 살짝 던지거나 iPhone을 흔들어 즐기는 한국 전통 놀이 앱입니다. 도깨비와 겨루는 윷놀이, 주사위, 신라 주령구, 윷점, 한지 그림자극 서가를 담았습니다. 출시 준비 중입니다.
 
-YutToss is an iPhone app for traditional Korean throwing games. Gently toss your AirPods onto a pillow, or shake your iPhone, to throw the yut sticks. Work in progress.
+YutToss is an iPhone app for traditional Korean throwing games. Gently toss your AirPods onto a pillow, or shake your iPhone, to throw the yut sticks. Preparing for release.
 
 - Swift, SwiftUI, RealityKit, iOS 18+
+- 한국어 외 9개 언어 / Korean and 9 more languages
 - 로그인, 광고, 서버 없음 / No login, ads or server
 
 ## 라이선스 / License

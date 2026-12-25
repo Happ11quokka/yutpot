@@ -106,6 +106,8 @@
 				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion throws the yut sticks on the screen. Motion data never leaves your iPhone.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.board-games";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
@@ -124,6 +126,8 @@
 				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion throws the yut sticks on the screen. Motion data never leaves your iPhone.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.board-games";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");

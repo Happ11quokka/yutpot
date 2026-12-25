@@ -78,7 +78,16 @@ struct NightPaper: View {
 
 /// Titles are written with a brush, everything to press or to read with the system's font.
 enum BrushFont {
-    static let name = "YeonSung-Regular"
+    /// One that has every letter of the language, so that no word is written with two brushes. The fonts for
+    /// Japanese and Chinese hold only the letters of our texts; see `Assets/README.md`.
+    static let name: String = {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return if language.hasPrefix("ja") { "YujiSyuku-Regular" }
+        else if language.hasPrefix("zh-Hant") { "LXGWWenKaiTC-Bold" }
+        else if language.hasPrefix("zh") { "MaShanZheng-Regular" }
+        else if ["es", "fr", "de", "vi"].contains(where: language.hasPrefix) { "Charm-Bold" }
+        else { "YeonSung-Regular" }
+    }()
 
     /// Call once, before the first screen.
     static func install() {

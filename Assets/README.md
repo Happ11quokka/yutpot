@@ -294,7 +294,17 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 
 ## 글꼴
 
-`Fonts/YeonSung-Regular.ttf`: 배달의민족 연성체, SIL Open Font License 1.1. 조건은 `Fonts/YeonSung-OFL.txt`에 있다. 화면 제목에만 쓴다.
+화면 제목과 서가의 글에만 쓴다. 한 낱말 안에서 글꼴이 섞이지 않도록 언어마다 그 언어의 글자를 모두 가진 글꼴을 쓴다. 모두 SIL Open Font License 1.1이고, 조건은 같은 폴더의 `*-OFL.txt`에 있다.
+
+| 파일 | 언어 |
+|---|---|
+| `YeonSung-Regular.ttf` 배달의민족 연성체 | 한국어, 영어, 인도네시아어 |
+| `Charm-Bold.ttf` | 스페인어, 프랑스어, 독일어, 베트남어 |
+| `YujiSyuku-Regular.ttf` | 일본어 |
+| `MaShanZheng-Regular.ttf` | 중국어 간체 |
+| `LXGWWenKaiTC-Bold.ttf` | 중국어 번체 |
+
+일본어와 중국어 글꼴은 앱의 글에 나오는 글자만 남겼다(`pyftsubset --text-file`). **그 언어의 글을 고쳐 새 글자가 생기면 원본 글꼴에서 다시 잘라야 한다.** 그러지 않으면 그 글자만 시스템 글꼴로 나온다. 원본은 Google Fonts에 있다.
 
 ## 서가와 그림자극 (2026-12-25)
 

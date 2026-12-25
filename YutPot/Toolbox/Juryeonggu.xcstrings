@@ -4,10 +4,40 @@
     "1.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 Sekunden lautlos tanzen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dance for 10 seconds without a sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bailar 10 segundos sin hacer ruido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danser 10 secondes sans un bruit"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menari 10 detik tanpa suara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音を立てずに10秒間踊る"
           }
         },
         "ko" : {
@@ -15,16 +45,64 @@
             "state" : "translated",
             "value" : "소리 내지 않고 10초 동안 춤추기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Múa 10 giây không phát ra tiếng động"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳舞 10 秒，不出声"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳舞 10 秒，不出聲"
+          }
         }
       }
     },
     "1.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautlos tanzen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dance without a sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bailar sin hacer ruido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danser sans un bruit"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menari tanpa suara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音を立てずに踊る"
           }
         },
         "ko" : {
@@ -32,16 +110,64 @@
             "state" : "translated",
             "value" : "소리 없이 춤추기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Múa không tiếng động"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不出声地跳舞"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不出聲地跳舞"
+          }
         }
       }
     },
     "10.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand weiß, welches Lied „Wolgyeong“ war, „Mondspiegel“. Auch gelesen als „dem Mond ein Lied singen“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nobody knows what song “Wolgyeong,” or “moon mirror,” was. Also read as “sing a song to the moon.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe qué canción era “Wolgyeong”, o “espejo de luna”. También se lee “cantarle una canción a la luna”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nul ne sait quelle chanson était « Wolgyeong », ou « miroir de lune ». On lit aussi « chanter une chanson à la lune »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak ada yang tahu lagu apa “Wolgyeong”, atau “cermin bulan”, itu. Ada juga yang membacanya “nyanyikan satu lagu untuk bulan”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「月鏡（ウォルギョン）」がどんな歌だったかは伝わっていません。「月を見て一曲歌う」と読む説もあります。"
           }
         },
         "ko" : {
@@ -49,16 +175,64 @@
             "state" : "translated",
             "value" : "‘월경’이 어떤 노래인지는 전하지 않아요. ‘달 보고 한 곡 부르기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ai biết “Wolgyeong” (“gương trăng”) là bài hát nào. Cũng có cách hiểu là “ngắm trăng hát một bài”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《月镜》是怎样的歌，已无从知晓。也有人解读为“对着月亮唱一首歌”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《月鏡》是什麼樣的歌，已無從得知。也有人解讀為「對著月亮唱一首歌」。"
+          }
         }
       }
     },
     "10.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Zeile aus einem Lied singen, in dem der Mond vorkommt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sing a line of a song with the moon in it"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar un verso de una canción en la que salga la luna"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chanter un vers d’une chanson où il y a la lune"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyanyikan sebaris lagu yang menyebut bulan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月が出てくる歌をひとふし歌う"
           }
         },
         "ko" : {
@@ -66,16 +240,64 @@
             "state" : "translated",
             "value" : "달이 나오는 노래 한 소절 부르기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hát một câu trong bài hát có nhắc đến trăng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唱一句有月亮的歌"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唱一句有月亮的歌"
+          }
         }
       }
     },
     "10.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Wolgyeong“ singen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sing “Wolgyeong”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar “Wolgyeong”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chanter « Wolgyeong »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyanyikan “Wolgyeong”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「月鏡」を一曲歌う"
           }
         },
         "ko" : {
@@ -83,16 +305,64 @@
             "state" : "translated",
             "value" : "‘월경’ 한 곡 부르기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hát bài “Wolgyeong”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唱一曲《月镜》"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唱一曲《月鏡》"
+          }
         }
       }
     },
     "11.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Gedichtzeile aufsagen, bekannt oder erfunden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recite a line of poetry, remembered or made up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recitar un verso, recordado o inventado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réciter un vers, connu ou inventé"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacakan sebaris puisi, boleh karangan sendiri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詩を一節よむ。即興でもよい"
           }
         },
         "ko" : {
@@ -100,16 +370,64 @@
             "state" : "translated",
             "value" : "시 한 구절 읊기, 지어내도 좋아요"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc một câu thơ, tự nghĩ ra cũng được"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "念一句诗，现编的也行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唸一句詩，自己編的也可以"
+          }
         }
       }
     },
     "11.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gedicht aufsagen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recite a poem"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recitar un poema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réciter un poème"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membacakan sebuah puisi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詩を一首よむ"
           }
         },
         "ko" : {
@@ -117,16 +435,64 @@
             "state" : "translated",
             "value" : "시 한 수 읊기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngâm một bài thơ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吟一首诗"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吟一首詩"
+          }
         }
       }
     },
     "12.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch gelesen als „zwei Becher sofort leeren“ oder „zwei Becher abgeben“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also read as “empty two cups right away” or “give two cups away.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “vaciar dos copas enseguida” o “ceder dos copas”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lit aussi « vider deux coupes aussitôt » ou « céder deux coupes »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada juga yang membacanya “langsung habiskan dua cawan” atau “berikan dua cawan”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「二杯をすぐに飲みほす」「二杯を人に分ける」と読む説もあります。"
           }
         },
         "ko" : {
@@ -134,16 +500,64 @@
             "state" : "translated",
             "value" : "‘두 잔을 바로 비우기’나 ‘두 잔을 덜어 주기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cũng có cách hiểu là “uống cạn ngay hai chén” hoặc “san bớt hai chén cho người khác”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解读为“立刻喝干两杯”或“把两杯分给别人”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解讀為「立刻喝乾兩杯」或「把兩杯分給別人」。"
+          }
         }
       }
     },
     "12.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit zwei Bechern Wasser zehn Schritte gehen, ohne etwas zu verschütten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Walk ten steps with two cups of water without spilling"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dar diez pasos con dos vasos de agua sin derramarla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire dix pas avec deux verres d’eau sans rien renverser"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berjalan sepuluh langkah membawa dua gelas air tanpa tumpah"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水の入ったコップを二つ持ち、こぼさずに十歩あるく"
           }
         },
         "ko" : {
@@ -151,16 +565,64 @@
             "state" : "translated",
             "value" : "물 두 잔을 들고 흘리지 않게 열 걸음 걷기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cầm hai cốc nước đi mười bước mà không làm đổ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端着两杯水走十步，一滴不洒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端著兩杯水走十步，不能灑出來"
+          }
         }
       }
     },
     "12.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei zwei Bechern: ausschütten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "If you have two cups, pour them out"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si hay dos copas, derramarlas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’il y a deux coupes, les renverser"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalau ada dua cawan, tumpahkan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "二杯あれば、あけて捨てる"
           }
         },
         "ko" : {
@@ -168,16 +630,64 @@
             "state" : "translated",
             "value" : "두 잔이면 쏟아버리기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có hai chén thì đổ đi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有两杯就倒掉"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有兩杯就倒掉"
+          }
         }
       }
     },
     "12.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der alte Würfel ließ zwei Becher Alkohol ausschütten. Wir haben Wasser daraus gemacht, und ein Spiel, bei dem nichts verschüttet wird."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old die told you to pour out two cups of liquor. We made it water, and a game of not spilling."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba tirar dos copas de licor. Lo cambiamos por agua y por un juego de no derramarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancien dé disait de renverser deux coupes d’alcool. Nous en avons fait de l’eau, et un jeu où l’on ne renverse rien."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadu lama menyuruh menumpahkan dua cawan arak. Kami menggantinya dengan air, dan menjadikannya permainan agar tidak tumpah."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もとは、酒が二杯あればあけて捨てるというお題でした。酒を水にかえ、こぼさない遊びにしました。"
           }
         },
         "ko" : {
@@ -185,16 +695,64 @@
             "state" : "translated",
             "value" : "원래는 술이 두 잔이면 쏟아버린다는 벌칙이에요. 술을 물로 바꾸고 쏟지 않는 놀이로 만들었어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xưa kia, có hai chén rượu thì phải đổ đi. Chúng tôi thay rượu bằng nước và biến thành trò giữ cho nước khỏi đổ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的内容是：有两杯酒就倒掉。我们把酒换成水，改成了不洒水的游戏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的內容是：有兩杯酒就倒掉。我們把酒換成水，改成了不能灑出來的遊戲。"
+          }
         }
       }
     },
     "13.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch gelesen als „ein ekliges Insekt nicht abstreifen“ oder „übrigen Alkohol nicht wegschütten“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also read as “don’t brush off a creepy bug” or “don’t throw out leftover liquor.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “no quitarse de encima un bicho repugnante” o “no tirar el licor que sobra”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lit aussi « ne pas chasser une bestiole répugnante » ou « ne pas jeter l’alcool qui reste »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada juga yang membacanya “jangan singkirkan serangga yang menjijikkan” atau “jangan buang arak sisa”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「気味の悪い虫を払いのけない」「残った酒を捨てない」と読む説もあります。"
           }
         },
         "ko" : {
@@ -202,16 +760,64 @@
             "state" : "translated",
             "value" : "‘징그러운 벌레를 떼어 내지 않기’나 ‘남은 술을 버리지 않기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cũng có cách hiểu là “không phủi con sâu ghê người đi” hoặc “không đổ bỏ rượu thừa”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解读为“不把讨厌的虫子赶走”或“不倒掉剩酒”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解讀為「不把噁心的蟲子撥掉」或「不倒掉剩酒」。"
+          }
         }
       }
     },
     "13.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Stückchen Müll aufheben, die du siehst"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clean up three bits of litter you can see"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recoger tres trozos de basura que veas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ramasser trois petits déchets que vous voyez"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pungut tiga sampah yang terlihat"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目についたごみを三つ片づける"
           }
         },
         "ko" : {
@@ -219,16 +825,64 @@
             "state" : "translated",
             "value" : "눈에 띄는 쓰레기 세 개 치우기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhặt ba mẩu rác bạn nhìn thấy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收拾三件看得见的垃圾"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收拾三樣看得到的垃圾"
+          }
         }
       }
     },
     "13.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmutziges nicht wegwerfen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Don’t throw out dirty things"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tirar lo sucio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas jeter ce qui est sale"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan membuang yang kotor"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "きたないものを捨てない"
           }
         },
         "ko" : {
@@ -236,16 +890,64 @@
             "state" : "translated",
             "value" : "더러운 것을 버리지 않기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không vứt bỏ thứ bẩn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不丢掉脏东西"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不丟掉髒東西"
+          }
         }
       }
     },
     "14.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand weiß, welches Lied „Goeraeman“ war. Auch gelesen als „singen und dabei gehen wie ein Dokkaebi“, ein koreanischer Kobold."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nobody knows what song “Goeraeman” was. Also read as “sing while walking like a dokkaebi,” a Korean goblin."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe qué canción era “Goeraeman”. También se lee “cantar andando como un dokkaebi”, un duende coreano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nul ne sait quelle chanson était « Goeraeman ». On lit aussi « chanter en marchant comme un dokkaebi », un lutin coréen."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak ada yang tahu lagu apa “Goeraeman” itu. Ada juga yang membacanya “bernyanyi sambil meniru jalan dokkaebi”, goblin Korea."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「怪来晩（クェレマン）」がどんな歌だったかは伝わっていません。「トッケビの歩き方をまねて歌う」と読む説もあります。"
           }
         },
         "ko" : {
@@ -253,16 +955,64 @@
             "state" : "translated",
             "value" : "‘괴래만’이 어떤 노래인지는 전하지 않아요. ‘도깨비 걸음을 흉내 내며 노래하기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ai biết “Goeraeman” là bài hát nào. Cũng có cách hiểu là “vừa hát vừa bắt chước dáng đi của dokkaebi”, yêu tinh Hàn Quốc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《怪来晚》是怎样的歌，已无从知晓。也有人解读为“学着多可比的步子唱歌”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《怪來晚》是什麼樣的歌，已無從得知。也有人解讀為「學多可比走路的樣子唱歌」。"
+          }
         }
       }
     },
     "14.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Lied namens „Goeraeman“ erfinden und eine Zeile singen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Make up a song called “Goeraeman” and sing a line"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventar una canción llamada “Goeraeman” y cantar un verso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventer une chanson nommée « Goeraeman » et en chanter un vers"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karang lagu berjudul “Goeraeman” dan nyanyikan sebaris"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「怪来晩（クェレマン）」という歌を作って、ひとふし歌う"
           }
         },
         "ko" : {
@@ -270,16 +1020,64 @@
             "state" : "translated",
             "value" : "‘괴래만’이라는 노래를 지어 한 소절 부르기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự nghĩ ra bài hát tên “Goeraeman” và hát một câu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编一首叫《怪来晚》的歌，唱一句"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編一首叫《怪來晚》的歌，唱一句"
+          }
         }
       }
     },
     "14.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Goeraeman“ singen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sing “Goeraeman”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar “Goeraeman”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chanter « Goeraeman »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyanyikan “Goeraeman”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「怪来晩」を歌う"
           }
         },
         "ko" : {
@@ -287,16 +1085,64 @@
             "state" : "translated",
             "value" : "‘괴래만’ 부르기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hát bài “Goeraeman”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唱《怪来晚》"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唱《怪來晚》"
+          }
         }
       }
     },
     "2.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest man ein Zeichen anders, heißt es „alle trinken einen Becher“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "With one character read differently, it is “everybody drinks a cup.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si un carácter se lee de otro modo, es “todos beben una copa”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si on lit un caractère autrement, c’est « tout le monde boit une coupe »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika satu aksara dibaca lain, artinya “semua orang minum secawan”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "字を読みかえて、「みなが一杯ずつ飲む」とする説もあります。"
           }
         },
         "ko" : {
@@ -304,16 +1150,64 @@
             "state" : "translated",
             "value" : "글자를 다르게 읽어 ‘모두 한 잔씩 마시기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu đọc một chữ theo cách khác, câu này thành “mọi người cùng uống một chén”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有一个字换个读法，就成了“大家各喝一杯”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有一個字換個讀法，就成了「大家各喝一杯」。"
+          }
         }
       }
     },
     "2.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Ko-ko-ko“ spielen: einen Teil des Gesichts nennen, einen anderen berühren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play “ko-ko-ko”: name a part of your face while touching another"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jugar al “ko-ko-ko”: nombrar una parte de la cara y tocar otra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouer à « ko-ko-ko » : nommer une partie du visage en touchant une autre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Main “ko-ko-ko”: sebut satu bagian wajah sambil menunjuk bagian lain"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「コ・コ・コ」遊びの親になる。顔のどこかを言いながら、別の場所をさわる"
           }
         },
         "ko" : {
@@ -321,16 +1215,64 @@
             "state" : "translated",
             "value" : "‘코코코’ 놀이에서 술래 하기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chơi “ko-ko-ko”: gọi tên một chỗ trên mặt nhưng chỉ vào chỗ khác"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“鼻鼻鼻”游戏里带头：嘴上说一个部位，手却指脸上另一处"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「鼻鼻鼻」遊戲裡帶頭：嘴巴說一個部位，手卻指臉上另一處"
+          }
         }
       }
     },
     "2.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle hauen dir auf die Nase"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Everybody hits your nose"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos te dan en la nariz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le monde vous tape le nez"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semua orang memukul hidungmu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "みなで鼻をたたく"
           }
         },
         "ko" : {
@@ -338,16 +1280,64 @@
             "state" : "translated",
             "value" : "여러 사람이 코 때리기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi người cùng đánh vào mũi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大家打鼻子"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大家打鼻子"
+          }
         }
       }
     },
     "2.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim alten Würfel durften alle einem auf die Nase hauen. Wir haben ein koreanisches Kinderspiel daraus gemacht: Tipp dir an die Nase und sag „ko“, Nase. Nenn dann einen Teil des Gesichts und berühr einen anderen. Wer deinem Finger folgt, verliert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old die let everybody hit one person on the nose. We turned it into a Korean children’s game: tap your own nose saying “ko,” nose, then say one part of the face and touch another. Whoever follows your finger loses."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo dejaba que todos golpearan a alguien en la nariz. Lo cambiamos por un juego infantil coreano: tócate la nariz diciendo “ko”, nariz; luego nombra una parte de la cara y toca otra. Quien siga tu dedo pierde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancien dé laissait tout le monde taper une personne sur le nez. Nous en avons fait un jeu d’enfants coréen : touchez votre nez en disant « ko », nez, puis nommez une partie du visage et touchez-en une autre. Qui suit votre doigt a perdu."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadu lama membolehkan semua orang memukul hidung satu orang. Kami mengubahnya menjadi permainan anak Korea: ketuk hidungmu sendiri sambil berkata “ko”, artinya hidung, lalu sebut satu bagian wajah sambil menunjuk bagian lain. Siapa yang mengikuti jarimu, kalah."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もとは、みなで一人の鼻をたたくお題でした。たたかずに、韓国の子どもの遊びにしました。「コ（鼻）」と言いながら自分の鼻をつつき、次に顔のどこかの名を言って、別の場所をさわります。指につられた人が負けです。"
           }
         },
         "ko" : {
@@ -355,16 +1345,64 @@
             "state" : "translated",
             "value" : "원래는 여러 사람이 한 사람의 코를 때리는 벌칙이에요. 때리지 않고 코를 짚는 놀이로 바꿨어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xưa kia, mọi người được đánh vào mũi một người. Chúng tôi đổi thành một trò chơi trẻ em Hàn Quốc: vừa gõ nhẹ vào mũi mình vừa nói “ko” (mũi), rồi gọi tên một chỗ trên mặt nhưng chỉ vào chỗ khác. Ai làm theo ngón tay bạn là thua."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的内容是：大家一起打一个人的鼻子。我们不打人，改成了韩国的儿童游戏：一边说“鼻”（韩语念 ko）一边点自己的鼻子，再说出脸上一处，手却指另一处。跟着手指走的人就输了。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的內容是：大家一起打一個人的鼻子。我們不打人，改成了韓國的兒童遊戲：一邊說「鼻」（韓語唸 ko）一邊點自己的鼻子，再說出臉上一處，手卻指另一處。跟著手指做的人就輸了。"
+          }
         }
       }
     },
     "3.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen Schluck Wasser trinken und laut lachen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Take a sip of water and laugh out loud"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beber un sorbo de agua y reír a carcajadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boire une gorgée d’eau et rire aux éclats"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minum seteguk air, lalu tertawa keras"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水をひと口飲んで、大声で笑う"
           }
         },
         "ko" : {
@@ -372,16 +1410,64 @@
             "state" : "translated",
             "value" : "물 한 모금 마시고 큰 소리로 웃기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uống một ngụm nước rồi cười thật to"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喝一口水，然后放声大笑"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喝一口水，然後放聲大笑"
+          }
         }
       }
     },
     "3.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Becher leeren und laut lachen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empty your cup and laugh out loud"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaciar la copa y reír a carcajadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vider sa coupe et rire aux éclats"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengosongkan cawan, lalu tertawa keras"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "杯を空けて大きく笑う"
           }
         },
         "ko" : {
@@ -389,16 +1475,64 @@
             "state" : "translated",
             "value" : "잔을 비우고 크게 웃기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cạn chén rồi cười to"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喝干一杯，放声大笑"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喝乾一杯，放聲大笑"
+          }
         }
       }
     },
     "3.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der alte Würfel ließ einen Becher Alkohol leeren und laut lachen. Wir haben Wasser daraus gemacht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old die told you to empty a cup of liquor and laugh out loud. We made it water."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba vaciar una copa de licor y reír a carcajadas. La cambiamos por agua."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancien dé disait de vider une coupe d’alcool et de rire aux éclats. Nous en avons fait de l’eau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadu lama menyuruh menghabiskan secawan arak lalu tertawa keras. Kami menggantinya dengan air."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もとは、酒の杯を空けて大きく笑うお題でした。酒を水にかえました。"
           }
         },
         "ko" : {
@@ -406,16 +1540,64 @@
             "state" : "translated",
             "value" : "원래는 술잔을 다 비우고 크게 웃는 벌칙이에요. 술을 물로 바꿨어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xưa kia, phải uống cạn chén rượu rồi cười thật to. Chúng tôi thay rượu bằng nước."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的内容是：喝干一杯酒，放声大笑。我们把酒换成了水。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的內容是：喝乾一杯酒，放聲大笑。我們把酒換成了水。"
+          }
         }
       }
     },
     "4.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch gelesen als „drei Becher trinken und einen Schritt gehen“ oder „von drei Bechern einen wegnehmen“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also read as “drink three cups and walk one step” or “take one away from three cups.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “beber tres copas y dar un paso” o “quitar una de tres copas”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lit aussi « boire trois coupes et faire un pas » ou « de trois coupes, en ôter une »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada juga yang membacanya “minum tiga cawan lalu jalan selangkah” atau “kurangi satu dari tiga cawan”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「三杯飲んで一歩あるく」「三杯から一杯へらす」と読む説もあります。"
           }
         },
         "ko" : {
@@ -423,16 +1605,64 @@
             "state" : "translated",
             "value" : "‘석 잔 마시고 한 걸음 걷기’나 ‘석 잔에서 한 잔 덜기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cũng có cách hiểu là “uống ba chén rồi đi một bước” hoặc “bớt một trong ba chén”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解读为“喝三杯走一步”或“从三杯里拿掉一杯”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解讀為「喝三杯走一步」或「從三杯裡拿掉一杯」。"
+          }
         }
       }
     },
     "4.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Gläser Wasser einschenken und verteilen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour three glasses of water and hand them out"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servir tres vasos de agua y repartirlos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servir trois verres d’eau et les offrir"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuangkan tiga gelas air dan bagikan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水を三杯ついで、みなに配る"
           }
         },
         "ko" : {
@@ -440,16 +1670,64 @@
             "state" : "translated",
             "value" : "물 석 잔을 따라 나눠 주기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rót ba cốc nước mời mọi người"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "倒三杯水分给大家"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "倒三杯水分給大家"
+          }
         }
       }
     },
     "4.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Becher auf einmal"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Three cups in one go"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres copas de una vez"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois coupes d’un trait"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiga cawan sekaligus"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一度に三杯"
           }
         },
         "ko" : {
@@ -457,16 +1735,64 @@
             "state" : "translated",
             "value" : "한 번에 석 잔"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ba chén một hơi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一口气三杯"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一口氣三杯"
+          }
         }
       }
     },
     "4.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der alte Würfel ließ drei Becher Alkohol auf einmal trinken. Jetzt schenkst du stattdessen anderen Wasser ein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old die told you to drink three cups of liquor in one go. Now you pour water for others instead."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba beber tres copas de licor de una vez. Ahora, en cambio, sirves agua a los demás."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancien dé disait de boire trois coupes d’alcool d’un trait. Maintenant, vous servez plutôt de l’eau aux autres."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadu lama menyuruh minum tiga cawan arak sekaligus. Kini, bukannya minum, kamu menuangkan air untuk yang lain."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もとは、酒を三杯、一度に飲むお題でした。飲むかわりに、水をついであげることにしました。"
           }
         },
         "ko" : {
@@ -474,16 +1800,64 @@
             "state" : "translated",
             "value" : "원래는 술 석 잔을 한 번에 마시는 벌칙이에요. 마시는 대신 물을 따라 주는 일로 바꿨어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xưa kia, phải uống ba chén rượu một hơi. Nay thay vì uống, bạn rót nước mời người khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的内容是：一口气喝三杯酒。我们改成了给别人倒水。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的內容是：一口氣喝三杯酒。我們改成了幫別人倒水。"
+          }
         }
       }
     },
     "5.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch gelesen als „es gut sein lassen, auch wenn jemand etwas falsch macht“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also read as “let it pass, even if someone does wrong.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “dejarlo pasar aunque alguien obre mal”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lit aussi « laisser passer, même si quelqu’un agit mal »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada juga yang membacanya “biarkan berlalu, meski ada yang salah”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「まちがいがあっても、そのまま見のがす」と読む説もあります。"
           }
         },
         "ko" : {
@@ -491,16 +1865,64 @@
             "state" : "translated",
             "value" : "‘잘못이 있어도 그냥 넘어가기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cũng có cách hiểu là “người khác có lỗi cũng cứ bỏ qua”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解读为“有人犯错也不追究”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解讀為「有人犯錯也不追究」。"
+          }
         }
       }
     },
     "5.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 Sekunden stillhalten, egal, wer dich anspricht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep still for 30 seconds, whoever talks to you"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No moverse durante 30 segundos, te hable quien te hable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rester immobile 30 secondes, même si on vous parle"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diam selama 30 detik, siapa pun yang mengajak bicara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "だれに話しかけられても、30秒間じっとしている"
           }
         },
         "ko" : {
@@ -508,16 +1930,64 @@
             "state" : "translated",
             "value" : "누가 말을 걸어도 30초 동안 가만히 있기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngồi yên 30 giây, ai bắt chuyện cũng mặc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不管谁搭话，30 秒不动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不管誰搭話，30 秒不動"
+          }
         }
       }
     },
     "5.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stillhalten, auch wenn dich jemand reizt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep still even when provoked"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No moverse ni ante una provocación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rester immobile même si on vous provoque"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetap diam meski ditantang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ちょっかいを出されても、じっとしている"
           }
         },
         "ko" : {
@@ -525,16 +1995,64 @@
             "state" : "translated",
             "value" : "덤벼도 가만히 있기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bị trêu chọc vẫn ngồi yên"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被人招惹也不动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被人招惹也不動"
+          }
         }
       }
     },
     "6.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allein eine Liedzeile singen, dann einen Schluck Wasser trinken"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sing a line of a song by yourself, then take a sip of water"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar a solas un verso de una canción y beber un sorbo de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chanter en solo un vers d’une chanson, puis boire une gorgée d’eau"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyanyikan sebaris lagu sendirian, lalu minum seteguk air"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひとりで歌をひとふし歌い、水をひと口飲む"
           }
         },
         "ko" : {
@@ -542,16 +2060,64 @@
             "state" : "translated",
             "value" : "혼자 노래 한 소절 부르고 물 한 모금 마시기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một mình hát một câu rồi uống một ngụm nước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独自唱一句歌，再喝一口水"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獨自唱一句歌，再喝一口水"
+          }
         }
       }
     },
     "6.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allein singen, allein trinken"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sing alone, drink alone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cantar a solas y beber a solas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chanter et boire en solitaire"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bernyanyi sendiri, minum sendiri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひとりで歌って、ひとりで飲む"
           }
         },
         "ko" : {
@@ -559,16 +2125,64 @@
             "state" : "translated",
             "value" : "혼자 노래하고 마시기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự hát, tự uống"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独自唱，独自喝"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獨自唱，獨自喝"
+          }
         }
       }
     },
     "6.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der alte Würfel ließ allein singen und Alkohol trinken. Wir haben Wasser daraus gemacht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old die told you to sing by yourself and drink liquor. We made it water."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba cantar a solas y beber licor. Lo cambiamos por agua."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancien dé disait de chanter en solo et de boire de l’alcool. Nous en avons fait de l’eau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadu lama menyuruh bernyanyi sendirian lalu minum arak. Kami menggantinya dengan air."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もとは、ひとりで歌って酒を飲むお題でした。酒を水にかえました。"
           }
         },
         "ko" : {
@@ -576,16 +2190,64 @@
             "state" : "translated",
             "value" : "원래는 혼자 노래하고 술을 마시는 벌칙이에요. 술을 물로 바꿨어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xưa kia, phải một mình hát rồi uống rượu. Chúng tôi thay rượu bằng nước."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的内容是：独自唱歌，独自喝酒。我们把酒换成了水。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的內容是：獨自唱歌，獨自喝酒。我們把酒換成了水。"
+          }
         }
       }
     },
     "7.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit beiden Armen ein großes Herz formen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bend both arms to make a big heart"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doblar los dos brazos para hacer un gran corazón"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plier les deux bras pour faire un grand cœur"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekuk kedua lengan membentuk hati besar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "両腕をまげて大きなハートを作る"
           }
         },
         "ko" : {
@@ -593,16 +2255,64 @@
             "state" : "translated",
             "value" : "두 팔을 구부려 큰 하트 만들기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cong hai cánh tay tạo thành trái tim thật to"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "弯起双臂，比一个大大的爱心"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "彎起雙臂，比一個大大的愛心"
+          }
         }
       }
     },
     "7.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Arm beugen und austrinken"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bend your arm and drink up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doblar el brazo y beberlo todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plier le bras et tout boire"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menekuk lengan dan minum sampai habis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "腕をまげて飲みほす"
           }
         },
         "ko" : {
@@ -610,16 +2320,64 @@
             "state" : "translated",
             "value" : "팔을 구부려 다 마시기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gập tay uống cạn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "弯起手臂，一饮而尽"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "彎起手臂，一飲而盡"
+          }
         }
       }
     },
     "7.origin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der alte Würfel ließ den Arm beugen und den Becher leeren. Das Trinken haben wir weggelassen, die Arme behalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old die told you to bend your arm and empty your cup. We left out the drinking and kept the arms."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dado antiguo mandaba doblar el brazo y vaciar la copa. Quitamos la bebida y dejamos los brazos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ancien dé disait de plier le bras et de vider sa coupe. Nous avons ôté la boisson et gardé les bras."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadu lama menyuruh menekuk lengan dan menghabiskan cawan. Kami membuang minumnya dan menyisakan gerakan lengannya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もとは、腕をまげて酒の杯を空けるお題でした。飲むところをのぞき、腕の動きだけを残しました。"
           }
         },
         "ko" : {
@@ -627,16 +2385,64 @@
             "state" : "translated",
             "value" : "원래는 팔을 구부려 술잔을 다 비우는 벌칙이에요. 마시는 부분을 빼고 팔 동작만 살렸어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xưa kia, phải gập tay rồi uống cạn chén rượu. Chúng tôi bỏ phần uống, chỉ giữ lại động tác tay."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的内容是：弯起手臂，喝干杯中的酒。我们去掉喝酒，只留下手臂的动作。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的內容是：彎起手臂，喝乾杯中的酒。我們拿掉喝酒，只留下手臂的動作。"
+          }
         }
       }
     },
     "8.dispute" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch gelesen als „etwas Albernes tun und alle zum Lachen bringen“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Also read as “do something silly and make everybody laugh.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se lee “hacer una payasada para que todos rían”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lit aussi « faire une bêtise pour amuser tout le monde »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada juga yang membacanya “bertingkah konyol sampai semua tertawa”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「自分からおかしなことをして、みなを笑わせる」と読む説もあります。"
           }
         },
         "ko" : {
@@ -644,16 +2450,64 @@
             "state" : "translated",
             "value" : "‘스스로 우스운 짓을 해서 모두 웃기기’로 보기도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cũng có cách hiểu là “tự làm trò ngộ nghĩnh cho mọi người cười”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解读为“自己做滑稽的事逗大家笑”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人解讀為「自己做滑稽的事逗大家笑」。"
+          }
         }
       }
     },
     "8.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 Sekunden ernst bleiben, während alle Grimassen schneiden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep a straight face for 10 seconds while everybody makes funny ones"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguantar 10 segundos sin reír mientras los demás hacen muecas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder son sérieux 10 secondes pendant que tous font des grimaces"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahan tawa 10 detik saat semua orang memasang muka lucu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "みなが変な顔をしても、10秒間笑わない"
           }
         },
         "ko" : {
@@ -661,16 +2515,64 @@
             "state" : "translated",
             "value" : "모두가 웃긴 표정을 지어도 10초 동안 참기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhịn cười 10 giây dù mọi người làm mặt hề"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大家都做鬼脸，你忍住 10 秒不笑"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大家都扮鬼臉，你忍住 10 秒不笑"
+          }
         }
       }
     },
     "8.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stillhalten, wenn man dich im Gesicht kitzelt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hold still while your face is tickled"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguantar aunque te hagan cosquillas en la cara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas bouger quand on vous chatouille le visage"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetap diam meski wajah digelitik"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顔をくすぐられてもがまんする"
           }
         },
         "ko" : {
@@ -678,16 +2580,64 @@
             "state" : "translated",
             "value" : "얼굴을 간질여도 참기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bị cù vào mặt vẫn ngồi yên"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被人在脸上挠痒也要忍住"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "臉被搔癢也要忍住"
+          }
         }
       }
     },
     "9.forfeit" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jemanden aussuchen und um eine Liedzeile bitten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pick someone and ask for a line of a song"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir a alguien y pedirle un verso de una canción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir quelqu’un et lui demander un vers d’une chanson"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih seseorang dan minta sebaris lagu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "だれかひとりを選び、歌をひとふし頼む"
           }
         },
         "ko" : {
@@ -695,16 +2645,64 @@
             "state" : "translated",
             "value" : "한 사람을 골라 노래 한 소절 청하기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn một người và mời hát một câu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选一个人，请他唱一句歌"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選一個人，請他唱一句歌"
+          }
         }
       }
     },
     "9.meaning" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irgendjemanden um ein Lied bitten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ask anyone for a song"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedirle una canción a cualquiera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demander une chanson à n’importe qui"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meminta lagu dari siapa saja"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "だれにでも歌を頼む"
           }
         },
         "ko" : {
@@ -712,16 +2710,64 @@
             "state" : "translated",
             "value" : "누구에게나 노래 청하기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mời bất kỳ ai hát"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以请任何人唱歌"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以請任何人唱歌"
+          }
         }
       }
     },
     "곡비즉진" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "gokbi jeukjin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コクピジュクチン"
           }
         },
         "ko" : {
@@ -729,16 +2775,64 @@
             "state" : "translated",
             "value" : "곡비즉진"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gokbi jeukjin"
+          }
         }
       }
     },
     "공영시과" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "gongyeong sigwa"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンヨンシグァ"
           }
         },
         "ko" : {
@@ -746,16 +2840,64 @@
             "state" : "translated",
             "value" : "공영시과"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gongyeong sigwa"
+          }
         }
       }
     },
     "금성작무" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "geumseong jangmu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クムソンジャンム"
           }
         },
         "ko" : {
@@ -763,16 +2905,64 @@
             "state" : "translated",
             "value" : "금성작무"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geumseong jangmu"
+          }
         }
       }
     },
     "농면공과" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "nongmyeon gonggwa"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノンミョンゴングァ"
           }
         },
         "ko" : {
@@ -780,15 +2970,63 @@
             "state" : "translated",
             "value" : "농면공과"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nongmyeon gonggwa"
+          }
         }
       }
     },
     "벌칙은 온 가족이 함께하도록 새로 지었어요." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Aufgaben sind neu, für die ganze Familie erdacht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The dares are new, made for the whole family."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los retos son nuevos, pensados para toda la familia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les défis sont nouveaux, imaginés pour toute la famille."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tantangannya baru, dibuat untuk seluruh keluarga."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お題は、家族みんなで楽しめるように新しく作りました。"
           }
         },
         "ko" : {
@@ -796,16 +3034,64 @@
             "state" : "translated",
             "value" : "벌칙은 온 가족이 함께하도록 새로 지었어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các thử thách được viết mới để cả nhà cùng chơi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "挑战内容是新编的，适合全家一起玩。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "挑戰內容是新編的，適合全家一起玩。"
+          }
         }
       }
     },
     "삼잔일거" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "samjan ilgeo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サムジャンイルゴ"
           }
         },
         "ko" : {
@@ -813,16 +3099,64 @@
             "state" : "translated",
             "value" : "삼잔일거"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "samjan ilgeo"
+          }
         }
       }
     },
     "양잔즉방" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "yangjan jeukbang"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヤンジャンジュクパン"
           }
         },
         "ko" : {
@@ -830,15 +3164,63 @@
             "state" : "translated",
             "value" : "양잔즉방"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangjan jeukbang"
+          }
         }
       }
     },
     "열네 면 펼쳐 보기" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle vierzehn Flächen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "See All Fourteen Faces"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver las catorce caras"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les quatorze faces"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat Semua 14 Sisi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十四の面をすべて見る"
           }
         },
         "ko" : {
@@ -846,15 +3228,63 @@
             "state" : "translated",
             "value" : "열네 면 펼쳐 보기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem cả mười bốn mặt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展开十四面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展開十四面"
+          }
         }
       }
     },
     "옛 뜻" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Bedeutung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Old meaning"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentido antiguo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sens ancien"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makna lama"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昔の意味"
           }
         },
         "ko" : {
@@ -862,15 +3292,63 @@
             "state" : "translated",
             "value" : "옛 뜻"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nghĩa xưa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古义"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古義"
+          }
         }
       }
     },
     "완료" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Done"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selesai"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "ko" : {
@@ -878,16 +3356,64 @@
             "state" : "translated",
             "value" : "완료"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
         }
       }
     },
     "월경일곡" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "wolgyeong ilgok"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウォルギョンイルゴク"
           }
         },
         "ko" : {
@@ -895,16 +3421,64 @@
             "state" : "translated",
             "value" : "월경일곡"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wolgyeong ilgok"
+          }
         }
       }
     },
     "유범공과" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "yubeom gonggwa"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユボムゴングァ"
           }
         },
         "ko" : {
@@ -912,16 +3486,64 @@
             "state" : "translated",
             "value" : "유범공과"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yubeom gonggwa"
+          }
         }
       }
     },
     "음진대소" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "eumjin daeso"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウムジンデソ"
           }
         },
         "ko" : {
@@ -929,15 +3551,63 @@
             "state" : "translated",
             "value" : "음진대소"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eumjin daeso"
+          }
         }
       }
     },
     "이 벌칙의 옛이야기" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die alte Geschichte dahinter"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The old tale behind this dare"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vieja historia de este reto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vieille histoire de ce défi"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kisah lama di balik tantangan ini"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このお題の昔話"
           }
         },
         "ko" : {
@@ -945,16 +3615,64 @@
             "state" : "translated",
             "value" : "이 벌칙의 옛이야기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyện xưa của thử thách này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个挑战的由来"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個挑戰的由來"
+          }
         }
       }
     },
     "임의청가" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "imui cheongga"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "イミチョンガ"
           }
         },
         "ko" : {
@@ -962,16 +3680,64 @@
             "state" : "translated",
             "value" : "임의청가"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imui cheongga"
+          }
         }
       }
     },
     "자창괴래만" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "jachang goeraeman"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャチャンクェレマン"
           }
         },
         "ko" : {
@@ -979,16 +3745,64 @@
             "state" : "translated",
             "value" : "자창괴래만"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang goeraeman"
+          }
         }
       }
     },
     "자창자음" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "jachang jaeum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャチャンジャウム"
           }
         },
         "ko" : {
@@ -996,15 +3810,63 @@
             "state" : "translated",
             "value" : "자창자음"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jachang jaeum"
+          }
         }
       }
     },
     "주령구" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Juryeonggu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具"
           }
         },
         "ko" : {
@@ -1012,15 +3874,63 @@
             "state" : "translated",
             "value" : "주령구"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具"
+          }
         }
       }
     },
     "주령구 굴리기" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Juryeonggu werfen, einen Würfel voller Aufgaben"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Roll the juryeonggu, a die of dares"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanzar el juryeonggu, un dado de retos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer le juryeonggu, un dé à défis"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gulirkan juryeonggu, dadu tantangan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お題のサイコロ、酒令具を転がす"
           }
         },
         "ko" : {
@@ -1028,15 +3938,63 @@
             "state" : "translated",
             "value" : "주령구 굴리기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gieo juryeonggu, xúc xắc thử thách"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掷酒令具，一颗挑战骰子"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擲酒令具，一顆挑戰骰子"
+          }
         }
       }
     },
     "주령구 이야기 읽기" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Geschichte des Juryeonggu lesen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read the Tale of the Juryeonggu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la historia del juryeonggu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire l’histoire du juryeonggu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca Kisah Juryeonggu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具の物語を読む"
           }
         },
         "ko" : {
@@ -1044,16 +4002,64 @@
             "state" : "translated",
             "value" : "주령구 이야기 읽기"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc chuyện về juryeonggu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读酒令具的故事"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讀酒令具的故事"
+          }
         }
       }
     },
     "중인타비" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "jungin tabi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チュンインタビ"
           }
         },
         "ko" : {
@@ -1061,16 +4067,64 @@
             "state" : "translated",
             "value" : "중인타비"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jungin tabi"
+          }
         }
       }
     },
     "추물막방" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "chumul makbang"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チュムルマクパン"
           }
         },
         "ko" : {
@@ -1078,21 +4132,87 @@
             "state" : "translated",
             "value" : "추물막방"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chumul makbang"
+          }
         }
       }
     },
     "해석이 갈려요" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gelehrten streiten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scholars disagree"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los estudiosos discrepan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les savants divergent"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para ahli berselisih"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み方が分かれています"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "해석이 갈려요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Học giả còn bất đồng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解读不一"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解讀不一"
           }
         }
       }

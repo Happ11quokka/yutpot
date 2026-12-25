@@ -66,7 +66,7 @@ final class ToolboxFlowTests: XCTestCase {
         let story = app.buttons["story"]
         for _ in 0..<4 where !story.isHittable { app.swipeUp() }
         story.tap()
-        XCTAssertTrue(app.staticTexts["book title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["caption-1"].waitForExistence(timeout: 5))
         attach(app, "jury 5 story")
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.buttons["done"].waitForExistence(timeout: 5))

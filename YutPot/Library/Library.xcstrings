@@ -4,10 +4,40 @@
     "animals.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do ist ein Schwein, Gae ein Hund, Yut ein Ochse und Mo ein Pferd. Bei diesen vier sind sich die meisten Gelehrten einig."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do is a pig, gae a dog, yut an ox and mo a horse. On these four of the five throws, most scholars agree."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El do es un cerdo; el gae, un perro; el yut, un buey; el mo, un caballo. En estos cuatro, casi todos los estudiosos coinciden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le do est un cochon, le gae un chien, le yut un bœuf et le mo un cheval. Sur ces quatre-là, la plupart des savants s’accordent."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do itu babi, gae anjing, yut sapi, mo kuda. Soal empat dari lima lemparan ini, kebanyakan ahli sepakat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トは豚、ケは犬、ユッは牛、モは馬。五つの目のうちこの四つは、学者の考えがほぼ同じです。"
           }
         },
         "ko" : {
@@ -15,16 +45,64 @@
             "state" : "translated",
             "value" : "도는 돼지, 개는 개, 윷은 소, 모는 말. 이 넷은 학자들의 생각이 대체로 같아요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do là lợn, gae là chó, yut là bò, mo là ngựa. Về bốn trong năm tên này, phần lớn học giả đồng ý."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "徒是猪，开是狗，尤茨是牛，牟是马。五种结果里，学者们对这四种的看法大体一致。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "徒是豬，開是狗，柶是牛，牟是馬。五種結果裡，學者對這四種的看法大致相同。"
+          }
         }
       }
     },
     "animals.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warum? Manche sagen, wegen des Tempos: Macht das Schwein einen Schritt, macht das Pferd fünf. Darum zieht Do ein Feld und Mo fünf."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Why? Some say speed: while the pig takes one step, the horse takes five. So do moves one space, and mo five."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Por qué? Hay quien habla de velocidad: por cada paso del cerdo, el caballo da cinco. Así, el do avanza una casilla y el mo, cinco."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourquoi ? La vitesse, dit-on parfois : quand le cochon fait un pas, le cheval en fait cinq. Do avance d’une case, mo de cinq."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengapa? Ada yang bilang soal laju: babi selangkah, kuda lima langkah. Maka do satu petak, mo lima."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "豚が一歩進むあいだに、馬は五歩。だからトは一マス、モは五マスという説があります。"
           }
         },
         "ko" : {
@@ -32,16 +110,64 @@
             "state" : "translated",
             "value" : "돼지가 한 걸음 갈 때 말은 다섯 걸음. 그래서 도는 한 칸, 모는 다섯 칸이라는 풀이가 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vì sao? Có người giải thích: lợn đi một bước thì ngựa đi năm bước. Nên do đi một ô, mo đi năm ô."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "猪走一步，马能走五步。所以有人说，徒走一格，牟走五格。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "豬走一步，馬能走五步。所以有一種說法：徒走一格，牟走五格。"
+          }
         }
       }
     },
     "animals.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der mittlere Wurf, Geol, ist ein Rätsel. Man las ihn als Schaf, Ziege, Elefant, sogar als heiliges Pferd."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The middle throw, geol, is a riddle. It has been read as a sheep, a goat, an elephant, even a sacred horse."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El de en medio, el geol, es un enigma. Se ha leído como oveja, cabra, elefante y hasta caballo sagrado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celui du milieu, le geol, est une énigme. On y a lu un mouton, une chèvre, un éléphant et même un cheval sacré."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yang di tengah, geol, adalah teka-teki. Ada yang menyebutnya domba, kambing, gajah, bahkan kuda keramat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まんなかの「コル」はなぞです。羊、山羊、象、神聖な馬と、説が分かれています。"
           }
         },
         "ko" : {
@@ -49,16 +175,64 @@
             "state" : "translated",
             "value" : "가운데 ‘걸’은 수수께끼예요. 양, 염소, 코끼리, 신령한 말까지 풀이가 갈려요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geol ở giữa là một câu đố. Người thì cho là cừu, người cho là dê, là voi, có khi là ngựa thần."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中间的“杰”是个谜。有人说是绵羊，也有人说是山羊、大象，甚至神马。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中間的「傑」是個謎。有人說是綿羊，也有人說是山羊、大象，甚至是神馬。"
+          }
         }
       }
     },
     "animals.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gelehrter meint, Geol sei nie ein Tier gewesen, sondern ein altes koreanisches Wort für „groß“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "One scholar thinks geol was never a beast at all, but an old Korean word meaning “big.”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un estudioso cree que el geol nunca fue un animal, sino una antigua palabra coreana que significaba “grande”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon un chercheur, le geol n’a jamais été un animal, mais un vieux mot coréen qui voulait dire « grand »."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada ahli yang menduga geol bukan hewan, melainkan kata Korea kuno yang berarti “besar”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コルは動物ではなく、「大きい」という意味の古い韓国語だったと見る学者もいます。"
           }
         },
         "ko" : {
@@ -66,22 +240,88 @@
             "state" : "translated",
             "value" : "걸은 짐승이 아니라 ‘크다’는 뜻의 우리말이었다고 보는 학자도 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có học giả cho rằng geol vốn không phải con vật, mà là một từ Hàn cổ nghĩa là “lớn”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有学者认为，“杰”本来不是动物，而是古韩语里表示“大”的词。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有學者認為，「傑」原本不是動物，而是古韓語裡表示「大」的詞。"
+          }
         }
       }
     },
     "animals.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Volkskultur, „Yut Nori“ (koreanische Seite)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Folk Culture, “Yut Nori” (Korean page)"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture populaire coréenne, « Yut Nori » (page en coréen)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Budaya Rakyat Korea, “Yut Nori” (laman bahasa Korea)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民俗大百科事典「ユンノリ」（韓国語）"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "한국민속대백과사전 「윷놀이」"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Dân gian Hàn Quốc, “Yut Nori” (trang tiếng Hàn)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民俗大百科词典》“尤茨”（韩文）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民俗大百科事典》「擲柶」（韓文）"
           }
         }
       }
@@ -89,16 +329,64 @@
     "animals.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Yutnori“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Yutnori”"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Yutnori »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Yutnori”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「ユンノリ」"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「윷놀이」"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Yutnori”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“尤茨”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「擲柶」"
           }
         }
       }
@@ -106,10 +394,40 @@
     "animals.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufsatz über in Fels geritzte Yut-Bretter, Abstract (earticle)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paper on yut boards carved in rock, abstract (earticle)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artículo sobre tableros de yut tallados en roca, resumen (earticle)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Article sur les plateaux de yut gravés dans la roche, résumé (earticle)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makalah tentang papan yut pahatan batu, abstrak (earticle)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユッ盤の岩刻画に関する論文の抄録（earticle）"
           }
         },
         "ko" : {
@@ -117,16 +435,64 @@
             "state" : "translated",
             "value" : "윷판암각화 논문 초록 (earticle)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài nghiên cứu về bàn yut khắc trên đá, bản tóm tắt (earticle)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于尤茨棋盘岩画的论文摘要（earticle）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於擲柶棋盤岩畫的論文摘要（earticle）"
+          }
         }
       }
     },
     "animals.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ト・ケ・コル・ユッ・モ"
           }
         },
         "ko" : {
@@ -134,16 +500,64 @@
             "state" : "translated",
             "value" : "도·개·걸·윷·모"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do, Gae, Geol, Yut, Mo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "徒·开·杰·尤茨·牟"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "徒·開·傑·柶·牟"
+          }
         }
       }
     },
     "dokkaebi.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Besen und Stößel, von Menschenhand abgenutzt, sollen zu Dokkaebi werden, den Kobolden koreanischer Märchen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Old brooms and pestles, worn by human hands, are said to turn into dokkaebi, the goblins of Korean tales."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicen que escobas y manos de mortero gastadas por el uso se vuelven dokkaebi, los duendes de los cuentos coreanos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vieux balais et pilons usés par la main de l’homme deviennent, dit-on, des dokkaebi, les lutins des contes coréens."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sapu dan alu tua yang aus oleh tangan manusia konon menjelma dokkaebi, goblin dalam dongeng Korea."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人の手になじんだ古いほうきやきねが、トッケビに化けるといいます。韓国の昔話に出てくる、いたずら者です。"
           }
         },
         "ko" : {
@@ -151,16 +565,64 @@
             "state" : "translated",
             "value" : "사람 손때가 묻은 낡은 빗자루나 절굿공이가 도깨비로 변한다고 전해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tương truyền chổi cũ, chày cũ mòn tay người sẽ hóa thành dokkaebi, yêu tinh trong chuyện cổ Hàn Quốc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相传，被人用旧的扫帚和木杵会变成多可比，也就是韩国故事里爱捣蛋的精怪。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相傳，被人用舊的掃帚和木杵會變成多可比，也就是韓國故事裡愛惡作劇的精怪。"
+          }
         }
       }
     },
     "dokkaebi.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachts, heißt es, halten sie dich auf der Straße an und wollen ringen. In manchen Märchen besiegt sie ein Mensch im Rätselraten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "They stop you on the road at night and want to wrestle. In some tales, a person beats one at riddles."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cuenta que de noche te salen al paso para luchar. En algunos cuentos, una persona les gana a las adivinanzas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La nuit, dit-on, ils vous arrêtent en chemin pour lutter. Dans certains contes, un humain les bat aux devinettes."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konon mereka mencegat orang di jalan malam untuk bergulat. Ada kisah manusia menang adu teka-teki."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜道で組み合いの力くらべをいどんでくるそうです。なぞなぞ勝負で人が勝つ話もあります。"
           }
         },
         "ko" : {
@@ -168,16 +630,64 @@
             "state" : "translated",
             "value" : "밤길에서 씨름을 걸어온대요. 수수께끼 시합을 해서 사람이 이기는 이야기도 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nghe nói chúng chặn người đi đêm để đòi đấu vật. Có chuyện kể người thắng chúng khi thi giải đố."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "据说它们会在夜路上找人摔跤。也有故事说，人在猜谜比赛里赢了它们。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "據說它們會在夜路上找人摔角。也有故事說，人在猜謎比賽中贏了它們。"
+          }
         }
       }
     },
     "dokkaebi.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lichter, die nachts umherirren, sind Dokkaebi-Feuer. Zogen sie beim ersten Vollmond von Ost nach West, verhieß das gute Ernte."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lights adrift in the dark are dokkaebi fire. Going from east to west at the first full moon, they promised a good harvest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las luces que vagan de noche son fuego de dokkaebi. Si iban de este a oeste en la primera luna llena, auguraban buena cosecha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les lueurs errant la nuit sont des feux de dokkaebi. D’est en ouest à la première pleine lune, ils annonçaient une bonne récolte."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Api yang melayang di malam hari: api dokkaebi. Dari timur ke barat di purnama pertama, konon tanda panen melimpah."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜にただよう火はトッケビの火。旧暦一月の満月の夜、東から西へ動けば豊作になるといわれました。"
           }
         },
         "ko" : {
@@ -185,16 +695,64 @@
             "state" : "translated",
             "value" : "밤에 떠도는 불은 도깨비불이에요. 대보름 밤에 동에서 서로 가면 풍년이 든다고 했어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lửa trôi trong đêm là lửa dokkaebi. Người xưa bảo: đêm Rằm tháng Giêng, lửa đi từ đông sang tây thì được mùa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜里飘荡的火光叫多可比火。人们说，正月十五夜里它从东往西走，就会丰收。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜裡飄蕩的火光叫多可比火。人們說，正月十五夜裡它由東往西走，就會豐收。"
+          }
         }
       }
     },
     "dokkaebi.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie haben keine feste Gestalt. Mehrere Studien führen die gehörnten in Bilderbüchern auf den Oni zurück, den Oger Japans."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "They have no set shape. Several studies trace the horned ones in picture books to the oni, the ogre of Japan."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tienen forma fija. Varios estudios ven en los cuernos de los libros ilustrados la huella del oni, el ogro de Japón."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils n’ont pas de forme fixe. Plusieurs études relient ceux à cornes des livres d’images à l’oni, l’ogre du Japon."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wujudnya tak pasti. Beberapa kajian menyebut tanduk di buku gambar sebagai pengaruh oni, raksasa Jepang."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決まった姿はありません。絵本の角のあるトッケビは、日本の鬼の影響だとする研究がいくつもあります。"
           }
         },
         "ko" : {
@@ -202,16 +760,64 @@
             "state" : "translated",
             "value" : "정해진 모습은 없어요. 그림책의 뿔 난 도깨비는 일본 오니의 영향이라는 연구가 여럿이에요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chúng không có hình cố định. Nhiều nghiên cứu cho rằng sừng trong sách tranh là ảnh hưởng của quỷ oni Nhật."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它们没有固定的模样。多项研究认为，图画书里长角的多可比，是受了日本“鬼”（oni）的影响。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它們沒有固定的模樣。多項研究認為，繪本裡長角的多可比，是受到日本「鬼」（oni）的影響。"
+          }
         }
       }
     },
     "dokkaebi.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Dokkaebi-Märchen“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Dokkaebi Tales”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Cuentos de dokkaebi”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Contes de dokkaebi »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Kisah Dokkaebi”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「トッケビ説話」"
           }
         },
         "ko" : {
@@ -219,16 +825,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「도깨비 설화」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Truyện kể về dokkaebi”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“多可比故事”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「多可比故事」"
+          }
         }
       }
     },
     "dokkaebi.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Dokkaebi“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Dokkaebi”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Dokkaebi”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Dokkaebi »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Dokkaebi”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「トッケビ」"
           }
         },
         "ko" : {
@@ -236,16 +890,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「도깨비」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Dokkaebi”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“多可比”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「多可比」"
+          }
         }
       }
     },
     "dokkaebi.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, Studie zum Bild der Dokkaebi (2019)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lee Hayoung, study of dokkaebi images (2019)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, estudio sobre la imagen del dokkaebi (2019)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, étude sur l’image du dokkaebi (2019)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, kajian citra dokkaebi (2019)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "イ・ハヨン、トッケビのイメージ研究（韓国コンテンツ学会論文誌、2019年）"
           }
         },
         "ko" : {
@@ -253,16 +955,64 @@
             "state" : "translated",
             "value" : "이하영, 도깨비 이미지 연구 (한국콘텐츠학회논문지, 2019)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung, nghiên cứu về hình ảnh dokkaebi (2019)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung，多可比形象研究（《韩国内容学会论文志》，2019）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee Hayoung，多可比形象研究（《韓國內容學會論文誌》，2019）"
+          }
         }
       }
     },
     "dokkaebi.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dokkaebi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トッケビ"
           }
         },
         "ko" : {
@@ -270,16 +1020,64 @@
             "state" : "translated",
             "value" : "도깨비"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多可比"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多可比"
+          }
         }
       }
     },
     "fortune.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Neujahrstag warf man Yut-Stäbe, um nach dem neuen Jahr zu fragen. So steht es im Gyeongdo japji, einem Buch aus Joseon."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "On New Year’s Day, people threw yut sticks to ask about the year ahead. Gyeongdo japji, a Joseon book, tells how."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El día de Año Nuevo se lanzaban palitos de yut para saber cómo iría el año. Lo cuenta un libro de Joseon, el Gyeongdo japji."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au jour de l’An, on lançait les bâtonnets de yut pour connaître l’année à venir. Le Gyeongdo japji, un livre de Joseon, le raconte."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada Tahun Baru, orang melempar yut untuk menanyakan nasib setahun. Buku Joseon, Gyeongdo japji, mencatatnya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元日にユッを投げて、一年の運を占いました。朝鮮王朝の都の風俗を記した『京都雑志（キョンドジャプチ）』にあります。"
           }
         },
         "ko" : {
@@ -287,16 +1085,64 @@
             "state" : "translated",
             "value" : "새해 첫날, 윷을 던져 한 해의 운을 보았어요. 조선의 책 『경도잡지』에 적혀 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mùng Một Tết, người ta tung yut để hỏi vận cả năm. Sách Gyeongdo japji thời Joseon có ghi lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正月初一，人们掷尤茨问一年的运气。朝鲜王朝讲都城风俗的《京都杂志》里就有记载。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正月初一，人們擲柶問一年的運氣。朝鮮王朝談都城風俗的《京都雜志》裡就有記載。"
+          }
         }
       }
     },
     "fortune.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Man wirft dreimal. Do zählt 1, Gae 2 und Geol 3. Yut und Mo zählen beide 4."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "You throw three times. Do counts 1, gae 2 and geol 3, while yut and mo both count 4."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lanza tres veces. El do vale 1; el gae, 2, y el geol, 3. El yut y el mo valen 4 los dos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lance trois fois. Le do compte 1, le gae 2 et le geol 3 ; le yut et le mo comptent tous deux 4."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lempar tiga kali. Do bernilai 1, gae 2, geol 3, sedangkan yut dan mo sama-sama 4."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "投げるのは三度。トは1、ケは2、コルは3、ユッとモはどちらも4と読みます。"
           }
         },
         "ko" : {
@@ -304,16 +1150,64 @@
             "state" : "translated",
             "value" : "던지는 건 세 번. 도는 1, 개는 2, 걸은 3, 윷과 모는 똑같이 4로 읽어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tung ba lần. Do tính 1, gae tính 2, geol tính 3, còn yut và mo đều tính 4."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一共掷三次。徒算 1，开算 2，杰算 3，尤茨和牟都算 4。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一共擲三次。徒算 1，開算 2，傑算 3，柶和牟都算 4。"
+          }
         }
       }
     },
     "fortune.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Zahlen nebeneinander ergeben vierundsechzig Zeichen. Jedes hat seinen eigenen kurzen Spruch."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Three numbers in a row make sixty-four signs. Each has a short saying of its own."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres números en fila dan sesenta y cuatro signos. Cada uno tiene su propio dicho breve."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois chiffres à la suite donnent soixante-quatre signes. Chacun a sa propre petite sentence."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiga angka berjajar menjadi 64 pertanda. Masing-masing punya kalimat pendek."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三つの数字を並べると、六十四通り。それぞれに短い占いの言葉がひとつずつあります。"
           }
         },
         "ko" : {
@@ -321,16 +1215,64 @@
             "state" : "translated",
             "value" : "세 숫자를 나란히 놓으면 예순네 가지가 나와요. 저마다 짧은 점괘가 하나씩 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ba con số xếp cạnh nhau cho ra sáu mươi tư quẻ. Mỗi quẻ có một câu ngắn riêng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三个数字排在一起，共有六十四卦。每一卦都有一句短短的卦辞。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三個數字排在一起，共有六十四卦。每一卦都有一句短短的卦辭。"
+          }
         }
       }
     },
     "fortune.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-Do-Do heißt: Ein Kind sieht seine liebevolle Mutter. Do-Do-Gae heißt: Eine Maus schlüpft in den Kornspeicher."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do-do-do says: a child sees its loving mother. Do-do-gae says: a mouse gets into the granary."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-do-do dice: un niño ve a su madre amorosa. Do-do-gae dice: un ratón entra en el granero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-do-do dit : un enfant voit sa mère aimante. Do-do-gae dit : une souris entre dans le grenier à grain."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-do-do: anak memandang ibu yang penyayang. Do-do-gae: tikus masuk ke lumbung."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ト・ト・ト」は「子が、やさしい母に会う」。「ト・ト・ケ」は「ねずみが穀物の蔵に入る」です。"
           }
         },
         "ko" : {
@@ -338,16 +1280,64 @@
             "state" : "translated",
             "value" : "‘도도도’는 아이가 자애로운 어머니를 보는 괘예요. ‘도도개’는 쥐가 곳간에 드는 괘고요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do-do-do là quẻ: đứa trẻ gặp mẹ hiền. Do-do-gae là quẻ: chuột vào kho thóc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“徒徒徒”是“孩子见到慈爱的母亲”。“徒徒开”是“老鼠钻进粮仓”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「徒徒徒」是「孩子見到慈愛的母親」。「徒徒開」是「老鼠溜進穀倉」。"
+          }
         }
       }
     },
     "fortune.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, Buch 2 (Wikisource, in klassischem Chinesisch)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gyeongdo japji, book 2 (Wikisource, in classical Chinese)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, libro 2 (Wikisource, en chino clásico)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, livre 2 (Wikisource, en chinois classique)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, jilid 2 (Wikisource, bahasa Tionghoa klasik)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "『京都雑志』巻二（ウィキソース、漢文）"
           }
         },
         "ko" : {
@@ -355,16 +1345,64 @@
             "state" : "translated",
             "value" : "『경도잡지』 권2 (위키문헌, 한문)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyeongdo japji, quyển 2 (Wikisource, Hán văn)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《京都杂志》卷二（维基文库，文言文）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《京都雜志》卷二（維基文庫，文言文）"
+          }
         }
       }
     },
     "fortune.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Yut-Orakel“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Yut Fortune”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Oráculo yut”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Oracle du yut »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Ramalan Yut”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「ユッ占い」"
           }
         },
         "ko" : {
@@ -372,16 +1410,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「윷점」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Bói yut”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“尤茨占卜”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「擲柶占卜」"
+          }
         }
       }
     },
     "fortune.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Gyeongdo japji“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Gyeongdo japji”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Gyeongdo japji”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Gyeongdo japji »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Gyeongdo japji”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「京都雑志」"
           }
         },
         "ko" : {
@@ -389,16 +1475,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「경도잡지」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Gyeongdo japji”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“京都杂志”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「京都雜志」"
+          }
         }
       }
     },
     "fortune.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yut-Orakel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yut Fortune"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oráculo yut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oracle du yut"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ramalan Yut"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユッ占い"
           }
         },
         "ko" : {
@@ -406,16 +1540,64 @@
             "state" : "translated",
             "value" : "윷점"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bói yut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尤茨占卜"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擲柶占卜"
+          }
         }
       }
     },
     "gold.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goldschrift auf tief dunkelblau gefärbtem Papier. Die Farbe ist Goldpulver, in Leim gerührt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gold writing on paper dyed a deep, dark blue. The paint is gold powder stirred into glue."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letras de oro sobre papel teñido de azul muy oscuro. La pintura es polvo de oro mezclado con cola."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une écriture d’or sur un papier teint en bleu très sombre. La peinture est de la poudre d’or mêlée à de la colle."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tulisan emas di kertas celupan biru tua. Catnya serbuk emas yang diaduk dengan lem."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "青黒く染めた紙に、金で文字を書きます。金の粉をにかわで溶いた絵の具です。"
           }
         },
         "ko" : {
@@ -423,16 +1605,64 @@
             "state" : "translated",
             "value" : "검푸르게 물들인 종이에 금으로 글씨를 써요. 금가루를 아교풀에 개어 만든 물감이에요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chữ vàng trên giấy nhuộm xanh chàm sẫm. Mực là bột vàng hòa với keo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在染成青黑色的纸上，用金色写字。颜料是用动物胶调开的金粉。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在染成青黑色的紙上，用金色寫字。顏料是用動物膠調開的金粉。"
+          }
         }
       }
     },
     "gold.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So schrieben die Menschen im Königreich Goryeo buddhistische Schriften ab. Es war eine gute Tat und brachte Verdienst."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "So the people of the Goryeo kingdom copied Buddhist scriptures. It was a good deed, and it earned merit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Así copiaba la gente del reino de Goryeo las escrituras budistas. Era una buena obra, y daba mérito."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainsi, au royaume de Goryeo, on copiait les textes bouddhiques. C’était une bonne action, source de mérites."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begitulah orang Kerajaan Goryeo menyalin kitab Buddha. Itu perbuatan baik untuk menghimpun pahala."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高麗の人びとは、仏教の経典をこうして書き写しました。功徳を積む行いでした。"
           }
         },
         "ko" : {
@@ -440,16 +1670,64 @@
             "state" : "translated",
             "value" : "고려 사람들은 불교 경전을 이렇게 옮겨 적었어요. 공덕을 쌓는 일이었어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người của vương triều Goryeo đã chép kinh Phật như thế. Đó là việc lành để tích công đức."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高丽王朝的人们就这样抄写佛经。这是一件积功德的事。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高麗王朝的人們就這樣抄寫佛經。這是一件積功德的事。"
+          }
         }
       }
     },
     "gold.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die älteste bekannte Sutra-Abschrift in Gold aus Goryeo entstand 1055, mit Gebeten für Eltern und Großeltern des Urhebers."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The oldest Goryeo scripture in gold known today was made in 1055, with prayers for the maker’s parents and grandparents."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sutra en oro más antiguo que se conoce de Goryeo es de 1055, con plegarias por los padres y abuelos de quien lo hizo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus ancien texte sacré en or connu de Goryeo date de 1055, avec des prières pour les parents et grands-parents de son auteur."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitab emas Goryeo tertua yang dikenal dibuat tahun 1055, dengan doa bagi arwah orang tua dan kakek-nenek."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知られている高麗の金字経のうち、もっとも古いのは1055年の作。父母と祖父母の冥福を祈りました。"
           }
         },
         "ko" : {
@@ -457,16 +1735,64 @@
             "state" : "translated",
             "value" : "알려진 고려의 금글씨 경전 중 가장 오래된 것은 1055년 작품이에요. 부모와 조부모의 명복을 빌었어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản kinh chữ vàng Goryeo cổ nhất được biết đến làm năm 1055, để cầu siêu cho cha mẹ và ông bà người làm."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已知最早的高丽金字佛经作于 1055 年，为父母和祖父母祈求冥福。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已知最早的高麗金字佛經作於 1055 年，為父母和祖父母祈求冥福。"
+          }
         }
       }
     },
     "gold.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorn zeigen feine Goldlinien den lehrenden Buddha. Von ihnen hat die Nacht in dieser App ihre Farben."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "At the front, fine gold lines show the Buddha teaching. The night in this app borrows its colors from them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al principio, finas líneas de oro muestran a Buda enseñando. La noche de esta app toma de ellas sus colores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tête, de fins traits d’or montrent le Bouddha qui enseigne. La nuit de cette app leur emprunte ses couleurs."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di bagian depan, garis emas halus melukis Buddha mengajar. Malam di app ini meminjam warnanya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "経典のはじめには、細い金の線で仏の物語が描かれました。このアプリの夜も、その色に似せています。"
           }
         },
         "ko" : {
@@ -474,16 +1800,64 @@
             "state" : "translated",
             "value" : "경전 앞에는 가는 금선으로 부처의 이야기를 그렸어요. 이 앱의 밤도 그 빛깔을 닮았어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ở đầu kinh, những nét vàng mảnh vẽ cảnh Đức Phật giảng pháp. Màn đêm trong ứng dụng này mượn màu từ đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "经文前面用纤细的金线画着佛陀的故事。这个 App 的夜色，也取自那样的颜色。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "經文前面用纖細的金線畫著佛陀的故事。這個 App 的夜色，也取自那樣的顏色。"
+          }
         }
       }
     },
     "gold.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreanische Denkmalbehörde, Pressemitteilung zu einem heimgekehrten Goryeo-Sutra (2025)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Korea Heritage Service, press release on a returned Goryeo sutra (2025)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio de Patrimonio de Corea, nota de prensa sobre un sutra de Goryeo recuperado (2025)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service du patrimoine de Corée, communiqué sur le retour d’un soutra de Goryeo (2025)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badan Warisan Korea, siaran pers tentang sutra Goryeo yang kembali (2025)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国国家遺産庁 報道資料「高麗写経と朝鮮仏画の帰還」（2025年）"
           }
         },
         "ko" : {
@@ -491,16 +1865,64 @@
             "state" : "translated",
             "value" : "국가유산청 보도자료 「고려 사경과 조선 불화의 귀환」 (2025)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cơ quan Di sản Hàn Quốc, thông cáo về một bản kinh Goryeo được trao trả (2025)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韩国国家遗产厅新闻稿《高丽写经与朝鲜佛画的归来》（2025）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國國家遺產廳新聞稿〈高麗寫經與朝鮮佛畫的歸來〉（2025）"
+          }
         }
       }
     },
     "gold.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Gold-Sutra von 1055“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Gold Sutra of 1055”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Sutra de oro de 1055”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Soutra d’or de 1055 »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Sutra Emas Tahun 1055”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「紺紙金泥大般若波羅蜜多経 巻175」"
           }
         },
         "ko" : {
@@ -508,16 +1930,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「감지금니 대반야바라밀다경 권175」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Kinh chữ vàng năm 1055”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“绀纸金泥大般若波罗蜜多经 卷175”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「紺紙金泥大般若波羅蜜多經 卷175」"
+          }
         }
       }
     },
     "gold.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreanisches Denkmalportal, „Gold-Sutra von 1055“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Korea Heritage Portal, “Gold Sutra of 1055”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portal del Patrimonio de Corea, “Sutra de oro de 1055”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portail du patrimoine de Corée, « Soutra d’or de 1055 »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portal Warisan Korea, “Sutra Emas Tahun 1055”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国国家遺産ポータル「紺紙金泥大般若波羅蜜多経 巻175」"
           }
         },
         "ko" : {
@@ -525,16 +1995,64 @@
             "state" : "translated",
             "value" : "국가유산포털 「감지금니대반야바라밀다경 권175」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cổng Di sản Hàn Quốc, “Kinh chữ vàng năm 1055”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韩国国家遗产门户网站“绀纸金泥大般若波罗蜜多经 卷175”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國國家遺產入口網站「紺紙金泥大般若波羅蜜多經 卷175」"
+          }
         }
       }
     },
     "gold.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold auf Indigopapier"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gold on Indigo Paper"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oro sobre papel índigo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or sur papier indigo"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emas di Kertas Nila"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "藍の紙と金"
           }
         },
         "ko" : {
@@ -542,16 +2060,64 @@
             "state" : "translated",
             "value" : "쪽빛 종이와 금"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vàng trên giấy chàm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靛蓝纸与金"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靛藍紙與金"
+          }
         }
       }
     },
     "juryeonggu.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Juryeonggu kam 1975 ans Licht: ein Würfel aus Eiche im Schlamm von Wolji, dem Teich eines alten Palasts in Gyeongju."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The juryeonggu came to light in 1975: an oak die, in the mud of Wolji, an old palace pond in Gyeongju."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El juryeonggu apareció en 1975: un dado de roble en el barro de Wolji, el estanque de un antiguo palacio de Gyeongju."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le juryeonggu a reparu en 1975 : un dé en chêne, dans la vase de Wolji, l’étang d’un ancien palais de Gyeongju."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu ditemukan tahun 1975: dadu kayu ek dalam lumpur Wolji, kolam istana tua di Gyeongju."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1975年、慶州の月池を発掘中、泥からナラ製のサイコロが見つかりました。酒令具（チュリョング）です。"
           }
         },
         "ko" : {
@@ -559,16 +2125,64 @@
             "state" : "translated",
             "value" : "1975년, 경주 월지를 발굴하다가 갯벌 속에서 참나무 주사위 하나를 찾았어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu được tìm thấy năm 1975: xúc xắc gỗ sồi trong bùn ở Wolji, ao cung điện xưa tại Gyeongju."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1975 年，人们在庆州发掘月池时，从淤泥里找到了一颗橡木骰子，这就是酒令具。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1975 年，人們在慶州挖掘月池時，從淤泥裡找到了一顆橡木骰子，這就是酒令具。"
+          }
         }
       }
     },
     "juryeonggu.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sechs Flächen sind quadratisch, acht sechseckig. Auf jeder sagen chinesische Zeichen, was beim Trinkgelage zu tun ist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Six faces are square, and eight have six sides. Chinese characters on each say what to do at a drinking party."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seis caras son cuadradas y ocho tienen seis lados. En cada una, unos caracteres chinos dicen qué hacer entre copas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Six faces sont carrées, huit ont six côtés. Sur chacune, des caractères chinois disent que faire quand on boit ensemble."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enam sisinya persegi, delapan bersegi enam. Aksara Tionghoa di tiap sisi memberi perintah di pesta minum."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四角い面が六つ、六角形の面が八つ。十四の面すべてに、酒の席ですることが漢字で刻まれています。"
           }
         },
         "ko" : {
@@ -576,16 +2190,64 @@
             "state" : "translated",
             "value" : "사각형 여섯 면과 육각형 여덟 면. 열네 면마다 술자리에서 할 일이 한자로 새겨져 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sáu mặt vuông, tám mặt sáu cạnh. Chữ Hán khắc trên mỗi mặt bảo người ta làm gì trong tiệc rượu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "六面是四边形，八面是六边形。十四个面上都用汉字刻着酒席上要做的事。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "六面是四邊形，八面是六邊形。十四個面上都用漢字刻著酒席上要做的事。"
+          }
         }
       }
     },
     "juryeonggu.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautlos tanzen. Den Becher leeren und laut lachen. Manche Flächen lesen die Gelehrten verschieden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dance without a sound. Empty your cup and laugh out loud. Some of the faces, scholars read in different ways."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bailar sin hacer ruido. Vaciar la copa y reír a carcajadas. Algunas caras se leen de distintas maneras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danser sans un bruit. Vider sa coupe et rire aux éclats. Certaines faces se lisent de plusieurs façons, selon les savants."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menari tanpa suara. Kosongkan cawan, lalu tertawa keras. Ada sisi yang dibaca berbeda oleh para ahli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音を立てずに踊る。杯を空けて大きく笑う。学者によって読み方のちがう面もあります。"
           }
         },
         "ko" : {
@@ -593,16 +2255,64 @@
             "state" : "translated",
             "value" : "소리 없이 춤추기, 잔을 비우고 크게 웃기. 학자마다 풀이가 다른 면도 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Múa không tiếng động. Cạn chén rồi cười to. Có những mặt mỗi học giả hiểu một cách."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不出声地跳舞。喝干一杯，放声大笑。有些面，学者们的解读各不相同。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不出聲地跳舞。喝乾一杯，放聲大笑。有些面，學者的解讀各不相同。"
+          }
         }
       }
     },
     "juryeonggu.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Original verbrannte beim Konservieren. Heute zeigen uns Nachbildungen, wie es aussah."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The original burned while it was being preserved. Now replicas show us what it looked like."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El original se quemó durante su conservación. Hoy, las réplicas nos muestran cómo era."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’original a brûlé pendant sa conservation. Aujourd’hui, des répliques nous montrent à quoi il ressemblait."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yang asli terbakar saat sedang diawetkan. Kini replikanya menunjukkan rupanya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本物は、保存処理の途中で燃えてしまいました。いまは複製品がその姿を伝えています。"
           }
         },
         "ko" : {
@@ -610,16 +2320,64 @@
             "state" : "translated",
             "value" : "원본은 보존 처리를 하다가 불에 타 버렸어요. 지금은 복제품이 그 모습을 전해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viên gốc đã bị cháy khi đang xử lý bảo quản. Nay các bản sao cho ta thấy hình dáng của nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原件在做保护处理时被烧毁了。如今，复制品让人看到它原来的样子。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原件在進行保存處理時燒毀了。如今，複製品讓人看到它原來的樣子。"
+          }
         }
       }
     },
     "juryeonggu.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationales Institut für Koreanische Geschichte, „Der 14-seitige Würfel von Wolji“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "National Institute of Korean History, “The 14-sided die from Wolji”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instituto Nacional de Historia de Corea, “El dado de 14 caras de Wolji”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Institut national d’histoire coréenne, « Le dé à 14 faces de Wolji »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Institut Nasional Sejarah Korea, “Dadu 14 sisi dari Wolji”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国国史編纂委員会「東宮と月池出土の14面体サイコロ」"
           }
         },
         "ko" : {
@@ -627,16 +2385,64 @@
             "state" : "translated",
             "value" : "우리역사넷 「동궁과 월지 출토 14면체 주사위」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viện Biên soạn Lịch sử Quốc gia Hàn Quốc, “Xúc xắc 14 mặt ở Wolji”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韩国国史编纂委员会“东宫与月池出土的十四面骰子”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國國史編纂委員會「東宮與月池出土的十四面骰子」"
+          }
         }
       }
     },
     "juryeonggu.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreanische Denkmalbehörde, 3D-Daten zum Juryeonggu"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Korea Heritage Service, 3D data for the juryeonggu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio de Patrimonio de Corea, datos 3D del juryeonggu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service du patrimoine de Corée, données 3D du juryeonggu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badan Warisan Korea, data 3D juryeonggu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国国家遺産庁 3Dデータ「酒令具」"
           }
         },
         "ko" : {
@@ -644,16 +2450,64 @@
             "state" : "translated",
             "value" : "국가유산청 3D 자료 「주령구」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cơ quan Di sản Hàn Quốc, dữ liệu 3D về juryeonggu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韩国国家遗产厅 3D 资料“酒令具”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國國家遺產廳 3D 資料「酒令具」"
+          }
         }
       }
     },
     "juryeonggu.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok u. a., Studie zu den Wahrscheinlichkeiten des Würfels (2005)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wang Munok et al., study of the die’s odds (2005)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok y otros, estudio de las probabilidades del dado (2005)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok et al., étude des probabilités du dé (2005)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok dkk., kajian peluang dadu ini (2005)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワン・ムノクほか、木製酒令具の確率研究（2005年）"
           }
         },
         "ko" : {
@@ -661,16 +2515,64 @@
             "state" : "translated",
             "value" : "왕문옥 외, 목제주령구의 확률 연구 (2005)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok và cộng sự, nghiên cứu xác suất của xúc xắc (2005)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok 等，木制酒令具的概率研究（2005）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wang Munok 等，木製酒令具的機率研究（2005）"
+          }
         }
       }
     },
     "juryeonggu.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Juryeonggu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具"
           }
         },
         "ko" : {
@@ -678,16 +2580,64 @@
             "state" : "translated",
             "value" : "주령구"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juryeonggu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒令具"
+          }
         }
       }
     },
     "peaks.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinter dem Thron der Könige von Joseon stand dieser Wandschirm, der Irworobongdo: Sonne, Mond und fünf Gipfel."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Behind the throne of Joseon’s kings stood this painted screen, the Irworobongdo: a sun, a moon and five peaks."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras el trono de los reyes de Joseon se alzaba este biombo, el Irworobongdo: un sol, una luna y cinco picos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derrière le trône des rois de Joseon se dressait ce paravent peint, l’Irworobongdo : un soleil, une lune et cinq pics."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di belakang takhta raja Joseon berdiri tirai lukis ini, Irworobongdo: matahari, bulan, dan lima puncak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朝鮮王朝の王の座のうしろには、この屏風がありました。日と月、五つの峰を描いた日月五峰図です。"
           }
         },
         "ko" : {
@@ -695,16 +2645,64 @@
             "state" : "translated",
             "value" : "조선 임금의 자리 뒤에는 이 병풍이 있었어요. 해와 달, 다섯 산봉우리를 그린 일월오봉도예요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau ngai vua Joseon là tấm bình phong Irworobongdo: mặt trời, mặt trăng và năm đỉnh núi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朝鲜王朝国王的宝座后面立着这样的屏风，画的是太阳、月亮和五座山峰，叫作日月五峰图。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朝鮮王朝國王的寶座後面立著這樣的屏風，畫的是太陽、月亮和五座山峰，叫作日月五峰圖。"
+          }
         }
       }
     },
     "peaks.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonne und Mond teilen sich einen Himmel. Wasserfälle stürzen von den Bergen, links und rechts stehen hohe Kiefern."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sun and moon share one sky. Waterfalls drop from the mountains, and tall pines stand on either side."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sol y la luna comparten el cielo. De las montañas caen cascadas, y a cada lado se alzan grandes pinos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soleil et lune partagent un même ciel. Des cascades tombent des monts, et de grands pins se dressent de chaque côté."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matahari dan bulan berbagi langit. Air terjun turun dari gunung, pinus besar berdiri di kedua sisi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日と月が、ともに空にあります。山からは滝が落ち、両わきには大きな松が立っています。"
           }
         },
         "ko" : {
@@ -712,16 +2710,64 @@
             "state" : "translated",
             "value" : "해와 달이 함께 떠 있어요. 산에서 폭포가 떨어지고, 양쪽에는 큰 소나무가 서 있어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mặt trời và mặt trăng chung một bầu trời. Thác đổ từ núi, hai bên là những cây thông lớn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "太阳和月亮同在天上。瀑布从山间落下，两旁立着高大的松树。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "太陽和月亮同在天上。瀑布從山間落下，兩旁立著高大的松樹。"
+          }
         }
       }
     },
     "peaks.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonne und Mond deutet man als Yin und Yang, die Gipfel als die fünf Elemente. Woher das Motiv stammt, ist nicht überliefert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The sun and moon are read as yin and yang, the peaks as the five elements. Where the design came from, no record tells."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol y luna se leen como el yin y el yang; los picos, como los cinco elementos. Ningún escrito cuenta de dónde viene el diseño."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On lit dans le soleil et la lune le yin et le yang, dans les pics les cinq éléments. L’origine du motif, aucun écrit ne la dit."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matahari dan bulan dibaca sebagai yin dan yang, lima puncak sebagai lima unsur. Asal-usulnya tak tercatat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日と月は陰陽、五つの山は五行を表すと読まれています。図の由来を記した記録は伝わっていません。"
           }
         },
         "ko" : {
@@ -729,16 +2775,64 @@
             "state" : "translated",
             "value" : "해와 달은 음양, 다섯 산은 오행을 뜻한다고 풀이해요. 그림의 유래를 적은 기록은 전하지 않아요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhật nguyệt được hiểu là âm dương, năm núi là ngũ hành. Không ghi chép nào còn lại nói về gốc tích bức tranh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般解读为：日月代表阴阳，五座山代表五行。这种图的由来，没有留下记载。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般解讀為：日月代表陰陽，五座山代表五行。這種圖的由來，沒有留下記載。"
+          }
         }
       }
     },
     "peaks.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er stand auch dort, wo das Bildnis eines Königs verwahrt wurde. Das Bild selbst sagte: Hier ist der König."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "It stood where a king’s portrait was kept, too. The painting itself said: the king is here."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se ponía donde se guardaba el retrato de un rey. La propia pintura decía: aquí está el rey."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On le plaçait aussi là où l’on gardait le portrait d’un roi. La peinture elle-même disait : le roi est ici."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukisan ini juga ada di tempat potret raja disimpan. Artinya: raja hadir di sini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "王の肖像をまつる場所にも、この絵が置かれました。王がおられる場所、という意味でした。"
           }
         },
         "ko" : {
@@ -746,16 +2840,64 @@
             "state" : "translated",
             "value" : "임금의 초상화를 모신 곳에도 이 그림을 두었어요. 임금이 계신 자리라는 뜻이었어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nơi thờ chân dung vua cũng đặt bức tranh này. Ý nói: nhà vua đang ngự ở đây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "供奉国王画像的地方也摆着这幅画，意思是：国王就在这里。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "供奉國王畫像的地方也擺著這幅畫，意思是：國王就在這裡。"
+          }
         }
       }
     },
     "peaks.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Irworobongdo“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Irworobongdo”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Irworobongdo”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Irworobongdo »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Irworobongdo”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「日月五峰図」"
           }
         },
         "ko" : {
@@ -763,16 +2905,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「일월오봉도」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Irworobongdo”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“日月五峰图”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「日月五峰圖」"
+          }
         }
       }
     },
     "peaks.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Der Wandschirm des Gyeonggijeon-Schreins“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “The Screen of Gyeonggijeon Shrine”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “El biombo del santuario Gyeonggijeon”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Le paravent du sanctuaire Gyeonggijeon »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Tirai Lukis Kuil Gyeonggijeon”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「慶基殿 日月五峰図」"
           }
         },
         "ko" : {
@@ -780,16 +2970,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「경기전 일월오봉도」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Bình phong ở điện Gyeonggijeon”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“庆基殿日月五峰图”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「慶基殿日月五峰圖」"
+          }
         }
       }
     },
     "peaks.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonne, Mond, fünf Gipfel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sun, Moon, Five Peaks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol, luna y cinco picos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soleil, lune et cinq pics"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matahari, Bulan, 5 Puncak"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日と月と五つの山"
           }
         },
         "ko" : {
@@ -797,16 +3035,64 @@
             "state" : "translated",
             "value" : "해와 달과 다섯 산"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhật, nguyệt, năm núi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日月与五座山"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日月與五座山"
+          }
         }
       }
     },
     "shadow.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Puppenspiel aus Kaesong zu Buddhas Geburtstag, wenn Laternen die Stadt erfüllten. Kein Wort wird gesprochen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A puppet play from Kaesong, for Buddha’s Birthday, when lanterns filled the city. Not one word is spoken."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Títeres de Kaesong para el nacimiento de Buda, cuando los faroles llenaban la ciudad. No se dice ni una palabra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un jeu de marionnettes de Kaesong pour la naissance du Bouddha, quand les lanternes emplissaient la ville. Nul n’y dit mot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandiwara boneka Kaesong untuk hari Waisak, saat lampion memenuhi kota. Tak sepatah kata pun terucap."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "釈迦の誕生日、灯籠でいっぱいの開城（ケソン）で演じられた人形芝居です。せりふはひとこともありません。"
           }
         },
         "ko" : {
@@ -814,16 +3100,64 @@
             "state" : "translated",
             "value" : "부처님 오신 날, 등불이 가득한 개성에서 놀던 인형 놀이예요. 대사는 한마디도 없어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trò múa rối ở Kaesong vào lễ Phật Đản, khi đèn lồng rợp thành phố. Không có lấy một lời thoại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是佛诞日在满城灯火的开城上演的木偶戏，一句台词也没有。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是佛誕日在滿城燈火的開城上演的木偶戲，一句台詞也沒有。"
+          }
         }
       }
     },
     "shadow.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein hölzerner Mönch, Manseokjung, schlägt sich auf Brust und Kopf. Neben ihm streiten Drache und Karpfen um eine Zauberperle."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A wooden monk, Manseokjung, beats his own chest and head. Beside him, a dragon and a carp fight over a magic pearl."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un monje de madera, Manseokjung, se golpea el pecho y la cabeza. A su lado, un dragón y una carpa se disputan una perla mágica."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un moine de bois, Manseokjung, se frappe la poitrine et la tête. Près de lui, un dragon et une carpe se disputent une perle magique."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biksu kayu, Manseokjung, memukuli dada dan kepalanya. Di sampingnya, naga dan ikan mas berebut mutiara ajaib."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "木の人形マンソクチュンが、自分の胸と頭をこつこつ打ちます。そばでは龍と鯉が如意珠を奪いあいます。"
           }
         },
         "ko" : {
@@ -831,16 +3165,64 @@
             "state" : "translated",
             "value" : "나무 인형 만석중이 제 가슴과 머리를 딱딱 쳐요. 곁에서는 용과 잉어가 여의주를 다퉈요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà sư gỗ Manseokjung tự gõ vào ngực và đầu mình. Bên cạnh, rồng và cá chép tranh nhau viên ngọc như ý."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名叫万石僧的木偶敲打着自己的胸口和头。旁边，龙和鲤鱼在争夺如意宝珠。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名叫萬石僧的木偶敲打著自己的胸口和頭。旁邊，龍和鯉魚在爭奪如意寶珠。"
+          }
         }
       }
     },
     "shadow.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Berichte widersprechen sich. Die einen erzählen von Puppen an Schnüren, andere von Schatten auf einem Tuch."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Old accounts of the play differ. Some tell of puppets hung on lines, others of shadows cast on a cloth."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los relatos antiguos no coinciden. Unos hablan de títeres colgados de cuerdas; otros, de sombras sobre una tela."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les vieux récits divergent. Les uns parlent de marionnettes pendues à des fils, d’autres d’ombres sur une toile."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan lama berbeda-beda. Ada yang menyebut boneka di tali, ada yang menyebut bayangan di kain."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昔の姿は、記録によってちがいます。糸でつるした人形とも、布に映した影ともいわれます。"
           }
         },
         "ko" : {
@@ -848,16 +3230,64 @@
             "state" : "translated",
             "value" : "옛 모습은 기록마다 달라요. 줄에 매단 인형이었다고도 하고, 천에 비친 그림자였다고도 해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi chép xưa mỗi nơi một khác. Nơi nói là rối treo trên dây, nơi nói là bóng in lên vải."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从前的样子，各种记录说法不一。有的说是吊在绳上的木偶，有的说是映在布上的影子。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從前的樣子，各種紀錄說法不一。有的說是吊在繩上的木偶，有的說是映在布上的影子。"
+          }
         }
       }
     },
     "shadow.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Spiel war verschwunden. Sim Woosung brachte es 1983 zurück auf die Bühne. Nun werfen Puppen aus gefärbtem Papier bunte Schatten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The play had died out. Sim Woosung brought it back to the stage in 1983. Now dyed paper puppets cast shadows in color."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La obra se había perdido. Sim Woosung la devolvió a escena en 1983. Hoy, títeres de papel teñido dan sombras de color."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeu s’était éteint. Sim Woosung l’a ramené sur scène en 1983. Ses figures de papier teint jettent des ombres en couleurs."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempat punah, lalu Sim Woosung mementaskannya lagi pada 1983. Kini boneka kertas celup memberi bayangan berwarna."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "途絶えた芝居を、沈雨晟（シム・ウソン）が1983年に舞台へもどしました。染めた韓紙の人形が、色のある影を落とします。"
           }
         },
         "ko" : {
@@ -865,16 +3295,64 @@
             "state" : "translated",
             "value" : "끊겼던 놀이를 심우성이 1983년에 다시 무대에 올렸어요. 물들인 한지 인형이 색 그림자를 드리워요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trò này từng thất truyền. Năm 1983, Sim Woosung đưa nó trở lại sân khấu. Nay rối giấy nhuộm đổ bóng nhiều màu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这出戏曾经失传，1983 年由沈雨晟重新搬上舞台。染色的韩纸人偶，投下彩色的影子。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這齣戲曾經失傳，1983 年由沈雨晟重新搬上舞台。染色的韓紙人偶，投下彩色的影子。"
+          }
         }
       }
     },
     "shadow.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, Feldbericht über das Manseokjung nori (2002)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seo Seungu, field report on Manseokjung nori (2002)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, informe de campo sobre el Manseokjung nori (2002)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, rapport d’enquête sur le Manseokjung nori (2002)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, laporan lapangan Manseokjung nori (2002)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソ・スンウ、マンソクチュンノルム調査報告（2002年）"
           }
         },
         "ko" : {
@@ -882,16 +3360,64 @@
             "state" : "translated",
             "value" : "서승우, 만석중놀음 조사보고 (2002)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu, báo cáo khảo sát Manseokjung nori (2002)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu，万石僧戏调查报告（2002）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seo Seungu，萬石僧戲調查報告（2002）"
+          }
         }
       }
     },
     "shadow.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Manseokjung nori“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Manseokjung nori”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Manseokjung nori”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Manseokjung nori »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Manseokjung nori”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「マンソクチュンノリ」"
           }
         },
         "ko" : {
@@ -899,16 +3425,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「만석중놀이」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Manseokjung nori”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“万石僧戏”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「萬石僧戲」"
+          }
         }
       }
     },
     "shadow.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufsatz über das Schattenspiel Manseokjung nori, Abstract (earticle)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paper on the shadow play Manseokjung nori, abstract (earticle)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artículo sobre el teatro de sombras Manseokjung nori, resumen (earticle)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Article sur le théâtre d’ombres Manseokjung nori, résumé (earticle)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makalah tentang teater bayangan Manseokjung nori, abstrak (earticle)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「影絵芝居マンソクチュンノリとその研究の実態」抄録（earticle）"
           }
         },
         "ko" : {
@@ -916,16 +3490,64 @@
             "state" : "translated",
             "value" : "「그림자극 만석중놀이와 그 연구 실태」 초록 (earticle)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài nghiên cứu về kịch bóng Manseokjung nori, bản tóm tắt (earticle)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《影子戏万石僧戏及其研究现状》摘要（earticle）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "〈影子戲萬石僧戲及其研究現況〉摘要（earticle）"
+          }
         }
       }
     },
     "shadow.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreas Schattenspiel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Korea’s Shadow Play"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sombras de Corea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ombres de Corée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teater Bayangan Korea"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国の影絵芝居"
           }
         },
         "ko" : {
@@ -933,16 +3555,64 @@
             "state" : "translated",
             "value" : "만석중놀이"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rối bóng Hàn Quốc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韩国影子戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國影子戲"
+          }
         }
       }
     },
     "sounds.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die kleine Glocke unter der Traufe eines Tempels heißt Punggyeong, ein Windspiel. Es ist der Wind, der sie läutet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The small bell under a temple’s eaves is a punggyeong, a wind chime. It is the wind that rings it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campanita del alero de un templo es un punggyeong, una campana de viento. Es el viento quien la hace sonar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La petite cloche sous l’avant-toit d’un temple est un punggyeong, un carillon à vent. C’est le vent qui la fait sonner."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lonceng kecil di bawah atap kuil disebut punggyeong, lonceng angin. Anginlah yang membunyikannya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寺の軒先に下がる小さな鐘が、風磬（プンギョン）です。風が揺らすと音がします。"
           }
         },
         "ko" : {
@@ -950,16 +3620,64 @@
             "state" : "translated",
             "value" : "절 처마 끝에 달린 작은 종이 풍경이에요. 바람이 흔들면 소리가 나요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiếc chuông nhỏ dưới mái hiên chùa là punggyeong, tức chuông gió. Gió lay thì chuông kêu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寺庙屋檐下挂着的小钟，是韩国的风铃，叫作风磬。风一吹，它就响。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寺廟屋簷下掛著的小鐘，是韓國的風鈴，叫作風磬。風一吹，它就響。"
+          }
         }
       }
     },
     "sounds.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter der Glocke hängt ein Fisch aus Metall. Fische schlafen mit offenen Augen, und so mahnt er die Mönche: Bleibt wach."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A metal fish hangs below the bell. Fish sleep with open eyes, and so it tells the monks: stay awake."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De la campana cuelga un pez de metal. Los peces duermen con los ojos abiertos, y así pide a los monjes seguir en vela."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un poisson de métal pend sous la cloche. Les poissons dorment les yeux ouverts ; il dit ainsi aux moines : restez en éveil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seekor ikan tergantung di bawahnya. Ikan tidur dengan mata terbuka, maka pesannya: tetaplah terjaga."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鐘の下には魚が下がっています。眠るときも目を閉じない魚のように、目覚めていなさいという意味です。"
           }
         },
         "ko" : {
@@ -967,16 +3685,64 @@
             "state" : "translated",
             "value" : "종 아래에는 물고기가 매달려 있어요. 잘 때도 눈을 감지 않는 물고기처럼 깨어 있으라는 뜻이에요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dưới chuông treo một con cá. Cá ngủ mà mắt vẫn mở, nên nó nhắc các nhà sư: hãy tỉnh thức."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钟下面挂着一条鱼。鱼睡觉也不闭眼，意思是要人像鱼一样保持清醒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鐘下面掛著一條魚。魚睡覺也不閉眼，意思是要人像魚一樣保持清醒。"
+          }
         }
       }
     },
     "sounds.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Jing ist ein großer Gong aus Messing. Man gießt das Metall, lässt es erkalten und hämmert es wieder und wieder in Form."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The jing is a great brass gong. Molten metal is poured and cooled, then hammered again and again into shape."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El jing es un gran gong de latón. El metal fundido se vierte, se enfría y se martilla una y otra vez hasta darle forma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jing est un grand gong de laiton. On coule le métal, on le laisse refroidir, puis on le martèle encore et encore."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jing adalah gong kuningan besar. Logam cair dituang, didinginkan, lalu ditempa berkali-kali hingga jadi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チンは大きな真鍮のどらです。溶かした金属を流して固め、つちで何度も打って作ります。"
           }
         },
         "ko" : {
@@ -984,16 +3750,64 @@
             "state" : "translated",
             "value" : "징은 커다란 놋쇠 악기예요. 쇳물을 부어 굳힌 뒤 메로 여러 번 두드려 만들어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jing là chiếc chiêng lớn bằng đồng thau. Đồng chảy được đổ khuôn, để nguội, rồi gò búa nhiều lần."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jing 是一种大铜锣。先把熔化的金属浇铸成型，再用大锤反复敲打制成。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jing 是一種大銅鑼。先把熔化的金屬澆鑄成形，再用大槌反覆敲打製成。"
+          }
         }
       }
     },
     "sounds.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Goryeos Heer, heißt es, rief die Trommel zum Vorrücken, klingendes Metall zum Rückzug. Hier ertönt der Jing, wenn ein Team siegt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Goryeo’s army, a drum meant go forward, and ringing metal meant fall back. In this app, the jing rings when a team wins."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicen que, en el ejército de Goryeo, el tambor mandaba avanzar y el metal, retroceder. Aquí, el jing suena cuando gana un equipo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’armée de Goryeo, dit-on, le tambour faisait avancer et le métal, reculer. Ici, le jing sonne quand une équipe gagne."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konon di pasukan Goryeo, genderang berarti maju, bunyi logam berarti mundur. Di app ini, jing berbunyi saat tim menang."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高麗の軍は、太鼓が鳴れば進み、金物が鳴れば退いたそうです。このアプリでは、勝つとチンが鳴ります。"
           }
         },
         "ko" : {
@@ -1001,16 +3815,64 @@
             "state" : "translated",
             "value" : "고려 군대는 북이 울리면 나아가고 쇠가 울리면 물러났대요. 이 앱에서는 이기면 징이 울려요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nghe nói quân Goryeo nghe trống thì tiến, nghe tiếng kim loại thì lui. Trong ứng dụng này, đội thắng thì jing vang."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "据说高丽的军队听到鼓声就前进，听到金属声就后退。在这个 App 里，获胜时会敲响 jing。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "據說高麗的軍隊聽到鼓聲就前進，聽到金屬聲就後退。在這個 App 裡，獲勝時會敲響 jing。"
+          }
         }
       }
     },
     "sounds.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Punggyeong“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Punggyeong”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Punggyeong”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Punggyeong »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Punggyeong”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「風磬」"
           }
         },
         "ko" : {
@@ -1018,16 +3880,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「풍경」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Punggyeong”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“风磬”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「風磬」"
+          }
         }
       }
     },
     "sounds.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Jing“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Jing”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Jing”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Jing »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Jing”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「チン」"
           }
         },
         "ko" : {
@@ -1035,16 +3945,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「징」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Jing”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“jing”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「jing」"
+          }
         }
       }
     },
     "sounds.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, „Holzfisch-Gongs und Windspiele“ (2010, englisch)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Korea Times, “Wooden fish gongs and wind chimes” (2010)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, “Gongs de madera en forma de pez y campanas de viento” (2010, en inglés)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, « Gongs-poissons en bois et carillons à vent » (2010, en anglais)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, “Gong ikan kayu dan lonceng angin” (2010, bahasa Inggris)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コリアタイムス「木魚と風磬」（2010年、英語）"
           }
         },
         "ko" : {
@@ -1052,16 +4010,64 @@
             "state" : "translated",
             "value" : "코리아타임스 「목어와 풍경」 (2010, 영어)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times, “Mõ cá và chuông gió” (2010, tiếng Anh)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times《木鱼与风铃》（2010，英文）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Korea Times〈木魚與風鈴〉（2010，英文）"
+          }
         }
       }
     },
     "sounds.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windspiel und Gong"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wind Chime and Gong"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campana de viento y gong"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carillon à vent et gong"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lonceng Angin dan Gong"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "風磬とどら"
           }
         },
         "ko" : {
@@ -1069,16 +4075,64 @@
             "state" : "translated",
             "value" : "풍경과 징"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuông gió và chiêng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "风铃与铜锣"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "風鈴與銅鑼"
+          }
         }
       }
     },
     "stars.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo aus dem Königreich Joseon sah im Brett den Himmel: in der Mitte der Polarstern, ringsum 28 alte Sternbilder."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kim Munpyo of the Joseon kingdom saw the sky in the board: the pole star in the middle, 28 old constellations around it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo, del reino de Joseon, vio el cielo en el tablero: en el centro, la estrella polar; alrededor, 28 constelaciones antiguas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo, du royaume de Joseon, voyait le ciel dans le plateau : au centre l’étoile polaire, autour 28 anciennes constellations."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo dari Kerajaan Joseon melihat langit di papan: Bintang Utara di tengah, dikelilingi 28 rasi kuno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朝鮮王朝の金文豹（キム・ムンピョ）は、ユッの盤を空と見ました。まんなかが北極星、残る二十八は星座です。"
           }
         },
         "ko" : {
@@ -1086,16 +4140,64 @@
             "state" : "translated",
             "value" : "조선의 김문표는 윷판을 하늘로 보았어요. 한가운데가 북극성, 나머지 스물여덟 자리는 별자리예요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kim Munpyo của vương triều Joseon thấy bầu trời trong bàn cờ: sao Bắc Cực ở giữa, 28 chòm sao xưa vây quanh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朝鲜王朝的金文豹把棋盘看作天空：正中是北极星，其余二十八个位置是星宿。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朝鮮王朝的金文豹把棋盤看作天空：正中央是北極星，其餘二十八個位置是星宿。"
+          }
         }
       }
     },
     "stars.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Wege las er als die der Sonne. Der kürzeste ist die Wintersonnenwende, der längste die Sommersonnenwende."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "He read the paths as the sun’s. The shortest way home is the winter solstice, the longest the summer solstice."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyó los caminos como los del sol. El más corto es el solsticio de invierno; el más largo, el de verano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il y lisait les chemins du soleil. Le plus court est le solstice d’hiver, le plus long le solstice d’été."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baginya, ini jalan matahari. Jalur terpendek: titik balik musim dingin. Terpanjang: titik balik musim panas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コマの道は、太陽の道だといいます。いちばん短い道が冬至、いちばん長い道が夏至です。"
           }
         },
         "ko" : {
@@ -1103,16 +4205,64 @@
             "state" : "translated",
             "value" : "말이 가는 길은 해의 길이래요. 가장 짧은 길은 동지, 가장 먼 길은 하지예요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ông xem đường đi của quân là đường của mặt trời. Đường ngắn nhất là đông chí, dài nhất là hạ chí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他说，棋子走的路就是太阳的路。最短的是冬至，最长的是夏至。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他說，棋子走的路就是太陽的路。最短的是冬至，最長的是夏至。"
+          }
         }
       }
     },
     "stars.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch in Fels ritzte man Bretter. Eine Studie zählte 281, an 85 Orten in Korea."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boards were carved into rock, too. One study counted 281 of them, at 85 places in Korea."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También se tallaron tableros en la roca. Un estudio contó 281, en 85 lugares de Corea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a aussi gravé des plateaux dans la roche. Une étude en a compté 281, en 85 lieux de Corée."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papan juga dipahat di batu. Satu kajian menghitung 281 papan di 85 tempat di Korea."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "岩に刻まれた盤もあります。ある研究は、韓国の85か所で281点を数えました。"
           }
         },
         "ko" : {
@@ -1120,16 +4270,64 @@
             "state" : "translated",
             "value" : "바위에 새긴 윷판도 있어요. 한 연구는 우리나라에서 85곳, 281점을 헤아렸어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cũng có bàn cờ khắc trên đá. Một nghiên cứu đếm được 281 bàn ở 85 nơi tại Hàn Quốc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有刻在岩石上的棋盘。据一项研究统计，韩国有 85 处、共 281 个。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有刻在岩石上的棋盤。根據一項研究統計，韓國有 85 處、共 281 個。"
+          }
         }
       }
     },
     "stars.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere sehen den Großen Wagen, der durch die vier Jahreszeiten um den Polarstern kreist. Die Gelehrten sind sich uneins."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Others see the Big Dipper circling the pole star through the four seasons. Scholars still disagree."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros ven la Osa Mayor girando en torno a la estrella polar en las cuatro estaciones. Los estudiosos aún discrepan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’autres y voient la Grande Ourse tourner autour de l’étoile polaire au fil des quatre saisons. Les savants en débattent encore."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ada yang melihat Biduk mengitari Bintang Utara sepanjang empat musim. Para ahli masih berselisih."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "北斗七星が北極星をめぐる姿だという説もあります。答えは学者によってちがいます。"
           }
         },
         "ko" : {
@@ -1137,22 +4335,88 @@
             "state" : "translated",
             "value" : "북두칠성이 북극성을 도는 모습이라는 풀이도 있어요. 학자마다 답이 달라요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người khác lại thấy Bắc Đẩu xoay quanh sao Bắc Cực qua bốn mùa. Các học giả vẫn chưa thống nhất."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人说，它画的是北斗七星绕着北极星转。学者们的答案各不相同。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也有人說，它畫的是北斗七星繞著北極星轉。學者的答案各不相同。"
+          }
         }
       }
     },
     "stars.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Volkskultur, „Yut Nori“ (koreanische Seite)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Folk Culture, “Yut Nori” (Korean page)"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture populaire coréenne, « Yut Nori » (page en coréen)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Budaya Rakyat Korea, “Yut Nori” (laman bahasa Korea)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民俗大百科事典「ユンノリ」（韓国語）"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "한국민속대백과사전 「윷놀이」"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Dân gian Hàn Quốc, “Yut Nori” (trang tiếng Hàn)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民俗大百科词典》“尤茨”（韩文）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民俗大百科事典》「擲柶」（韓文）"
           }
         }
       }
@@ -1160,16 +4424,64 @@
     "stars.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Yutnori“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Yutnori”"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Yutnori »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Yutnori”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「ユンノリ」"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「윷놀이」"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Yutnori”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“尤茨”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「擲柶」"
           }
         }
       }
@@ -1177,10 +4489,40 @@
     "stars.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufsatz über die geritzten Bretter von Chilpo-ri, Abstract (earticle)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paper on the carved boards of Chilpo-ri, abstract (earticle)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artículo sobre los tableros tallados de Chilpo-ri, resumen (earticle)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Article sur les plateaux gravés de Chilpo-ri, résumé (earticle)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makalah tentang papan pahatan di Chilpo-ri, abstrak (earticle)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "七浦里のユッ盤形岩刻画に関する論文の抄録（earticle）"
           }
         },
         "ko" : {
@@ -1188,16 +4530,64 @@
             "state" : "translated",
             "value" : "칠포리 윷판형 암각화 논문 초록 (earticle)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài nghiên cứu về bàn yut khắc đá ở Chilpo-ri, bản tóm tắt (earticle)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于七浦里尤茨棋盘形岩画的论文摘要（earticle）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於七浦里擲柶棋盤形岩畫的論文摘要（earticle）"
+          }
         }
       }
     },
     "stars.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Brett und die Sterne"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Board and the Stars"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tablero y las estrellas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plateau et les étoiles"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papan dan Bintang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユッの盤と星"
           }
         },
         "ko" : {
@@ -1205,16 +4595,64 @@
             "state" : "translated",
             "value" : "윷판과 별"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bàn cờ và những vì sao"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "棋盘与星星"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "棋盤與星星"
+          }
         }
       }
     },
     "tiger.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Elster in der Kiefer, daneben ein Tiger. In der koreanischen Volksmalerei des 19. Jahrhunderts war dieses Paar sehr beliebt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A magpie in a pine tree, a tiger beside it. In the folk paintings of 1800s Korea, this pair was a great favorite."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una urraca en un pino y, a su lado, un tigre. En la pintura popular coreana del siglo XIX, esta pareja gustaba muchísimo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une pie dans un pin, un tigre à côté. Dans la peinture populaire coréenne du XIXe siècle, ce duo plaisait beaucoup."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Murai di pohon pinus, harimau di sisinya. Pasangan ini sangat digemari dalam lukisan rakyat Korea abad ke-19."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "松の木にカササギ、そのそばにトラ。19世紀の民画で大いにはやった絵です。"
           }
         },
         "ko" : {
@@ -1222,16 +4660,64 @@
             "state" : "translated",
             "value" : "소나무에는 까치, 그 곁에는 호랑이. 19세기 민화에서 크게 유행한 그림이에요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ác là đậu cành thông, hổ ở bên cạnh. Tranh dân gian Hàn Quốc thế kỷ 19 rất chuộng đôi này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "松树上是喜鹊，旁边是老虎。这是 19 世纪韩国民画里非常流行的题材。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "松樹上是喜鵲，旁邊是老虎。這是 19 世紀韓國民畫裡非常流行的題材。"
+          }
         }
       }
     },
     "tiger.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tiger, so glaubte man, vertreibt das Unglück. Die Elster bringt gute Nachricht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The tiger, people believed, chased off bad luck. The magpie brought good news."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creía que el tigre ahuyentaba la mala suerte y que la urraca traía buenas noticias."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On croyait que le tigre chassait le mauvais sort et que la pie apportait de bonnes nouvelles."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orang percaya harimau mengusir nasib buruk, dan murai membawa kabar gembira."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トラは悪い気を追いはらい、カササギはうれしい知らせを運ぶと考えられていました。"
           }
         },
         "ko" : {
@@ -1239,16 +4725,64 @@
             "state" : "translated",
             "value" : "호랑이는 나쁜 기운을 쫓고, 까치는 기쁜 소식을 가져온다고 여겼어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người xưa tin rằng hổ xua đuổi điều dữ, còn ác là mang tin vui đến."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人们相信，老虎能赶走邪气，喜鹊会带来喜讯。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人們相信，老虎能趕走邪氣，喜鵲會帶來喜訊。"
+          }
         }
       }
     },
     "tiger.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Anfang standen Tigerbilder aus China. In Korea wurde der Tiger nach und nach komisch und freundlich."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "It began with tiger paintings from China. In Korea, little by little, the tiger grew funny and friendly."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo empezó con pinturas de tigres de China. En Corea, poco a poco, el tigre se volvió gracioso y simpático."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au début, il y eut des peintures de tigres venues de Chine. En Corée, peu à peu, le tigre devint drôle et familier."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awalnya lukisan harimau dari Tiongkok. Di Korea, sedikit demi sedikit, harimaunya jadi lucu dan ramah."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始まりは中国のトラの絵でした。朝鮮王朝で、だんだんおかしくて親しみやすいトラに変わりました。"
           }
         },
         "ko" : {
@@ -1256,16 +4790,64 @@
             "state" : "translated",
             "value" : "시작은 중국의 호랑이 그림이었어요. 조선에서 점점 우스꽝스럽고 친근한 호랑이로 바뀌었어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khởi đầu là tranh hổ từ Trung Quốc. Sang đến Joseon, con hổ dần trở nên ngộ nghĩnh và thân thiện."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起初是中国的老虎画。到了朝鲜王朝，老虎渐渐变得滑稽又亲切。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起初是中國的老虎畫。到了朝鮮王朝，老虎漸漸變得滑稽又親切。"
+          }
         }
       }
     },
     "tiger.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Elster steht stolz da, der Tiger windet sich. Manche sehen darin das Volk, das über Beamte lacht, die ihre Macht missbrauchten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The magpie stands proud, the tiger squirms. Some see common folk laughing at officials who abused their power."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La urraca, orgullosa; el tigre, en apuros. Hay quien ve al pueblo riéndose de los funcionarios que abusaban de su poder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pie est fière, le tigre se tortille. Certains y voient le peuple riant des fonctionnaires qui abusaient de leur pouvoir."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Murai gagah, harimau salah tingkah. Ada yang melihatnya sebagai ejekan rakyat bagi pejabat sewenang-wenang."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カササギは堂々として、トラはたじたじ。力をふりかざす役人をからかった絵とも読まれています。"
           }
         },
         "ko" : {
@@ -1273,16 +4855,64 @@
             "state" : "translated",
             "value" : "까치는 당당하고 호랑이는 쩔쩔매요. 힘을 휘두르는 벼슬아치를 놀린 그림으로도 풀이해요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ác là hiên ngang, hổ thì lúng túng. Có người hiểu đây là tranh dân gian giễu quan lại lộng quyền."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜鹊神气十足，老虎手足无措。也有人说，这是在嘲笑仗势欺人的官吏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜鵲神氣十足，老虎手足無措。也有人說，這是在嘲笑仗勢欺人的官吏。"
+          }
         }
       }
     },
     "tiger.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Volkskultur, „Elster und Tiger“ (koreanische Seite)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Folk Culture, “Magpie and Tiger” (Korean page)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “La urraca y el tigre” (página en coreano)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture populaire coréenne, « La pie et le tigre » (page en coréen)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Budaya Rakyat Korea, “Murai dan Harimau” (laman bahasa Korea)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民俗大百科事典「カササギとトラ」（韓国語）"
           }
         },
         "ko" : {
@@ -1290,16 +4920,64 @@
             "state" : "translated",
             "value" : "한국민속대백과사전 「까치호랑이」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Dân gian Hàn Quốc, “Ác là và hổ” (trang tiếng Hàn)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民俗大百科词典》“喜鹊与老虎”（韩文）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民俗大百科事典》「喜鵲與老虎」（韓文）"
+          }
         }
       }
     },
     "tiger.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Jakhodo“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Jakhodo”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Jakhodo”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Jakhodo »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Jakhodo”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「鵲虎図」"
           }
         },
         "ko" : {
@@ -1307,16 +4985,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「작호도」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Jakhodo”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“鹊虎图”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「鵲虎圖」"
+          }
         }
       }
     },
     "tiger.source.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreanisches Nationalmuseum, „Tigerbilder I“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "National Museum of Korea, “Tiger Paintings I”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Museo Nacional de Corea, “Pinturas de tigres I”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musée national de Corée, « Peintures de tigres I »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Museum Nasional Korea, “Lukisan Harimau I”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国国立中央博物館「トラの絵 I」"
           }
         },
         "ko" : {
@@ -1324,16 +5050,64 @@
             "state" : "translated",
             "value" : "국립중앙박물관 「호랑이 그림Ⅰ」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bảo tàng Quốc gia Hàn Quốc, “Tranh hổ I”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韩国国立中央博物馆“老虎图 I”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓國國立中央博物館「老虎圖 I」"
+          }
         }
       }
     },
     "tiger.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elster und Tiger"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Magpie and Tiger"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La urraca y el tigre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pie et le tigre"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Murai dan Harimau"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カササギとトラ"
           }
         },
         "ko" : {
@@ -1341,16 +5115,64 @@
             "state" : "translated",
             "value" : "까치와 호랑이"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ác là và hổ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜鹊与老虎"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜鵲與老虎"
+          }
         }
       }
     },
     "yutnori.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wirf vier Holzstäbe, Yut genannt, und zieh deine Figuren. Man spielte vom Mondneujahr bis zum ersten Vollmond."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Throw four wooden sticks, called yut, and move your pieces. People played from Lunar New Year to the first full moon."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanza cuatro palitos de madera, los yut, y mueve tus fichas. Se jugaba del Año Nuevo lunar a la primera luna llena."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancez quatre bâtonnets de bois, les yut, et avancez vos pions. On y jouait du Nouvel An lunaire à la première pleine lune."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lempar empat stik kayu bernama yut, lalu jalankan bidak. Dimainkan dari Tahun Baru Imlek sampai purnama pertama."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四本の木の棒、ユッを投げてコマを進める遊びです。旧正月から最初の満月のころまで楽しみました。"
           }
         },
         "ko" : {
@@ -1358,16 +5180,64 @@
             "state" : "translated",
             "value" : "윷가락 네 개를 던져 말을 움직이는 놀이예요. 설날부터 대보름까지 즐겼어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tung bốn thanh gỗ gọi là yut rồi đi quân. Người xưa chơi từ Tết Nguyên đán đến Rằm tháng Giêng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掷四根叫尤茨的木棒来走棋子。人们从农历新年一直玩到正月十五。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擲四根叫作柶的木棒來走棋子。人們從農曆新年一直玩到正月十五。"
+          }
         }
       }
     },
     "yutnori.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand weiß genau, wann es begann. Schon Yi Gyubo, ein Dichter im Königreich Goryeo, beschrieb so ein Spiel in Versen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nobody knows just when it began. Yi Gyubo, a poet of the Goryeo kingdom, already wrote verses about such a game."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe bien cuándo empezó. Yi Gyubo, poeta del reino de Goryeo, ya describió un juego así en sus versos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nul ne sait au juste quand le jeu est né. Yi Gyubo, poète du royaume de Goryeo, décrivait déjà un tel jeu dans ses vers."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak ada yang tahu pasti kapan mulanya. Yi Gyubo, pujangga Kerajaan Goryeo, sudah menyairkan permainan serupa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつ始まったのか、はっきりとはわかりません。高麗の文人、李奎報（イ・ギュボ）の詩に、もう遊ぶ場面が見えます。"
           }
         },
         "ko" : {
@@ -1375,16 +5245,64 @@
             "state" : "translated",
             "value" : "언제 시작됐는지는 정확히 몰라요. 고려 문인 이규보의 시에 이미 놀이 장면이 보여요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ai biết rõ trò này có từ bao giờ. Thơ Yi Gyubo, văn nhân vương triều Goryeo, đã có cảnh chơi như thế."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "究竟始于何时，没人确切知道。高丽文人李奎报的诗里，已经能看到玩这种游戏的场面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "究竟始於何時，沒人確切知道。高麗文人李奎報的詩裡，已經能看到玩這種遊戲的場面。"
+          }
         }
       }
     },
     "yutnori.3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In einer Gegend spielten Berge gegen Ebenen. Siegten die Berge, gediehen die trockenen Felder, siegten die Ebenen, der Reis."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In one region, hills played plains. If the hills won, dry fields would do well. If the plains won, the rice would."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En una región jugaban cerros contra llanos. Si ganaban los cerros, irían bien los campos secos; si ganaban los llanos, el arroz."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans une région, collines contre plaines. Si les collines gagnaient, bons champs secs ; si c’étaient les plaines, bon riz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di satu daerah, bukit melawan dataran. Bila bukit menang, ladang subur. Bila dataran menang, sawahlah yang subur."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山の側と野の側に分かれて競った地方もあります。山が勝てば畑、野が勝てば田んぼが豊作とされました。"
           }
         },
         "ko" : {
@@ -1392,16 +5310,64 @@
             "state" : "translated",
             "value" : "산 편과 들 편으로 겨룬 지방도 있어요. 산이 이기면 밭농사, 들이 이기면 논농사가 잘된다고 여겼어요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có vùng chia phe núi đấu phe đồng. Người ta tin: núi thắng thì hoa màu tốt, đồng thắng thì lúa tốt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有的地方分成山队和野队来比。人们认为，山队赢了旱田丰收，野队赢了水稻丰收。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有的地方分成山隊和野隊來比。人們認為，山隊贏了旱田豐收，野隊贏了水稻豐收。"
+          }
         }
       }
     },
     "yutnori.4" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Vollmond versteckte man die Stäbe. Wer weiterspielt, warnte ein altes Sprichwort, dem stirbt der Reis."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "After the full moon, the sticks were hidden away. Play on, an old saying warned, and the rice will die."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasada la luna llena, los palitos se escondían. Si sigues jugando, advertía un viejo dicho, el arroz se morirá."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après la pleine lune, on cachait les bâtonnets. Jouez encore, disait un vieux dicton, et le riz mourra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lewat purnama, konon stiknya disembunyikan. Kata pepatah lama: terus bermain, padi akan mati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "満月が過ぎると、ユッを片づけて隠したそうです。それ以上遊ぶと稲が枯れる、ということわざがありました。"
           }
         },
         "ko" : {
@@ -1409,16 +5375,64 @@
             "state" : "translated",
             "value" : "대보름이 지나면 윷을 거두어 감췄대요. 더 놀면 벼가 죽는다는 속담이 있었거든요."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qua Rằm, nghe nói người ta cất yut đi. Tục ngữ xưa dặn: còn chơi nữa thì lúa chết."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "据说过了正月十五，就要把尤茨棒收起来藏好。因为俗话说，再玩下去，稻子会枯死。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "據說過了正月十五，就要把柶棒收起來藏好。因為俗話說，再玩下去，稻子會枯死。"
+          }
         }
       }
     },
     "yutnori.source.1" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Volkskultur, „Yut Nori“ (koreanische Seite)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Folk Culture, “Yut Nori” (Korean page)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Popular Coreana, “Yut Nori” (página en coreano)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture populaire coréenne, « Yut Nori » (page en coréen)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Budaya Rakyat Korea, “Yut Nori” (laman bahasa Korea)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民俗大百科事典「ユンノリ」（韓国語）"
           }
         },
         "ko" : {
@@ -1426,16 +5440,64 @@
             "state" : "translated",
             "value" : "한국민속대백과사전 「윷놀이」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Dân gian Hàn Quốc, “Yut Nori” (trang tiếng Hàn)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民俗大百科词典》“尤茨”（韩文）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民俗大百科事典》「擲柶」（韓文）"
+          }
         }
       }
     },
     "yutnori.source.2" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enzyklopädie der koreanischen Kultur, „Yutnori“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encyclopedia of Korean Culture, “Yutnori”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciclopedia de la Cultura Coreana, “Yutnori”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encyclopédie de la culture coréenne, « Yutnori »"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensiklopedia Kebudayaan Korea, “Yutnori”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国民族文化大百科事典「ユンノリ」"
           }
         },
         "ko" : {
@@ -1443,16 +5505,64 @@
             "state" : "translated",
             "value" : "한국민족문화대백과사전 「윷놀이」"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bách khoa Văn hóa Hàn Quốc, “Yutnori”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韩国民族文化大百科词典》“尤茨”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "《韓國民族文化大百科事典》「擲柶」"
+          }
         }
       }
     },
     "yutnori.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yutnori"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユンノリ"
           }
         },
         "ko" : {
@@ -1460,15 +5570,63 @@
             "state" : "translated",
             "value" : "윷놀이"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yutnori"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尤茨"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擲柶"
+          }
         }
       }
     },
     "다음 장면" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Szene"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next scene"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escena siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scène suivante"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adegan berikutnya"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の場面"
           }
         },
         "ko" : {
@@ -1476,15 +5634,63 @@
             "state" : "translated",
             "value" : "다음 장면"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảnh sau"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一幕"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一幕"
+          }
         }
       }
     },
     "서가" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücherregal"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bookshelf"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estantería"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothèque"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rak Buku"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本棚"
           }
         },
         "ko" : {
@@ -1492,15 +5698,63 @@
             "state" : "translated",
             "value" : "서가"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kệ sách"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "书架"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書架"
+          }
         }
       }
     },
     "앞 장면" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorherige Szene"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previous scene"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escena anterior"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scène précédente"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adegan sebelumnya"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の場面"
           }
         },
         "ko" : {
@@ -1508,21 +5762,87 @@
             "state" : "translated",
             "value" : "앞 장면"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảnh trước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上一幕"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上一幕"
+          }
         }
       }
     },
     "출처" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sources"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sumber"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出典"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "출처"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nguồn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出处"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出處"
           }
         }
       }

@@ -1,10 +1,11 @@
 import Foundation
 import Testing
 
-/// Every text of the app exists in Korean and in English, with the same blanks to fill in.
+/// Every text of the app exists in every language, with the same blanks to fill in.
 struct TranslationTests {
     private static let app = URL(filePath: #filePath).appending(path: "../../../../YutPot").standardizedFileURL
     static let catalogs = ["Localizable", "ThrowInput", "InfoPlist", "Toolbox/Toolbox", "Toolbox/Juryeonggu", "Fortune/Fortune", "Library/Library"]
+    private static let others = ["en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "vi", "id"]
 
     @Test(arguments: catalogs) func everythingIsTranslated(_ name: String) throws {
         let data = try Data(contentsOf: Self.app.appending(path: "\(name).xcstrings"))
@@ -14,12 +15,15 @@ struct TranslationTests {
         for (key, entry) in strings where entry["shouldTranslate"] as? Bool != false {
             #expect(entry["extractionState"] as? String != "stale", "\(key) is not used any more")
             let languages = entry["localizations"] as? [String: Any] ?? [:]
-            let korean = Self.texts(in: languages["ko"] ?? []), english = Self.texts(in: languages["en"] ?? [])
+            let korean = Self.texts(in: languages["ko"] ?? [])
             #expect(!korean.isEmpty && !korean.contains(""), "no Korean for \(key)")
-            #expect(!english.isEmpty && !english.contains(""), "no English for \(key)")
-            #expect(!english.joined().unicodeScalars.contains { (0xAC00...0xD7A3).contains($0.value) }, "Korean in the English for \(key)")
-            // Plurals name their blanks differently; the screen tests show those.
-            if english.count == 1, korean.count == 1 { #expect(Self.blanks(korean[0]) == Self.blanks(english[0]), "\(key)") }
+            for language in Self.others {
+                let texts = Self.texts(in: languages[language] ?? [])
+                #expect(!texts.isEmpty && !texts.contains(""), "no \(language) for \(key)")
+                #expect(!texts.joined().unicodeScalars.contains { (0xAC00...0xD7A3).contains($0.value) }, "Korean in the \(language) for \(key)")
+                // Plurals name their blanks differently; the screen tests show those.
+                if texts.count == 1, korean.count == 1 { #expect(Self.blanks(korean[0]) == Self.blanks(texts[0]), "\(language) for \(key)") }
+            }
         }
     }
 

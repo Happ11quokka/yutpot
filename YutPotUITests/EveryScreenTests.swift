@@ -17,6 +17,16 @@ final class EveryScreenTests: XCTestCase {
     @MainActor func testKoreanOnTheShortestScreen() throws { try visit(language: "ko", Self.shortScreen, audits: false) }
     @MainActor func testEnglishWithTheLargestTextOnTheShortestScreen() throws { try visit(language: "en", Self.shortScreen + Self.largestText, audits: false) }
 
+    // The other languages have the same screens, so a look at the ones with the most words is enough.
+    @MainActor func testJapanese() throws { try glance(language: "ja") }
+    @MainActor func testSimplifiedChinese() throws { try glance(language: "zh-Hans") }
+    @MainActor func testTraditionalChinese() throws { try glance(language: "zh-Hant") }
+    @MainActor func testSpanish() throws { try glance(language: "es") }
+    @MainActor func testFrench() throws { try glance(language: "fr") }
+    @MainActor func testGerman() throws { try glance(language: "de") }
+    @MainActor func testVietnamese() throws { try glance(language: "vi") }
+    @MainActor func testIndonesian() throws { try glance(language: "id") }
+
     /// Without looking: what VoiceOver says by itself has to be enough to follow the computer.
     @MainActor func testTheComputersTurnIsTold() {
         // Side 0 stands on 1. The computer may capture it, and then throws again.
@@ -42,6 +52,36 @@ final class EveryScreenTests: XCTestCase {
         try fortune(now)
         try library(now)
         try guide(now)
+    }
+
+    /// On the shortest iPhone, where long words show first.
+    @MainActor private func glance(language: String) throws {
+        let now = Conditions(language: language, arguments: Self.shortScreen, audits: false)
+        var app = launch(now, "-forgetRecords", "YES")
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
+        try check(app, "\(language) setup", now)
+        app.buttons["how to play"].tap()
+        try check(app, "\(language) how to play", now)
+        app = launch(now, "-forgetRecords", "YES", "-sides", "4", "-playResults", "do geol yut do mo do | yut yut do", "-computerSides", "3")
+        XCTAssertTrue(app.buttons["confirm"].waitForExistence(timeout: 20))
+        try check(app, "\(language) match", now)
+        app = launch(now, "-screen", "toolbox", "-tool", "juryeonggu")
+        press(app.buttons["learn more"], app)
+        XCTAssertTrue(app.buttons["face-1"].waitForExistence(timeout: 5))
+        try check(app, "\(language) juryeonggu", now)
+        app = launch(now, "-screen", "library")
+        XCTAssertTrue(app.buttons["book-yutnori"].waitForExistence(timeout: 20))
+        try check(app, "\(language) library", now)
+        app = launch(now, "-screen", "library", "-book", "peaks", "-scene", "2")
+        XCTAssertTrue(app.staticTexts["caption-3"].waitForExistence(timeout: 20))
+        try check(app, "\(language) book", now)
+        app = launch(now, "-screen", "fortune")
+        XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 20))
+        try check(app, "\(language) fortune", now)
+        app = launch(now, "-forgetRecords", "YES", "-fakeAirPods", "taken", "-throwInput", "airPods")
+        app.buttons["start"].tap()
+        XCTAssertTrue(app.staticTexts["trouble"].waitForExistence(timeout: 20))
+        try check(app, "\(language) trouble", now)
     }
 
     @MainActor private func setUpAndHistory(_ now: Conditions) throws {
@@ -138,7 +178,7 @@ final class EveryScreenTests: XCTestCase {
         try check(app, "library", now)
         for book in ["stars", "sounds"] {
             press(app.buttons["book-\(book)"], app)
-            XCTAssertTrue(app.staticTexts["book title"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.staticTexts["caption-1"].waitForExistence(timeout: 5))
             try check(app, "book \(book)", now)
             app.navigationBars.buttons.firstMatch.tap()
             XCTAssertTrue(app.buttons["book-\(book)"].waitForExistence(timeout: 5))

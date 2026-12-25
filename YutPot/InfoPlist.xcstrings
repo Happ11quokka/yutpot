@@ -4,7 +4,37 @@
     "CFBundleDisplayName" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "YutToss"
@@ -15,16 +45,64 @@
             "state" : "translated",
             "value" : "윷팟"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YutToss"
+          }
         }
       }
     },
     "NSMotionUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du deine AirPods wirfst, wirft ihre Bewegung die Yut-Stäbe auf dem Bildschirm. Bewegungsdaten verlassen dein iPhone nie."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "When you throw your AirPods, their motion throws the yut sticks on the screen. Motion data never leaves your iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando lanzas tus AirPods, su movimiento lanza los palitos de yut en la pantalla. Los datos de movimiento nunca salen de tu iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand vous lancez vos AirPods, leur mouvement lance les bâtonnets de yut à l’écran. Les données de mouvement ne quittent jamais votre iPhone."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat AirPods dilempar, gerakannya melempar stik yut di layar. Data gerakan tidak pernah keluar dari iPhone."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPodsを投げると、その動きで画面のユッを投げます。動きの情報がiPhoneの外に出ることはありません。"
           }
         },
         "ko" : {
@@ -32,22 +110,88 @@
             "state" : "translated",
             "value" : "AirPods을 던지면 그 움직임으로 화면의 윷을 던집니다. 움직임 정보는 iPhone 밖으로 나가지 않습니다."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bạn tung AirPods, chuyển động của chúng sẽ tung các thanh yut trên màn hình. Dữ liệu chuyển động không bao giờ rời khỏi iPhone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抛出 AirPods 时，App 会根据它的动作掷出屏幕上的尤茨棒。运动数据不会离开你的 iPhone。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拋出 AirPods 時，App 會依照它的動作擲出螢幕上的柶棒。動作資料不會離開你的 iPhone。"
+          }
         }
       }
     },
     "NSPhotoLibraryAddUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du beim Teilen „Bild sichern“ wählst, wird das Bild deines Yut-Orakels in Fotos gesichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si eliges “Guardar imagen” al compartir, la imagen de tu oráculo yut se guarda en Fotos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous choisissez « Enregistrer l’image » lors du partage, l’image de votre oracle du yut est enregistrée dans Photos."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat “Simpan Gambar” dipilih ketika berbagi, gambar ramalan yut disimpan ke app Foto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有画面で「画像を保存」を選ぶと、ユッ占いの画像を「写真」に保存します。"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 화면에서 ‘이미지 저장’을 누르면 윷점 그림을 사진 앱에 저장합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bạn chọn “Lưu hình ảnh” lúc chia sẻ, hình quẻ bói yut sẽ được lưu vào ứng dụng Ảnh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在共享界面选择“保存图像”后，尤茨占卜的图片会存储到“照片”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在分享畫面選擇「儲存影像」後，擲柶占卜的圖片會儲存到「照片」。"
           }
         }
       }

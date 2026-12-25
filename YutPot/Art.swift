@@ -89,6 +89,9 @@ enum BrushFont {
         else { "YeonSung-Regular" }
     }()
 
+    /// The fonts draw their letters in different sizes. This makes them look alike.
+    static let scale: CGFloat = name == "Charm-Bold" ? 0.84 : name == "YujiSyuku-Regular" ? 0.86 : 1
+
     /// Call once, before the first screen.
     static func install() {
         CTFontManagerRegisterFontsForURL(Bundle.main.url(forResource: name, withExtension: "ttf")! as CFURL, .process, nil)
@@ -98,7 +101,7 @@ enum BrushFont {
     }
 
     private static func font(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
-        UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: name, size: size)!)
+        UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: name, size: size * scale)!)
     }
 }
 
@@ -109,9 +112,10 @@ extension Font {
         case .largeTitle: 44
         case .title: 34
         case .title2: 27
+        case .title3: 24
         default: 21
         }
-        return .custom(BrushFont.name, size: size, relativeTo: style)
+        return .custom(BrushFont.name, size: size * BrushFont.scale, relativeTo: style)
     }
 }
 

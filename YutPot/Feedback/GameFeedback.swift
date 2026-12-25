@@ -28,6 +28,7 @@ final class GameFeedback {
     private weak var owner: AnyObject?
     /// The victory tune and the background music would clash.
     private var isMusicPaused = false
+    private var wantsMusic = true
     private var turns: [[Sound]: Int] = [:]
     private let thud = UIImpactFeedbackGenerator(style: .medium)
     private let clack = UIImpactFeedbackGenerator(style: .rigid)
@@ -39,8 +40,10 @@ final class GameFeedback {
     }
 
     /// Call when a game comes to the front, and again when the AirPods are taken hold of or let go.
-    func start(holdingAirPods: Bool, for owner: AnyObject? = nil) {
+    /// - Parameter withMusic: false where the sounds themselves are to be heard.
+    func start(holdingAirPods: Bool, withMusic: Bool = true, for owner: AnyObject? = nil) {
         self.owner = owner
+        wantsMusic = withMusic
         let next: any SoundOutput = holdingAirPods ? airPodsOutput : iPhoneOutput
         // The audio session goes straight to whoever needs it next, so nobody closes it in between.
         if next !== output { output.stop(closingSession: false) }
@@ -61,7 +64,7 @@ final class GameFeedback {
 
     /// Call after the music switch changed.
     func updateMusic() {
-        output.setMusic(playing: isActive && FeedbackSettings.music.isOn && !isMusicPaused)
+        output.setMusic(playing: isActive && wantsMusic && FeedbackSettings.music.isOn && !isMusicPaused)
     }
 
     func newMatch() {

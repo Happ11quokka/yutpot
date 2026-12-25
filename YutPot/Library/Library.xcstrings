@@ -558,7 +558,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "徒·开·杰·尤茨·牟"
+            "value" : "徒、开、杰、尤茨、牟"
           }
         },
         "zh-Hant" : {
@@ -5723,31 +5723,31 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "いつ始まったのか、はっきりとはわかりません。高麗の文人、李奎報（イ・ギュボ）の詩に、もう遊ぶ場面が見えます。"
+            "value" : "いつ始まったのか、はっきりとはわかりません。高麗の文人、李奎報（イ・ギュボ）の詩に、よく似た遊びが出てきます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "언제 시작됐는지는 정확히 몰라요. 고려 문인 이규보의 시에 이미 놀이 장면이 보여요."
+            "value" : "언제 시작됐는지는 정확히 몰라요. 고려 문인 이규보의 시에 닮은 놀이가 나와요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không ai biết rõ trò này có từ bao giờ. Thơ Yi Gyubo, văn nhân vương triều Goryeo, đã có cảnh chơi như thế."
+            "value" : "Không ai biết rõ trò này có từ bao giờ. Thơ Yi Gyubo, văn nhân vương triều Goryeo, có nhắc đến một trò tương tự."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "究竟始于何时，没人确切知道。高丽文人李奎报的诗里，已经能看到玩这种游戏的场面。"
+            "value" : "究竟始于何时，没人确切知道。高丽文人李奎报的诗里，写到过一种很相似的游戏。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "究竟始於何時，沒人確切知道。高麗文人李奎報的詩裡，已經能看到玩這種遊戲的場面。"
+            "value" : "究竟始於何時，沒人確切知道。高麗文人李奎報的詩裡，寫到過一種很相似的遊戲。"
           }
         }
       }

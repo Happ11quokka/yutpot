@@ -143,7 +143,7 @@ private struct FaceTile: View {
     var body: some View {
         VStack(spacing: 4) {
             CarvedText(hanja: face.hanja, size: size).frame(minHeight: size * 2.5)
-            Text(JuryeongguText.reading(face)).font(.caption).foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.6)
+            Text(JuryeongguText.reading(face)).font(.caption2).foregroundStyle(.primary).lineLimit(2, reservesSpace: true).minimumScaleFactor(0.7).multilineTextAlignment(.center)
         }
         .padding(8)
         .frame(maxWidth: .infinity)

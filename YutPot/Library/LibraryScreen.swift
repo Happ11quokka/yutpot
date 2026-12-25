@@ -152,7 +152,7 @@ struct BookPage: View {
 
     /// Unless a game under this already has it on.
     private func startSound() {
-        if !GameFeedback.shared.isActive { GameFeedback.shared.start(holdingAirPods: false, for: soundOwner) }
+        if !GameFeedback.shared.isActive { GameFeedback.shared.start(holdingAirPods: false, withMusic: false, for: soundOwner) }
     }
 
     private static var initialPage: Int {
@@ -167,11 +167,13 @@ struct BookPage: View {
         ShadowStage(scene: book.scenes[i])
             .overlay(alignment: .bottom) {
                 Text(LibraryText.caption(i + 1, of: book))
-                    .font(.brush(.title2))
-                    .lineSpacing(3)
+                    .font(.brush(.title3))
+                    .lineSpacing(BrushFont.scale < 1 ? 0 : 3)
                     .foregroundStyle(.ink)
                     .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.5)
+                    // Larger, and it would cover the play.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .minimumScaleFactor(0.7)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 14)
                     .frame(maxWidth: .infinity)

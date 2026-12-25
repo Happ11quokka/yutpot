@@ -304,7 +304,7 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 | `MaShanZheng-Regular.ttf` | 중국어 간체 |
 | `LXGWWenKaiTC-Bold.ttf` | 중국어 번체 |
 
-일본어와 중국어 글꼴은 앱의 글에 나오는 글자만 남겼다(`pyftsubset --text-file`). **그 언어의 글을 고쳐 새 글자가 생기면 원본 글꼴에서 다시 잘라야 한다.** 그러지 않으면 그 글자만 시스템 글꼴로 나온다. 원본은 Google Fonts에 있다.
+간체 글꼴에서는 숫자도 뺐다. 4가 9처럼 보여서 숫자는 시스템 글꼴로 나온다. 일본어와 중국어 글꼴은 앱의 글에 나오는 글자만 남겼다(`pyftsubset --text-file`). **그 언어의 글을 고쳐 새 글자가 생기면 원본 글꼴에서 다시 잘라야 한다.** 그러지 않으면 그 글자만 시스템 글꼴로 나온다. 원본은 Google Fonts에 있다.
 
 ## 서가와 그림자극 (2026-12-25)
 
@@ -343,23 +343,23 @@ Xcode 프로젝트가 이 폴더를 그대로 앱에 넣는다. 파일을 더하
 | `eave` | the upturned corner of a Korean temple roof with tiles and painted dancheong rafters, reaching in from the left. |
 | `flame` | one single blue will-o-the-wisp flame, soft and teardrop shaped, glowing. |
 | `goldbowl` | a small dish of liquid gold with a fine writing brush resting across it. |
-| `gong` | a large plain round bronze Korean jing gong seen from the front, hammered warm bronze with a few simple cut rings, hanging from one thick braided cotton cord loop. Only the gong and its cord, no mallet, no hands, no other parts. |
+| `gong` | a large Korean jing gong: one solid shallow round pan of hammered yellow bronze with a turned rim, seen from the front, perfectly plain surface with only soft hammer marks and two faint circles, no holes, no pattern, no flowers, hanging from a simple loop of white cotton cord. |
 | `horse` | a galloping Korean horse with flying mane and saddle cloth, running to the right. |
-| `lantern` | a round Korean paper lotus lantern glowing warmly, hanging from a cord with a tassel. |
+| `lantern` | a Korean yeondeung lotus lantern for Buddha's Birthday: a round flower of many overlapping pale pink hanji paper petals with green paper leaves at its base, glowing softly from inside, hanging from one plain thin string. No knots, no tassels, no red ribs, no metal. |
 | `laugher` | a round-bellied Silla kingdom Korean nobleman laughing out loud with his head thrown back, holding an empty bowl. |
 | `magpie` | a Korean magpie, black and white with a long tail, wings half open, beak open, facing left. |
-| `manseok` | a jointed wooden puppet of a Korean monk, simple carved face, arms and legs on strings, seen from the front, hands before the chest. |
-| `monk` | a Korean Buddhist monk in grey robe and brown kasa sitting at a low desk and writing with a brush on a long scroll, facing left. |
+| `manseok` | a simple old Korean string puppet carved from plain pale unpainted wood: a bald monk with a kind round face, no hat, no crown, bare wooden body with round joints at shoulders, elbows, hips and knees, seen from the front, both hands beating on his chest, one knee raised high, four thin strings going straight up from hands and feet. |
+| `monk` | a Korean Buddhist monk with shaved head in a grey robe and brown kasa sitting at a low plain wooden desk, writing with a fine brush in shining gold on a long scroll of very dark indigo blue paper that runs over the desk and hangs down in front, thin vertical gold ruled lines on the blue paper, facing left. The paper is dark blue, not white. |
 | `moon` | a large full moon disc of glowing silver-white paper with soft cut cloud patterns, perfectly round. |
 | `mother` | a Korean mother in hanbok kneeling with open arms and a small child running into her arms. |
 | `mouse` | a small mouse sitting upright beside a heap of grain, holding a grain. |
-| `oldbook` | an open traditional Korean thread-bound book lying flat, pages completely blank. |
+| `oldbook` | 책 표지 그림(books)의 파란 책을 잘라 썼다. |
 | `ox` | a strong brown Korean hanwoo ox with a rope through its nose walking to the right. |
 | `peaks` | five mountain peaks in a row, the middle one tallest, two waterfalls between them, rows of scale-like waves at the bottom, symmetrical, in green and blue, without sun or moon. |
 | `pig` | a round black Korean native pig walking to the right. |
 | `pine` | an old twisted Korean red pine tree with layered cloud-like needle clusters. |
 | `rice` | one tall sheaf of ripe golden rice bending with heavy ears. |
-| `rock` | a large flat dark granite boulder on a grassy mound, smooth empty top. |
+| `rock` | one broad natural granite rock slab standing upright with a large flat smooth empty face turned to the viewer, dark grey, irregular outline, a little grass at its foot. The flat face fills most of the picture. No bowl shape, no hollow, no carving. |
 | `scholar` | a Korean Joseon scholar in a white durumagi coat and black gat hat kneeling, both hands raised in front of him with open palms, facing right. |
 | `sheep` | a woolly horned sheep walking to the right, wool as cut spiral patterns. |
 | `smith` | a Korean smith with rolled-up sleeves and headband swinging a long hammer high, facing right. |

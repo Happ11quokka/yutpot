@@ -106,7 +106,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tantangan"
+            "value" : "Misi"
           }
         },
         "ja" : {
@@ -124,7 +124,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thử thách"
+            "value" : "Thách"
           }
         },
         "zh-Hans" : {

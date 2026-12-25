@@ -27,9 +27,9 @@ extension Book {
             Puppet(art: "stick", x: 0.78, y: 0.6, width: 0.24, act: .fall, delay: 2.14),
         ]),
         PlayScene(puppets: [
-            Puppet(art: "oldbook", x: 0.72, y: 0.62, width: 0.38),
-            Puppet(art: "scholar", x: 0.35, y: 0.53, width: 0.62, act: .walk),
-            Puppet(art: "thrower", x: 0.74, y: 0.32, width: 0.24, act: .rise, delay: 1.4),
+            Puppet(art: "oldbook", x: 0.5, y: 0.6, width: 0.46),
+            Puppet(art: "thrower", x: 0.32, y: 0.38, width: 0.36, act: .rise, delay: 0.8),
+            Puppet(art: "thrower", x: 0.7, y: 0.38, width: 0.36, act: .rise, delay: 1.2, isMirrored: true),
         ]),
         PlayScene(puppets: [
             Puppet(art: "sun", x: 0.5, y: 0.19, width: 0.2, act: .rise),
@@ -80,7 +80,7 @@ extension Book {
     static let stars = Book(id: "stars", cover: .blue, emblem: "star", scenes: [
         PlayScene(puppets: [Puppet(art: "scholar", x: 0.5, y: 0.57, width: 0.44, act: .walk)] + Stars.board, isNight: true),
         PlayScene(puppets: Stars.board + [Puppet(art: "sun", x: 0.5, y: 0.37, width: 0.16, act: .circle)], isNight: true),
-        PlayScene(puppets: [Puppet(art: "rock", x: 0.5, y: 0.52, width: 0.98)] + Stars.carved, isNight: true),
+        PlayScene(puppets: [Puppet(art: "rock", x: 0.5, y: 0.42, width: 1.5)] + Stars.carved, isNight: true),
         PlayScene(puppets: Stars.dippers, isNight: true),
     ], sources: [
         "https://folkency.nfm.go.kr/topic/detail/1595",
@@ -117,7 +117,11 @@ extension Book {
             Puppet(art: "die", x: 0.28, y: 0.56, width: 0.3, act: .rise, delay: 1.2),
         ]),
         PlayScene(puppets: [
-            Puppet(art: "die", x: 0.5, y: 0.43, width: 0.78, act: .turn),
+            Puppet(art: "die", x: 0.5, y: 0.43, width: 0.66, act: .turn),
+            Puppet(art: "", x: 0.25, y: 0.23, width: 0.34, act: .rise, delay: 0.6, writing: "禁聲作舞"),
+            Puppet(art: "", x: 0.75, y: 0.23, width: 0.34, act: .rise, delay: 1.0, writing: "飮盡大笑"),
+            Puppet(art: "", x: 0.25, y: 0.64, width: 0.34, act: .rise, delay: 1.4, writing: "任意請歌"),
+            Puppet(art: "", x: 0.75, y: 0.64, width: 0.34, act: .rise, delay: 1.8, writing: "空詠詩過"),
         ]),
         PlayScene(puppets: [
             Puppet(art: "dancer", x: 0.3, y: 0.38, width: 0.56, act: .walk),
@@ -199,6 +203,8 @@ extension Book {
     static let peaks = Book(id: "peaks", cover: .blue, emblem: "peaks", scenes: [
         PlayScene(puppets: [
             Puppet(art: "peaks", x: 0.5, y: 0.37, width: 0.92, act: .rise),
+            Puppet(art: "moon", x: 0.2, y: 0.23, width: 0.15, act: .rise, delay: 0.4),
+            Puppet(art: "sun", x: 0.8, y: 0.23, width: 0.15, act: .rise, delay: 0.4),
             Puppet(art: "throne", x: 0.5, y: 0.53, width: 0.48, act: .rise, delay: 1.0),
         ]),
         PlayScene(puppets: [
@@ -215,6 +221,8 @@ extension Book {
         ]),
         PlayScene(puppets: [
             Puppet(art: "peaks", x: 0.5, y: 0.33, width: 0.84, act: .glow),
+            Puppet(art: "moon", x: 0.24, y: 0.2, width: 0.13),
+            Puppet(art: "sun", x: 0.76, y: 0.2, width: 0.13),
             Puppet(art: "throne", x: 0.6, y: 0.49, width: 0.44),
             Puppet(art: "scholar", x: 0.24, y: 0.6, width: 0.38, act: .walk, delay: 0.5),
         ]),
@@ -289,7 +297,7 @@ extension Book {
             Puppet(art: "manseok", x: 0.5, y: 0.47, width: 0.52),
             Puppet(art: "dragon", x: 0.34, y: 0.26, width: 0.6, act: .walk, delay: 0.3),
             Puppet(art: "carp", x: 0.78, y: 0.57, width: 0.36, act: .walkLeft, delay: 0.6),
-            Puppet(art: "moon", x: 0.72, y: 0.33, width: 0.12, act: .drift, delay: 1.0),
+            Puppet(art: "lantern", x: 0.72, y: 0.36, width: 0.17, act: .drift, delay: 1.0),
         ]),
         PlayScene(puppets: [
             Puppet(art: "deer", x: 0.27, y: 0.45, width: 0.5, act: .walk),
@@ -328,7 +336,7 @@ private enum Stars {
     static let carved: [Puppet] = {
         let ring: [(Double, Double)] = (0..<20).map { i in (cos(Double(i) * .pi / 10), sin(Double(i) * .pi / 10)) }
         let arms: [(Double, Double)] = [(1.0, 0.0), (-1, 0), (0, 1), (0, -1)].flatMap { (x: Double, y: Double) -> [(Double, Double)] in [(x / 3, y / 3), (x * 2 / 3, y * 2 / 3)] }
-        return (ring + [(0, 0)] + arms).enumerated().map { i, point in star(0.5 + point.0 * 0.25, 0.49 + point.1 * 0.17 / height, width: 0.035, delay: 0.4 + Double(i) * 0.07) }
+        return (ring + [(0, 0)] + arms).enumerated().map { i, point in star(0.5 + point.0 * 0.23, 0.43 + point.1 * 0.23 / height, width: 0.032, delay: 0.4 + Double(i) * 0.07) }
     }()
 
     /// The Big Dipper on four sides of the pole star, as it stands in the four seasons.
@@ -338,9 +346,9 @@ private enum Stars {
             let angle = Double(season) * .pi / 2
             for (i, point) in BigDipper.unit.enumerated() {
                 // Beside the pole star, then turned around it.
-                let x = Double(point.x) * 0.30, y = 0.27 + Double(point.y) * 0.30
+                let x = Double(point.x) * 0.22, y = 0.32 + Double(point.y) * 0.22
                 let turnedX = x * cos(angle) - y * sin(angle), turnedY = x * sin(angle) + y * cos(angle)
-                all.append(star(0.5 + turnedX, 0.40 + turnedY / height, delay: 0.5 + Double(season) * 0.8 + Double(i) * 0.08))
+                all.append(star(0.5 + turnedX, 0.40 + turnedY / height, width: 0.04, delay: 0.5 + Double(season) * 0.8 + Double(i) * 0.08))
             }
         }
         return all

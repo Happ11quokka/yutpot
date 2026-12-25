@@ -38,6 +38,8 @@ struct Puppet: Hashable {
     var isMirrored = false
     /// What it sounds like when it is touched. Nil knocks like wood.
     var sound: Sound?
+    /// Old writing to show instead of a picture.
+    var writing: String?
 }
 
 /// Where a puppet is at one moment. Lengths are shares of the stage's width.
@@ -46,7 +48,9 @@ struct PuppetPose: Equatable {
     /// Puppets away from the paper throw a softer shadow.
     var blur = 0.0
 
-    init(_ act: Puppet.Act, at time: Double) {
+    /// - Parameter isMoving: false for Reduce Motion: everybody stands where they would end up.
+    init(_ act: Puppet.Act, at time: Double, isMoving: Bool = true) {
+        guard isMoving else { return }
         let t = max(0, time)
         func arrived(in seconds: Double) -> Double { 1 - pow(1 - min(t / seconds, 1), 2) }
         let breath = sin(t * 1.3)
@@ -116,10 +120,16 @@ struct ShadowStage: View {
     }
 
     private func puppet(_ i: Int, at time: Double, now: Date, in size: CGSize) -> some View {
-        let puppet = scene.puppets[i], pose = PuppetPose(puppet.act, at: time - puppet.delay), width = size.width, glow = glow(puppet)
+        let puppet = scene.puppets[i], pose = PuppetPose(puppet.act, at: time - puppet.delay, isMoving: !reduceMotion), width = size.width, glow = glow(puppet)
         // A little jump when it is touched.
         let since = touched[i].map { now.timeIntervalSince($0) } ?? 9, jump = !reduceMotion && (0..<0.6).contains(since) ? sin(since / 0.6 * .pi) * 0.09 : 0
-        return Image(file: "puppet-\(puppet.art).heic").resizable().scaledToFit()
+        return Group {
+            if let writing = puppet.writing {
+                Text(verbatim: writing).font(.system(size: puppet.width * width / 4, weight: .semibold, design: .serif)).foregroundStyle(Color.night)
+            } else {
+                Image(file: "puppet-\(puppet.art).heic").resizable().scaledToFit()
+            }
+        }
             .frame(width: puppet.width * width)
             .scaleEffect(x: puppet.isMirrored ? -1 : 1)
             // Stars are many and small, and nothing is gained from touching them.

@@ -10,7 +10,7 @@ struct ComputerOption: View {
             // Not a Label: in a list that keeps a wide column for the symbol.
             HStack(spacing: 6) {
                 Image(systemName: isOn ? "checkmark" : ComputerMark.symbol)
-                Text("컴퓨터").lineLimit(1).minimumScaleFactor(0.6)
+                Text("도깨비").lineLimit(1).minimumScaleFactor(0.6)
             }
             .foregroundStyle(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
         }
@@ -18,18 +18,19 @@ struct ComputerOption: View {
             // With a border it can be pressed by itself in a list row.
             .buttonStyle(.bordered)
             .tint(isOn ? Color.accentColor : .secondary)
-            .accessibilityLabel("\(side + 1)번은 컴퓨터")
+            .accessibilityLabel("\(side + 1)번은 컴퓨터가 맡는 도깨비")
             .accessibilityIdentifier("computer-\(side)")
     }
 }
 
 /// Marks a side the computer plays. Takes the font around it.
 struct ComputerMark: View {
-    static let symbol = "desktopcomputer"
+    /// The blue flame a dokkaebi is seen by at night.
+    static let symbol = "flame.fill"
 
     var body: some View {
         Image(systemName: Self.symbol)
             .foregroundStyle(.ink.opacity(0.7))
-            .accessibilityLabel("컴퓨터")
+            .accessibilityLabel("도깨비")
     }
 }

@@ -8,6 +8,7 @@ struct HowToPlay: View {
             Group {
             Section {
                 Text("번갈아 윷을 던져 말을 움직여요. 말판을 돌아 말을 모두 먼저 내보내는 편이 이겨요.")
+                Text("말판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요.")
             }
             Section {
                 ForEach([YutResult.do, .gae, .geol, .yut, .mo, .backDo], id: \.self) { result in
@@ -21,8 +22,8 @@ struct HowToPlay: View {
             Section("말 움직이기") {
                 Text("상대 말이 있는 자리에 서면 잡아서 처음으로 돌려보내고, 한 번 더 던져요.")
                 Text("같은 편 말이 있는 자리에 서면 업어서 그때부터 함께 움직여요.")
-                Text("모퉁이나 한가운데에 딱 멈춘 말은 다음에 지름길로 가요.")
-                Text("출발점을 지나면 말이 나요.")
+                Text("모퉁이 별이나 한가운데 북극성에 딱 멈춘 말은 다음에 지름길로 가요.")
+                Text("출발한 자리인 참먹이를 지나면 말이 나요.")
             }
             }
             .nightRow()

@@ -14,7 +14,7 @@ final class MatchFlowTests: XCTestCase {
         let restart = app.buttons["restart"]
         for _ in 0..<12 where !restart.exists { playTurn(app) }
         XCTAssertTrue(restart.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["status"].label, "호랑이 편 승리!")
+        XCTAssertEqual(app.staticTexts["status"].label, "호랑이 편이 이겼도다!")
         attach(app, "2 won")
 
         restart.tap()
@@ -69,7 +69,7 @@ final class MatchFlowTests: XCTestCase {
         XCTAssertEqual(app.buttons["goal-1"].label, "상대 말을 잡는 자리")
         app.buttons["confirm"].tap()
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 5), "a capture earns a throw")
-        XCTAssertEqual(app.staticTexts["status"].label, "잡았어요!")
+        XCTAssertEqual(app.staticTexts["status"].label, "잡았다!")
         XCTAssertEqual(app.buttons["waiting-0"].label, "호랑이 편 대기 4")
         attach(app, "captured")
 

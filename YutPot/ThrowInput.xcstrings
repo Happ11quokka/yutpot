@@ -321,6 +321,22 @@
         }
       }
     },
+    "두 쪽을 모두 꺼내세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take both of them out."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 쪽을 모두 꺼내세요."
+          }
+        }
+      }
+    },
     "두 쪽을 함께, 베개나 이불 위 한 뼘 높이에서 가볍게 던지세요." : {
       "localizations" : {
         "en" : {
@@ -397,22 +413,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정 열기"
-          }
-        }
-      }
-    },
-    "성공! 이제 윷을 던져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It worked! Now throw the sticks"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "성공! 이제 윷을 던져요"
           }
         }
       }
@@ -705,18 +705,34 @@
         }
       }
     },
-    "두 쪽을 모두 꺼내세요." : {
+    "통했어요! 이제 윷을 던져요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take both of them out."
+            "value" : "It came through! Now throw the sticks"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "두 쪽을 모두 꺼내세요."
+            "value" : "통했어요! 이제 윷을 던져요"
+          }
+        }
+      }
+    },
+    "한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shake them one at a time. The one that reacts notices your throw."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요."
           }
         }
       }
@@ -781,22 +797,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "흔들어 보세요"
-          }
-        }
-      }
-    },
-    "한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shake them one at a time. The one that reacts notices your throw."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한쪽씩 흔들어 보세요. 반응하는 쪽이 던지기를 알아채요."
           }
         }
       }

@@ -7,18 +7,18 @@
     "%@ %@ · %@" : {
       "shouldTranslate" : false
     },
-    "%@ (컴퓨터)" : {
+    "%@ (도깨비)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (computer)"
+            "value" : "%@ (dokkaebi)"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (컴퓨터)"
+            "value" : "%@ (도깨비)"
           }
         }
       }
@@ -125,22 +125,6 @@
         }
       }
     },
-    "%@ 편 승리!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ wins!"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 편 승리!"
-          }
-        }
-      }
-    },
     "%@ 편 차례" : {
       "localizations" : {
         "en" : {
@@ -153,6 +137,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 편 차례"
+          }
+        }
+      }
+    },
+    "%@ 편이 이겼도다!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ prevails!"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 편이 이겼도다!"
           }
         }
       }
@@ -308,18 +308,18 @@
         }
       }
     },
-    "%lld번은 컴퓨터" : {
+    "%lld번은 컴퓨터가 맡는 도깨비" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Team %lld is the computer"
+            "value" : "Team %lld is a dokkaebi, played by the computer"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld번은 컴퓨터"
+            "value" : "%lld번은 컴퓨터가 맡는 도깨비"
           }
         }
       }
@@ -412,6 +412,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AirPods을 베개 위로 살짝 던지세요"
+          }
+        }
+      }
+    },
+    "iPhone 한 대로 돌아가며 던져요. 빈자리는 도깨비(컴퓨터)에게 맡겨도 돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pass one iPhone around, from the top team down. A dokkaebi, played by the computer, can take an empty seat."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 한 대로 돌아가며 던져요. 빈자리는 도깨비(컴퓨터)에게 맡겨도 돼요."
           }
         }
       }
@@ -560,6 +576,23 @@
         }
       }
     },
+    "station.start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the start"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참먹이"
+          }
+        }
+      }
+    },
     "갈 수 있는 자리" : {
       "localizations" : {
         "en" : {
@@ -656,18 +689,18 @@
         }
       }
     },
-    "구르는 중" : {
+    "겨룬 판" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rolling…"
+            "value" : "Matches played"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구르는 중"
+            "value" : "겨룬 판"
           }
         }
       }
@@ -688,18 +721,18 @@
         }
       }
     },
-    "끝난 판" : {
+    "나" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finished matches"
+            "value" : "You"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "끝난 판"
+            "value" : "나"
           }
         }
       }
@@ -736,18 +769,18 @@
         }
       }
     },
-    "다시 하기" : {
+    "놀이 방식" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play Again"
+            "value" : "Who plays"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다시 하기"
+            "value" : "놀이 방식"
           }
         }
       }
@@ -816,6 +849,118 @@
         }
       }
     },
+    "도깨비" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokkaebi"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비"
+          }
+        }
+      }
+    },
+    "도깨비가 궁리하는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dokkaebi is plotting"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비가 궁리하는 중"
+          }
+        }
+      }
+    },
+    "도깨비가 던져요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dokkaebi throws"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비가 던져요"
+          }
+        }
+      }
+    },
+    "도깨비가 별길을 걷는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dokkaebi is walking the stars"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비가 별길을 걷는 중"
+          }
+        }
+      }
+    },
+    "도깨비가 한 번 더 던져요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dokkaebi throws again"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비가 한 번 더 던져요"
+          }
+        }
+      }
+    },
+    "도깨비는 컴퓨터가 맡는 상대예요. 위에서부터 차례로 던져요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dokkaebi, a Korean goblin, is played by the computer. Teams take turns from top to bottom."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도깨비는 컴퓨터가 맡는 상대예요. 위에서부터 차례로 던져요."
+          }
+        }
+      }
+    },
+    "둘러앉아 놀기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Together"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "둘러앉아 놀기"
+          }
+        }
+      }
+    },
     "떨어지는 중" : {
       "localizations" : {
         "en" : {
@@ -876,6 +1021,38 @@
         }
       }
     },
+    "말 놓기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place the Piece"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말 놓기"
+          }
+        }
+      }
+    },
+    "말 놓기를 누르면 정해져요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press Place the Piece to confirm"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말 놓기를 누르면 정해져요"
+          }
+        }
+      }
+    },
     "말 움직이기" : {
       "localizations" : {
         "en" : {
@@ -892,18 +1069,18 @@
         }
       }
     },
-    "말이 모두 났어요" : {
+    "말이 모두 하늘길을 건넜어요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every piece is home"
+            "value" : "Every piece has crossed the sky"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "말이 모두 났어요"
+            "value" : "말이 모두 하늘길을 건넜어요"
           }
         }
       }
@@ -920,6 +1097,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "말판"
+          }
+        }
+      }
+    },
+    "말판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The board is the night sky with the pole star in its center. That is how the Joseon scholar Kim Munpyo explained it."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요."
           }
         }
       }
@@ -988,18 +1181,18 @@
         }
       }
     },
-    "모퉁이나 한가운데에 딱 멈춘 말은 다음에 지름길로 가요." : {
+    "모퉁이 별이나 한가운데 북극성에 딱 멈춘 말은 다음에 지름길로 가요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A piece that stops exactly on a corner or the center takes the shortcut next."
+            "value" : "A piece that stops exactly on a corner star or on the pole star in the center takes the shortcut next."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모퉁이나 한가운데에 딱 멈춘 말은 다음에 지름길로 가요."
+            "value" : "모퉁이 별이나 한가운데 북극성에 딱 멈춘 말은 다음에 지름길로 가요."
           }
         }
       }
@@ -1080,6 +1273,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "번갈아 윷을 던져 말을 움직여요. 말판을 돌아 말을 모두 먼저 내보내는 편이 이겨요."
+          }
+        }
+      }
+    },
+    "별길을 걷는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walking the stars…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별길을 걷는 중"
+          }
+        }
+      }
+    },
+    "북극성까지 %lld칸 남은 지름길" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "the shortcut, %lld space before the pole star"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "the shortcut, %lld spaces before the pole star"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "북극성까지 %lld칸 남은 지름길"
           }
         }
       }
@@ -1224,7 +1461,7 @@
         }
       }
     },
-    "새로 시작" : {
+    "새 판 벌이기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1235,7 +1472,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "새로 시작"
+            "value" : "새 판 벌이기"
           }
         }
       }
@@ -1252,22 +1489,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정"
-          }
-        }
-      }
-    },
-    "시작" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시작"
           }
         }
       }
@@ -1304,6 +1525,22 @@
         }
       }
     },
+    "어느 말을 놓을까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which piece will you move?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 말을 놓을까요?"
+          }
+        }
+      }
+    },
     "오른쪽 위 모퉁이" : {
       "localizations" : {
         "en" : {
@@ -1316,54 +1553,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오른쪽 위 모퉁이"
-          }
-        }
-      }
-    },
-    "옮기기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Move"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "옮기기"
-          }
-        }
-      }
-    },
-    "옮기기를 누르면 확정돼요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Press Move to confirm"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "옮기기를 누르면 확정돼요"
-          }
-        }
-      }
-    },
-    "옮기는 중" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moving…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "옮기는 중"
           }
         }
       }
@@ -1444,22 +1633,6 @@
         }
       }
     },
-    "움직일 말을 고르세요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose a piece to move"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "움직일 말을 고르세요"
-          }
-        }
-      }
-    },
     "움직일 말이 없어요. %@ 편이 던지세요" : {
       "localizations" : {
         "en" : {
@@ -1476,34 +1649,18 @@
         }
       }
     },
-    "움직일 말이 없어요. 컴퓨터가 던져요" : {
+    "움직일 말이 없어요. 도깨비가 던져요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No piece can move. The computer throws"
+            "value" : "No piece can move. The dokkaebi throws"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "움직일 말이 없어요. 컴퓨터가 던져요"
-          }
-        }
-      }
-    },
-    "위에서부터 차례로 던져요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teams take turns from top to bottom."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "위에서부터 차례로 던져요."
+            "value" : "움직일 말이 없어요. 도깨비가 던져요"
           }
         }
       }
@@ -1588,7 +1745,7 @@
         }
       }
     },
-    "이긴 횟수" : {
+    "이긴 판" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1599,28 +1756,12 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이긴 횟수"
+            "value" : "이긴 판"
           }
         }
       }
     },
-    "이어하기" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이어하기"
-          }
-        }
-      }
-    },
-    "잡았어요!" : {
+    "잡았다!" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1631,7 +1772,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "잡았어요!"
+            "value" : "잡았다!"
           }
         }
       }
@@ -1652,38 +1793,6 @@
         }
       }
     },
-    "전적" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "History"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "전적"
-          }
-        }
-      }
-    },
-    "전적을 모두 지울까요?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete all finished matches?"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "전적을 모두 지울까요?"
-          }
-        }
-      }
-    },
     "지금 차례" : {
       "localizations" : {
         "en" : {
@@ -1700,7 +1809,39 @@
         }
       }
     },
-    "지우고 시작" : {
+    "지난 판" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past Matches"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 판"
+          }
+        }
+      }
+    },
+    "지난 판을 모두 지울까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all past matches?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 판을 모두 지울까요?"
+          }
+        }
+      }
+    },
+    "지우고 새 판 벌이기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1711,7 +1852,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지우고 시작"
+            "value" : "지우고 새 판 벌이기"
           }
         }
       }
@@ -1732,39 +1873,7 @@
         }
       }
     },
-    "처음으로" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Main Menu"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "처음으로"
-          }
-        }
-      }
-    },
-    "첫 번째 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "First pair: %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 번째 %@"
-          }
-        }
-      }
-    },
-    "출발" : {
+    "참먹이" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1775,28 +1884,12 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "출발"
+            "value" : "참먹이"
           }
         }
       }
     },
-    "출발점" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "the start"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "출발점"
-          }
-        }
-      }
-    },
-    "출발점까지 %lld칸 남은 지름길" : {
+    "참먹이까지 %lld칸 남은 지름길" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -1819,12 +1912,28 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "출발점까지 %lld칸 남은 지름길"
+            "value" : "참먹이까지 %lld칸 남은 지름길"
           }
         }
       }
     },
-    "출발점을 지나면 말이 나요." : {
+    "첫 번째 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First pair: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 번째 %@"
+          }
+        }
+      }
+    },
+    "출발한 자리인 참먹이를 지나면 말이 나요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1835,87 +1944,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "출발점을 지나면 말이 나요."
-          }
-        }
-      }
-    },
-    "컴퓨터" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Computer"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "컴퓨터"
-          }
-        }
-      }
-    },
-    "컴퓨터가 고르는 중" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The computer is choosing"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "컴퓨터가 고르는 중"
-          }
-        }
-      }
-    },
-    "컴퓨터가 던져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The computer throws"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "컴퓨터가 던져요"
-          }
-        }
-      }
-    },
-    "컴퓨터가 옮기는 중" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The computer is moving"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "컴퓨터가 옮기는 중"
-          }
-        }
-      }
-    },
-    "컴퓨터가 한 번 더 던져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The computer throws again"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "컴퓨터가 한 번 더 던져요"
+            "value" : "출발한 자리인 참먹이를 지나면 말이 나요."
           }
         }
       }
@@ -1936,18 +1965,34 @@
         }
       }
     },
-    "편" : {
+    "판 거두기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teams"
+            "value" : "Leave the Board"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "편"
+            "value" : "판 거두기"
+          }
+        }
+      }
+    },
+    "판 벌이기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the Board"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "판 벌이기"
           }
         }
       }
@@ -2092,6 +2137,22 @@
         }
       }
     },
+    "하늘에 맡기는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaving it to the heavens…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하늘에 맡기는 중"
+          }
+        }
+      }
+    },
     "하던 판" : {
       "localizations" : {
         "en" : {
@@ -2108,18 +2169,34 @@
         }
       }
     },
-    "하던 판을 지우고 새로 시작할까요?" : {
+    "하던 판 잇기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete the match in progress and start a new one?"
+            "value" : "Return to the Board"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하던 판을 지우고 새로 시작할까요?"
+            "value" : "하던 판 잇기"
+          }
+        }
+      }
+    },
+    "하던 판은 사라져요. 새 판을 벌일까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The match in progress will be deleted. Start a new one?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하던 판은 사라져요. 새 판을 벌일까요?"
           }
         }
       }
@@ -2156,6 +2233,22 @@
         }
       }
     },
+    "한 판 더" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another Round"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 판 더"
+          }
+        }
+      }
+    },
     "한 판을 끝내면 여기에 남아요." : {
       "localizations" : {
         "en" : {
@@ -2172,46 +2265,18 @@
         }
       }
     },
-    "한가운데" : {
+    "한가운데 북극성" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "the center"
+            "value" : "the pole star in the center"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한가운데"
-          }
-        }
-      }
-    },
-    "한가운데까지 %lld칸 남은 지름길" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "the shortcut, %lld space before the center"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "the shortcut, %lld spaces before the center"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한가운데까지 %lld칸 남은 지름길"
+            "value" : "한가운데 북극성"
           }
         }
       }
@@ -2228,6 +2293,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "호랑이"
+          }
+        }
+      }
+    },
+    "홀로 겨루기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Alone"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홀로 겨루기"
           }
         }
       }

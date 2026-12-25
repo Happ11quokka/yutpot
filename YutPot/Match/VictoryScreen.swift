@@ -11,13 +11,13 @@ struct VictoryScreen: View {
 
     private var words: some View {
         VStack(spacing: 8) {
-            Text("\(winner.name) 편 승리!")
+            Text("\(winner.name) 편이 이겼도다!")
                 .font(.brush(.largeTitle))
                 .foregroundStyle(.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("status")
                 .accessibilityFocused($isTitleFocused)
-            Text("말이 모두 났어요").font(.title3)
+            Text("말이 모두 하늘길을 건넜어요").font(.title3)
         }
     }
 
@@ -35,10 +35,10 @@ struct VictoryScreen: View {
                 words
             }
             ButtonRow {
-                Button { dismiss() } label: { Text("처음으로").frame(maxWidth: .infinity) }
+                Button { dismiss() } label: { Text("판 거두기").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
                     .accessibilityIdentifier("leave")
-                Button(action: restart) { Text("다시 하기").frame(maxWidth: .infinity) }
+                Button(action: restart) { Text("한 판 더").frame(maxWidth: .infinity) }
                     .prominentStyle()
                     .accessibilityIdentifier("restart")
             }

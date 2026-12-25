@@ -33,6 +33,22 @@
         }
       }
     },
+    "놀이 보따리" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toolbox"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "놀이 보따리"
+          }
+        }
+      }
+    },
     "던진 결과가 여기에 남아요" : {
       "localizations" : {
         "en" : {
@@ -61,22 +77,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "도 1 · 개 2 · 걸 3 · 윷 4 · 모 5 · 빽도 −1"
-          }
-        }
-      }
-    },
-    "도구함" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toolbox"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "도구함"
           }
         }
       }

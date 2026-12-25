@@ -12,14 +12,14 @@ enum FortuneText {
     /// The name under the icon, so that it is written in one place only, `InfoPlist.xcstrings`.
     static let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? ""
 
-    static let throwThreeTimes = Text("세 번 던지세요", table: "Fortune")
+    static let throwThreeTimes = Text("세 번 던져 물으세요", table: "Fortune")
     static let backDoIsDo = Text("빽도는 도로 세요", table: "Fortune")
-    static let opening = Text("점괘를 펼치고 있어요", table: "Fortune")
+    static let opening = Text("별이 점괘를 그리고 있어요", table: "Fortune")
     static let order = [Text("첫 번째", table: "Fortune"), Text("두 번째", table: "Fortune"), Text("세 번째", table: "Fortune")]
     static let notYet = Text("아직", table: "Fortune")
 
     static let share = Text("공유하기", table: "Fortune")
-    static let again = Text("다시 던지기", table: "Fortune")
+    static let again = Text("다시 묻기", table: "Fortune")
     static let done = Text("완료", table: "Fortune")
     static let cancel = Text("취소", table: "Fortune")
 

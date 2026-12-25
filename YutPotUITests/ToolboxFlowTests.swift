@@ -93,7 +93,7 @@ final class ToolboxFlowTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["values"].firstMatch.waitForExistence(timeout: 20))
         app.tabBars.buttons["윷점"].tap()
         checkSettings(app)
-        app.tabBars.buttons["도구함"].tap()
+        app.tabBars.buttons["놀이 보따리"].tap()
         checkSettings(app)
         throwOnce(app)
         XCTAssertTrue(app.descendants(matching: .any)["values"].firstMatch.exists)

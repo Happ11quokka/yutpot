@@ -64,12 +64,12 @@ struct MatchScreen: View {
         case .over:
             return ThrowCaption(isShown: false)
         case .moving:
-            let detail: LocalizedStringResource = model.isMoving ? "옮기는 중" : model.choice == nil ? "움직일 말을 고르세요" : "옮기기를 누르면 확정돼요"
+            let detail: LocalizedStringResource = model.isMoving ? "별길을 걷는 중" : model.choice == nil ? "어느 말을 놓을까요?" : "말 놓기를 누르면 정해져요"
             let spoken = [model.result.map { String(localized: $0.titleInMatch) + "." }, model.choice.map(model.words), String(localized: detail)]
             return ThrowCaption(title: model.result?.titleInMatch, detail: detail, spoken: model.isMoving ? "" : spoken.compactMap(\.self).joined(separator: " "))
         case .throwing:
             switch model.news {
-            case .captured: return ThrowCaption(title: "잡았어요!", detail: "\(side) 편이 한 번 더 던지세요")
+            case .captured: return ThrowCaption(title: "잡았다!", detail: "\(side) 편이 한 번 더 던지세요")
             case .passed: return ThrowCaption(title: YutResult.backDo.titleInMatch, detail: "움직일 말이 없어요. \(side) 편이 던지세요")
             case nil where model.match.unused.isEmpty: return ThrowCaption(title: "\(side) 편 차례")
             // The rules' own result: with back-do off it can differ from what the sticks say.
@@ -83,14 +83,14 @@ struct MatchScreen: View {
         guard model.match.phase == .throwing else {
             // Said once, when it is clear what it does.
             let spoken = model.choice.map { "\(String(localized: "\(side) 편")). \(String(localized: $0.result.titleInMatch)). \(model.words(for: $0))" }
-            let detail: LocalizedStringResource = model.isMoving ? "컴퓨터가 옮기는 중" : "컴퓨터가 고르는 중"
+            let detail: LocalizedStringResource = model.isMoving ? "도깨비가 별길을 걷는 중" : "도깨비가 궁리하는 중"
             return ThrowCaption(title: model.result?.titleInMatch, detail: detail, spoken: spoken ?? "")
         }
-        let again: LocalizedStringResource = "컴퓨터가 한 번 더 던져요"
+        let again: LocalizedStringResource = "도깨비가 한 번 더 던져요"
         var caption = switch model.news {
-        case .captured: ThrowCaption(title: "잡았어요!", detail: again)
-        case .passed: ThrowCaption(title: YutResult.backDo.titleInMatch, detail: "움직일 말이 없어요. 컴퓨터가 던져요")
-        case nil where model.match.unused.isEmpty: ThrowCaption(title: "\(side) 편 차례", detail: "컴퓨터가 던져요")
+        case .captured: ThrowCaption(title: "잡았다!", detail: again)
+        case .passed: ThrowCaption(title: YutResult.backDo.titleInMatch, detail: "움직일 말이 없어요. 도깨비가 던져요")
+        case nil where model.match.unused.isEmpty: ThrowCaption(title: "\(side) 편 차례", detail: "도깨비가 던져요")
         case nil: ThrowCaption(title: model.match.unused.last?.titleInMatch, detail: again)
         }
         caption.secondPair = again
@@ -145,7 +145,7 @@ struct MatchScreen: View {
     }
 
     private var actionButton: some View {
-        Button(action: model.confirm) { Text("옮기기").frame(maxWidth: .infinity) }
+        Button(action: model.confirm) { Text("말 놓기").frame(maxWidth: .infinity) }
             .prominentStyle()
             .controlSize(.extraLarge)
             .disabled(model.choice == nil)
@@ -192,7 +192,7 @@ private struct SideTray: View {
     /// What the computer's mark and the frame around the side whose turn it is show.
     private var state: String {
         var parts: [String] = []
-        if model.settings.sides[side].isComputer { parts.append(String(localized: "컴퓨터")) }
+        if model.settings.sides[side].isComputer { parts.append(String(localized: "도깨비")) }
         if isTurn { parts.append(String(localized: "지금 차례")) }
         return parts.joined(separator: ", ")
     }
@@ -257,7 +257,7 @@ private struct SideTray: View {
         .disabled(move == nil)
         .buttonStyle(PressableStyle())
         .accessibilityLabel(Text(spoken))
-        .accessibilityHint(move.map(model.words) ?? (isOpen ? String(localized: "움직일 말을 고르세요") : ""))
+        .accessibilityHint(move.map(model.words) ?? (isOpen ? String(localized: "어느 말을 놓을까요?") : ""))
         .accessibilityAddTraits(move != nil && move == model.choice ? .isSelected : [])
         .accessibilityIdentifier(id)
     }

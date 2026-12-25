@@ -11,7 +11,7 @@ struct HistoryScreen: View {
         List {
             Group {
             if !records.finished.isEmpty {
-                Section("이긴 횟수") {
+                Section("이긴 판") {
                     ForEach(wins, id: \.side) { side, count in
                         LabeledContent {
                             Text("\(count)번").monospacedDigit()
@@ -25,7 +25,7 @@ struct HistoryScreen: View {
                         .accessibilityIdentifier("wins-\(side.animal.rawValue)" + (side.isComputer ? "-computer" : ""))
                     }
                 }
-                Section("끝난 판") {
+                Section("겨룬 판") {
                     ForEach(records.finished) { FinishedMatchRow(finished: $0) }
                         .onDelete { rows in records.removeFinished(Set(rows.map { records.finished[$0].id })) }
                 }
@@ -39,13 +39,13 @@ struct HistoryScreen: View {
                 ContentUnavailableView("아직 끝난 판이 없어요", systemImage: "flag.checkered", description: Text("한 판을 끝내면 여기에 남아요."))
             }
         }
-        .navigationTitle("전적")
+        .navigationTitle("지난 판")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !records.finished.isEmpty {
                 Button("모두 지우기", role: .destructive) { isAskingToRemoveAll = true }
                     .accessibilityIdentifier("removeAll")
-                    .confirmationDialog("전적을 모두 지울까요?", isPresented: $isAskingToRemoveAll, titleVisibility: .visible) {
+                    .confirmationDialog("지난 판을 모두 지울까요?", isPresented: $isAskingToRemoveAll, titleVisibility: .visible) {
                         Button("모두 지우기", role: .destructive) { withAnimation { records.removeAllFinished() } }
                     }
             }
@@ -84,7 +84,7 @@ private struct FinishedMatchRow: View {
     }
 
     private var details: String {
-        let sides = finished.settings.sides.map { $0.isComputer ? String(localized: "\($0.animal.name) (컴퓨터)") : $0.animal.name }
+        let sides = finished.settings.sides.map { $0.isComputer ? String(localized: "\($0.animal.name) (도깨비)") : $0.animal.name }
         var parts = [sides.joined(separator: ", "), String(localized: "말 \(finished.settings.piecesPerSide)개")]
         if !finished.settings.usesBackDo { parts.append(String(localized: "빽도 없음")) }
         return parts.joined(separator: " · ")

@@ -4,7 +4,7 @@ import Foundation
 enum ToolboxText {
     typealias Text = LocalizedStringResource
 
-    static let title = Text("도구함", table: "Toolbox")
+    static let title = Text("놀이 보따리", table: "Toolbox")
     static let recent = Text("최근", table: "Toolbox")
     static let nothingYet = Text("던진 결과가 여기에 남아요", table: "Toolbox")
 

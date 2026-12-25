@@ -194,7 +194,7 @@ private struct ThrowStatus: View {
         }
         switch model.phase {
         case .shaking: return usesAirPods ? "떨어지는 중" : "멈추면 던져요"
-        case .rolling: return "구르는 중"
+        case .rolling: return "하늘에 맡기는 중"
         case .ready: break
         }
         let isSecond = model.isHalfDone

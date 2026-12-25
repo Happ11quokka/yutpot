@@ -5,14 +5,14 @@ import YutnoriRules
 extension Station {
     var name: String {
         switch number {
-        case 0: String(localized: "출발점")
+        case 0: String(localized: "station.start", defaultValue: "참먹이")
         case 5: String(localized: "오른쪽 위 모퉁이")
         case 10: String(localized: "왼쪽 위 모퉁이")
         case 15: String(localized: "왼쪽 아래 모퉁이")
-        case 22: String(localized: "한가운데")
-        case 20, 21, 25, 26: String(localized: "한가운데까지 \((number < 25 ? 22 : 27) - number)칸 남은 지름길")
+        case 22: String(localized: "한가운데 북극성")
+        case 20, 21, 25, 26: String(localized: "북극성까지 \((number < 25 ? 22 : 27) - number)칸 남은 지름길")
         case 23, 24: String(localized: "왼쪽 아래 모퉁이까지 \(25 - number)칸 남은 지름길")
-        case 27, 28: String(localized: "출발점까지 \(29 - number)칸 남은 지름길")
+        case 27, 28: String(localized: "참먹이까지 \(29 - number)칸 남은 지름길")
         default: String(localized: "바깥 길 \(number)번째 칸")
         }
     }

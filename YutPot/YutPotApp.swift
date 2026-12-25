@@ -25,13 +25,13 @@ struct YutPotApp: App {
         }
     }
 
-    /// Whoever opens the app for the first time can shake right away. Nil at every later start.
+    /// Whoever opens the app for the first time can shake right away, against the computer. Nil at every later start.
     private static func opening(_ records: MatchRecords) -> MatchModel? {
         #if DEBUG
         if let staged = SavedMatch.staged { return MatchModel(staged, records: records) }
         if RecordsFolder.isForgetting { return nil }
         #endif
-        return records.isNew ? MatchModel(records.begin(records.settings), records: records) : nil
+        return records.isNew ? MatchModel(records.begin(.forNewcomers), records: records) : nil
     }
 }
 

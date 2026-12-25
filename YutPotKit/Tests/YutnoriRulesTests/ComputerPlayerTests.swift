@@ -154,3 +154,20 @@ private extension Match {
         return moves
     }
 }
+
+@Suite struct SeatingTests {
+    @Test func aloneTheComputerPlaysEverybodyElse() {
+        var settings = MatchSettings.forNewcomers
+        #expect(settings.isAlone && settings.sides.map(\.isComputer) == [false, true])
+        settings.sideCount = 4
+        #expect(!settings.isAlone, "new sides are people until somebody says otherwise")
+        settings.seat(alone: true)
+        #expect(settings.sides.map(\.isComputer) == [false, true, true, true])
+        settings.seat(alone: false)
+        #expect(!settings.isAlone && settings == {
+            var four = MatchSettings()
+            four.sideCount = 4
+            return four
+        }())
+    }
+}

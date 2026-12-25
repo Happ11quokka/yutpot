@@ -24,11 +24,12 @@ final class ComputerFlowTests: XCTestCase {
         // Read once each time round: the words change by themselves on the computer's turn.
         var isComputerTurn = false
         for _ in 0..<60 {
-            isComputerTurn = detail.label.contains("컴퓨터")
+            isComputerTurn = detail.label.contains("도깨비")
             if isComputerTurn { break }
-            if button.exists, button.isEnabled {
+            // Asked in one go: the button may be gone by a second question.
+            if app.buttons.matching(NSPredicate(format: "identifier == 'throw' AND enabled == true")).firstMatch.exists {
                 button.tap()
-            } else if confirm.exists, confirm.isEnabled {
+            } else if app.buttons.matching(NSPredicate(format: "identifier == 'confirm' AND enabled == true")).firstMatch.exists {
                 confirm.tap()
             } else if confirm.exists {
                 app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'piece-' OR identifier BEGINSWITH 'waiting-'"))
@@ -105,7 +106,7 @@ final class ComputerFlowTests: XCTestCase {
     /// The computer's turn ends without anybody touching the screen.
     @MainActor private func waitForThePerson(_ app: XCUIApplication) {
         XCTAssertTrue(app.buttons["throw"].waitForExistence(timeout: 120), "the turn comes back")
-        XCTAssertFalse(app.staticTexts["detail"].label.contains("컴퓨터"))
+        XCTAssertFalse(app.staticTexts["detail"].label.contains("도깨비"))
     }
 
     @MainActor private func attach(_ app: XCUIApplication, _ name: String) {

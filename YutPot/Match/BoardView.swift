@@ -25,7 +25,7 @@ struct BoardView: View {
                             .frame(width: width * BoardLayout.size(station))
                             .position(point(station, width))
                     }
-                    Text("출발")
+                    Text("참먹이")
                         .font(.system(size: width * 0.04, weight: .semibold))
                         .position(x: point(.start, width).x, y: width * 0.995)
                         .opacity(model.isBoardOpen ? 1 : 0)
@@ -140,7 +140,7 @@ struct BoardView: View {
         .disabled(goal.move == nil)
         .accessibilityLabel(goal.moves[0].captured.isEmpty ? "갈 수 있는 자리" : "상대 말을 잡는 자리")
         .accessibilityValue(station.name)
-        .accessibilityHint(goal.move.map(model.words) ?? String(localized: "움직일 말을 고르세요"))
+        .accessibilityHint(goal.move.map(model.words) ?? String(localized: "어느 말을 놓을까요?"))
         .accessibilityAddTraits(isChosen ? .isSelected : [])
         .accessibilityIdentifier("goal-\(station.number)")
         .accessibilityHidden(isOwn)

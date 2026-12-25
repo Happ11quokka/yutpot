@@ -7,6 +7,8 @@ import YutnoriRules
 struct SetupScreen: View {
     let records: MatchRecords
     @State private var settings: MatchSettings
+    /// Alone, the computer plays all others. Together, each side can be given to it.
+    @State private var isAlone: Bool
     /// Kept after leaving, so the screen does not empty while it slides away.
     @State private var model: MatchModel?
     @State private var isPlaying: Bool
@@ -17,6 +19,7 @@ struct SetupScreen: View {
     init(records: MatchRecords, opening: MatchModel?) {
         self.records = records
         _settings = State(initialValue: records.settings)
+        _isAlone = State(initialValue: records.settings.isAlone)
         _model = State(initialValue: opening)
         _isPlaying = State(initialValue: opening != nil)
     }
@@ -62,7 +65,7 @@ struct SetupScreen: View {
                 skyHeight = min(size.width * 0.50, max(0, size.height - 430))
             }
             // They may have been locked away when the app started.
-            .onChange(of: records.settings) { settings = records.settings }
+            .onChange(of: records.settings) { (settings, isAlone) = (records.settings, records.settings.isAlone) }
             .safeAreaInset(edge: .bottom) { startButtons }
             .navigationTitle("윷놀이")
             .toolbar {
@@ -70,7 +73,7 @@ struct SetupScreen: View {
                     NavigationLink { HowToPlay() } label: { Label("노는 법", systemImage: "questionmark.circle") }.accessibilityIdentifier("how to play")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink("전적") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
+                    NavigationLink("지난 판") { HistoryScreen(records: records) }.accessibilityIdentifier("history")
                 }
             }
             .navigationDestination(isPresented: $isPlaying) {
@@ -83,16 +86,34 @@ struct SetupScreen: View {
 
     private var sideSection: some View {
         Section {
-            Picker("편 수", selection: $settings.sideCount.animation()) {
+            Picker("놀이 방식", selection: Binding { isAlone } set: { alone in
+                withAnimation {
+                    isAlone = alone
+                    settings.seat(alone: alone)
+                }
+            }) {
+                Text("홀로 겨루기").tag(true)
+                Text("둘러앉아 놀기").tag(false)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("mode")
+            Picker("편 수", selection: sideCount) {
                 ForEach(Match.sideCounts, id: \.self) { Text("\($0)편").tag($0) }
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("sideCount")
-            ForEach(settings.sides.indices, id: \.self) { SideRow(settings: $settings, side: $0) }
-        } header: {
-            Text("편")
+            ForEach(settings.sides.indices, id: \.self) { SideRow(settings: $settings, side: $0, isAlone: isAlone) }
         } footer: {
-            Text("위에서부터 차례로 던져요.")
+            Text(isAlone ? "도깨비는 컴퓨터가 맡는 상대예요. 위에서부터 차례로 던져요." : "iPhone 한 대로 돌아가며 던져요. 빈자리는 도깨비(컴퓨터)에게 맡겨도 돼요.")
+        }
+    }
+
+    private var sideCount: Binding<Int> {
+        Binding { settings.sideCount } set: { count in
+            withAnimation {
+                settings.sideCount = count
+                if isAlone { settings.seat(alone: true) }
+            }
         }
     }
 
@@ -101,17 +122,17 @@ struct SetupScreen: View {
     private var startButtons: some View {
         VStack(spacing: 8) {
             if let current = records.current {
-                Button { play(current) } label: { Text("이어하기").frame(maxWidth: .infinity) }
+                Button { play(current) } label: { Text("하던 판 잇기").frame(maxWidth: .infinity) }
                     .prominentStyle()
                     .accessibilityIdentifier("resume")
-                Button { isAskingToReplace = true } label: { Text("새로 시작").frame(maxWidth: .infinity) }
+                Button { isAskingToReplace = true } label: { Text("새 판 벌이기").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
                     .accessibilityIdentifier("start")
-                    .confirmationDialog("하던 판을 지우고 새로 시작할까요?", isPresented: $isAskingToReplace, titleVisibility: .visible) {
-                        Button("지우고 시작", role: .destructive, action: start)
+                    .confirmationDialog("하던 판은 사라져요. 새 판을 벌일까요?", isPresented: $isAskingToReplace, titleVisibility: .visible) {
+                        Button("지우고 새 판 벌이기", role: .destructive, action: start)
                     }
             } else {
-                Button(action: start) { Text("시작").frame(maxWidth: .infinity) }
+                Button(action: start) { Text("판 벌이기").frame(maxWidth: .infinity) }
                     .prominentStyle()
                     .accessibilityIdentifier("start")
             }
@@ -134,6 +155,7 @@ struct SetupScreen: View {
 private struct SideRow: View {
     @Binding var settings: MatchSettings
     let side: Int
+    let isAlone: Bool
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -152,7 +174,18 @@ private struct SideRow: View {
                         .accessibilityLabel(Text(LocalizedStringResource("side.number.spoken", defaultValue: "\(side + 1)번")))
                 }
                 .accessibilityIdentifier("animal-\(side)")
-                ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
+                if isAlone {
+                    HStack(spacing: 6) {
+                        if isComputer { Image(systemName: ComputerMark.symbol) }
+                        Text(isComputer ? "도깨비" : "나").lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                    .foregroundStyle(.ink)
+                    .frame(minWidth: 76)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("player-\(side)")
+                } else {
+                    ComputerOption(side: side, isOn: Binding(get: { isComputer }, set: { settings.setComputer($0, ofSide: side) }))
+                }
             }
         }
     }

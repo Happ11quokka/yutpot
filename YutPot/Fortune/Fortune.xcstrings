@@ -2193,18 +2193,18 @@
         }
       }
     },
-    "다시 던지기" : {
+    "다시 묻기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Throw Again"
+            "value" : "Ask Again"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다시 던지기"
+            "value" : "다시 묻기"
           }
         }
       }
@@ -2241,6 +2241,22 @@
         }
       }
     },
+    "별이 점괘를 그리고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The stars are drawing your fortune"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별이 점괘를 그리고 있어요"
+          }
+        }
+      }
+    },
     "빽도는 도로 세요" : {
       "localizations" : {
         "en" : {
@@ -2257,18 +2273,18 @@
         }
       }
     },
-    "세 번 던지세요" : {
+    "세 번 던져 물으세요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Throw three times"
+            "value" : "Ask, and throw three times"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "세 번 던지세요"
+            "value" : "세 번 던져 물으세요"
           }
         }
       }
@@ -2381,22 +2397,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "재미로 보는 운세"
-          }
-        }
-      }
-    },
-    "점괘를 펼치고 있어요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening your fortune"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "점괘를 펼치고 있어요"
           }
         }
       }

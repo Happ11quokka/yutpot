@@ -57,7 +57,7 @@ enum ThrowInputText {
         case .connect: Text("연결됐어요", table: "ThrowInput")
         case .hold: Text("내려놓아도 끊기지 않아요", table: "ThrowInput")
         case .side: Text("찾았어요", table: "ThrowInput")
-        case .toss: Text("성공! 이제 윷을 던져요", table: "ThrowInput")
+        case .toss: Text("통했어요! 이제 윷을 던져요", table: "ThrowInput")
         }
     }
 

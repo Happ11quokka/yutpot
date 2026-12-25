@@ -15,6 +15,15 @@ final class SetupFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
         attach(app, "back on the setup")
 
+        // A newcomer plays against the computer, and can seat others instead.
+        XCTAssertTrue(app.segmentedControls["mode"].buttons["홀로 겨루기"].isSelected)
+        XCTAssertTrue(app.descendants(matching: .any)["player-1"].firstMatch.exists)
+        app.segmentedControls["sideCount"].buttons["3편"].tap()
+        XCTAssertEqual(app.descendants(matching: .any)["player-2"].firstMatch.label.contains("도깨비"), true)
+        app.segmentedControls["mode"].buttons["둘러앉아 놀기"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["computer-2"].firstMatch.waitForExistence(timeout: 5))
+        attach(app, "together")
+
         // Leaving without a throw saves no match, and is no first launch any more either.
         let next = launch(["-firstLaunch", "YES", "-throwInput", "shake"])
         XCTAssertTrue(next.buttons["throw"].waitForExistence(timeout: 20))
@@ -108,7 +117,7 @@ final class SetupFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
         app.buttons["start"].tap()
         attach(app, "3 asking")
-        app.buttons["지우고 시작"].firstMatch.tap()
+        app.buttons["지우고 새 판 벌이기"].firstMatch.tap()
         waitUntil(status, "label == '거북 편 차례'")
         // The settings are remembered, and an untouched match is not worth offering.
         relaunch(app)
@@ -126,7 +135,7 @@ final class SetupFlowTests: XCTestCase {
             app.buttons["finish-0"].tap()
             attach(app, "\(sides) sides, last move")
             app.buttons["confirm"].tap()
-            waitUntil(app.staticTexts["status"], "label == '호랑이 편 승리!'")
+            waitUntil(app.staticTexts["status"], "label == '호랑이 편이 이겼도다!'")
             XCTAssertTrue(app.buttons["restart"].waitForExistence(timeout: 5))
             if sides == 4 { attach(app, "4 sides, won") }
             relaunch(app)

@@ -39,6 +39,21 @@ public struct MatchSettings: Equatable, Sendable {
         sides[side].animal = animal
     }
 
+    /// One person first, and the computer on every other side.
+    public var isAlone: Bool { !sides[0].isComputer && sides.dropFirst().allSatisfy(\.isComputer) }
+
+    /// - Parameter isAlone: whether the computer plays every side but the first, or none.
+    public mutating func seat(alone isAlone: Bool) {
+        for side in sides.indices { sides[side].isComputer = isAlone && side > 0 }
+    }
+
+    /// For somebody who opens the game for the first time, most likely alone.
+    public static var forNewcomers: MatchSettings {
+        var settings = MatchSettings()
+        settings.seat(alone: true)
+        return settings
+    }
+
     public mutating func setComputer(_ isComputer: Bool, ofSide side: Int) { sides[side].isComputer = isComputer }
 }
 

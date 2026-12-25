@@ -86,7 +86,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VoiceOver speaks through the AirPods too. If you can’t hear it while throwing them, shake your iPhone or use the button instead."
+            "value" : "VoiceOver speaks through the AirPods too. If you can’t hear it while throwing them, shake your iPhone or tap the button instead."
           }
         },
         "ko" : {
@@ -262,7 +262,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting for a toss"
+            "value" : "Waiting for a throw"
           }
         },
         "ko" : {
@@ -278,7 +278,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn’t read that toss. Try once more."
+            "value" : "Couldn’t read that throw. Try once more."
           }
         },
         "ko" : {
@@ -470,7 +470,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find out which one to throw"
+            "value" : "Find the one that senses throws"
           }
         },
         "ko" : {
@@ -630,7 +630,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device can’t detect shaking. Use the button to throw."
+            "value" : "This device can’t detect shaking. Tap the button to throw."
           }
         },
         "ko" : {
@@ -678,7 +678,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Got it"
+            "value" : "That shake came through"
           }
         },
         "ko" : {
@@ -710,7 +710,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It came through! Now throw the sticks"
+            "value" : "It came through! Now throw the yut sticks"
           }
         },
         "ko" : {
@@ -726,7 +726,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shake them one at a time. The one that reacts notices your throw."
+            "value" : "Shake them one at a time. The one that reacts is the one that senses your throw."
           }
         },
         "ko" : {

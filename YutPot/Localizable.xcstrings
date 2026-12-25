@@ -308,18 +308,18 @@
         }
       }
     },
-    "%lld번은 컴퓨터가 맡는 도깨비" : {
+    "%lld번을 컴퓨터 도깨비에게 맡기기" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Team %lld is a dokkaebi, played by the computer"
+            "value" : "Let a dokkaebi, the computer, play for team %lld"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld번은 컴퓨터가 맡는 도깨비"
+            "value" : "%lld번을 컴퓨터 도깨비에게 맡기기"
           }
         }
       }
@@ -348,22 +348,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld편"
-          }
-        }
-      }
-    },
-    "1칸 뒤로" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 space back"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1칸 뒤로"
           }
         }
       }
@@ -405,7 +389,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toss an AirPod gently onto a pillow"
+            "value" : "Toss your AirPods gently onto a pillow"
           }
         },
         "ko" : {
@@ -421,7 +405,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pass one iPhone around, from the top team down. A dokkaebi, played by the computer, can take an empty seat."
+            "value" : "Pass one iPhone around, from the top team down. An empty seat can go to a dokkaebi, a goblin the computer plays."
           }
         },
         "ko" : {
@@ -469,7 +453,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do: move 1"
+            "value" : "Do: 1 space"
           }
         },
         "ko" : {
@@ -485,7 +469,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gae: move 2"
+            "value" : "Gae: 2 spaces"
           }
         },
         "ko" : {
@@ -501,7 +485,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geol: move 3"
+            "value" : "Geol: 3 spaces"
           }
         },
         "ko" : {
@@ -517,7 +501,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo: move 5"
+            "value" : "Mo: 5 spaces"
           }
         },
         "ko" : {
@@ -533,7 +517,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yut: move 4"
+            "value" : "Yut: 4 spaces"
           }
         },
         "ko" : {
@@ -598,7 +582,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can move here"
+            "value" : "A piece can go here"
           }
         },
         "ko" : {
@@ -614,7 +598,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Land on your own piece to stack them. From then on they move together."
+            "value" : "A piece that lands on a teammate takes it on its back. From then on they walk as one."
           }
         },
         "ko" : {
@@ -646,7 +630,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It stacks with the piece already there."
+            "value" : "The teammate waiting there rides along."
           }
         },
         "ko" : {
@@ -694,7 +678,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Matches played"
+            "value" : "Games played"
           }
         },
         "ko" : {
@@ -749,6 +733,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "나기 %lld"
+          }
+        }
+      }
+    },
+    "남은 두 가락도 던지세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now throw the other two sticks"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 두 가락도 던지세요"
           }
         }
       }
@@ -822,7 +822,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn’t read that toss. Toss again or press the button."
+            "value" : "Couldn’t read that throw. Throw again or tap the button."
           }
         },
         "ko" : {
@@ -870,7 +870,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dokkaebi is plotting"
+            "value" : "The dokkaebi is scheming…"
           }
         },
         "ko" : {
@@ -902,7 +902,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dokkaebi is walking the stars"
+            "value" : "The dokkaebi walks the star road…"
           }
         },
         "ko" : {
@@ -934,7 +934,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A dokkaebi, a Korean goblin, is played by the computer. Teams take turns from top to bottom."
+            "value" : "Dokkaebi are the goblins of old Korean tales, played here by the computer. Throws go from the top team down."
           }
         },
         "ko" : {
@@ -950,7 +950,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play Together"
+            "value" : "Gather Round"
           }
         },
         "ko" : {
@@ -1042,7 +1042,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Press Place the Piece to confirm"
+            "value" : "Tap Place the Piece to seal your move"
           }
         },
         "ko" : {
@@ -1069,66 +1069,18 @@
         }
       }
     },
-    "말이 모두 하늘길을 건넜어요" : {
+    "말이 모두 별길을 건넜어요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every piece has crossed the sky"
+            "value" : "Every piece has walked the star road"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "말이 모두 하늘길을 건넜어요"
-          }
-        }
-      }
-    },
-    "말판" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Board"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "말판"
-          }
-        }
-      }
-    },
-    "말판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The board is the night sky with the pole star in its center. That is how the Joseon scholar Kim Munpyo explained it."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "말판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요."
-          }
-        }
-      }
-    },
-    "멈추면 던져요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stop shaking to let go"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "멈추면 던져요"
+            "value" : "말이 모두 별길을 건넜어요"
           }
         }
       }
@@ -1186,7 +1138,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A piece that stops exactly on a corner star or on the pole star in the center takes the shortcut next."
+            "value" : "A piece that stops right on a corner star, or on the pole star in the center, takes the shortcut next."
           }
         },
         "ko" : {
@@ -1218,7 +1170,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "space %lld of the outer path"
+            "value" : "space %lld of the outer road"
           }
         },
         "ko" : {
@@ -1250,7 +1202,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Press the button to throw"
+            "value" : "Tap the button to throw"
           }
         },
         "ko" : {
@@ -1261,18 +1213,18 @@
         }
       }
     },
-    "번갈아 윷을 던져 말을 움직여요. 말판을 돌아 말을 모두 먼저 내보내는 편이 이겨요." : {
+    "번갈아 윷을 던져 말을 움직여요. 윷판을 돌아 말을 모두 먼저 내보내는 편이 이겨요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yutnori is a Korean board game played with four wooden sticks, called yut. Take turns throwing them to move your pieces around the board. The first team to bring every piece home wins."
+            "value" : "Yutnori is an old Korean game of four wooden sticks, called yut. Take turns throwing them to walk your pieces around the board. The first team to bring every piece home wins."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "번갈아 윷을 던져 말을 움직여요. 말판을 돌아 말을 모두 먼저 내보내는 편이 이겨요."
+            "value" : "번갈아 윷을 던져 말을 움직여요. 윷판을 돌아 말을 모두 먼저 내보내는 편이 이겨요."
           }
         }
       }
@@ -1282,7 +1234,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Walking the stars…"
+            "value" : "Walking the star road…"
           }
         },
         "ko" : {
@@ -1358,7 +1310,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One stick is marked. If it is the only one flat side up, it’s a back-do: move 1 space back."
+            "value" : "One stick is marked. When it alone lands flat side up, that is a back-do: one space back."
           }
         },
         "ko" : {
@@ -1369,18 +1321,18 @@
         }
       }
     },
-    "빽도가 나와도 도로 세요." : {
+    "빽도가 나와도 도처럼 한 칸 앞으로 가요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The marked stick is nothing special: a back-do counts as a do."
+            "value" : "When the marked stick alone lands flat side up, it counts as a do: one space ahead."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "빽도가 나와도 도로 세요."
+            "value" : "빽도가 나와도 도처럼 한 칸 앞으로 가요."
           }
         }
       }
@@ -1393,13 +1345,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It captures %lld piece."
+                  "value" : "%lld rival piece is caught."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It captures %lld pieces."
+                  "value" : "%lld rival pieces are caught."
                 }
               }
             }
@@ -1418,7 +1370,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capture here"
+            "value" : "Catch a piece here"
           }
         },
         "ko" : {
@@ -1434,7 +1386,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Land on another team’s piece to capture it. It leaves the board to start over, and you throw again."
+            "value" : "Land on a rival’s piece to catch it. It leaves the board to start over, and you throw again."
           }
         },
         "ko" : {
@@ -1450,7 +1402,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A new piece goes to %@."
+            "value" : "A new piece sets out to %@."
           }
         },
         "ko" : {
@@ -1466,7 +1418,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New Match"
+            "value" : "Begin a New Game"
           }
         },
         "ko" : {
@@ -1493,6 +1445,22 @@
         }
       }
     },
+    "손을 멈추면 윷이 날아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be still, and the sticks will fly"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손을 멈추면 윷이 날아요"
+          }
+        }
+      }
+    },
     "쓸 결과" : {
       "localizations" : {
         "en" : {
@@ -1514,7 +1482,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Finished Matches"
+            "value" : "No Finished Games"
           }
         },
         "ko" : {
@@ -1530,7 +1498,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Which piece will you move?"
+            "value" : "Which piece shall move?"
           }
         },
         "ko" : {
@@ -1745,6 +1713,38 @@
         }
       }
     },
+    "윷판" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Board"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷판"
+          }
+        }
+      }
+    },
+    "윷판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The board is the night sky, with the pole star at its heart. So said Kim Munpyo, a scholar of the Joseon kingdom."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윷판은 북극성을 가운데 둔 밤하늘이에요. 조선 학자 김문표가 그렇게 풀이했어요."
+          }
+        }
+      }
+    },
     "이긴 판" : {
       "localizations" : {
         "en" : {
@@ -1766,7 +1766,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Captured!"
+            "value" : "Caught!"
           }
         },
         "ko" : {
@@ -1782,7 +1782,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Some saved records couldn’t be read. You can still play a new match."
+            "value" : "Some saved games couldn’t be read. You can still start a new one."
           }
         },
         "ko" : {
@@ -1798,7 +1798,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "now playing"
+            "value" : "its turn now"
           }
         },
         "ko" : {
@@ -1814,7 +1814,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Past Matches"
+            "value" : "Past Games"
           }
         },
         "ko" : {
@@ -1825,18 +1825,18 @@
         }
       }
     },
-    "지난 판을 모두 지울까요?" : {
+    "지난 판과 이긴 횟수를 모두 지울까요? 되돌릴 수 없어요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete all past matches?"
+            "value" : "Delete all past games and wins? This can’t be undone."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지난 판을 모두 지울까요?"
+            "value" : "지난 판과 이긴 횟수를 모두 지울까요? 되돌릴 수 없어요."
           }
         }
       }
@@ -1846,7 +1846,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete and Start"
+            "value" : "Delete and Begin Anew"
           }
         },
         "ko" : {
@@ -1917,7 +1917,23 @@
         }
       }
     },
-    "첫 번째 %@" : {
+    "참먹이는 말이 떠나고 돌아오는 자리예요. 이곳을 지나면 말이 나요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieces set out from the start, the chammeogi, and come back around to it. Once past it, a piece is home."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참먹이는 말이 떠나고 돌아오는 자리예요. 이곳을 지나면 말이 나요."
+          }
+        }
+      }
+    },
+    "첫 번째, %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1928,23 +1944,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "첫 번째 %@"
-          }
-        }
-      }
-    },
-    "출발한 자리인 참먹이를 지나면 말이 나요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pass the start to bring a piece home."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "출발한 자리인 참먹이를 지나면 말이 나요."
+            "value" : "첫 번째, %@"
           }
         }
       }
@@ -1970,7 +1970,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave the Board"
+            "value" : "Fold the Board"
           }
         },
         "ko" : {
@@ -1986,7 +1986,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the Board"
+            "value" : "Let the Game Begin"
           }
         },
         "ko" : {
@@ -2041,82 +2041,82 @@
         }
       }
     },
-    "평평한 면 1개, 1칸" : {
+    "평평한 면 넷, 네 칸 가고 한 번 더" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 flat side: 1 space"
+            "value" : "Four flat sides: four spaces, then throw again"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평평한 면 1개, 1칸"
+            "value" : "평평한 면 넷, 네 칸 가고 한 번 더"
           }
         }
       }
     },
-    "평평한 면 2개, 2칸" : {
+    "평평한 면 둘, 두 칸" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2 flat sides: 2 spaces"
+            "value" : "Two flat sides: two spaces"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평평한 면 2개, 2칸"
+            "value" : "평평한 면 둘, 두 칸"
           }
         }
       }
     },
-    "평평한 면 3개, 3칸" : {
+    "평평한 면 셋, 세 칸" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3 flat sides: 3 spaces"
+            "value" : "Three flat sides: three spaces"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평평한 면 3개, 3칸"
+            "value" : "평평한 면 셋, 세 칸"
           }
         }
       }
     },
-    "평평한 면 4개, 4칸 가고 한 번 더" : {
+    "평평한 면 없음, 다섯 칸 가고 한 번 더" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4 flat sides: 4 spaces, then throw again"
+            "value" : "No flat side: five spaces, then throw again"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평평한 면 4개, 4칸 가고 한 번 더"
+            "value" : "평평한 면 없음, 다섯 칸 가고 한 번 더"
           }
         }
       }
     },
-    "평평한 면 없음, 5칸 가고 한 번 더" : {
+    "평평한 면 하나, 한 칸" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No flat sides: 5 spaces, then throw again"
+            "value" : "One flat side: one space"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평평한 면 없음, 5칸 가고 한 번 더"
+            "value" : "평평한 면 하나, 한 칸"
           }
         }
       }
@@ -2126,7 +2126,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each stick has a flat side and a round side. Count the flat sides facing up. It’s a back-do when the marked stick is the only one flat side up."
+            "value" : "Each stick has a flat side and a round side. Count the flat sides facing up. When the marked stick alone lands flat side up, that is a back-do."
           }
         },
         "ko" : {
@@ -2158,7 +2158,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Match in progress"
+            "value" : "Game in progress"
           }
         },
         "ko" : {
@@ -2174,7 +2174,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Return to the Board"
+            "value" : "Return to the Game"
           }
         },
         "ko" : {
@@ -2190,7 +2190,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The match in progress will be deleted. Start a new one?"
+            "value" : "The game in progress will be deleted. Begin a new one?"
           }
         },
         "ko" : {
@@ -2201,34 +2201,34 @@
         }
       }
     },
-    "한 번 더 던져 완성하세요" : {
+    "한 번 더 흔들어 남은 두 가락을 던지세요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Throw the other two sticks"
+            "value" : "Shake again to throw the other two"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한 번 더 던져 완성하세요"
+            "value" : "한 번 더 흔들어 남은 두 가락을 던지세요"
           }
         }
       }
     },
-    "한 번 더 흔들어 완성하세요" : {
+    "한 칸 뒤로" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shake again for the other two"
+            "value" : "One space back"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한 번 더 흔들어 완성하세요"
+            "value" : "한 칸 뒤로"
           }
         }
       }
@@ -2238,7 +2238,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Another Round"
+            "value" : "Another Game"
           }
         },
         "ko" : {
@@ -2254,7 +2254,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Matches you finish are kept here."
+            "value" : "Games you finish are remembered here."
           }
         },
         "ko" : {
@@ -2334,7 +2334,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn’t read that shake. Shake again or press the button."
+            "value" : "Couldn’t read that shake. Shake again or tap the button."
           }
         },
         "ko" : {

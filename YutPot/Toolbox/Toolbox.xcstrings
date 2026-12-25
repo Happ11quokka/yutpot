@@ -22,7 +22,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forfeits"
+            "value" : "Dares"
           }
         },
         "ko" : {
@@ -38,7 +38,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox"
+            "value" : "Bag of Games"
           }
         },
         "ko" : {
@@ -54,7 +54,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your throws show up here"
+            "value" : "Your throws are remembered here"
           }
         },
         "ko" : {

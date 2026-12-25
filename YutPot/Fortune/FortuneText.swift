@@ -13,7 +13,7 @@ enum FortuneText {
     static let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? ""
 
     static let throwThreeTimes = Text("세 번 던져 물으세요", table: "Fortune")
-    static let backDoIsDo = Text("빽도는 도로 세요", table: "Fortune")
+    static let backDoIsDo = Text("빽도는 도와 같아요", table: "Fortune")
     static let opening = Text("별이 점괘를 그리고 있어요", table: "Fortune")
     static let order = [Text("첫 번째", table: "Fortune"), Text("두 번째", table: "Fortune"), Text("세 번째", table: "Fortune")]
     static let notYet = Text("아직", table: "Fortune")

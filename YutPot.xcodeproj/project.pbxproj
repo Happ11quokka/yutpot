@@ -103,7 +103,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
-				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion rolls the yut sticks on the screen. Motion data never leaves your iPhone.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion throws the yut sticks on the screen. Motion data never leaves your iPhone.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -121,7 +121,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
-				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion rolls the yut sticks on the screen. Motion data never leaves your iPhone.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "When you throw your AirPods, their motion throws the yut sticks on the screen. Motion data never leaves your iPhone.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "When you choose Save Image while sharing, the picture of your yut fortune is saved to Photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

@@ -3,9 +3,10 @@ import SwiftUI
 /// A shelf of books, each about something that is in the app.
 struct LibraryScreen: View {
     @Environment(\.dynamicTypeSize) private var textSize
+    @State private var open: [Book] = Self.initiallyOpen
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $open) {
             GeometryReader { geometry in
                 let columns = textSize.isAccessibilitySize ? 2 : 3, width = geometry.size.width - 24
                 ScrollView {
@@ -21,6 +22,14 @@ struct LibraryScreen: View {
             .navigationTitle(Text(LibraryText.title))
             .navigationDestination(for: Book.self) { BookPage(book: $0) }
         }
+    }
+
+    private static var initiallyOpen: [Book] {
+        #if DEBUG
+        // For screenshots: `-screen library -book stars -scene 2` opens there.
+        if let id = UserDefaults.standard.string(forKey: "book") { return Book.all.filter { $0.id == id } }
+        #endif
+        return []
     }
 }
 
@@ -93,7 +102,7 @@ private struct Cover: View {
 /// A book, open: scene after scene to leaf through, and on the last page where it is known from.
 struct BookPage: View {
     let book: Book
-    @State private var page: Int? = 0
+    @State private var page: Int? = Self.initialPage
     /// Unless a game under this already has the sound on.
     @State private var ownsSound = false
     private var last: Int { book.scenes.count }
@@ -122,6 +131,14 @@ struct BookPage: View {
             if ownsSound { GameFeedback.shared.start(holdingAirPods: false) }
         }
         .onDisappear { if ownsSound { GameFeedback.shared.stop() } }
+    }
+
+    private static var initialPage: Int {
+        #if DEBUG
+        return UserDefaults.standard.integer(forKey: "scene")
+        #else
+        return 0
+        #endif
     }
 
     private func scene(_ i: Int) -> some View {

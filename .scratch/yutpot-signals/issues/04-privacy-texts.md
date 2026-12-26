@@ -6,6 +6,6 @@
 
 **Status:** ready-for-human
 
-- [ ] 개인정보 처리방침(`gh-pages`)을 `.scratch/yutpot-night/store/privacy.md`의 새 글로 바꿨다
+- [x] 개인정보 처리방침(`gh-pages`)을 `.scratch/yutpot-night/store/privacy.md`의 새 글로 바꿨다
 - [ ] App Store Connect의 개인정보 항목을 `../setup.md`의 표대로 바꿨다
-- [ ] 심사 메모와 README가 새 내용이다
+- [x] 심사 메모와 README가 새 내용이다

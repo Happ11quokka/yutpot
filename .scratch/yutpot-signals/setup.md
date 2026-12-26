@@ -43,7 +43,7 @@
 1. DebugView: Xcode 스킴의 Run 인자에 `-FIRDebugEnabled`를 넣고 GA4 > 관리 > DebugView를 본다. Debug 빌드는 이 인자가 있을 때만 보내므로 시험한 기록이 통계에 섞이지 않는다. 끝나면 `-FIRDebugDisabled`로 한 번 돌린다.
 2. Firebase 없이도 보인다: `log stream --predicate 'category == "Signals"' --level debug`를 시뮬레이터에서.
 3. 허락하지 않은 채로 DebugView가 비어 있는지 본다.
-4. 푸시는 실제 iPhone에서 확인한다.
+4. 푸시는 실제 iPhone에서 확인한다. 알림을 누른 뒤의 일만 볼 때는 시뮬레이터에 `xcrun simctl push <UDID> com.donghyun.yutpot push.json`으로 보내도 된다.
 
 ## 6. App Store Connect의 개인정보 항목
 

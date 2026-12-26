@@ -15,16 +15,22 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         FirebaseNews.shared.receive(token)
     }
 
+    // Both with a completion handler. The async ones end on another thread, and there UIKit stops the app.
+
     /// While the app is open only the news are shown; the reminders have done their part.
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        notification.request.trigger is UNPushNotificationTrigger ? [.banner, .list, .sound] : []
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                            withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void) {
+        done(notification.request.trigger is UNPushNotificationTrigger ? [.banner, .list, .sound] : [])
     }
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        guard response.actionIdentifier == UNNotificationDefaultActionIdentifier else { return }
-        let request = response.notification.request
-        let screen = request.content.userInfo["screen"] as? String
-        await open(request.identifier, screen: screen)
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                            withCompletionHandler done: @escaping () -> Void) {
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            let name = response.notification.request.identifier, screen = response.notification.request.content.userInfo["screen"] as? String
+            // The system calls this on the main thread.
+            MainActor.assumeIsolated { open(name, screen: screen) }
+        }
+        done()
     }
 
     private func open(_ name: String, screen: String?) {

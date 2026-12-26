@@ -165,5 +165,7 @@ import Testing
                     "FirebaseMessagingAutoInitEnabled", "FirebaseAppDelegateProxyEnabled", "FirebaseAutomaticScreenReportingEnabled"] {
             #expect(info[key] as? Bool == false, "\(key)")
         }
+        // Without it nobody can subscribe to the news, and only a real iPhone shows that.
+        #expect(info["FirebaseMessagingInstallationIdEnabled"] as? Bool == true)
     }
 }

@@ -16,6 +16,9 @@
 	<!-- No registering for pushes before somebody asks for the news. -->
 	<key>FirebaseMessagingAutoInitEnabled</key>
 	<false/>
+	<!-- `register` and `unregister` only work with this. -->
+	<key>FirebaseMessagingInstallationIdEnabled</key>
+	<true/>
 	<!-- The app hands over the token and the notifications itself. -->
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>

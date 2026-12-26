@@ -362,7 +362,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Mond ist aufgegangen. Ziehen die Steine weiter?"
+            "value" : "Der Mond ist aufgegangen. Ziehen die Figuren weiter?"
           }
         },
         "en" : {
@@ -398,7 +398,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "月が出ました。駒の続きを進めましょうか？"
+            "value" : "月が出ました。コマの続きを進めましょうか？"
           }
         },
         "ko" : {
@@ -1297,25 +1297,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lanza los palos yut tres veces y pregunta al cielo."
+            "value" : "Lanza los palitos de yut tres veces y pregunta al cielo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lanza los palos yut tres veces y pregunta al cielo."
+            "value" : "Lanza los palitos de yut tres veces y pregunta al cielo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lancez trois fois les bâtons de yut et interrogez le ciel."
+            "value" : "Lancez trois fois les bâtonnets de yut et interrogez le ciel."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lempar tongkat yut tiga kali dan bertanyalah pada langit."
+            "value" : "Lempar stik yut tiga kali dan bertanyalah pada langit."
           }
         },
         "ja" : {
@@ -1333,19 +1333,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tung que yut ba lần và hỏi trời cao."
+            "value" : "Tung thanh yut ba lần và hỏi trời cao."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "掷三次尤茨，问问上天。"
+            "value" : "掷三次尤茨棒，问问上天。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "擲三次柶，問問上天。"
+            "value" : "擲三次柶棒，問問上天。"
           }
         }
       }

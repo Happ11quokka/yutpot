@@ -4,12 +4,21 @@ import SwiftUI
 struct ForfeitCard: View {
     let face: JuryeongguModel.Face
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
-        // Where large words leave no room for all of it, the button below opens the rest.
-        ViewThatFits(in: .vertical) {
-            card(.all)
-            card(.withOldText)
-            card(.forfeitOnly)
+        Group {
+            if textSize.isAccessibilitySize {
+                // Where large words leave no room for all of it, the button below opens the rest.
+                ViewThatFits(in: .vertical) {
+                    card(.all)
+                    card(.withOldText)
+                    card(.forfeitOnly)
+                }
+            } else {
+                // There is always room. `ViewThatFits` left out the old meaning of four faces all the same.
+                card(.all)
+            }
         }
         .announces("\(JuryeongguText.forfeit(face)). \(String(localized: JuryeongguText.oldMeaning)): \(JuryeongguText.meaning(face))")
     }

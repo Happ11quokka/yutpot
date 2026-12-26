@@ -1,0 +1,8 @@
+{"name":"윷팟 (YutToss)",
+"tagline":"AirPods를 베개에 던지거나 iPhone을 흔들어 노는 달밤의 윷놀이",
+"url":"https://happ11quokka.github.io/yutpot/",
+"boothType":"service","category":"게임",
+"aiTool":"Claude Code, 即梦(Jimeng), ElevenLabs",
+"periodText":"2026.12.25 ~ 출시 준비 중",
+"background":"설날에 윷을 놀고 싶어도 윷과 말판이 없을 때가 많았습니다. 기존 윷놀이 앱은 버튼을 누르면 결과만 나와서 던지는 손맛이 없었고요. AirPods의 움직임 센서로 진짜 던지는 윷놀이를 만들 수 있을 것 같아 시작했습니다.",
+"story":"AirPods를 베개 위로 살짝 던지거나 iPhone을 흔들면 화면 속 나무 윷이 구르는 iPhone 앱입니다. 혼자서는 도깨비와 겨루고, 여럿이면 iPhone 한 대로 네 편까지 놀 수 있습니다. 신라 주사위 주령구와 윷점, 한지 그림자극도 담았습니다.\n\n기획과 놀이 규칙, 화면 분위기는 직접 정했고 AirPods 던지기도 iPhone으로 직접 시험했습니다. 코드는 Claude Code, 그림과 3D 모델은 即梦(Jimeng), 소리는 ElevenLabs로 만들었습니다. 지금은 소개 페이지에서 플레이 영상을 볼 수 있고, 2027년 설날 전에 App Store에 무료로 낼 예정입니다."}

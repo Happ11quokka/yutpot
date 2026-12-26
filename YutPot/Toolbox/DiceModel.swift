@@ -26,7 +26,7 @@ final class DiceModel: Thrower {
     @ObservationIgnored private var dice: [ThrownObject] = []
 
     init(input: ThrowInput = .shared) {
-        super.init(input: input, table: ThrowTable(bounds: .mat), material: .die)
+        super.init(input: input, table: ThrowTable(bounds: .mat), material: .die, place: .dice)
         layOut()
     }
 
@@ -47,6 +47,7 @@ final class DiceModel: Thrower {
     override func landed(showing faces: [Int]) {
         values = faces.map { ThrownModel.shapes.dice.faces[$0].value }.sorted()
         recent.add(values)
+        Usage.shared.log(.diceResult(count: values.count, sum: values.reduce(0, +)))
     }
 
     /// Ready to be picked up, three to a row.

@@ -52,6 +52,7 @@ struct ThrowGuide: View {
             }
         }
         .onDisappear { input.endPractice() }
+        .logsPanel(.throwGuide)
         .onChange(of: isChecking ? .toss : step, initial: true) { _, step in input.practice?.step = step }
         .sensoryFeedback(.success, trigger: finishedCount) { $1 > $0 }
         .task(id: isFinished) {

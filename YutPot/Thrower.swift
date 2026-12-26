@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import RealityKit
+import Signals
 import SwiftUI
 import ThrowDetection
 import ThrowScene
@@ -22,11 +23,16 @@ class Thrower {
     @ObservationIgnored var isCovered: () -> Bool = { false }
 
     @ObservationIgnored let table: ThrowTable
+    /// What the throws are for, in the records of use.
+    let place: UsageEvent.Place
+    /// The computer made the last throw.
+    @ObservationIgnored private(set) var isComputers = false
     /// The input and the sound are shared, so a screen that closes late must not take them from the next one.
     @ObservationIgnored private static weak var active: Thrower?
 
-    init(input: ThrowInput, table: ThrowTable, material: GameFeedback.Material) {
+    init(input: ThrowInput, table: ThrowTable, material: GameFeedback.Material, place: UsageEvent.Place) {
         self.input = input
+        self.place = place
         self.table = table
         table.onImpact = { GameFeedback.shared.play(.impact($0, of: material)) }
     }
@@ -68,10 +74,10 @@ class Thrower {
         GameFeedback.shared.stop(for: self)
     }
 
-    func pressThrowButton() { if acceptsThrows { makeThrow(.button) } }
+    func pressThrowButton() { if acceptsThrows { makeThrow(.button, by: .button) } }
 
     /// The computer's press of the same button, while people's throws are not accepted.
-    func throwForComputer() { makeThrow(.button) }
+    func throwForComputer() { makeThrow(.button, by: nil) }
 
     /// Call on every scene update.
     func update(deltaTime: Double) {
@@ -90,17 +96,21 @@ class Thrower {
             missedThrow = false
         case .thrown(let input) where phase == .shaking:
             // Something may have opened meanwhile.
-            if isListening { makeThrow(input) } else { phase = .ready }
+            if isListening { makeThrow(input, by: .init(self.input.kind)) } else { phase = .ready }
         case .missed where phase == .shaking:
             phase = .ready
             missedThrow = isListening
+            if isListening { Usage.shared.log(.throwMissed(place, .init(input.kind))) }
         default: break
         }
     }
 
     /// The one way anything gets thrown, whatever asked for it.
-    private func makeThrow(_ input: Throw) {
+    /// - Parameter means: nil for the computer.
+    private func makeThrow(_ input: Throw, by means: UsageEvent.Means?) {
         guard phase != .rolling else { return }
+        isComputers = means == nil
+        if let means { Usage.shared.log(.thrown(place, means)) }
         missedThrow = false
         phase = .rolling
         table.glides = !UIAccessibility.isReduceMotionEnabled

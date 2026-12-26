@@ -52,6 +52,7 @@ final class EveryScreenTests: XCTestCase {
         try fortune(now)
         try library(now)
         try guide(now)
+        try questions(now)
     }
 
     /// On the shortest iPhone, where long words show first.
@@ -82,6 +83,25 @@ final class EveryScreenTests: XCTestCase {
         app.buttons["start"].tap()
         XCTAssertTrue(app.staticTexts["trouble"].waitForExistence(timeout: 20))
         try check(app, "\(language) trouble", now)
+        try questions(now)
+    }
+
+    /// About the records of use and the notifications.
+    @MainActor private func questions(_ now: Conditions) throws {
+        let app = launch(now, "-firstLaunch", "YES", "-asks", "YES")
+        XCTAssertTrue(app.buttons["send"].waitForExistence(timeout: 20))
+        try check(app, "\(now.language) usage question", now)
+        app.buttons["do not send"].tap()
+        let home = ["geol", "gae", "geol", "geol"].map { "\($0) backDo " }.joined()
+        let end = launch(now, "-firstLaunch", "YES", "-sides", "2", "-pieces", "2", "-playResults", "\(home) do backDo \(home) | geol")
+        press(end.buttons["finish-0"], end)
+        press(end.buttons["confirm"], end)
+        XCTAssertTrue(end.buttons["leave"].waitForExistence(timeout: 10))
+        sleep(2)
+        end.buttons["leave"].tap()
+        XCTAssertTrue(end.buttons["later"].waitForExistence(timeout: 10))
+        try check(end, "\(now.language) notice question", now)
+        end.buttons["later"].tap()
     }
 
     @MainActor private func setUpAndHistory(_ now: Conditions) throws {

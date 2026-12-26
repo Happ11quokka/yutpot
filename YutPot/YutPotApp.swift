@@ -1,8 +1,10 @@
 import MatchRecords
+import Signals
 import SwiftUI
 
 @main
 struct YutPotApp: App {
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var records: MatchRecords
     private let opening: MatchModel?
     @Environment(\.scenePhase) private var scenePhase
@@ -18,7 +20,16 @@ struct YutPotApp: App {
         WindowGroup {
             HomeTabs(records: records, opening: opening)
                 .task { ThrowScenery.preload() }
-                .onChange(of: scenePhase) { if scenePhase == .active { records.readAgain() } }
+                .task { await Notices.shared.refresh() }
+                .onChange(of: scenePhase) {
+                    switch scenePhase {
+                    case .active:
+                        records.readAgain()
+                        Task { await Notices.shared.refresh() }
+                    case .background: Notices.shared.leave(unfinished: records.current?.id)
+                    default: break
+                    }
+                }
                 #if DEBUG
                 .modifier(TestAids())
                 #endif
@@ -43,6 +54,7 @@ enum RecordsFolder {
         if isForgetting || UserDefaults.standard.bool(forKey: "firstLaunch") {
             try? FileManager.default.removeItem(at: folder)
             UserDefaults.standard.removeObject(forKey: SetupScreen.modeKey)
+            if !isForgetting { ["sendsUsage", "notices", "askedAboutNotices"].forEach(UserDefaults.standard.removeObject) }
         }
         #endif
         return folder

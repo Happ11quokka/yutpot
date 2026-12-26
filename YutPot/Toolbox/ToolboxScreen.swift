@@ -29,7 +29,8 @@ struct ToolboxScreen: View {
                     ToolbarItem(placement: .principal) { toolPicker }
                 }
                 .settingsButton()
-                .sheet(item: $guide) { $0 }
+                .sheet(item: $guide) { $0.logsPanel(.juryeongguGuide) }
+                .logsScreen(.toolbox)
         }
         .onChange(of: tool) { UserDefaults.standard.set(tool.rawValue, forKey: "tool") }
         .onChange(of: models.yut.toss.result) { _, result in

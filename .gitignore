@@ -4,3 +4,5 @@ DerivedData/
 build/
 .build/
 .swiftpm/
+# Ties a build to our Firebase project; see .scratch/yutpot-signals/setup.md
+GoogleService-Info.plist

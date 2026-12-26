@@ -19,6 +19,7 @@ struct LibraryScreen: View {
                 }
             }
             .background { NightPaper().ignoresSafeArea() }
+            .logsScreen(.library)
             .navigationTitle(Text(LibraryText.title))
             .navigationDestination(for: Book.self) { BookPage(book: $0) }
         }
@@ -106,6 +107,8 @@ struct BookPage: View {
     /// Stands for this page where the sound asks who turned it on.
     @State private var soundOwner = SoundOwner()
     @State private var isOpen = false
+    /// From 0, for the records of use.
+    @State private var furthest = Self.initialPage
     @Environment(\.scenePhase) private var scenePhase
     private var last: Int { book.scenes.count }
 
@@ -132,15 +135,19 @@ struct BookPage: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .onAppear {
             isOpen = true
+            Usage.shared.log(.screen(.book))
+            Usage.shared.log(.bookOpen(book.id))
             GameFeedback.shared.isMusicMuted = true
             startSound()
         }
         .onDisappear {
             isOpen = false
+            Usage.shared.log(.bookClose(book.id, furthest: min(furthest + 1, last), scenes: last, sawSources: furthest == last))
             GameFeedback.shared.isMusicMuted = false
             Announcer.shared.sayInstead("")
             GameFeedback.shared.stop(for: soundOwner)
         }
+        .onChange(of: page) { furthest = max(furthest, page ?? 0) }
         .onChange(of: scenePhase) { _, phase in
             guard isOpen else { return }
             switch phase {
@@ -196,6 +203,7 @@ struct BookPage: View {
                     Link(destination: URL(string: book.sources[i])!) {
                         Text(LibraryText.source(i + 1, of: book)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
+                    .simultaneousGesture(TapGesture().onEnded { Usage.shared.log(.bookSourceOpen(book.id)) })
                 }
             }
             .padding(24)

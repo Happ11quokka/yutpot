@@ -6,7 +6,7 @@ YutToss is an iPhone app for traditional Korean throwing games. Gently toss your
 
 - Swift, SwiftUI, RealityKit, iOS 18+
 - 한국어 외 9개 언어 / Korean and 9 more languages
-- 로그인, 광고, 서버 없음 / No login, ads or server
+- 로그인, 광고 없음. 사용 기록은 허락한 사람만 보냄 / No login or ads. Usage data only from people who allow it
 
 ## 라이선스 / License
 

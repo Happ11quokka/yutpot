@@ -5,7 +5,7 @@ import YutnoriRules
 /// Three tosses of all four sticks, then the fortune they make.
 struct FortuneScreen: View {
     @State private var history = FortuneHistory(folder: RecordsFolder.url)
-    @State private var throwing = YutThrowModel(throwsAllAtOnce: true)
+    @State private var throwing = YutThrowModel(throwsAllAtOnce: true, place: .fortune)
     @State private var tosses: [YutResult] = []
     @State private var shown: YutFortune?
     @State private var showsHistory = false
@@ -14,9 +14,9 @@ struct FortuneScreen: View {
         NavigationStack {
             Group {
                 if let shown {
-                    FortuneResult(fortune: shown, again: startOver)
+                    FortuneResult(fortune: shown, again: startOver).logsScreen(.fortuneResult)
                 } else {
-                    TableWithPanel { ThrowScreen(model: throwing, caption: caption, lift: $0) } panel: { slots }
+                    TableWithPanel { ThrowScreen(model: throwing, caption: caption, lift: $0) } panel: { slots }.logsScreen(.fortune)
                 }
             }
             .navigationTitle(Text(FortuneText.title))
@@ -31,7 +31,7 @@ struct FortuneScreen: View {
             }
             .settingsButton()
         }
-        .sheet(isPresented: $showsHistory) { PastFortunes(history: history) }
+        .sheet(isPresented: $showsHistory) { PastFortunes(history: history).logsPanel(.pastFortunes) }
         .onChange(of: throwing.toss.result) { _, result in
             if let result { finishToss(result) }
         }
@@ -50,11 +50,13 @@ struct FortuneScreen: View {
 
     private func finishToss(_ result: YutResult) {
         tosses.append(result)
-        if let fortune = YutFortune(tosses) { history.add(fortune) }
+        guard let fortune = YutFortune(tosses) else { return }
+        history.add(fortune)
+        Usage.shared.log(.fortuneComplete)
     }
 
     private func startOver() {
-        throwing = YutThrowModel(throwsAllAtOnce: true)
+        throwing = YutThrowModel(throwsAllAtOnce: true, place: .fortune)
         tosses = []
         withAnimation { shown = nil }
     }

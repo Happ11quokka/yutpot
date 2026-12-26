@@ -40,6 +40,7 @@ struct HistoryScreen: View {
             }
         }
         .navigationTitle("지난 판")
+        .logsScreen(.matchHistory)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !records.finished.isEmpty {

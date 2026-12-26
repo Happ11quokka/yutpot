@@ -34,7 +34,7 @@
 서가
 · 책을 펼치면 한지 그림자극이 시작돼요. 윷판과 별, 도깨비, 까치와 호랑이, 일월오봉도 등 열한 가지 이야기. 출처도 함께 적었어요
 
-광고와 로그인이 없고, 인터넷 없이 모두 할 수 있어요. 기록은 iPhone에만 남아요.
+광고와 로그인이 없고, 인터넷 없이 모두 할 수 있어요. 지난 판과 윷점은 iPhone에만 남고, 사용 기록은 허락할 때만 보내요.
 
 AirPods는 꼭 푹신한 곳에, 한 뼘 높이에서 가볍게 던지세요. AirPods 없이도 모든 놀이를 할 수 있어요.
 
@@ -74,7 +74,7 @@ Yut Fortune
 Bookshelf
 · Eleven little shadow plays with paper puppets: the board and the stars, goblins, the magpie and the tiger, and more, with their sources
 
-No ads and no login. Everything works offline, and your records stay on your iPhone.
+No ads and no login. Everything works offline. Your past games and fortunes stay on your iPhone, and usage data is sent only if you allow it.
 
 Always toss AirPods onto something soft, from a hand's length above it. Every game also works without AirPods.
 

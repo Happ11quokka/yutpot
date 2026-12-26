@@ -63,6 +63,7 @@ struct SetupScreen: View {
             .listSectionSpacing(.compact)
             .scrollContentBackground(.hidden)
             .background { NightSky() }
+            .logsScreen(.matchSetup)
             .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
                 // Less of it on a short iPhone, so that the sides are still in view.
                 skyHeight = min(size.width * 0.50, max(0, size.height - 430))
@@ -132,7 +133,7 @@ struct SetupScreen: View {
     private var startButtons: some View {
         VStack(spacing: 8) {
             if let current = records.current {
-                Button { play(current) } label: { Text("하던 판 잇기").frame(maxWidth: .infinity) }
+                Button { resume(current) } label: { Text("하던 판 잇기").frame(maxWidth: .infinity) }
                     .prominentStyle()
                     .accessibilityIdentifier("resume")
                 Button { isAskingToReplace = true } label: { Text("새 판 벌이기").frame(maxWidth: .infinity) }
@@ -156,11 +157,18 @@ struct SetupScreen: View {
     private func start() {
         // Together with the settings, so that the two agree.
         picksAlone = isAlone
+        if let current = records.current { Usage.shared.log(.matchGiveUp(current.settings, piecesHome: current.match.piecesHome)) }
+        Usage.shared.log(.matchStart(settings, .setup))
         play(records.begin(settings))
     }
 
-    private func play(_ saved: SavedMatch) {
-        model = MatchModel(saved, records: records)
+    private func resume(_ saved: SavedMatch) {
+        Usage.shared.log(.matchResume(saved.settings))
+        play(saved, isResumed: true)
+    }
+
+    private func play(_ saved: SavedMatch, isResumed: Bool = false) {
+        model = MatchModel(saved, records: records, isResumed: isResumed)
         isPlaying = true
     }
 }

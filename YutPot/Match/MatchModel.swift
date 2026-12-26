@@ -10,7 +10,7 @@ final class MatchModel {
     /// Something to tell the players with the next throw.
     enum News { case captured, passed }
 
-    let throwing = YutThrowModel()
+    let throwing = YutThrowModel(place: .match)
     private(set) var match: Match
     /// The board is large from the end of the throwing until the move is done.
     private(set) var isBoardOpen = false
@@ -30,9 +30,14 @@ final class MatchModel {
     /// What is on disk. It is ahead of `match` while pieces walk.
     @ObservationIgnored private var saved: SavedMatch
     @ObservationIgnored private let records: MatchRecords
+    /// For the records of use, since the match was opened.
+    @ObservationIgnored private var throwCount = 0
+    @ObservationIgnored private var captureCount = 0
+    @ObservationIgnored private var wasResumed: Bool
 
     /// Starts anywhere in a match, also in the middle of a throw or a choice.
-    init(_ saved: SavedMatch, records: MatchRecords) {
+    init(_ saved: SavedMatch, records: MatchRecords, isResumed: Bool = false) {
+        wasResumed = isResumed
         self.saved = saved
         self.records = records
         settings = saved.settings
@@ -87,6 +92,7 @@ final class MatchModel {
 
     private func finishToss(_ result: YutResult) {
         let side = match.side
+        throwCount += 1
         match.record(result)
         trail = []
         save(match)
@@ -117,6 +123,8 @@ final class MatchModel {
     }
 
     func restart() {
+        (throwCount, captureCount, wasResumed) = (0, 0, false)
+        Usage.shared.log(.matchStart(settings, .again))
         saved = records.begin(settings)
         match = saved.match
         GameFeedback.shared.newMatch()
@@ -124,6 +132,11 @@ final class MatchModel {
         trail = []
         withMotion { isBoardOpen = false }
         prepareNextStep()
+    }
+
+    /// Call when its screen is left.
+    func leave() {
+        if case .over = match.phase { Notices.shared.offer() } else { Usage.shared.log(.matchLeave(settings, piecesHome: match.piecesHome, throwCount: throwCount)) }
     }
 
     /// Goes to a goal, unless several pieces could.
@@ -171,11 +184,19 @@ final class MatchModel {
     private func play(_ move: Match.Move) {
         isMoving = true
         choice = nil
+        if !move.captured.isEmpty { captureCount += 1 }
+        if !isComputerTurn {
+            Usage.shared.log(.pieceMove(move.result, pieces: move.pieces.count, captured: move.captured.count, isHome: move.finishes))
+        }
         trail = Self.way(move).prefix(1).map(\.self)
         var next = match
         next.play(move)
         // Confirmed is confirmed, even if the app is killed while the pieces walk.
         save(next)
+        if case .over(let winner) = next.phase {
+            Usage.shared.log(.matchEnd(settings, wonByComputer: settings.sides[winner].isComputer, throwCount: throwCount,
+                                       captureCount: captureCount, wasResumed: wasResumed))
+        }
         Task {
             for station in move.path where !UIAccessibility.isReduceMotionEnabled {
                 withAnimation(.easeInOut(duration: 0.18)) {
@@ -215,6 +236,11 @@ final class MatchModel {
         // The computer picks both itself, in `takeComputerStep`.
         if !isComputerTurn, let next = match.legalMoves.first?.result { use(next) } else { (result, choice) = (nil, nil) }
     }
+}
+
+extension Match {
+    /// Of all sides together.
+    var piecesHome: Int { sides.reduce(0) { $0 + finishedCount(of: $1) } }
 }
 
 extension Animal {

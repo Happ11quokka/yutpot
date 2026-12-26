@@ -48,6 +48,7 @@ struct SettingsScreen: View {
                 Section {
                     Toggle("진동", isOn: $haptics).accessibilityIdentifier("haptics")
                 }
+                SignalSettings()
                 }
                 .nightRow()
             }
@@ -61,6 +62,12 @@ struct SettingsScreen: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .onChange(of: music) { GameFeedback.shared.updateMusic() }
+        .onChange(of: music) {
+            GameFeedback.shared.updateMusic()
+            Usage.shared.log(.settingChange(.music, isOn: music))
+        }
+        .onChange(of: sound) { Usage.shared.log(.settingChange(.sound, isOn: sound)) }
+        .onChange(of: haptics) { Usage.shared.log(.settingChange(.haptics, isOn: haptics)) }
+        .logsPanel(.settings)
     }
 }

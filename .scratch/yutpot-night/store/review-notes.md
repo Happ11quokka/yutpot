@@ -12,6 +12,10 @@ YutToss (윷팟 in Korean) is a yutnori game. It needs no account and no network
 
 **Audio while AirPods are used.** The app plays sound to the AirPods during the game, because motion data only arrives while they are the audio route. It stops when the game is left.
 
+**Usage data** is sent to Google Analytics for Firebase only after the person chooses "Send" in the question at the first start. It can be changed under Settings. It is not used for tracking, there are no ads, and the IDFA and IDFV are not collected.
+
+**Notifications** are offered once, after the first finished game, or can be turned on under Settings. The text says that they include news about holidays and new books. Each kind can be turned off there.
+
 **Yut Fortune** shows short sayings from a Korean book of the Joseon era and is labelled as being for fun.
 
 **The juryeonggu** is a historical drinking-party die. The app describes its history and uses new forfeits without alcohol.

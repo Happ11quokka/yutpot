@@ -5,7 +5,7 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000010" BuildableName="YutPot.app" BlueprintName="YutPot" ReferencedContainer="container:YutPot.xcodeproj"/></BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
-   <TestAction buildConfiguration="Debug" language="ko" region="KR" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
+   <TestAction buildConfiguration="Debug" language="ko" region="KR" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="NO">
       <Testables>
          <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000012" BuildableName="YutPotTests.xctest" BlueprintName="YutPotTests" ReferencedContainer="container:YutPot.xcodeproj"/></TestableReference>
          <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000011" BuildableName="YutPotUITests.xctest" BlueprintName="YutPotUITests" ReferencedContainer="container:YutPot.xcodeproj"/></TestableReference>
@@ -13,6 +13,9 @@
    </TestAction>
    <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
       <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000010" BuildableName="YutPot.app" BlueprintName="YutPot" ReferencedContainer="container:YutPot.xcodeproj"/></BuildableProductRunnable>
+      <CommandLineArguments>
+         <CommandLineArgument argument="-asks YES" isEnabled="YES"/>
+      </CommandLineArguments>
    </LaunchAction>
    <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES">
       <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B20000000000000000000010" BuildableName="YutPot.app" BlueprintName="YutPot" ReferencedContainer="container:YutPot.xcodeproj"/></BuildableProductRunnable>

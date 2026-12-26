@@ -29,6 +29,7 @@ struct HowToPlay: View {
             .nightRow()
         }
         .onNight()
+        .logsScreen(.howToPlay)
         .navigationTitle("노는 법")
         .navigationBarTitleDisplayMode(.inline)
     }

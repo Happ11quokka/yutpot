@@ -31,6 +31,7 @@ struct FortuneResult: View {
                             .frame(maxWidth: .infinity)
                     }
                     .prominentStyle()
+                    .simultaneousGesture(TapGesture().onEnded { Usage.shared.log(.fortuneShareTap) })
                     .accessibilityIdentifier("share")
                 }
             }

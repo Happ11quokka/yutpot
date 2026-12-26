@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import RealityKit
+import Signals
 import SwiftUI
 import ThrowDetection
 import ThrowScene
@@ -16,9 +17,9 @@ final class YutThrowModel: Thrower {
     /// Every stick still on the table.
     @ObservationIgnored private var sticks: [ThrownObject] = []
 
-    init(input: ThrowInput = .shared, throwsAllAtOnce: Bool = false) {
+    init(input: ThrowInput = .shared, throwsAllAtOnce: Bool = false, place: UsageEvent.Place = .yut) {
         self.throwsAllAtOnce = throwsAllAtOnce
-        super.init(input: input, table: ThrowTable(), material: .yut)
+        super.init(input: input, table: ThrowTable(), material: .yut, place: place)
         // Ready to be picked up. Seeing them also puts their models on the graphics chip before the first throw.
         sticks = (0..<4).map { YutSticks.make(isMarked: $0 == 1) }
         table.lay(sticks, showing: [1, 0, 1, 0], gap: 0.2)
@@ -62,6 +63,9 @@ final class YutThrowModel: Thrower {
         toss.add(faces.enumerated().map { i, face in
             YutStick(isFlatUp: face == YutStickObject.flatFace, isMarked: isFirst && i == 1)
         })
-        if toss.result != nil { GameFeedback.shared.play(.settled) }
+        guard let result = toss.result else { return }
+        GameFeedback.shared.play(.settled)
+        // What a fortune is made of stays on this iPhone.
+        if place != .fortune, !isComputers { Usage.shared.log(.yutResult(result, isMatch: place == .match)) }
     }
 }

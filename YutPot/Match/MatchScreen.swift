@@ -35,7 +35,11 @@ struct MatchScreen: View {
             guard (try? await Task.sleep(for: .seconds(0.5))) != nil, let target = focusTarget else { return }
             focus = target
         }
-        .onDisappear(perform: model.throwing.stop)
+        .logsScreen(.match)
+        .onDisappear {
+            model.throwing.stop()
+            model.leave()
+        }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
     }

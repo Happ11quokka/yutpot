@@ -19,7 +19,7 @@ final class JuryeongguModel: Thrower {
     static let faces = ThrownModel.shapes.juryeonggu.faces
 
     init(input: ThrowInput = .shared) {
-        super.init(input: input, table: ThrowTable(bounds: .mat), material: .juryeonggu)
+        super.init(input: input, table: ThrowTable(bounds: .mat), material: .juryeonggu, place: .juryeonggu)
         // 三盞一去, one of the faces whose writing is upright when it is laid down.
         table.lay([replaceObject()], showing: [3])
     }
@@ -37,6 +37,7 @@ final class JuryeongguModel: Thrower {
         table.show(object, face: index, top: face.up, scale: 2.4)
         self.face = face
         recent.add(face)
+        Usage.shared.log(.juryeongguResult(face: index + 1))
     }
 
     private func replaceObject() -> ThrownObject {

@@ -71,7 +71,10 @@ final class GameFeedback {
         updateMusic()
     }
 
-    func play(_ cue: Cue) {
+    /// - Parameter owner: whose cue it is. Someone who was left while something still moved is not heard
+    ///   any more, nor does their win stop the music of the next game. Nil is heard whoever has the sound.
+    func play(_ cue: Cue, for owner: AnyObject? = nil) {
+        guard isActive, owner == nil || owner === self.owner else { return }
         switch cue {
         case .toss:
             sound(next(of: [.throw1, .throw2]), 0.7)
@@ -109,7 +112,7 @@ final class GameFeedback {
     }
 
     private func sound(_ sound: Sound, _ volume: Float) {
-        if isActive, FeedbackSettings.sound.isOn { output.play(sound, volume: volume) }
+        if FeedbackSettings.sound.isOn { output.play(sound, volume: volume) }
     }
 
     private func feel(_ generator: UIImpactFeedbackGenerator, _ strength: Float) {

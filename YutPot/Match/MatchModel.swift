@@ -191,7 +191,7 @@ final class MatchModel {
                 walk = nil
             }
             let lostResults = before.unused.count > 1 && match.side != before.side
-            GameFeedback.shared.play(match.phase == .over(winner: before.side) ? .win : move.captured.isEmpty ? .piecePlaced : .capture)
+            GameFeedback.shared.play(match.phase == .over(winner: before.side) ? .win : move.captured.isEmpty ? .piecePlaced : .capture, for: throwing)
             news = !move.captured.isEmpty ? .captured : lostResults ? .passed : nil
             if match.phase == .throwing {
                 // Let the players see where everything ended up.

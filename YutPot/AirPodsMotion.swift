@@ -14,7 +14,7 @@ extension ThrowInput {
     }()
 }
 
-private let log = Logger(subsystem: "com.donghyun.yutpot", category: "AirPods")
+private nonisolated let log = Logger(subsystem: "com.donghyun.yutpot", category: "AirPods")
 
 /// The real AirPods. Readings only come while the iPhone's sound goes to them (ticket 01),
 /// so this also plays something for as long as it holds them.
@@ -49,10 +49,12 @@ final class AirPodsMotion: NSObject, AirPodsSource {
     }
 
     func hold() {
-        sound.start()
-        // Readings asked for before the sound was there may never begin.
-        manager.stopDeviceMotionUpdates()
-        startReadings()
+        sound.start { [weak self] in
+            // Readings asked for before the sound was there may never begin.
+            guard let self, receive != nil else { return }
+            manager.stopDeviceMotionUpdates()
+            startReadings()
+        }
     }
 
     func letGo() { sound.stop() }
@@ -106,6 +108,11 @@ extension AirPodsMotion: CMHeadphoneMotionManagerDelegate {
 private final class AirPodsHold {
     private(set) var isOnHeadphones = false
     private var isHolding = false
+    /// Opening and closing the audio session waits for the system, sometimes for seconds. The screen must not
+    /// wait with it. One after the other, so that the last wish wins.
+    private let queue = DispatchQueue(label: "airpods-hold", qos: .userInitiated)
+    /// How many times the session is still being opened.
+    private var opening = 0
     private var player: AVAudioPlayer?
     private var observers: [any NSObjectProtocol] = []
 
@@ -129,24 +136,38 @@ private final class AirPodsHold {
         isOnHeadphones = false
     }
 
-    func start() {
+    /// - Parameter then: called when the sound is there, or could not be had. Not if it was let go meanwhile.
+    func start(then: @escaping @MainActor @Sendable () -> Void) {
         isHolding = true
-        play()
+        play(then: then)
     }
 
     func stop() {
         isHolding = false
         player?.stop()
         player = nil
-        SharedAudioSession.letGoOfAirPods()
+        queue.async { SharedAudioSession.letGoOfAirPods() }
     }
 
     /// Losing the AirPods pauses the loop. Does nothing while it still plays.
-    func keepPlaying() { if isHolding, player?.isPlaying != true { play() } else { readRoute() } }
+    func keepPlaying() { if isHolding, opening == 0, player?.isPlaying != true { play() } else { readRoute() } }
 
-    private func play() {
+    private func play(then: @escaping @MainActor @Sendable () -> Void = {}) {
+        opening += 1
+        queue.async { [weak self] in
+            do { try SharedAudioSession.holdForAirPods() } catch { log.error("audio: \(error.localizedDescription)") }
+            Task { @MainActor in
+                guard let self else { return }
+                self.opening -= 1
+                guard self.isHolding else { return }
+                self.playLoop()
+                then()
+            }
+        }
+    }
+
+    private func playLoop() {
         do {
-            try SharedAudioSession.holdForAirPods()
             if player == nil {
                 player = try AVAudioPlayer(data: Tone.wav(seconds: 1, amplitude: 0.0005))
                 player?.numberOfLoops = -1
@@ -158,7 +179,7 @@ private final class AirPodsHold {
 
     private func readRoute() {
         let outputs = AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portType)
-        isOnHeadphones = outputs.contains { [.bluetoothA2DP, .bluetoothLE, .bluetoothHFP].contains($0) }
+        isOnHeadphones = SharedAudioSession.isOnHeadphones
         log.info("sound goes to \(outputs.map(\.rawValue).joined(separator: "+"), privacy: .public)")
     }
 

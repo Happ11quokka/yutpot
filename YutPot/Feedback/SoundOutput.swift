@@ -67,6 +67,8 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
     private var musicStart = 0
     /// When false, this plays only while the audio session is held for the AirPods, and leaves it exactly as it is.
     private let ownsSession: Bool
+    /// That session ignores the silent switch, so once the AirPods lost the sound nothing may come out of the iPhone.
+    private var isOnHeadphones = false
     private let queue: DispatchQueue
     private var observers: [any NSObjectProtocol] = []
 
@@ -94,7 +96,7 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
     }
 
     func play(_ sound: Sound, volume: Float) {
-        guard engine.isRunning, let buffer = buffers[sound] else { return }
+        guard engine.isRunning, ownsSession || isOnHeadphones, let buffer = buffers[sound] else { return }
         let player = players[nextPlayer]
         nextPlayer = (nextPlayer + 1) % players.count
         player.volume = volume
@@ -123,6 +125,8 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
         // The engine stops by itself when headphones come or go, or a call comes in.
         listen(.AVAudioEngineConfigurationChange, from: engine) { $0.run() }
         listen(AVAudioSession.interruptionNotification) { $0.run() }
+        listen(AVAudioSession.routeChangeNotification) { $0.isOnHeadphones = SharedAudioSession.isOnHeadphones }
+        listen(SharedAudioSession.didChangeHands) { $0.run() }
         listen(AVAudioSession.silenceSecondaryAudioHintNotification) { $0.updateMusic() }
     }
 
@@ -134,6 +138,7 @@ private nonisolated final class SoundEngine: @unchecked Sendable {
     }
 
     private func run() {
+        isOnHeadphones = SharedAudioSession.isOnHeadphones
         guard isStarted, !engine.isRunning else { return }
         // Fails during a call. The end of the interruption brings us back here.
         guard ownsSession ? SharedAudioSession.openForGame() : SharedAudioSession.isHeldForAirPods else { return }

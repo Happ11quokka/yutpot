@@ -41,6 +41,39 @@ import Testing
         #expect(!output.hasMusic && !feedback.isActive)
     }
 
+    @Test func aWinThatComesAfterLeavingDoesNotSilenceTheNextGame() throws {
+        try #require(FeedbackSettings.music.isOn)
+        final class Screen {}
+        let output = FakeOutput(), feedback = GameFeedback(iPhone: output, airPods: FakeOutput()), left = Screen(), next = Screen()
+        feedback.start(holdingAirPods: false, for: left)
+        feedback.stop(for: left)
+        feedback.play(.win, for: left)
+        feedback.start(holdingAirPods: false, for: next)
+        #expect(output.hasMusic, "the pieces arrived between two games")
+        feedback.play(.win, for: left)
+        #expect(output.hasMusic, "or during the next one")
+        feedback.play(.win, for: next)
+        #expect(!output.hasMusic)
+    }
+
+    /// Without headphones, as in the simulator: the held session would play through the silent switch.
+    @Test func gameSoundsStayOutOfTheSpeakerWhileTheAirPodsAreHeld() async throws {
+        try #require(!SharedAudioSession.isOnHeadphones)
+        GameFeedback.shared.stop()
+        let engine = AVAudioEngine(), output = EngineSoundOutput(ownsSession: false, engine: engine)
+        engine.mainMixerNode.outputVolume = 0
+        output.start(sounds: Sound.allCases)
+        try await Task.sleep(for: .seconds(0.5))
+        #expect(!engine.isRunning, "nobody holds the AirPods yet")
+        try await Task.detached { try SharedAudioSession.holdForAirPods() }.value
+        try await wait { engine.isRunning }
+        for _ in 0..<8 { output.play(.win, volume: 1) }
+        #expect(try await !isHeard(engine))
+        output.stop(closingSession: false)
+        try await wait { !engine.isRunning }
+        await Task.detached { SharedAudioSession.letGoOfAirPods() }.value
+    }
+
     @Test func musicRestsWhileABookIsOpenAndComesBackForTheGame() throws {
         try #require(FeedbackSettings.music.isOn)
         let output = FakeOutput(), feedback = GameFeedback(iPhone: output, airPods: FakeOutput())
@@ -114,8 +147,10 @@ import Testing
         try await Task.sleep(for: .seconds(0.5))
         #expect(AVAudioSession.sharedInstance().category == .playback)
 
-        SharedAudioSession.letGoOfAirPods()
         output.start(sounds: [])
+        try await Task.sleep(for: .seconds(0.5))
+        #expect(!engine.isRunning, "still theirs")
+        SharedAudioSession.letGoOfAirPods()
         try await wait { engine.isRunning }
         #expect(AVAudioSession.sharedInstance().category == .ambient)
         output.stop(closingSession: true)
